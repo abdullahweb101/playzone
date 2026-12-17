@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1020">
+<meta name="description" content="Play Tic Tac Toe free online on PlayZone. Challenge a friend in two-player mode or play against the computer. No download or account needed.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://playzone-6rp.pages.dev/games/tic-tac-toe.html">
+<title>Tic Tac Toe — Play Free Online | PlayZone</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="stylesheet" href="/assets/css/game.css">
+<link rel="stylesheet" href="/assets/css/tic-tac-toe.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Tic Tac Toe","applicationCategory":"GameApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"A free browser Tic Tac Toe game with two-player and computer opponent modes.","url":"https://playzone-6rp.pages.dev/games/tic-tac-toe.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://playzone-6rp.pages.dev/"},{"@type":"ListItem","position":2,"name":"Classic Games","item":"https://playzone-6rp.pages.dev/#categories"},{"@type":"ListItem","position":3,"name":"Tic Tac Toe","item":"https://playzone-6rp.pages.dev/games/tic-tac-toe.html"}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to game</a>
+<header class="site-header"><div class="container header-inner">
+<a class="brand" href="/" aria-label="PlayZone home"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span><span>play<span class="brand-accent">zone</span></span></a>
+<button class="mobile-menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span><span></span></button>
+<nav class="primary-nav" id="primary-nav" aria-label="Main navigation"><a class="nav-link" href="/">Home</a><a class="nav-link active" href="/#games">Games</a><a class="nav-link" href="/#categories">Categories</a><a class="nav-link" href="/#about">About</a></nav>
+<a class="header-cta" href="/#games">More games <span aria-hidden="true">↗</span></a></div></header>
+<main id="main" class="game-page"><div class="container">
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/#categories">Classic</a><span>/</span><span aria-current="page">Tic Tac Toe</span></nav>
+<section class="game-intro"><div><div class="section-kicker">PLAYZONE CLASSICS · FREE BROWSER GAME</div><h1>Tic Tac <span class="gradient-text">Toe</span></h1><p>A quick game of smart moves and clever blocks. Play with a friend on the same device or challenge the computer.</p></div><div class="game-intro-tag"><span class="live-dot"></span> READY TO PLAY</div></section>
+<section class="play-layout" aria-label="Tic Tac Toe game">
+<div class="game-console ttt-console">
+<div class="console-top"><div class="console-brand"><span class="console-brand-icon">PZ</span><span>PLAYZONE <small>CLASSIC ARCADE</small></span></div><div class="console-status" id="game-status" aria-live="polite">READY WHEN YOU ARE</div></div>
+<div class="ttt-settings">
+<label class="ttt-mode-label" for="game-mode">GAME MODE</label>
+<select id="game-mode" class="ttt-mode-select"><option value="computer">Play vs Computer</option><option value="friend">Two Players</option></select>
+<button class="button button-secondary ttt-reset-score" id="reset-scores" type="button">Reset scores</button>
+</div>
+<div class="ttt-scoreboard" aria-label="Match scores">
+<div class="ttt-player-score active" id="player-x-card"><span class="ttt-player-symbol x-symbol">×</span><span class="ttt-player-name" id="x-name">YOU (X)</span><strong id="x-score">0</strong></div>
+<div class="ttt-draw-score"><span>DRAWS</span><strong id="draw-score">0</strong></div>
+<div class="ttt-player-score" id="player-o-card"><span class="ttt-player-symbol o-symbol">○</span><span class="ttt-player-name" id="o-name">CPU (O)</span><strong id="o-score">0</strong></div>
+</div>
+<div class="ttt-status-panel"><span class="ttt-turn-dot" id="turn-dot"></span><strong id="turn-message" aria-live="polite">Your turn — choose a square</strong><span id="round-label">ROUND 1</span></div>
+<div class="ttt-board" id="ttt-board" role="group" aria-label="Tic Tac Toe board">
+<button class="ttt-cell" type="button" data-cell="0" aria-label="Row 1, column 1"></button>
+<button class="ttt-cell" type="button" data-cell="1" aria-label="Row 1, column 2"></button>
+<button class="ttt-cell" type="button" data-cell="2" aria-label="Row 1, column 3"></button>
+<button class="ttt-cell" type="button" data-cell="3" aria-label="Row 2, column 1"></button>
+<button class="ttt-cell" type="button" data-cell="4" aria-label="Row 2, column 2"></button>
+<button class="ttt-cell" type="button" data-cell="5" aria-label="Row 2, column 3"></button>
+<button class="ttt-cell" type="button" data-cell="6" aria-label="Row 3, column 1"></button>
+<button class="ttt-cell" type="button" data-cell="7" aria-label="Row 3, column 2"></button>
+<button class="ttt-cell" type="button" data-cell="8" aria-label="Row 3, column 3"></button>
+</div>
+<div class="ttt-actions"><button class="button button-primary" id="new-round" type="button">↻ New round</button><button class="button button-secondary" id="change-first" type="button">Switch first player</button></div>
+<p class="control-hint">Take turns choosing an empty square. Get three matching marks in a row to win.</p>
+</div>
+<aside class="game-sidebar">
+<div class="side-card"><div class="side-card-icon">✦</div><h2>How to play</h2><ol class="how-list"><li><span>01</span> Choose Computer or Two Players mode.</li><li><span>02</span> X takes the first turn unless you switch it.</li><li><span>03</span> Select an empty square to place your mark.</li><li><span>04</span> Make a line of three horizontally, vertically or diagonally.</li></ol></div>
+<div class="side-card tip-card"><div class="side-card-icon">⌘</div><h2>Strategy tip</h2><p>Look for a winning move first. If there isn't one, block your opponent's next winning line. The centre and corners can be useful opening moves.</p></div>
+<div class="side-card"><div class="side-card-icon">♧</div><h2>Play your way</h2><p>In computer mode, the opponent looks for winning moves and blocks your threats. Switch to Two Players to share the same screen with a friend.</p></div>
+</aside></section>
+<section class="game-guide"><div class="guide-main"><div class="section-kicker">A TIMELESS THREE-IN-A-ROW GAME</div><h2>Play Tic Tac Toe online for free</h2>
+<p>Tic Tac Toe is a classic strategy game played on a three-by-three grid. Two sides take turns placing X and O marks in empty squares. The first player to make a continuous line of three marks wins the round. The line can run across a row, down a column or diagonally. If every square is filled and neither player has a line, the round is a draw.</p>
+<h3>Choose your game mode</h3><p>Play against the computer for a solo challenge, or select Two Players to play with someone beside you. In computer mode, you play as X and the computer plays as O. In two-player mode, X and O take turns on the same device.</p>
+<h3>How to win at Tic Tac Toe</h3><p>Check whether you can complete a line before making a move. If your opponent has two marks in a line with one empty square, block that square. Creating two possible winning threats at once can also put pressure on the other player.</p>
+<h3>Does Tic Tac Toe always have a winner?</h3><p>No. A round can end in a draw when all nine squares are occupied and neither side has three marks in a line. With careful play, both sides can force a draw, so planning and blocking are important.</p>
+<h3>Play on a phone, tablet or computer</h3><p>The game runs directly in a modern browser. Tap a square on a touchscreen or click it with a mouse. No account, app installation or download is required.</p></div>
+<aside class="guide-faq"><div class="section-kicker">COMMON QUESTIONS</div><h2>Tic Tac Toe FAQs</h2>
+<details><summary>Is Tic Tac Toe free on PlayZone?</summary><p>Yes. You can play for free in your browser without an account, download or paid subscription.</p></details>
+<details><summary>Can I play Tic Tac Toe against the computer?</summary><p>Yes. Select Play vs Computer. The computer checks for immediate wins and blocks immediate threats, then uses a strategy to choose its move.</p></details>
+<details><summary>Can two people play on one device?</summary><p>Yes. Choose Two Players. X and O take turns selecting squares on the same board.</p></details>
+<details><summary>What makes a winning line?</summary><p>Three of the same marks in one horizontal row, vertical column or diagonal line wins the round.</p></details>
+<details><summary>What happens if all squares are filled?</summary><p>If all nine squares are occupied and no one has a line of three, the round is a draw.</p></details>
+<details><summary>Can I play on mobile?</summary><p>Yes. The board and controls adapt to mobile screens. Tap any empty square to make your move.</p></details></aside></section>
+<section class="more-games"><div><div class="section-kicker">KEEP EXPLORING</div><h2>Try another <span class="gradient-text">challenge.</span></h2><p>Switch from a classic strategy match to a number puzzle or arcade game.</p></div><div class="ttt-more-links"><a class="button button-secondary" href="/games/2048.html">Play 2048 <span aria-hidden="true">→</span></a><a class="button button-secondary" href="/games/snake.html">Play Snake <span aria-hidden="true">→</span></a></div></section>
+</div></main>
+<footer class="site-footer"><div class="container footer-main"><div class="footer-brand-col"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span><span>play<span class="brand-accent">zone</span></span></a><p>Free browser games for curious minds and playful breaks.</p></div><div class="footer-links"><strong>Explore</strong><a href="/#games">Games</a><a href="/#categories">Categories</a><a href="/">Home</a></div><div class="footer-links"><strong>Play</strong><a href="/games/snake.html">Snake Game</a><a href="/games/2048.html">2048 Puzzle</a><a href="/games/tic-tac-toe.html">Tic Tac Toe</a></div></div><div class="container footer-bottom"><span>© <span id="current-year"></span> PlayZone. All rights reserved.</span><span>Made for fun. Built for the browser.</span></div></footer>
+<script src="/assets/js/main.js" defer></script><script src="/assets/js/tic-tac-toe.js" defer></script>
+</body></html>

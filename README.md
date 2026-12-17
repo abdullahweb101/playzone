@@ -1,32 +1,32 @@
-# PlayZone — Stage 3: 2048 Puzzle
+# PlayZone — Stage 4: Tic Tac Toe
 
 A zero-cost static browser gaming website hosted on Cloudflare Pages and maintained through GitHub.
 
 ## Games available
 - `/games/snake.html` — Snake arcade game.
-- `/games/2048.html` — 2048 number-merging puzzle.
+- `/games/2048.html` — 2048 number puzzle.
+- `/games/tic-tac-toe.html` — Tic Tac Toe classic strategy game.
 
-## Stage 3 additions
-- Responsive 4×4 2048 puzzle board.
-- Arrow-key, WASD, touch-swipe and on-screen mobile controls.
-- Score and locally saved best score.
-- One-move Undo.
-- Win state with keep-playing option and no-moves game-over state.
-- Dedicated page title, meta description, canonical, SoftwareApplication schema, BreadcrumbList, instructions and distinct FAQs.
-- Homepage 2048 card now links to its playable page.
-- Cross-link from 2048 to Snake and navigation back to the homepage.
+## Stage 4 additions
+- Tic Tac Toe with computer opponent and local two-player modes.
+- Computer uses a minimax strategy to select optimal moves.
+- Three-in-a-row win detection, draw detection and highlighted winning line.
+- Match score tracking for X, O and draws.
+- New round, switch first player and reset scores.
+- Responsive, keyboard-accessible button board for desktop and mobile.
+- Dedicated SEO title, meta description, canonical URL, SoftwareApplication schema, BreadcrumbList, original instructions and FAQs.
+- Homepage Tic Tac Toe card now links to the playable game.
+- Internal links connect all three game pages.
 
 ## Upload instructions
-Upload the files/folders from this package into the root of the existing `abdullahweb101/playzone` GitHub repository, preserving the paths. Replace the existing `index.html`, `assets/js/main.js`, and `README.md`; add the new files. Do not delete the Snake files. Commit to `main`; Cloudflare Pages will deploy automatically.
+Upload the files/folders from this package into the root of the existing `abdullahweb101/playzone` GitHub repository, preserving paths. Replace `index.html` and `README.md`; add the new Tic Tac Toe files. Keep the existing Snake and 2048 files. Commit to `main`; Cloudflare Pages will deploy automatically.
 
-## File structure additions
+## New files
 ```text
-index.html                         (updated)
-README.md                          (updated)
-assets/css/2048.css                (new)
-assets/js/2048.js                  (new)
-assets/js/main.js                  (updated)
-games/2048.html                    (new)
+assets/css/tic-tac-toe.css
+assets/js/tic-tac-toe.js
+games/tic-tac-toe.html
 ```
 
-No build command, server, database, paid API, or subscription is required. Best score is saved in local browser storage.
+## No-cost setup
+No build command, server, database, paid API, account system or subscription is required. All game logic runs in the visitor's browser.
