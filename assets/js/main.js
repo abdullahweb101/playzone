@@ -40,12 +40,30 @@
 
       card.hidden = !show;
 
-      if (show) visible++;
+      if (show) {
+        visible++;
+      }
     });
 
     if (resultsCount) {
-      resultsCount.textContent =
-        `${visible} of ${gameCards.length} games shown`;
+      const isDefaultView =
+        activeFilter === "all" && !term;
+
+      if (isDefaultView) {
+        const available = gameCards.filter((card) =>
+          card.querySelector(".available-label")
+        ).length;
+
+        const comingSoon = gameCards.filter((card) =>
+          card.querySelector(".coming-soon")
+        ).length;
+
+        resultsCount.textContent =
+          `${available} games available · ${comingSoon} coming soon`;
+      } else {
+        resultsCount.textContent =
+          `${visible} of ${gameCards.length} games shown`;
+      }
     }
 
     if (emptyState) {
@@ -57,21 +75,7 @@
     }
   }
 
-  function updateGameCounter() {
-    const available = gameCards.filter((card) =>
-      card.querySelector(".available-label")
-    ).length;
-
-    const comingSoon = gameCards.filter((card) =>
-      card.querySelector(".coming-soon")
-    ).length;
-
-    if (resultsCount) {
-      resultsCount.textContent =
-        `${available} games available · ${comingSoon} coming soon`;
-    }
-  }
-
+  // Game category filters
   filterButtons.forEach((button) => {
     button.addEventListener("click", () => {
       activeFilter = button.dataset.filter || "all";
@@ -87,8 +91,10 @@
     });
   });
 
+  // Game search
   searchInput?.addEventListener("input", updateGames);
 
+  // Category links
   document.querySelectorAll("[data-category-link]").forEach((link) => {
     link.addEventListener("click", () => {
       const category = link.dataset.categoryLink;
@@ -101,6 +107,7 @@
     });
   });
 
+  // Mobile navigation
   menuToggle?.addEventListener("click", () => {
     const isOpen = nav?.classList.toggle("open") || false;
 
@@ -115,11 +122,13 @@
     );
   });
 
+  // Close mobile navigation after clicking a link
   nav?.querySelectorAll("a").forEach((link) => {
     link.addEventListener("click", () => {
       nav.classList.remove("open");
 
       menuToggle?.setAttribute("aria-expanded", "false");
+
       menuToggle?.setAttribute(
         "aria-label",
         "Open navigation"
@@ -127,13 +136,14 @@
     });
   });
 
+  // Automatic footer year
   const year = document.querySelector("#current-year");
 
   if (year) {
     year.textContent = new Date().getFullYear();
   }
 
-  updateGameCounter();
+  // Initial homepage state
   updateGames();
 
 })();
