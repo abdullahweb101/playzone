@@ -1,0 +1,1238 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Minesweeper Online – Free Mine Sweeper Game | PlayZone</title>
+  <meta name="description" content="Play Minesweeper online for free. Reveal safe cells, avoid hidden mines, and challenge yourself with Easy, Medium, and Hard difficulty levels.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://playzone-6rp.pages.dev/games/minesweeper.html">
+  <meta name="theme-color" content="#080d1d">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Minesweeper Online – Free Game | PlayZone">
+  <meta property="og:description" content="Find safe cells, avoid hidden mines, and test your strategy in this free online Minesweeper game.">
+  <meta property="og:url" content="https://playzone-6rp.pages.dev/games/minesweeper.html">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Minesweeper",
+    "url": "https://playzone-6rp.pages.dev/games/minesweeper.html",
+    "applicationCategory": "GameApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires JavaScript and a modern web browser",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "A free online Minesweeper game with three difficulty levels."
+  }
+  </script>
+
+  <style>
+    :root {
+      --ms-bg: #080d1d;
+      --ms-panel: #101a32;
+      --ms-panel2: #172543;
+      --ms-border: rgba(150, 170, 220, .15);
+      --ms-text: #f4f6ff;
+      --ms-muted: #a2aec9;
+      --ms-blue: #4e7bff;
+      --ms-purple: #8762f5;
+      --ms-green: #43d6a0;
+      --ms-red: #ff647c;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse at 15% 0%, rgba(49, 94, 234, .16), transparent 38%),
+        radial-gradient(ellipse at 90% 15%, rgba(118, 89, 232, .13), transparent 34%),
+        var(--ms-bg);
+      color: var(--ms-text);
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+
+    button, select {
+      font: inherit;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .ms-container {
+      width: min(1120px, calc(100% - 36px));
+      margin: 0 auto;
+    }
+
+    .ms-header {
+      border-bottom: 1px solid var(--ms-border);
+      background: rgba(8, 13, 29, .85);
+      backdrop-filter: blur(14px);
+    }
+
+    .ms-nav {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .ms-brand {
+      font-size: 1.35rem;
+      font-weight: 850;
+      letter-spacing: -.6px;
+    }
+
+    .ms-brand span {
+      background: linear-gradient(110deg, #68a1ff, #a58aff);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .ms-nav-links {
+      display: flex;
+      gap: 24px;
+      color: var(--ms-muted);
+      font-size: .92rem;
+    }
+
+    .ms-nav-links a:hover {
+      color: white;
+    }
+
+    .ms-main {
+      padding: 40px 0 70px;
+    }
+
+    .ms-breadcrumb {
+      color: var(--ms-muted);
+      font-size: .88rem;
+      margin-bottom: 25px;
+    }
+
+    .ms-breadcrumb a:hover {
+      color: white;
+    }
+
+    .ms-hero {
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto 30px;
+    }
+
+    .ms-eyebrow {
+      display: inline-flex;
+      padding: 7px 13px;
+      border: 1px solid rgba(111, 143, 255, .25);
+      border-radius: 30px;
+      background: rgba(78, 123, 255, .1);
+      color: #a9c2ff;
+      font-size: .8rem;
+      font-weight: 750;
+      letter-spacing: .6px;
+      text-transform: uppercase;
+    }
+
+    .ms-hero h1 {
+      font-size: clamp(2rem, 5vw, 3.35rem);
+      line-height: 1.12;
+      letter-spacing: -1.8px;
+      margin: 17px 0 13px;
+    }
+
+    .ms-gradient {
+      background: linear-gradient(100deg, #6ca6ff, #a78bfa);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .ms-hero p {
+      max-width: 650px;
+      margin: 0 auto;
+      color: var(--ms-muted);
+      font-size: 1.02rem;
+    }
+
+    .ms-game-panel {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 25px;
+      border: 1px solid var(--ms-border);
+      border-radius: 23px;
+      background: linear-gradient(145deg, rgba(19, 31, 57, .97), rgba(12, 21, 41, .97));
+      box-shadow: 0 18px 55px rgba(0, 0, 0, .28);
+    }
+
+    .ms-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .ms-label {
+      display: block;
+      color: var(--ms-muted);
+      font-size: .78rem;
+      font-weight: 750;
+      text-transform: uppercase;
+      letter-spacing: .7px;
+      margin-bottom: 7px;
+    }
+
+    .ms-select {
+      min-width: 155px;
+      padding: 11px 13px;
+      border: 1px solid var(--ms-border);
+      border-radius: 11px;
+      background: #172543;
+      color: white;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .ms-actions {
+      display: flex;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+
+    .ms-btn {
+      min-height: 42px;
+      border: 0;
+      border-radius: 11px;
+      padding: 10px 16px;
+      font-weight: 750;
+      cursor: pointer;
+      transition: transform .2s, filter .2s;
+    }
+
+    .ms-btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.1);
+    }
+
+    .ms-btn:focus-visible,
+    .ms-cell:focus-visible,
+    .ms-select:focus-visible {
+      outline: 3px solid #9ab7ff;
+      outline-offset: 3px;
+    }
+
+    .ms-btn-primary {
+      color: white;
+      background: linear-gradient(110deg, var(--ms-blue), var(--ms-purple));
+    }
+
+    .ms-btn-secondary {
+      color: #dbe5ff;
+      border: 1px solid var(--ms-border);
+      background: #1a2948;
+    }
+
+    .ms-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .ms-stat {
+      padding: 13px 9px;
+      text-align: center;
+      border: 1px solid var(--ms-border);
+      border-radius: 14px;
+      background: rgba(25, 40, 72, .72);
+    }
+
+    .ms-stat-value {
+      display: block;
+      font-size: 1.5rem;
+      line-height: 1.3;
+      font-weight: 850;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ms-stat-label {
+      display: block;
+      color: var(--ms-muted);
+      font-size: .77rem;
+      margin-top: 4px;
+    }
+
+    .ms-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 15px;
+    }
+
+    .ms-mode-buttons {
+      display: flex;
+      gap: 8px;
+    }
+
+    .ms-mode {
+      min-height: 39px;
+      padding: 8px 14px;
+      border: 1px solid var(--ms-border);
+      border-radius: 10px;
+      background: #1a2948;
+      color: #dbe5ff;
+      font-weight: 750;
+      cursor: pointer;
+    }
+
+    .ms-mode.active {
+      background: rgba(78, 123, 255, .22);
+      border-color: var(--ms-blue);
+      color: white;
+    }
+
+    .ms-hint {
+      color: var(--ms-muted);
+      font-size: .8rem;
+    }
+
+    .ms-board-wrap {
+      overflow-x: auto;
+      padding: 8px 0;
+      scrollbar-width: thin;
+      scrollbar-color: #40547e transparent;
+    }
+
+    .ms-board {
+      display: grid;
+      gap: 4px;
+      width: max-content;
+      margin: 0 auto;
+      user-select: none;
+    }
+
+    .ms-cell {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 39px;
+      height: 39px;
+      padding: 0;
+      border: 1px solid #40547b;
+      border-radius: 6px;
+      background: linear-gradient(145deg, #344a75, #253858);
+      color: white;
+      font-size: 1rem;
+      font-weight: 900;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .ms-cell:hover:not(:disabled):not(.revealed) {
+      filter: brightness(1.22);
+    }
+
+    .ms-cell:disabled {
+      cursor: default;
+      opacity: 1;
+    }
+
+    .ms-cell.revealed {
+      border-color: rgba(150, 170, 220, .15);
+      background: #dce5f5;
+      color: #18243d;
+      cursor: default;
+    }
+
+    .ms-cell.flagged {
+      background: linear-gradient(145deg, #354d79, #26395b);
+    }
+
+    .ms-cell.mine {
+      background: #f4b6bd;
+      color: #791a2a;
+    }
+
+    .ms-cell.exploded {
+      background: var(--ms-red);
+      border-color: #ff8a9c;
+    }
+
+    .ms-cell.wrong-flag {
+      background: #713c4a;
+      color: white;
+    }
+
+    .ms-cell[data-number="1"] { color: #1765d8; }
+    .ms-cell[data-number="2"] { color: #13834d; }
+    .ms-cell[data-number="3"] { color: #d33c4a; }
+    .ms-cell[data-number="4"] { color: #6742b4; }
+    .ms-cell[data-number="5"] { color: #a44b22; }
+    .ms-cell[data-number="6"] { color: #168b9c; }
+    .ms-cell[data-number="7"] { color: #17243c; }
+    .ms-cell[data-number="8"] { color: #657084; }
+
+    .ms-cell.revealed[data-number] {
+      font-weight: 950;
+    }
+
+    .ms-message {
+      min-height: 30px;
+      margin: 16px 0 0;
+      text-align: center;
+      color: #b9c7e8;
+      font-size: .92rem;
+    }
+
+    .ms-message.success {
+      color: var(--ms-green);
+      font-weight: 800;
+    }
+
+    .ms-message.error {
+      color: #ff9dac;
+      font-weight: 800;
+    }
+
+    .ms-howto {
+      max-width: 900px;
+      margin: 55px auto 0;
+    }
+
+    .ms-howto h2 {
+      font-size: 1.65rem;
+      margin: 0 0 13px;
+    }
+
+    .ms-howto h3 {
+      margin: 25px 0 8px;
+      font-size: 1.12rem;
+    }
+
+    .ms-howto p,
+    .ms-howto li {
+      color: var(--ms-muted);
+    }
+
+    .ms-howto ul,
+    .ms-howto ol {
+      padding-left: 22px;
+    }
+
+    .ms-faq {
+      display: grid;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .ms-faq details {
+      padding: 16px 18px;
+      border: 1px solid var(--ms-border);
+      border-radius: 13px;
+      background: rgba(19, 31, 57, .7);
+    }
+
+    .ms-faq summary {
+      cursor: pointer;
+      font-weight: 750;
+    }
+
+    .ms-faq details p {
+      margin-bottom: 0;
+    }
+
+    .ms-footer {
+      border-top: 1px solid var(--ms-border);
+      padding: 25px 0;
+      color: var(--ms-muted);
+      font-size: .87rem;
+      text-align: center;
+    }
+
+    .ms-footer a {
+      color: #b5c9ff;
+    }
+
+    @media (max-width: 650px) {
+      .ms-container {
+        width: min(100% - 24px, 1120px);
+      }
+
+      .ms-nav {
+        min-height: 62px;
+      }
+
+      .ms-nav-links {
+        gap: 13px;
+        font-size: .82rem;
+      }
+
+      .ms-main {
+        padding-top: 25px;
+      }
+
+      .ms-game-panel {
+        padding: 16px 11px 19px;
+        border-radius: 17px;
+      }
+
+      .ms-toolbar {
+        align-items: stretch;
+      }
+
+      .ms-select {
+        width: 100%;
+      }
+
+      .ms-level-control {
+        width: 100%;
+      }
+
+      .ms-actions {
+        width: 100%;
+      }
+
+      .ms-actions .ms-btn {
+        flex: 1;
+      }
+
+      .ms-stats {
+        gap: 7px;
+      }
+
+      .ms-stat {
+        padding: 11px 5px;
+      }
+
+      .ms-stat-value {
+        font-size: 1.25rem;
+      }
+
+      .ms-stat-label {
+        font-size: .7rem;
+      }
+
+      .ms-controls {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .ms-cell {
+        width: 34px;
+        height: 34px;
+        border-radius: 5px;
+        font-size: .9rem;
+      }
+
+      .ms-board {
+        gap: 3px;
+      }
+
+      .ms-howto {
+        margin-top: 40px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .ms-cell {
+        width: 29px;
+        height: 29px;
+        font-size: .78rem;
+      }
+
+      .ms-board {
+        gap: 2px;
+      }
+
+      .ms-nav-links {
+        gap: 9px;
+        font-size: .76rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="ms-header">
+    <div class="ms-container ms-nav">
+      <a class="ms-brand" href="/">Play<span>Zone</span></a>
+      <nav class="ms-nav-links" aria-label="Main navigation">
+        <a href="/">Home</a>
+        <a href="/#games">All Games</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="ms-container ms-main">
+    <div class="ms-breadcrumb">
+      <a href="/">Home</a> /
+      <a href="/#games">Games</a> /
+      Minesweeper
+    </div>
+
+    <section class="ms-hero">
+      <span class="ms-eyebrow">Free Logic Game</span>
+      <h1>Mine<span class="ms-gradient">sweeper</span></h1>
+      <p>
+        Reveal safe squares, use number clues to locate hidden mines,
+        and clear the board without triggering an explosion.
+      </p>
+    </section>
+
+    <section class="ms-game-panel" aria-label="Minesweeper game">
+      <div class="ms-toolbar">
+        <div class="ms-level-control">
+          <label class="ms-label" for="ms-level">Difficulty Level</label>
+          <select class="ms-select" id="ms-level">
+            <option value="easy">Easy – 9 × 9</option>
+            <option value="medium">Medium – 12 × 12</option>
+            <option value="hard">Hard – 16 × 16</option>
+          </select>
+        </div>
+
+        <div class="ms-actions">
+          <button class="ms-btn ms-btn-secondary" id="ms-restart" type="button">
+            ↻ Restart
+          </button>
+          <button class="ms-btn ms-btn-primary" id="ms-new" type="button">
+            New Game
+          </button>
+        </div>
+      </div>
+
+      <div class="ms-stats" aria-live="polite">
+        <div class="ms-stat">
+          <span class="ms-stat-value" id="ms-mines">10</span>
+          <span class="ms-stat-label">Mines Remaining</span>
+        </div>
+        <div class="ms-stat">
+          <span class="ms-stat-value" id="ms-time">00:00</span>
+          <span class="ms-stat-label">Time</span>
+        </div>
+        <div class="ms-stat">
+          <span class="ms-stat-value" id="ms-flags">0</span>
+          <span class="ms-stat-label">Flags Placed</span>
+        </div>
+      </div>
+
+      <div class="ms-controls">
+        <div class="ms-mode-buttons" aria-label="Cell action mode">
+          <button class="ms-mode active" id="ms-reveal-mode" type="button" aria-pressed="true">
+            🔍 Reveal
+          </button>
+          <button class="ms-mode" id="ms-flag-mode" type="button" aria-pressed="false">
+            🚩 Flag
+          </button>
+        </div>
+
+        <span class="ms-hint">
+          Desktop: Right-click to flag. Mobile: Select Flag mode.
+        </span>
+      </div>
+
+      <div class="ms-board-wrap">
+        <div class="ms-board" id="ms-board" aria-label="Minesweeper board"></div>
+      </div>
+
+      <p class="ms-message" id="ms-message" role="status" aria-live="polite">
+        Choose a cell to start. Your first reveal is always safe!
+      </p>
+    </section>
+
+    <section class="ms-howto">
+      <h2>How to Play Minesweeper</h2>
+      <p>
+        Minesweeper is a logic puzzle game where hidden mines are placed
+        across a grid. Your goal is to reveal every safe cell without
+        selecting a mine. Numbers displayed in revealed cells tell you
+        how many mines are located in the surrounding eight cells.
+      </p>
+
+      <h3>Game Rules</h3>
+      <ol>
+        <li>Select a difficulty level and start with any cell.</li>
+        <li>Your first revealed cell is guaranteed to be safe.</li>
+        <li>Numbers show how many mines are adjacent to a cell.</li>
+        <li>Use these clues to identify dangerous cells.</li>
+        <li>Place flags on cells you believe contain mines.</li>
+        <li>Reveal every safe cell to win the game.</li>
+        <li>Revealing a mine ends the game.</li>
+      </ol>
+
+      <h3>Difficulty Levels</h3>
+      <ul>
+        <li><strong>Easy:</strong> 9 × 9 grid with 10 mines.</li>
+        <li><strong>Medium:</strong> 12 × 12 grid with 20 mines.</li>
+        <li><strong>Hard:</strong> 16 × 16 grid with 40 mines.</li>
+      </ul>
+
+      <h3>Understanding Number Clues</h3>
+      <p>
+        A number represents the total mines in the eight surrounding
+        positions: above, below, left, right, and the four diagonal
+        directions. For example, a 1 means one nearby cell contains
+        a mine, while a 3 means three nearby cells contain mines.
+      </p>
+
+      <h3>Minesweeper Tips</h3>
+      <ul>
+        <li>Start by revealing a cell to create your first safe area.</li>
+        <li>Look at numbered cells and their unrevealed neighbours.</li>
+        <li>Flag cells when the number clues identify a mine.</li>
+        <li>Avoid guessing when more information can be gathered.</li>
+        <li>Work carefully around the edges and corners.</li>
+      </ul>
+
+      <h2>Frequently Asked Questions</h2>
+
+      <div class="ms-faq">
+        <details>
+          <summary>Is Minesweeper free to play?</summary>
+          <p>
+            Yes. This Minesweeper game is free to play in your browser.
+            No account or installation is required.
+          </p>
+        </details>
+
+        <details>
+          <summary>What do the numbers mean?</summary>
+          <p>
+            Each number tells you how many mines are located in the
+            eight surrounding cells.
+          </p>
+        </details>
+
+        <details>
+          <summary>Is the first click always safe?</summary>
+          <p>
+            Yes. The game places mines after your first reveal and
+            guarantees that the selected first cell does not contain
+            a mine.
+          </p>
+        </details>
+
+        <details>
+          <summary>How do I place a flag on mobile?</summary>
+          <p>
+            Select Flag mode and tap the cell you want to mark.
+            Select Reveal mode again to uncover safe cells.
+          </p>
+        </details>
+
+        <details>
+          <summary>How do I win Minesweeper?</summary>
+          <p>
+            Reveal all cells that do not contain mines. You do not
+            need to flag every mine to win.
+          </p>
+        </details>
+
+        <details>
+          <summary>Can I restart or change difficulty?</summary>
+          <p>
+            Yes. Use Restart to begin again at the current difficulty,
+            or choose a different difficulty to create a new board.
+          </p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ms-footer">
+    <div class="ms-container">
+      © <span id="ms-year"></span> PlayZone.
+      <a href="/">Explore more free online games</a>.
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const board = document.getElementById("ms-board");
+      const levelSelect = document.getElementById("ms-level");
+
+      const restartButton = document.getElementById("ms-restart");
+      const newButton = document.getElementById("ms-new");
+
+      const revealModeButton = document.getElementById("ms-reveal-mode");
+      const flagModeButton = document.getElementById("ms-flag-mode");
+
+      const minesDisplay = document.getElementById("ms-mines");
+      const timeDisplay = document.getElementById("ms-time");
+      const flagsDisplay = document.getElementById("ms-flags");
+      const message = document.getElementById("ms-message");
+
+      const levels = {
+        easy: { rows: 9, cols: 9, mines: 10 },
+        medium: { rows: 12, cols: 12, mines: 20 },
+        hard: { rows: 16, cols: 16, mines: 40 }
+      };
+
+      let rows = 9;
+      let cols = 9;
+      let mineTotal = 10;
+
+      let cells = [];
+      let minePositions = new Set();
+
+      let flagsPlaced = 0;
+      let revealedCount = 0;
+      let seconds = 0;
+
+      let gameStarted = false;
+      let gameOver = false;
+      let gameWon = false;
+
+      let timerInterval = null;
+      let activeMode = "reveal";
+      let explodedIndex = -1;
+
+      function indexOf(row, col) {
+        return row * cols + col;
+      }
+
+      function coordinates(index) {
+        return {
+          row: Math.floor(index / cols),
+          col: index % cols
+        };
+      }
+
+      function getNeighbours(index) {
+        const { row, col } = coordinates(index);
+        const neighbours = [];
+
+        for (let r = row - 1; r <= row + 1; r++) {
+          for (let c = col - 1; c <= col + 1; c++) {
+            if (r === row && c === col) continue;
+
+            if (
+              r >= 0 &&
+              r < rows &&
+              c >= 0 &&
+              c < cols
+            ) {
+              neighbours.push(indexOf(r, c));
+            }
+          }
+        }
+
+        return neighbours;
+      }
+
+      function formatTime(value) {
+        const minutes = Math.floor(value / 60);
+        const remaining = value % 60;
+
+        return (
+          String(minutes).padStart(2, "0") +
+          ":" +
+          String(remaining).padStart(2, "0")
+        );
+      }
+
+      function updateStats() {
+        minesDisplay.textContent = Math.max(0, mineTotal - flagsPlaced);
+        flagsDisplay.textContent = flagsPlaced;
+        timeDisplay.textContent = formatTime(seconds);
+      }
+
+      function setMessage(text, type = "") {
+        message.textContent = text;
+        message.className = "ms-message";
+
+        if (type) {
+          message.classList.add(type);
+        }
+      }
+
+      function startTimer() {
+        if (timerInterval !== null || gameOver || gameWon) return;
+
+        timerInterval = window.setInterval(() => {
+          seconds++;
+          timeDisplay.textContent = formatTime(seconds);
+        }, 1000);
+      }
+
+      function stopTimer() {
+        if (timerInterval !== null) {
+          window.clearInterval(timerInterval);
+          timerInterval = null;
+        }
+      }
+
+      function setMode(mode) {
+        activeMode = mode;
+
+        const revealActive = mode === "reveal";
+
+        revealModeButton.classList.toggle("active", revealActive);
+        flagModeButton.classList.toggle("active", !revealActive);
+
+        revealModeButton.setAttribute("aria-pressed", String(revealActive));
+        flagModeButton.setAttribute("aria-pressed", String(!revealActive));
+      }
+
+      function placeMines(safeIndex) {
+        minePositions.clear();
+
+        while (minePositions.size < mineTotal) {
+          const candidate = Math.floor(Math.random() * (rows * cols));
+
+          if (candidate !== safeIndex) {
+            minePositions.add(candidate);
+          }
+        }
+
+        cells.forEach((cell, index) => {
+          cell.isMine = minePositions.has(index);
+        });
+
+        cells.forEach((cell, index) => {
+          if (cell.isMine) {
+            cell.adjacent = 0;
+            return;
+          }
+
+          cell.adjacent = getNeighbours(index).filter(
+            neighbour => cells[neighbour].isMine
+          ).length;
+        });
+      }
+
+      function createCell(index) {
+        const button = document.createElement("button");
+
+        button.type = "button";
+        button.className = "ms-cell";
+        button.dataset.index = String(index);
+        button.setAttribute("aria-label", "Hidden cell");
+
+        button.addEventListener("click", () => {
+          handleCellClick(index);
+        });
+
+        button.addEventListener("contextmenu", event => {
+          event.preventDefault();
+          toggleFlag(index);
+        });
+
+        return button;
+      }
+
+      function buildBoard() {
+        board.innerHTML = "";
+        board.style.gridTemplateColumns = `repeat(${cols}, 39px)`;
+
+        cells = Array.from(
+          { length: rows * cols },
+          () => ({
+            isMine: false,
+            adjacent: 0,
+            revealed: false,
+            flagged: false
+          })
+        );
+
+        cells.forEach((cell, index) => {
+          board.appendChild(createCell(index));
+        });
+      }
+
+      function updateCell(index) {
+        const cell = cells[index];
+        const button = board.children[index];
+
+        if (!button) return;
+
+        button.classList.toggle("revealed", cell.revealed);
+        button.classList.toggle("flagged", cell.flagged);
+
+        button.classList.toggle(
+          "exploded",
+          index === explodedIndex
+        );
+
+        button.removeAttribute("data-number");
+
+        if (cell.revealed) {
+          button.disabled = true;
+
+          if (cell.isMine) {
+            button.textContent = "✹";
+            button.classList.add("mine");
+            button.setAttribute("aria-label", "Mine");
+          } else if (cell.adjacent > 0) {
+            button.textContent = String(cell.adjacent);
+            button.dataset.number = String(cell.adjacent);
+            button.setAttribute(
+              "aria-label",
+              `${cell.adjacent} adjacent mines`
+            );
+          } else {
+            button.textContent = "";
+            button.setAttribute("aria-label", "Empty safe cell");
+          }
+
+          return;
+        }
+
+        button.disabled = gameOver || gameWon;
+
+        if (cell.flagged) {
+          button.textContent = "🚩";
+          button.setAttribute("aria-label", "Flagged cell");
+        } else {
+          button.textContent = "";
+          button.setAttribute("aria-label", "Hidden cell");
+        }
+      }
+
+      function updateAllCells() {
+        cells.forEach((cell, index) => updateCell(index));
+      }
+
+      function revealAllMines() {
+        cells.forEach((cell, index) => {
+          if (cell.isMine) {
+            cell.revealed = true;
+          }
+
+          updateCell(index);
+        });
+
+        cells.forEach((cell, index) => {
+          if (cell.flagged && !cell.isMine) {
+            const button = board.children[index];
+            button.classList.add("wrong-flag");
+            button.textContent = "✕";
+            button.setAttribute("aria-label", "Incorrect flag");
+          }
+        });
+      }
+
+      function revealCell(index) {
+        const cell = cells[index];
+
+        if (
+          cell.revealed ||
+          cell.flagged ||
+          gameOver ||
+          gameWon
+        ) {
+          return;
+        }
+
+        if (!gameStarted) {
+          placeMines(index);
+          gameStarted = true;
+          startTimer();
+        }
+
+        if (cell.isMine) {
+          cell.revealed = true;
+          explodedIndex = index;
+          updateCell(index);
+          loseGame();
+          return;
+        }
+
+        floodReveal(index);
+        checkWin();
+      }
+
+      function floodReveal(startIndex) {
+        const queue = [startIndex];
+        const visited = new Set();
+
+        while (queue.length > 0) {
+          const index = queue.shift();
+
+          if (visited.has(index)) continue;
+          visited.add(index);
+
+          const cell = cells[index];
+
+          if (
+            cell.revealed ||
+            cell.flagged ||
+            cell.isMine
+          ) {
+            continue;
+          }
+
+          cell.revealed = true;
+          revealedCount++;
+
+          updateCell(index);
+
+          if (cell.adjacent === 0) {
+            getNeighbours(index).forEach(neighbour => {
+              if (!visited.has(neighbour)) {
+                const neighbourCell = cells[neighbour];
+
+                if (
+                  !neighbourCell.isMine &&
+                  !neighbourCell.flagged &&
+                  !neighbourCell.revealed
+                ) {
+                  queue.push(neighbour);
+                }
+              }
+            });
+          }
+        }
+      }
+
+      function toggleFlag(index) {
+        if (gameOver || gameWon) return;
+
+        const cell = cells[index];
+
+        if (cell.revealed) return;
+
+        if (cell.flagged) {
+          cell.flagged = false;
+          flagsPlaced--;
+        } else {
+          if (flagsPlaced >= mineTotal) {
+            setMessage("You have used all available flags.", "error");
+            return;
+          }
+
+          cell.flagged = true;
+          flagsPlaced++;
+        }
+
+        updateCell(index);
+        updateStats();
+
+        if (!gameStarted) {
+          setMessage("Flag placed. Reveal a cell to start the timer.");
+        }
+      }
+
+      function handleCellClick(index) {
+        if (gameOver || gameWon) return;
+
+        if (activeMode === "flag") {
+          toggleFlag(index);
+          return;
+        }
+
+        revealCell(index);
+      }
+
+      function loseGame() {
+        gameOver = true;
+        stopTimer();
+
+        revealAllMines();
+
+        setMessage(
+          "💥 Game Over! You revealed a mine. Try again!",
+          "error"
+        );
+      }
+
+      function checkWin() {
+        const safeCells = rows * cols - mineTotal;
+
+        if (revealedCount === safeCells) {
+          gameWon = true;
+          stopTimer();
+
+          cells.forEach((cell, index) => {
+            if (cell.isMine && !cell.flagged) {
+              cell.flagged = true;
+              flagsPlaced++;
+            }
+
+            updateCell(index);
+          });
+
+          updateStats();
+
+          setMessage(
+            `🎉 You won! All safe cells revealed in ${formatTime(seconds)}!`,
+            "success"
+          );
+        }
+      }
+
+      function newGame() {
+        stopTimer();
+
+        const selected = levels[levelSelect.value] || levels.easy;
+
+        rows = selected.rows;
+        cols = selected.cols;
+        mineTotal = selected.mines;
+
+        flagsPlaced = 0;
+        revealedCount = 0;
+        seconds = 0;
+
+        gameStarted = false;
+        gameOver = false;
+        gameWon = false;
+
+        explodedIndex = -1;
+
+        setMode("reveal");
+        setMessage("Choose a cell to start. Your first reveal is always safe!");
+
+        buildBoard();
+        updateStats();
+      }
+
+      levelSelect.addEventListener("change", newGame);
+      restartButton.addEventListener("click", newGame);
+      newButton.addEventListener("click", newGame);
+
+      revealModeButton.addEventListener("click", () => {
+        setMode("reveal");
+        setMessage("Reveal mode selected. Tap a hidden cell.");
+      });
+
+      flagModeButton.addEventListener("click", () => {
+        setMode("flag");
+        setMessage("Flag mode selected. Tap cells to place or remove flags.");
+      });
+
+      document.getElementById("ms-year").textContent =
+        new Date().getFullYear();
+
+      newGame();
+    })();
+  </script>
+</body>
+</html>
