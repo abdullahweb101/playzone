@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://playzone-6rp.pages.dev/sitemap.xml
