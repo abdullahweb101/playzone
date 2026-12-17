@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1020">
+<meta name="description" content="Play 2048 Puzzle free online on PlayZone. Slide numbered tiles, merge matching numbers, build bigger values and try to reach 2048. No download needed.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://playzone-6rp.pages.dev/games/2048.html">
+<title>2048 Puzzle Game — Play Free Online | PlayZone</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css"><link rel="stylesheet" href="/assets/css/game.css"><link rel="stylesheet" href="/assets/css/2048.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"2048 Puzzle Game","applicationCategory":"GameApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"A free browser-based 2048 number puzzle. Slide and merge matching tiles to reach 2048.","url":"https://playzone-6rp.pages.dev/games/2048.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://playzone-6rp.pages.dev/"},{"@type":"ListItem","position":2,"name":"Puzzle Games","item":"https://playzone-6rp.pages.dev/#categories"},{"@type":"ListItem","position":3,"name":"2048 Puzzle Game","item":"https://playzone-6rp.pages.dev/games/2048.html"}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to game</a>
+<header class="site-header"><div class="container header-inner">
+<a class="brand" href="/" aria-label="PlayZone home"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span><span>play<span class="brand-accent">zone</span></span></a>
+<button class="mobile-menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span><span></span></button>
+<nav class="primary-nav" id="primary-nav" aria-label="Main navigation"><a class="nav-link" href="/">Home</a><a class="nav-link active" href="/#games">Games</a><a class="nav-link" href="/#categories">Categories</a><a class="nav-link" href="/#about">About</a></nav>
+<a class="header-cta" href="/#games">More games <span aria-hidden="true">↗</span></a></div></header>
+<main id="main" class="game-page"><div class="container">
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/#categories">Puzzle</a><span>/</span><span aria-current="page">2048</span></nav>
+<section class="game-intro"><div><div class="section-kicker">PLAYZONE PUZZLES · FREE BROWSER GAME</div><h1>2048 <span class="gradient-text">Puzzle</span></h1><p>Slide the numbered tiles, combine matching values and make your way to 2048. Think ahead: every move can change the whole board.</p></div><div class="game-intro-tag"><span class="live-dot"></span> READY TO PLAY</div></section>
+<section class="play-layout" aria-label="2048 puzzle game">
+<div class="game-console puzzle-console">
+<div class="console-top"><div class="console-brand"><span class="console-brand-icon">PZ</span><span>PLAYZONE <small>PUZZLE ARCADE</small></span></div><div class="console-status" id="game-status" aria-live="polite">READY WHEN YOU ARE</div></div>
+<div class="puzzle-score-row"><div class="score-box"><span>SCORE</span><strong id="score">0</strong></div><div class="score-box"><span>BEST</span><strong id="best-score">0</strong></div><div class="puzzle-actions"><button class="button button-primary" id="new-game" type="button">＋ New game</button><button class="button button-secondary" id="undo-button" type="button" disabled>↶ Undo</button></div></div>
+<div class="puzzle-board-wrap"><div class="puzzle-board" id="puzzle-board" role="grid" aria-label="2048 game board"></div><div class="puzzle-overlay" id="puzzle-overlay"><div class="puzzle-overlay-panel"><div class="puzzle-overlay-mark">2048</div><p class="overlay-kicker">THE NUMBER MERGE CHALLENGE</p><h2 id="overlay-title">Ready to play?</h2><p id="overlay-message">Join matching numbers, build bigger tiles and aim for 2048.</p><button class="button button-primary" id="start-button" type="button">Start game <span aria-hidden="true">→</span></button></div></div></div>
+<div class="puzzle-bottom"><span><kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd> Use arrow keys</span><span>Swipe on mobile</span></div>
+<div class="puzzle-mobile-controls" aria-label="Move tiles"><button type="button" data-move="up" aria-label="Move up">↑</button><div><button type="button" data-move="left" aria-label="Move left">←</button><button type="button" data-move="down" aria-label="Move down">↓</button><button type="button" data-move="right" aria-label="Move right">→</button></div></div>
+<p class="control-hint">Combine equal tiles to add their values. Use Undo to take back your last move.</p>
+</div>
+<aside class="game-sidebar">
+<div class="side-card"><div class="side-card-icon">✦</div><h2>How to play</h2><ol class="how-list"><li><span>01</span> Start a new game to create the first tiles.</li><li><span>02</span> Slide all tiles in one direction using arrow keys or swipes.</li><li><span>03</span> Matching numbers merge into one tile with their total value.</li><li><span>04</span> Keep merging and try to create the 2048 tile.</li></ol></div>
+<div class="side-card tip-card"><div class="side-card-icon">⌘</div><h2>Strategy tip</h2><p>Try keeping your largest tile in one corner. Build smaller matching tiles around it and avoid random moves.</p></div>
+<div class="side-card"><div class="side-card-icon">♧</div><h2>Play your way</h2><p>Your best score is saved on this device. Undo is available for your most recent successful move.</p></div>
+</aside></section>
+<section class="game-guide"><div class="guide-main"><div class="section-kicker">A CLASSIC NUMBER PUZZLE</div><h2>Play 2048 Puzzle online for free</h2>
+<p>2048 is a number-merging puzzle played on a four-by-four grid. Each turn moves every tile in the chosen direction. When two tiles with the same value meet, they combine into a single tile worth their total. A new tile appears after a valid move, so the board gradually becomes more crowded.</p>
+<h3>2048 game controls</h3><p>On a computer, press the arrow keys to move the tiles up, down, left or right. On a phone or tablet, swipe across the board or use the on-screen direction pad. You can also use the Undo button to reverse your latest successful move.</p>
+<h3>How scoring works</h3><p>When two equal tiles merge, the value of the new tile is added to your score. For example, merging two 32 tiles creates a 64 tile and adds 64 points. Your current score belongs to the active round, while your best score is saved in your browser on this device.</p>
+<h3>How to reach the 2048 tile</h3><p>Plan several moves ahead instead of moving randomly. Keeping your largest tile near a corner can make the board easier to manage. Build matching values in nearby rows and columns, and leave open spaces for new tiles.</p>
+<h3>When does the game end?</h3><p>The round ends when the board is full and there are no adjacent matching tiles that can merge. If you create a 2048 tile, you win the main challenge and can choose to keep playing for a higher score.</p></div>
+<aside class="guide-faq"><div class="section-kicker">COMMON QUESTIONS</div><h2>2048 Game FAQs</h2>
+<details><summary>Is 2048 free to play?</summary><p>Yes. PlayZone's 2048 puzzle is free to play in your browser and does not require an account, app or download.</p></details>
+<details><summary>How do tiles merge in 2048?</summary><p>Two tiles with the same number combine when they touch during a move. Their values are added together, so two 16 tiles become one 32 tile.</p></details>
+<details><summary>Can I play 2048 on my phone?</summary><p>Yes. Swipe in the direction you want to move, or use the on-screen arrow buttons. The board adjusts to smaller screens.</p></details>
+<details><summary>Can I undo a move?</summary><p>Yes. The Undo button restores the board and score from immediately before your latest successful move. Only one move can be undone at a time.</p></details>
+<details><summary>Does my best score get saved?</summary><p>Yes. Your best score is stored locally in your browser on the device you play on. Clearing browser data may remove it.</p></details>
+<details><summary>Can I continue after reaching 2048?</summary><p>Yes. After reaching 2048, choose Keep playing to continue merging tiles and improve your score.</p></details></aside></section>
+<section class="more-games"><div><div class="section-kicker">KEEP EXPLORING</div><h2>Enjoy another <span class="gradient-text">challenge.</span></h2><p>Try our classic Snake game or explore more free browser games.</p></div><a class="button button-secondary" href="/games/snake.html">Play Snake <span aria-hidden="true">→</span></a></section>
+</div></main>
+<footer class="site-footer"><div class="container footer-main"><div class="footer-brand-col"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span><span>play<span class="brand-accent">zone</span></span></a><p>Free browser games for curious minds and playful breaks.</p></div><div class="footer-links"><strong>Explore</strong><a href="/#games">Games</a><a href="/#categories">Categories</a><a href="/">Home</a></div><div class="footer-links"><strong>Play</strong><a href="/games/snake.html">Snake Game</a><a href="/games/2048.html">2048 Puzzle</a></div></div><div class="container footer-bottom"><span>© <span id="current-year"></span> PlayZone. All rights reserved.</span><span>Made for fun. Built for the browser.</span></div></footer>
+<script src="/assets/js/main.js" defer></script><script src="/assets/js/2048.js" defer></script>
+</body></html>

@@ -26,7 +26,7 @@
     });
 
     if (resultsCount) {
-      resultsCount.textContent = `${visible} of ${gameCards.length} games planned`;
+      resultsCount.textContent = `${visible} of ${gameCards.length} games shown`;
     }
     if (emptyState) emptyState.hidden = visible !== 0;
     if (gamesGrid) gamesGrid.hidden = visible === 0;

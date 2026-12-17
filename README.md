@@ -1,39 +1,32 @@
-# PlayZone — Stage 2
+# PlayZone — Stage 3: 2048 Puzzle
 
-A free static browser gaming website deployed through GitHub and Cloudflare Pages.
+A zero-cost static browser gaming website hosted on Cloudflare Pages and maintained through GitHub.
 
-## Live game added
-- Snake Game: `/games/snake.html`
-- Keyboard controls: Arrow keys or WASD
-- Mobile controls: swipe and on-screen direction pad
-- Chill, Classic and Fast speeds
-- Score, locally saved best score, pause, restart and optional sound
-- Dedicated responsive game stylesheet and JavaScript
-- Individual SEO title, description, canonical URL, structured data, breadcrumb, instructions and FAQs
-- Homepage Snake card links to the playable game
-- Homepage canonical URL points to the current Cloudflare Pages site
+## Games available
+- `/games/snake.html` — Snake arcade game.
+- `/games/2048.html` — 2048 number-merging puzzle.
 
-## Deploy updates
-1. Replace the corresponding files in the root of the `playzone` GitHub repository with the files in this folder.
-2. Keep the folder structure exactly as shown below.
-3. Commit the changes to the `main` branch.
-4. Cloudflare Pages automatically deploys the commit.
+## Stage 3 additions
+- Responsive 4×4 2048 puzzle board.
+- Arrow-key, WASD, touch-swipe and on-screen mobile controls.
+- Score and locally saved best score.
+- One-move Undo.
+- Win state with keep-playing option and no-moves game-over state.
+- Dedicated page title, meta description, canonical, SoftwareApplication schema, BreadcrumbList, instructions and distinct FAQs.
+- Homepage 2048 card now links to its playable page.
+- Cross-link from 2048 to Snake and navigation back to the homepage.
 
-## Required file structure
+## Upload instructions
+Upload the files/folders from this package into the root of the existing `abdullahweb101/playzone` GitHub repository, preserving the paths. Replace the existing `index.html`, `assets/js/main.js`, and `README.md`; add the new files. Do not delete the Snake files. Commit to `main`; Cloudflare Pages will deploy automatically.
+
+## File structure additions
 ```text
-playzone/
-├── index.html
-├── 404.html
-├── README.md
-├── assets/
-│   ├── css/
-│   │   ├── style.css
-│   │   └── game.css
-│   └── js/
-│       ├── main.js
-│       └── snake.js
-└── games/
-    └── snake.html
+index.html                         (updated)
+README.md                          (updated)
+assets/css/2048.css                (new)
+assets/js/2048.js                  (new)
+assets/js/main.js                  (updated)
+games/2048.html                    (new)
 ```
 
-No server, database, paid API or build command is needed. Best score is stored locally in the player's browser. The other nine games remain marked as coming soon until implemented and tested.
+No build command, server, database, paid API, or subscription is required. Best score is saved in local browser storage.
