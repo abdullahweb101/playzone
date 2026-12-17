@@ -1,0 +1,1051 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Memory Match Game Online – Free Card Matching Game | PlayZone</title>
+  <meta name="description" content="Play Memory Match online for free. Flip cards, find matching pairs, and challenge yourself across Easy, Medium, and Hard difficulty levels.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://playzone-6rp.pages.dev/games/memory-match.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Memory Match Game – Play Free Online | PlayZone">
+  <meta property="og:description" content="Test your memory with this free online card matching game. Choose your difficulty and find every matching pair.">
+  <meta property="og:url" content="https://playzone-6rp.pages.dev/games/memory-match.html">
+  <meta name="theme-color" content="#080d1d">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Memory Match Game",
+    "url": "https://playzone-6rp.pages.dev/games/memory-match.html",
+    "applicationCategory": "GameApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires JavaScript and a modern web browser",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "A free online memory card matching game with three difficulty levels."
+  }
+  </script>
+
+  <style>
+    :root {
+      --mm-bg: #080d1d;
+      --mm-panel: #101a32;
+      --mm-panel-light: #162342;
+      --mm-border: rgba(150, 170, 220, .15);
+      --mm-text: #f4f6ff;
+      --mm-muted: #a2aec9;
+      --mm-blue: #4e7bff;
+      --mm-purple: #8762f5;
+      --mm-green: #43d6a0;
+      --mm-shadow: 0 18px 55px rgba(0, 0, 0, .28);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse at 15% 0%, rgba(49, 94, 234, .16), transparent 38%),
+        radial-gradient(ellipse at 90% 15%, rgba(118, 89, 232, .13), transparent 34%),
+        var(--mm-bg);
+      color: var(--mm-text);
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+
+    button, select {
+      font: inherit;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .mm-container {
+      width: min(1120px, calc(100% - 36px));
+      margin: 0 auto;
+    }
+
+    .mm-header {
+      border-bottom: 1px solid var(--mm-border);
+      background: rgba(8, 13, 29, .82);
+      backdrop-filter: blur(14px);
+    }
+
+    .mm-nav {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .mm-brand {
+      font-size: 1.35rem;
+      font-weight: 850;
+      letter-spacing: -.6px;
+    }
+
+    .mm-brand span {
+      background: linear-gradient(110deg, #68a1ff, #a58aff);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .mm-nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      color: var(--mm-muted);
+      font-size: .92rem;
+    }
+
+    .mm-nav-links a:hover {
+      color: white;
+    }
+
+    .mm-main {
+      padding: 42px 0 70px;
+    }
+
+    .mm-breadcrumb {
+      color: var(--mm-muted);
+      font-size: .88rem;
+      margin-bottom: 25px;
+    }
+
+    .mm-breadcrumb a:hover {
+      color: white;
+    }
+
+    .mm-hero {
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto 30px;
+    }
+
+    .mm-eyebrow {
+      display: inline-flex;
+      padding: 7px 13px;
+      border: 1px solid rgba(111, 143, 255, .25);
+      border-radius: 30px;
+      background: rgba(78, 123, 255, .1);
+      color: #a9c2ff;
+      font-size: .8rem;
+      font-weight: 750;
+      letter-spacing: .6px;
+      text-transform: uppercase;
+    }
+
+    .mm-hero h1 {
+      font-size: clamp(2rem, 5vw, 3.35rem);
+      line-height: 1.12;
+      letter-spacing: -1.8px;
+      margin: 17px 0 13px;
+    }
+
+    .mm-gradient {
+      background: linear-gradient(100deg, #6ca6ff, #a78bfa);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .mm-hero p {
+      max-width: 650px;
+      margin: 0 auto;
+      color: var(--mm-muted);
+      font-size: 1.02rem;
+    }
+
+    .mm-game-panel {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 25px;
+      border: 1px solid var(--mm-border);
+      border-radius: 23px;
+      background: linear-gradient(145deg, rgba(19, 31, 57, .97), rgba(12, 21, 41, .97));
+      box-shadow: var(--mm-shadow);
+    }
+
+    .mm-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .mm-level-label {
+      display: block;
+      color: var(--mm-muted);
+      font-size: .78rem;
+      font-weight: 750;
+      text-transform: uppercase;
+      letter-spacing: .7px;
+      margin-bottom: 7px;
+    }
+
+    .mm-level-select {
+      min-width: 150px;
+      padding: 11px 38px 11px 13px;
+      border: 1px solid var(--mm-border);
+      border-radius: 11px;
+      background: #172543;
+      color: white;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .mm-level-select:focus {
+      border-color: var(--mm-blue);
+    }
+
+    .mm-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .mm-btn {
+      min-height: 42px;
+      border: 0;
+      border-radius: 11px;
+      padding: 10px 17px;
+      font-weight: 750;
+      cursor: pointer;
+      transition: transform .2s, filter .2s, background .2s;
+    }
+
+    .mm-btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.1);
+    }
+
+    .mm-btn:focus-visible,
+    .mm-card:focus-visible,
+    .mm-level-select:focus-visible {
+      outline: 3px solid #9ab7ff;
+      outline-offset: 3px;
+    }
+
+    .mm-btn-primary {
+      color: white;
+      background: linear-gradient(110deg, var(--mm-blue), var(--mm-purple));
+      box-shadow: 0 7px 22px rgba(78, 123, 255, .2);
+    }
+
+    .mm-btn-secondary {
+      color: #dbe5ff;
+      border: 1px solid var(--mm-border);
+      background: #1a2948;
+    }
+
+    .mm-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 23px;
+    }
+
+    .mm-stat {
+      padding: 14px 10px;
+      text-align: center;
+      border: 1px solid var(--mm-border);
+      border-radius: 14px;
+      background: rgba(25, 40, 72, .72);
+    }
+
+    .mm-stat-value {
+      display: block;
+      font-size: 1.55rem;
+      line-height: 1.25;
+      font-weight: 850;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mm-stat-label {
+      display: block;
+      margin-top: 5px;
+      color: var(--mm-muted);
+      font-size: .77rem;
+    }
+
+    .mm-progress-wrap {
+      margin-bottom: 20px;
+    }
+
+    .mm-progress-heading {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      color: var(--mm-muted);
+      font-size: .83rem;
+      margin-bottom: 8px;
+    }
+
+    .mm-progress-track {
+      height: 8px;
+      border-radius: 20px;
+      overflow: hidden;
+      background: #263453;
+    }
+
+    .mm-progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--mm-blue), var(--mm-purple), var(--mm-green));
+      transition: width .3s ease;
+    }
+
+    .mm-board {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      max-width: 650px;
+      margin: 0 auto;
+    }
+
+    .mm-card {
+      position: relative;
+      min-width: 0;
+      aspect-ratio: 1 / 1;
+      border: 0;
+      padding: 0;
+      border-radius: 15px;
+      background: transparent;
+      cursor: pointer;
+      perspective: 800px;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .mm-card-inner {
+      position: absolute;
+      inset: 0;
+      display: block;
+      border-radius: inherit;
+      transform-style: preserve-3d;
+      transition: transform .38s cubic-bezier(.2, .75, .25, 1);
+    }
+
+    .mm-card.is-flipped .mm-card-inner,
+    .mm-card.is-matched .mm-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .mm-card-face {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(140, 165, 230, .2);
+      border-radius: inherit;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      user-select: none;
+    }
+
+    .mm-card-back {
+      background:
+        radial-gradient(circle at 30% 25%, rgba(116, 148, 255, .24), transparent 45%),
+        linear-gradient(145deg, #263b67, #172645);
+      color: #b7caff;
+      font-size: clamp(1.3rem, 4vw, 2rem);
+      font-weight: 900;
+      box-shadow: 0 5px 14px rgba(0, 0, 0, .15);
+    }
+
+    .mm-card-front {
+      transform: rotateY(180deg);
+      background: linear-gradient(145deg, #f0f4ff, #dce6ff);
+      color: #17223d;
+      font-size: clamp(1.7rem, 5vw, 2.8rem);
+      box-shadow: 0 5px 14px rgba(0, 0, 0, .15);
+    }
+
+    .mm-card.is-matched .mm-card-front {
+      border: 2px solid var(--mm-green);
+      background: linear-gradient(145deg, #d8fff0, #b8f5dc);
+    }
+
+    .mm-card:disabled {
+      cursor: default;
+      opacity: 1;
+    }
+
+    .mm-card:not(:disabled):hover .mm-card-back {
+      border-color: rgba(130, 160, 255, .7);
+      filter: brightness(1.15);
+    }
+
+    .mm-card.is-matched {
+      cursor: default;
+    }
+
+    .mm-message {
+      min-height: 30px;
+      margin: 18px 0 0;
+      text-align: center;
+      color: #b9c7e8;
+      font-size: .92rem;
+    }
+
+    .mm-message.success {
+      color: var(--mm-green);
+      font-weight: 800;
+    }
+
+    .mm-message.error {
+      color: #ffb0b0;
+    }
+
+    .mm-howto {
+      max-width: 900px;
+      margin: 55px auto 0;
+    }
+
+    .mm-howto h2 {
+      font-size: 1.65rem;
+      letter-spacing: -.5px;
+      margin: 0 0 13px;
+    }
+
+    .mm-howto p,
+    .mm-howto li {
+      color: var(--mm-muted);
+    }
+
+    .mm-howto h3 {
+      margin: 25px 0 8px;
+      font-size: 1.12rem;
+    }
+
+    .mm-howto ul,
+    .mm-howto ol {
+      padding-left: 22px;
+    }
+
+    .mm-faq {
+      display: grid;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .mm-faq details {
+      padding: 16px 18px;
+      border: 1px solid var(--mm-border);
+      border-radius: 13px;
+      background: rgba(19, 31, 57, .7);
+    }
+
+    .mm-faq summary {
+      cursor: pointer;
+      font-weight: 750;
+    }
+
+    .mm-faq details p {
+      margin-bottom: 0;
+    }
+
+    .mm-footer {
+      border-top: 1px solid var(--mm-border);
+      padding: 25px 0;
+      color: var(--mm-muted);
+      font-size: .87rem;
+      text-align: center;
+    }
+
+    .mm-footer a {
+      color: #b5c9ff;
+    }
+
+    .mm-footer a:hover {
+      color: white;
+    }
+
+    @media (max-width: 650px) {
+      .mm-container {
+        width: min(100% - 24px, 1120px);
+      }
+
+      .mm-nav {
+        min-height: 62px;
+      }
+
+      .mm-nav-links {
+        gap: 13px;
+        font-size: .82rem;
+      }
+
+      .mm-main {
+        padding-top: 25px;
+      }
+
+      .mm-game-panel {
+        padding: 16px 12px 19px;
+        border-radius: 17px;
+      }
+
+      .mm-toolbar {
+        align-items: stretch;
+      }
+
+      .mm-level-control {
+        width: 100%;
+      }
+
+      .mm-level-select {
+        width: 100%;
+      }
+
+      .mm-actions {
+        width: 100%;
+      }
+
+      .mm-actions .mm-btn {
+        flex: 1;
+      }
+
+      .mm-board {
+        gap: 8px;
+      }
+
+      .mm-card {
+        border-radius: 11px;
+      }
+
+      .mm-card-face {
+        border-radius: 11px;
+      }
+
+      .mm-stats {
+        gap: 7px;
+      }
+
+      .mm-stat {
+        padding: 11px 5px;
+      }
+
+      .mm-stat-value {
+        font-size: 1.25rem;
+      }
+
+      .mm-stat-label {
+        font-size: .7rem;
+      }
+
+      .mm-howto {
+        margin-top: 40px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .mm-nav-links {
+        gap: 9px;
+        font-size: .76rem;
+      }
+
+      .mm-board {
+        gap: 6px;
+      }
+
+      .mm-card {
+        border-radius: 9px;
+      }
+
+      .mm-card-face {
+        border-radius: 9px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="mm-header">
+    <div class="mm-container mm-nav">
+      <a class="mm-brand" href="/">Play<span>Zone</span></a>
+
+      <nav class="mm-nav-links" aria-label="Main navigation">
+        <a href="/">Home</a>
+        <a href="/#games">All Games</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="mm-container mm-main">
+    <div class="mm-breadcrumb">
+      <a href="/">Home</a> / <a href="/#games">Games</a> / Memory Match
+    </div>
+
+    <section class="mm-hero">
+      <span class="mm-eyebrow">Free Brain Game</span>
+      <h1>Memory <span class="mm-gradient">Match</span></h1>
+      <p>
+        Flip the cards, remember their positions, and find every matching
+        pair. Challenge your memory with three difficulty levels.
+      </p>
+    </section>
+
+    <section class="mm-game-panel" aria-label="Memory Match game">
+      <div class="mm-toolbar">
+        <div class="mm-level-control">
+          <label class="mm-level-label" for="mm-level">Difficulty Level</label>
+          <select class="mm-level-select" id="mm-level">
+            <option value="easy">Easy – 8 Pairs</option>
+            <option value="medium">Medium – 10 Pairs</option>
+            <option value="hard">Hard – 12 Pairs</option>
+          </select>
+        </div>
+
+        <div class="mm-actions">
+          <button class="mm-btn mm-btn-secondary" id="mm-restart" type="button">
+            ↻ Restart
+          </button>
+          <button class="mm-btn mm-btn-primary" id="mm-new" type="button">
+            New Game
+          </button>
+        </div>
+      </div>
+
+      <div class="mm-stats" aria-live="polite">
+        <div class="mm-stat">
+          <span class="mm-stat-value" id="mm-time">00:00</span>
+          <span class="mm-stat-label">Time</span>
+        </div>
+
+        <div class="mm-stat">
+          <span class="mm-stat-value" id="mm-moves">0</span>
+          <span class="mm-stat-label">Moves</span>
+        </div>
+
+        <div class="mm-stat">
+          <span class="mm-stat-value" id="mm-pairs">0 / 8</span>
+          <span class="mm-stat-label">Matched Pairs</span>
+        </div>
+      </div>
+
+      <div class="mm-progress-wrap">
+        <div class="mm-progress-heading">
+          <span>Game Progress</span>
+          <span id="mm-progress-text">0%</span>
+        </div>
+        <div
+          class="mm-progress-track"
+          role="progressbar"
+          aria-label="Matched pairs progress"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0"
+          id="mm-progress"
+        >
+          <div class="mm-progress-fill" id="mm-progress-fill"></div>
+        </div>
+      </div>
+
+      <div
+        class="mm-board"
+        id="mm-board"
+        aria-label="Memory cards"
+      ></div>
+
+      <p class="mm-message" id="mm-message" role="status" aria-live="polite">
+        Choose two cards to find a matching pair. Good luck!
+      </p>
+    </section>
+
+    <section class="mm-howto">
+      <h2>How to Play Memory Match</h2>
+      <p>
+        Memory Match is a simple card-matching game that challenges you
+        to remember the location of different symbols. All cards begin
+        face down. Flip two cards at a time and try to find identical pairs.
+      </p>
+
+      <h3>Game Rules</h3>
+      <ol>
+        <li>Select your preferred difficulty level.</li>
+        <li>Click or tap any card to reveal its symbol.</li>
+        <li>Choose a second card and try to find its matching symbol.</li>
+        <li>If both cards match, they remain face up.</li>
+        <li>If they do not match, they turn face down again.</li>
+        <li>Continue until all pairs have been matched.</li>
+      </ol>
+
+      <h3>Difficulty Levels</h3>
+      <ul>
+        <li><strong>Easy:</strong> 8 pairs across 16 cards.</li>
+        <li><strong>Medium:</strong> 10 pairs across 20 cards.</li>
+        <li><strong>Hard:</strong> 12 pairs across 24 cards.</li>
+      </ul>
+
+      <h3>Tips to Improve Your Memory</h3>
+      <ul>
+        <li>Pay attention to every symbol you reveal.</li>
+        <li>Try to remember the positions of cards that did not match.</li>
+        <li>Focus on one area of the board at a time.</li>
+        <li>Take your time instead of flipping cards randomly.</li>
+      </ul>
+
+      <h2>Frequently Asked Questions</h2>
+
+      <div class="mm-faq">
+        <details>
+          <summary>Is Memory Match free to play?</summary>
+          <p>
+            Yes. You can play Memory Match for free in your web browser
+            without creating an account or installing an app.
+          </p>
+        </details>
+
+        <details>
+          <summary>How many cards are in the game?</summary>
+          <p>
+            Easy has 16 cards, Medium has 20 cards, and Hard has 24 cards.
+            Each game contains matching pairs.
+          </p>
+        </details>
+
+        <details>
+          <summary>Does the game work on mobile phones?</summary>
+          <p>
+            Yes. The game supports touch controls and adapts to mobile,
+            tablet, and desktop screens.
+          </p>
+        </details>
+
+        <details>
+          <summary>How are moves counted?</summary>
+          <p>
+            One move is counted whenever you reveal two cards. Revealing
+            just the first card does not count as a complete move.
+          </p>
+        </details>
+
+        <details>
+          <summary>Can I restart the game?</summary>
+          <p>
+            Yes. Use Restart to reshuffle the current difficulty level,
+            or choose another level to start a new challenge.
+          </p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="mm-footer">
+    <div class="mm-container">
+      © <span id="mm-year"></span> PlayZone.
+      <a href="/">Play more free online games</a>.
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const board = document.getElementById("mm-board");
+      const levelSelect = document.getElementById("mm-level");
+      const restartButton = document.getElementById("mm-restart");
+      const newButton = document.getElementById("mm-new");
+
+      const timeDisplay = document.getElementById("mm-time");
+      const movesDisplay = document.getElementById("mm-moves");
+      const pairsDisplay = document.getElementById("mm-pairs");
+      const message = document.getElementById("mm-message");
+
+      const progress = document.getElementById("mm-progress");
+      const progressFill = document.getElementById("mm-progress-fill");
+      const progressText = document.getElementById("mm-progress-text");
+
+      const symbols = [
+        "🍎", "🍋", "🍇", "🍉",
+        "🍓", "🍒", "🍍", "🥝",
+        "⭐", "🌙", "🔥", "💎"
+      ];
+
+      const levelSettings = {
+        easy: 8,
+        medium: 10,
+        hard: 12
+      };
+
+      let cards = [];
+      let firstCard = null;
+      let secondCard = null;
+      let locked = false;
+      let moves = 0;
+      let matchedPairs = 0;
+      let totalPairs = 8;
+      let seconds = 0;
+      let timerInterval = null;
+      let gameStarted = false;
+      let gameFinished = false;
+      let mismatchTimeout = null;
+
+      function shuffle(array) {
+        const result = [...array];
+
+        for (let i = result.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [result[i], result[j]] = [result[j], result[i]];
+        }
+
+        return result;
+      }
+
+      function formatTime(value) {
+        const minutes = Math.floor(value / 60);
+        const remainingSeconds = value % 60;
+
+        return (
+          String(minutes).padStart(2, "0") +
+          ":" +
+          String(remainingSeconds).padStart(2, "0")
+        );
+      }
+
+      function updateStats() {
+        timeDisplay.textContent = formatTime(seconds);
+        movesDisplay.textContent = moves;
+        pairsDisplay.textContent = `${matchedPairs} / ${totalPairs}`;
+
+        const percentage = Math.round(
+          (matchedPairs / totalPairs) * 100
+        );
+
+        progressFill.style.width = `${percentage}%`;
+        progressText.textContent = `${percentage}%`;
+        progress.setAttribute("aria-valuenow", percentage);
+      }
+
+      function startTimer() {
+        if (gameStarted || gameFinished) return;
+
+        gameStarted = true;
+
+        timerInterval = window.setInterval(() => {
+          seconds++;
+          timeDisplay.textContent = formatTime(seconds);
+        }, 1000);
+      }
+
+      function stopTimer() {
+        if (timerInterval !== null) {
+          window.clearInterval(timerInterval);
+          timerInterval = null;
+        }
+      }
+
+      function setMessage(text, type = "") {
+        message.textContent = text;
+        message.className = "mm-message";
+
+        if (type) {
+          message.classList.add(type);
+        }
+      }
+
+      function createCard(symbol, index) {
+        const card = document.createElement("button");
+
+        card.type = "button";
+        card.className = "mm-card";
+        card.dataset.index = String(index);
+        card.dataset.symbol = symbol;
+        card.setAttribute("aria-label", "Hidden card");
+        card.setAttribute("aria-pressed", "false");
+
+        const inner = document.createElement("span");
+        inner.className = "mm-card-inner";
+
+        const back = document.createElement("span");
+        back.className = "mm-card-face mm-card-back";
+        back.setAttribute("aria-hidden", "true");
+        back.textContent = "?";
+
+        const front = document.createElement("span");
+        front.className = "mm-card-face mm-card-front";
+        front.setAttribute("aria-hidden", "true");
+        front.textContent = symbol;
+
+        inner.append(back, front);
+        card.appendChild(inner);
+
+        card.addEventListener("click", () => handleCardClick(card));
+
+        return card;
+      }
+
+      function buildBoard() {
+        const selectedSymbols = symbols.slice(0, totalPairs);
+        const deck = shuffle([...selectedSymbols, ...selectedSymbols]);
+
+        board.innerHTML = "";
+
+        deck.forEach((symbol, index) => {
+          const card = createCard(symbol, index);
+          cards.push(card);
+          board.appendChild(card);
+        });
+
+        board.style.gridTemplateColumns =
+          totalPairs === 12
+            ? "repeat(4, minmax(0, 1fr))"
+            : "repeat(4, minmax(0, 1fr))";
+      }
+
+      function resetGame() {
+        stopTimer();
+
+        if (mismatchTimeout !== null) {
+          window.clearTimeout(mismatchTimeout);
+          mismatchTimeout = null;
+        }
+
+        totalPairs = levelSettings[levelSelect.value] || 8;
+
+        cards = [];
+        firstCard = null;
+        secondCard = null;
+        locked = false;
+        moves = 0;
+        matchedPairs = 0;
+        seconds = 0;
+        gameStarted = false;
+        gameFinished = false;
+
+        setMessage("Choose two cards to find a matching pair. Good luck!");
+
+        buildBoard();
+        updateStats();
+      }
+
+      function finishGame() {
+        gameFinished = true;
+        stopTimer();
+
+        setMessage(
+          `🎉 Congratulations! You matched all ${totalPairs} pairs in ${moves} moves and ${formatTime(seconds)}!`,
+          "success"
+        );
+      }
+
+      function handleCardClick(card) {
+        if (
+          locked ||
+          gameFinished ||
+          card === firstCard ||
+          card.classList.contains("is-flipped") ||
+          card.classList.contains("is-matched")
+        ) {
+          return;
+        }
+
+        startTimer();
+
+        card.classList.add("is-flipped");
+        card.setAttribute("aria-pressed", "true");
+        card.setAttribute(
+          "aria-label",
+          `Revealed ${card.dataset.symbol}`
+        );
+
+        if (!firstCard) {
+          firstCard = card;
+          setMessage("Now find the matching symbol.");
+          return;
+        }
+
+        secondCard = card;
+        moves++;
+
+        updateStats();
+
+        const isMatch =
+          firstCard.dataset.symbol === secondCard.dataset.symbol;
+
+        if (isMatch) {
+          firstCard.classList.add("is-matched");
+          secondCard.classList.add("is-matched");
+
+          firstCard.disabled = true;
+          secondCard.disabled = true;
+
+          matchedPairs++;
+
+          firstCard = null;
+          secondCard = null;
+
+          updateStats();
+
+          if (matchedPairs === totalPairs) {
+            finishGame();
+          } else {
+            setMessage("Great match! Find another pair.", "success");
+          }
+
+          return;
+        }
+
+        locked = true;
+        setMessage("Not a match. Remember their positions!");
+
+        mismatchTimeout = window.setTimeout(() => {
+          firstCard.classList.remove("is-flipped");
+          secondCard.classList.remove("is-flipped");
+
+          firstCard.setAttribute("aria-pressed", "false");
+          secondCard.setAttribute("aria-pressed", "false");
+
+          firstCard.setAttribute("aria-label", "Hidden card");
+          secondCard.setAttribute("aria-label", "Hidden card");
+
+          firstCard = null;
+          secondCard = null;
+          locked = false;
+          mismatchTimeout = null;
+
+          setMessage("Try again. Find another matching pair.");
+        }, 850);
+      }
+
+      levelSelect.addEventListener("change", resetGame);
+      restartButton.addEventListener("click", resetGame);
+      newButton.addEventListener("click", resetGame);
+
+      document.getElementById("mm-year").textContent =
+        new Date().getFullYear();
+
+      resetGame();
+    })();
+  </script>
+</body>
+</html>
