@@ -3,146 +3,414 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta name="theme-color" content="#080d1d">
-<meta name="description" content="Play Ultimate Street Racer, a free 3D browser racing game. Drive, dodge traffic and use nitro on a neon city highway.">
-<title>Ultimate Street Racer | PlayZone</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090f20">
+<title>Ultimate Street Racer - Free 3D Racing Game | PlayZone</title>
+<meta name="description" content="Play Ultimate Street Racer, a free 3D browser racing game on PlayZone. Drive a sports car, dodge traffic, collect coins and activate nitro. No download required.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://playzone-6rp.pages.dev/games/ultimate-street-racer.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ultimate Street Racer | PlayZone">
+<meta property="og:description" content="Race through the city in this free 3D browser racing game.">
+<meta property="og:url" content="https://playzone-6rp.pages.dev/games/ultimate-street-racer.html">
 
 <style>
+:root{
+ --bg:#080e1d;
+ --surface:#111a30;
+ --surface2:#172440;
+ --blue:#315eea;
+ --purple:#7659e8;
+ --text:#f4f7ff;
+ --muted:#aab8d2;
+ --border:#263756;
+}
 *{box-sizing:border-box;margin:0;padding:0}
 body{
- background:#080d1d;color:#fff;font-family:Arial,sans-serif;
- overflow:hidden;touch-action:none
+ background:var(--bg);
+ color:var(--text);
+ font-family:Arial,Helvetica,sans-serif;
+ line-height:1.6;
 }
-#game{position:fixed;inset:0}
-canvas{display:block;width:100%;height:100%}
-#hud{position:fixed;inset:0;pointer-events:none}
-.top{
- display:flex;justify-content:space-between;align-items:flex-start;
- padding:18px;gap:10px
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.site-header{
+ position:sticky;top:0;z-index:20;
+ background:rgba(8,14,29,.95);
+ border-bottom:1px solid var(--border);
+ backdrop-filter:blur(14px);
 }
-.panel{
- background:rgba(7,13,30,.78);border:1px solid #34466c;
- border-radius:14px;padding:12px 17px;backdrop-filter:blur(10px);
- box-shadow:0 8px 25px #0005
+.nav{
+ max-width:1200px;margin:auto;padding:15px 20px;
+ display:flex;align-items:center;justify-content:space-between;gap:20px;
 }
-.brand{font-weight:900;font-size:17px;letter-spacing:1px}
-.brand span{color:#45c8ff}
-.stat{font-size:11px;color:#aebbd4;margin-bottom:5px}
-.value{font-size:23px;font-weight:900;font-variant-numeric:tabular-nums}
-#speed{color:#45d5ff}
-#distance{color:#b49aff}
-#coins{color:#ffcf58}
-#centerMsg{
- position:absolute;top:35%;left:50%;transform:translate(-50%,-50%);
- text-align:center;width:90%;text-shadow:0 4px 15px #000
+.logo{font-size:23px;font-weight:900;letter-spacing:-1px}
+.logo span{color:#638bff}
+.nav-links{display:flex;align-items:center;gap:25px}
+.nav-links a{font-size:14px;color:#c3cde0}
+.nav-links a:hover{color:#72baff}
+.menu-toggle{
+ display:none;background:none;border:1px solid var(--border);
+ color:white;padding:8px 12px;border-radius:8px
 }
-#centerMsg h1{font-size:clamp(30px,6vw,65px);font-weight:1000}
-#centerMsg p{color:#c5d5f4;margin-top:10px;font-size:14px}
-#overlay{
- position:fixed;inset:0;display:flex;align-items:center;
- justify-content:center;background:linear-gradient(135deg,#080d1dee,#101a38e8);
- z-index:5;padding:20px
+.page{
+ max-width:1200px;margin:auto;padding:25px 20px 60px
 }
-.menu{
- width:min(480px,100%);text-align:center;padding:30px 24px;
- background:linear-gradient(145deg,#172344,#0b1227);
- border:1px solid #354a76;border-radius:24px;
- box-shadow:0 25px 80px #0009
+.breadcrumb{
+ font-size:13px;color:var(--muted);margin-bottom:20px
 }
-.logo{font-size:13px;letter-spacing:5px;color:#62d5ff;font-weight:900}
-.menu h1{font-size:clamp(32px,8vw,48px);margin:15px 0 8px}
-.menu p{color:#b5c4df;font-size:14px;line-height:1.6}
-.primary{
- border:0;background:linear-gradient(100deg,#2579ff,#8755ff);
- color:white;font-size:16px;font-weight:900;padding:16px 35px;
- border-radius:12px;margin-top:23px;width:100%;cursor:pointer
+.breadcrumb a{color:#79a8ff}
+.page-heading{margin-bottom:20px}
+.page-heading h1{
+ font-size:clamp(27px,4vw,40px);
+ line-height:1.2;margin-bottom:8px
 }
-.small{font-size:11px!important;color:#8294b8!important;margin-top:15px}
-#pause{
- position:fixed;top:91px;right:18px;pointer-events:auto;
- background:#111d38;color:#fff;border:1px solid #40577e;
- border-radius:10px;padding:10px 14px;display:none
+.page-heading p{color:var(--muted);max-width:780px;font-size:15px}
+.game-shell{
+ background:var(--surface);border:1px solid var(--border);
+ border-radius:18px;overflow:hidden;
+ box-shadow:0 18px 50px #0004
 }
-#controls{
- position:fixed;bottom:20px;left:0;right:0;display:none;
- justify-content:space-between;align-items:end;padding:0 20px;
+.game-toolbar{
+ padding:13px 16px;display:flex;justify-content:space-between;
+ align-items:center;gap:12px;flex-wrap:wrap;
+ border-bottom:1px solid var(--border)
+}
+.game-name{font-size:15px;font-weight:800}
+.game-actions{display:flex;gap:9px}
+.action-btn{
+ background:#202e4d;border:1px solid #354a70;color:white;
+ border-radius:8px;padding:8px 13px;cursor:pointer;font-size:13px
+}
+.action-btn:hover{background:#30466f}
+#gameStage{
+ position:relative;width:100%;aspect-ratio:16/9;
+ min-height:350px;background:#10192a;overflow:hidden
+}
+#game{position:absolute;inset:0}
+#game canvas{width:100%;height:100%;display:block}
+.hud{
+ position:absolute;top:12px;left:12px;right:12px;
+ display:flex;justify-content:space-between;gap:8px;
+ pointer-events:none;z-index:2
+}
+.hud-box{
+ background:#091225d9;border:1px solid #50658b88;
+ border-radius:10px;padding:8px 12px;backdrop-filter:blur(8px);
+ min-width:85px
+}
+.hud-label{font-size:10px;color:#b4c3df;letter-spacing:1px}
+.hud-value{font-size:20px;font-weight:900}
+#speed{color:#61d9ff}
+#distance{color:#c3a4ff}
+#coins{color:#ffd05a}
+#nitroMeter{
+ width:90px;height:6px;border-radius:10px;
+ background:#34415c;margin-top:5px;overflow:hidden
+}
+#nitroFill{height:100%;width:100%;background:#48caff}
+#message{
+ position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);
+ font-size:clamp(20px,4vw,34px);font-weight:900;
+ text-shadow:0 3px 12px #000;text-align:center;z-index:3;
  pointer-events:none
 }
-.group{display:flex;gap:12px;pointer-events:auto}
+#overlay{
+ position:absolute;inset:0;z-index:4;
+ display:flex;align-items:center;justify-content:center;
+ background:linear-gradient(135deg,#071022eF,#101a38e8);
+ padding:18px
+}
+.menu-card{
+ width:min(440px,100%);text-align:center;
+ padding:28px 24px;background:#101b35f2;
+ border:1px solid #40577d;border-radius:20px;
+ box-shadow:0 20px 60px #0009
+}
+.menu-kicker{color:#6dcfff;font-weight:900;letter-spacing:4px;font-size:11px}
+.menu-card h2{font-size:clamp(28px,5vw,42px);line-height:1.1;margin:13px 0}
+.menu-card p{color:#b7c7e2;font-size:14px}
+.primary-btn{
+ width:100%;padding:14px;border:0;border-radius:10px;
+ color:white;font-weight:900;font-size:15px;cursor:pointer;
+ background:linear-gradient(100deg,var(--blue),var(--purple));
+ margin-top:20px
+}
+.menu-help{font-size:11px!important;margin-top:14px;color:#94a6c8!important}
+#controls{
+ display:none;position:absolute;bottom:13px;left:0;right:0;
+ justify-content:space-between;align-items:end;
+ padding:0 15px;z-index:3;pointer-events:none
+}
+.control-group{display:flex;gap:9px;pointer-events:auto}
 .control{
- width:64px;height:64px;border-radius:18px;
- border:1px solid #8ca6d888;background:#111c35cc;
- color:#fff;font-size:24px;font-weight:bold;
- backdrop-filter:blur(8px);touch-action:none
+ width:57px;height:57px;border-radius:15px;
+ border:1px solid #9cb5e899;background:#101d39df;
+ color:white;font-weight:900;font-size:22px;
+ touch-action:none;user-select:none
 }
-.control:active,.control.active{background:#287bdb}
-#nitro{width:76px;height:76px;border-radius:50%;background:#6239c9;font-size:13px}
-#message{
- position:absolute;top:48%;left:50%;transform:translate(-50%,-50%);
- font-size:24px;font-weight:900;text-align:center;
- text-shadow:0 3px 12px #000
+.control:active,.control.active{background:#315eea}
+#nitroBtn{
+ width:68px;height:68px;border-radius:50%;
+ background:#5838bc;font-size:12px
 }
-@media(max-width:600px){
- .top{padding:10px;gap:6px}
- .panel{padding:9px 11px}
- .value{font-size:18px}
- .brand{font-size:13px}
- #pause{top:76px;right:10px}
- #controls{bottom:15px;padding:0 12px}
- .control{width:57px;height:57px}
- #nitro{width:68px;height:68px}
+.game-info{
+ display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px
+}
+.info-card{
+ background:var(--surface);border:1px solid var(--border);
+ border-radius:14px;padding:18px
+}
+.info-card h2{font-size:17px;margin-bottom:10px}
+.info-card p,.info-card li{font-size:13px;color:var(--muted)}
+.info-card ul{padding-left:19px}
+.info-card li{margin:5px 0}
+.content-section{
+ margin-top:35px;background:var(--surface);
+ border:1px solid var(--border);border-radius:15px;padding:23px
+}
+.content-section h2{font-size:23px;margin-bottom:12px}
+.content-section h3{font-size:17px;margin:20px 0 7px}
+.content-section p{font-size:14px;color:var(--muted);margin-bottom:12px}
+.related-grid{
+ display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px
+}
+.related-card{
+ background:var(--surface2);border:1px solid var(--border);
+ padding:15px;border-radius:11px;transition:.2s
+}
+.related-card:hover{border-color:#648cff;transform:translateY(-3px)}
+.related-card strong{display:block;font-size:14px}
+.related-card span{font-size:11px;color:var(--muted)}
+.faq-item{border-bottom:1px solid var(--border);padding:14px 0}
+.faq-item:last-child{border:0}
+.faq-item summary{cursor:pointer;font-size:14px;font-weight:700}
+.faq-item p{margin:10px 0 0}
+.site-footer{
+ border-top:1px solid var(--border);padding:25px 20px;
+ text-align:center;color:var(--muted);font-size:13px
+}
+.site-footer a{color:#8bb2ff;margin:0 7px}
+@media(max-width:700px){
+ .nav{padding:12px 15px}
+ .menu-toggle{display:block}
+ .nav-links{
+  display:none;position:absolute;top:60px;left:0;right:0;
+  background:#0d162b;padding:18px;flex-direction:column;
+  align-items:flex-start;border-bottom:1px solid var(--border)
+ }
+ .nav-links.open{display:flex}
+ .page{padding:19px 12px 40px}
+ #gameStage{aspect-ratio:4/5;min-height:470px}
+ .hud{top:7px;left:7px;right:7px;gap:5px}
+ .hud-box{padding:6px 8px;min-width:0}
+ .hud-value{font-size:16px}
+ .hud-label{font-size:9px}
+ .game-info{grid-template-columns:1fr}
+ .related-grid{grid-template-columns:repeat(2,1fr)}
+ .content-section{padding:17px}
+ .game-toolbar{padding:10px}
+}
+@media(max-width:390px){
+ .control{width:49px;height:49px}
+ #nitroBtn{width:58px;height:58px}
 }
 </style>
+
+<script type="application/ld+json">
+{
+ "@context":"https://schema.org",
+ "@type":"VideoGame",
+ "name":"Ultimate Street Racer",
+ "url":"https://playzone-6rp.pages.dev/games/ultimate-street-racer.html",
+ "description":"A free 3D browser racing game. Dodge traffic, collect coins and use nitro on a city highway.",
+ "genre":["Racing","Arcade"],
+ "gamePlatform":["Web Browser","Mobile Browser"],
+ "applicationCategory":"Game"
+}
+</script>
 </head>
+
 <body>
+<header class="site-header">
+ <nav class="nav">
+  <a class="logo" href="/">Play<span>Zone</span></a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Open navigation">☰</button>
+  <div class="nav-links" id="navLinks">
+   <a href="/">Home</a>
+   <a href="/#games">All Games</a>
+   <a href="/#game-guide">Game Guide</a>
+   <a href="/about.html">About</a>
+   <a href="/contact.html">Contact</a>
+  </div>
+ </nav>
+</header>
 
-<div id="game"></div>
+<main class="page">
+ <div class="breadcrumb">
+  <a href="/">Home</a> / <a href="/#games">Games</a> / Ultimate Street Racer
+ </div>
 
-<div id="hud">
- <div class="top">
-  <div class="panel">
-   <div class="brand">PLAY<span>ZONE</span> RACING</div>
-   <div class="stat">ULTIMATE STREET RACER</div>
+ <div class="page-heading">
+  <h1>Ultimate Street Racer - Free 3D Racing Game</h1>
+  <p>Get behind the wheel, race through a city highway, dodge traffic and collect coins in this free browser racing game. No installation required.</p>
+ </div>
+
+ <section class="game-shell" aria-label="Ultimate Street Racer game">
+  <div class="game-toolbar">
+   <div class="game-name">🏎️ Ultimate Street Racer</div>
+   <div class="game-actions">
+    <button class="action-btn" id="pauseBtn">Ⅱ Pause</button>
+    <button class="action-btn" id="restartBtn">↻ Restart</button>
+   </div>
   </div>
-  <div class="panel">
-   <div class="stat">SPEED</div>
-   <div class="value" id="speed">0 <small style="font-size:11px">KM/H</small></div>
+
+  <div id="gameStage">
+   <div id="game"></div>
+   <div class="hud">
+    <div class="hud-box">
+     <div class="hud-label">SPEED</div>
+     <div class="hud-value" id="speed">0 <small style="font-size:10px">KM/H</small></div>
+    </div>
+    <div class="hud-box">
+     <div class="hud-label">DISTANCE</div>
+     <div class="hud-value" id="distance">0 m</div>
+    </div>
+    <div class="hud-box">
+     <div class="hud-label">COINS</div>
+     <div class="hud-value" id="coins">0</div>
+    </div>
+    <div class="hud-box">
+     <div class="hud-label">NITRO</div>
+     <div id="nitroMeter"><div id="nitroFill"></div></div>
+    </div>
+   </div>
+
+   <div id="message"></div>
+
+   <div id="controls">
+    <div class="control-group">
+     <button class="control" id="left">◀</button>
+     <button class="control" id="right">▶</button>
+    </div>
+    <div class="control-group">
+     <button class="control" id="brake">▼</button>
+     <button class="control" id="accelerate">▲</button>
+     <button class="control" id="nitroBtn">NITRO</button>
+    </div>
+   </div>
+
+   <div id="overlay">
+    <div class="menu-card">
+     <div class="menu-kicker">PLAYZONE ORIGINAL</div>
+     <h2>ULTIMATE<br><span style="color:#58cfff">STREET RACER</span></h2>
+     <p>Race through the city. Dodge traffic, collect coins and activate nitro to reach top speed.</p>
+     <button class="primary-btn" id="startBtn">START RACING</button>
+     <p class="menu-help">WASD / ARROW KEYS TO DRIVE<br>SHIFT = NITRO · P = PAUSE</p>
+    </div>
+   </div>
   </div>
-  <div class="panel">
-   <div class="stat">DISTANCE</div>
-   <div class="value" id="distance">0 m</div>
+ </section>
+
+ <div class="game-info">
+  <div class="info-card">
+   <h2>🎮 How to Play</h2>
+   <ul>
+    <li>Accelerate to increase your speed.</li>
+    <li>Steer left and right to avoid traffic.</li>
+    <li>Collect golden coins along the highway.</li>
+    <li>Use nitro for an extra speed boost.</li>
+    <li>Avoid crashing into other vehicles.</li>
+   </ul>
   </div>
-  <div class="panel">
-   <div class="stat">COINS</div>
-   <div class="value" id="coins">0</div>
+  <div class="info-card">
+   <h2>⌨️ Game Controls</h2>
+   <ul>
+    <li><b>W / ↑:</b> Accelerate</li>
+    <li><b>S / ↓:</b> Brake</li>
+    <li><b>A / ←:</b> Steer left</li>
+    <li><b>D / →:</b> Steer right</li>
+    <li><b>Shift:</b> Nitro boost</li>
+    <li><b>P:</b> Pause or resume</li>
+    <li><b>Mobile:</b> Use on-screen buttons</li>
+   </ul>
   </div>
  </div>
- <button id="pause">Ⅱ PAUSE</button>
- <div id="message"></div>
-</div>
 
-<div id="controls">
- <div class="group">
-  <button class="control" id="left">◀</button>
-  <button class="control" id="right">▶</button>
- </div>
- <div class="group">
-  <button class="control" id="brake">▼</button>
-  <button class="control" id="accelerate">▲</button>
-  <button class="control" id="nitro">NITRO</button>
- </div>
-</div>
+ <section class="content-section">
+  <h2>About Ultimate Street Racer</h2>
+  <p>Ultimate Street Racer is a free 3D-style browser racing game where players drive a sports car through a busy city highway. The goal is to stay on the road, avoid other vehicles, travel as far as possible and collect coins.</p>
+  <p>The game uses real-time 3D rendering in the browser. You can play directly on a desktop or mobile browser without downloading a separate application. Your driving skills, steering and timing help you survive longer on the highway.</p>
 
-<div id="overlay">
- <div class="menu">
-  <div class="logo">PLAYZONE ORIGINAL</div>
-  <h1>ULTIMATE<br><span style="color:#52c8ff">STREET RACER</span></h1>
-  <p>Enter the city highway. Dodge traffic, collect coins and unleash your nitro power.</p>
-  <button class="primary" id="start">START RACING</button>
-  <p class="small">WASD / ARROW KEYS TO DRIVE<br>SHIFT = NITRO · P = PAUSE</p>
- </div>
-</div>
+  <h3>Tips for Better Racing</h3>
+  <p>Build your speed gradually instead of accelerating constantly. Watch the traffic ahead and move between lanes early. Save your nitro for clear stretches of road, and avoid making sudden steering movements when another vehicle is nearby.</p>
+
+  <h3>Play More Free Online Games</h3>
+  <p>Enjoy more free browser games from PlayZone. Try these other popular games:</p>
+  <div class="related-grid">
+   <a class="related-card" href="/games/2048.html"><strong>2048</strong><span>Number puzzle</span></a>
+   <a class="related-card" href="/games/snake.html"><strong>Snake</strong><span>Classic arcade</span></a>
+   <a class="related-card" href="/games/brick-breaker.html"><strong>Brick Breaker</strong><span>Arcade action</span></a>
+   <a class="related-card" href="/games/flappy-bird.html"><strong>Flappy Bird</strong><span>Skill challenge</span></a>
+   <a class="related-card" href="/games/minesweeper.html"><strong>Minesweeper</strong><span>Logic puzzle</span></a>
+   <a class="related-card" href="/games/word-search.html"><strong>Word Search</strong><span>Word puzzle</span></a>
+   <a class="related-card" href="/games/connect-four.html"><strong>Connect Four</strong><span>Strategy game</span></a>
+   <a class="related-card" href="/games/tic-tac-toe.html"><strong>Tic Tac Toe</strong><span>Classic board game</span></a>
+  </div>
+ </section>
+
+ <section class="content-section">
+  <h2>Frequently Asked Questions</h2>
+  <div class="faq-item">
+   <details>
+    <summary>Is Ultimate Street Racer free to play?</summary>
+    <p>Yes. You can play this browser racing game for free on PlayZone.</p>
+   </details>
+  </div>
+  <div class="faq-item">
+   <details>
+    <summary>Do I need to download the game?</summary>
+    <p>No download is required. Open the game page in a supported browser and start playing. An internet connection is required to load the 3D library.</p>
+   </details>
+  </div>
+  <div class="faq-item">
+   <details>
+    <summary>Can I play on my mobile phone?</summary>
+    <p>Yes. The game includes touch controls for steering, accelerating, braking and nitro.</p>
+   </details>
+  </div>
+  <div class="faq-item">
+   <details>
+    <summary>How do I use nitro?</summary>
+    <p>On desktop, hold Shift while moving. On mobile, press the Nitro button. Nitro gradually recharges when it is not being used.</p>
+   </details>
+  </div>
+  <div class="faq-item">
+   <details>
+    <summary>What happens when my car crashes?</summary>
+    <p>A collision ends the current run. Select Race Again to restart and try to beat your previous distance.</p>
+   </details>
+  </div>
+ </section>
+</main>
+
+<footer class="site-footer">
+ <p>© <span id="year"></span> PlayZone. Free online games for everyone.</p>
+ <p style="margin-top:8px">
+  <a href="/">Home</a>
+  <a href="/about.html">About</a>
+  <a href="/contact.html">Contact</a>
+  <a href="/privacy-policy.html">Privacy Policy</a>
+  <a href="/terms-and-conditions.html">Terms</a>
+ </p>
+</footer>
+
+<script>
+document.getElementById("year").textContent=new Date().getFullYear();
+document.getElementById("menuToggle").addEventListener("click",()=>{
+ document.getElementById("navLinks").classList.toggle("open");
+});
+</script>
 
 <script type="importmap">
 {
@@ -155,17 +423,17 @@ canvas{display:block;width:100%;height:100%}
 <script type="module">
 import * as THREE from "three";
 
+const stage=document.getElementById("gameStage");
 const container=document.getElementById("game");
 const scene=new THREE.Scene();
 scene.background=new THREE.Color(0x91b8d5);
 scene.fog=new THREE.Fog(0x91b8d5,65,230);
 
-const camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,500);
-camera.position.set(0,5.3,10);
+const camera=new THREE.PerspectiveCamera(65,1,.1,500);
+camera.position.set(0,5.5,11.5);
 
 const renderer=new THREE.WebGLRenderer({antialias:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));
-renderer.setSize(innerWidth,innerHeight);
 renderer.shadowMap.enabled=true;
 renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 renderer.outputColorSpace=THREE.SRGBColorSpace;
@@ -173,81 +441,65 @@ renderer.toneMapping=THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure=1.25;
 container.appendChild(renderer.domElement);
 
-// Lighting
-scene.add(new THREE.HemisphereLight(0xdceeff,0x34304a,2.0));
+function resize(){
+ const w=stage.clientWidth,h=stage.clientHeight;
+ camera.aspect=w/h;
+ camera.updateProjectionMatrix();
+ renderer.setSize(w,h,false);
+}
+new ResizeObserver(resize).observe(stage);
+resize();
+
+scene.add(new THREE.HemisphereLight(0xdceeff,0x34304a,2));
 const sun=new THREE.DirectionalLight(0xffedcf,2.3);
 sun.position.set(-35,60,25);
 sun.castShadow=true;
 sun.shadow.mapSize.set(1024,1024);
-sun.shadow.camera.left=-35;
-sun.shadow.camera.right=35;
-sun.shadow.camera.top=35;
-sun.shadow.camera.bottom=-35;
 scene.add(sun);
 
-// Materials
-const mat=(color,roughness=.65,metalness=0)=>new THREE.MeshStandardMaterial({
- color,roughness,metalness
-});
+const mat=(color,roughness=.65,metalness=0)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
 const roadMat=mat(0x252a35,.95);
-const asphaltLine=mat(0xf4f2dc);
+const lineMat=mat(0xf4f2dc);
 const grassMat=mat(0x3b7550);
-const buildingMats=[
- mat(0x53677f),mat(0x6c7187),mat(0x354b69),
- mat(0x657b8e),mat(0x4a5573)
-];
+const buildingMats=[mat(0x53677f),mat(0x6c7187),mat(0x354b69),mat(0x657b8e),mat(0x4a5573)];
 
-// Ground and road
 const ground=new THREE.Mesh(new THREE.PlaneGeometry(600,600),grassMat);
 ground.rotation.x=-Math.PI/2;
 ground.position.y=-.15;
-ground.receiveShadow=true;
 scene.add(ground);
 
 const road=new THREE.Mesh(new THREE.PlaneGeometry(16,500),roadMat);
 road.rotation.x=-Math.PI/2;
-road.position.set(0,0, -120);
+road.position.set(0,0,-120);
 road.receiveShadow=true;
 scene.add(road);
 
-// Road edges
 for(const x of [-8,8]){
  const edge=new THREE.Mesh(new THREE.BoxGeometry(.24,.12,500),mat(0xe8e9ec));
  edge.position.set(x,.08,-120);
  scene.add(edge);
 }
 
-// Lane markings
 const laneMarks=[];
 for(let z=12;z>-490;z-=12){
  for(const x of [-2.67,2.67]){
-  const mark=new THREE.Mesh(new THREE.BoxGeometry(.12,.035,5),asphaltLine);
+  const mark=new THREE.Mesh(new THREE.BoxGeometry(.12,.035,5),lineMat);
   mark.position.set(x,.045,z);
   scene.add(mark);
   laneMarks.push(mark);
  }
 }
 
-// City buildings
 const buildings=[];
 function makeBuilding(x,z){
- const w=5+Math.random()*7;
- const h=8+Math.random()*27;
- const d=6+Math.random()*8;
- const mesh=new THREE.Mesh(
-  new THREE.BoxGeometry(w,h,d),
-  buildingMats[Math.floor(Math.random()*buildingMats.length)]
- );
+ const w=5+Math.random()*7,h=8+Math.random()*27,d=6+Math.random()*8;
+ const mesh=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),buildingMats[Math.floor(Math.random()*buildingMats.length)]);
  mesh.position.set(x,h/2-.2,z);
- mesh.castShadow=true;
- mesh.receiveShadow=true;
  scene.add(mesh);
  buildings.push(mesh);
-
- // Glowing windows
  const windowMat=new THREE.MeshBasicMaterial({color:0xffd98b});
  for(let y=2;y<h-1;y+=3.5){
-  for(let xx=-w/2+1;xx<w/2-0.5;xx+=2){
+  for(let xx=-w/2+1;xx<w/2-.5;xx+=2){
    if(Math.random()>.4)continue;
    const win=new THREE.Mesh(new THREE.BoxGeometry(.8,1.1,.06),windowMat);
    win.position.set(x+xx,y,z+d/2+.04);
@@ -260,204 +512,155 @@ for(let z=-10;z>-480;z-=22){
  makeBuilding(17+Math.random()*5,z-10);
 }
 
-// Street lights
-const lights=[];
+const streetLights=[];
 for(let z=8;z>-480;z-=35){
  for(const side of [-1,1]){
   const pole=new THREE.Mesh(new THREE.CylinderGeometry(.08,.12,6,8),mat(0x303d4f,.4,.7));
-  pole.position.set(side*10,3,z);
-  scene.add(pole);
+  pole.position.set(side*10,3,z);scene.add(pole);
   const arm=new THREE.Mesh(new THREE.BoxGeometry(1.6,.12,.12),mat(0x303d4f));
-  arm.position.set(side*9.3,5.8,z);
-  scene.add(arm);
+  arm.position.set(side*9.3,5.8,z);scene.add(arm);
   const lamp=new THREE.Mesh(new THREE.BoxGeometry(1.1,.15,.6),mat(0xffe5a3));
-  lamp.position.set(side*8.7,5.7,z);
-  scene.add(lamp);
-  const glow=new THREE.PointLight(0xffc977,2,15);
-  glow.position.set(side*8.7,5.3,z);
-  scene.add(glow);
-  lights.push({pole,arm,lamp,glow});
+  lamp.position.set(side*8.7,5.7,z);scene.add(lamp);
+  const light=new THREE.PointLight(0xffc977,1.5,13);
+  light.position.set(side*8.7,5.3,z);scene.add(light);
+  streetLights.push({pole,arm,lamp,light});
  }
 }
 
-// Car builder
-function createCar(color=0x12aaff){
+function createCar(color=0x078bff){
  const car=new THREE.Group();
  const bodyMat=mat(color,.28,.65);
  const dark=mat(0x101725,.24,.5);
- const glass=new THREE.MeshPhysicalMaterial({
-  color:0x152c46,metalness:.4,roughness:.15,transparent:true,opacity:.88
- });
+ const glass=new THREE.MeshPhysicalMaterial({color:0x152c46,metalness:.4,roughness:.15});
  const body=new THREE.Mesh(new THREE.BoxGeometry(1.9,.58,4),bodyMat);
- body.position.y=.65;
- body.castShadow=true;
- car.add(body);
-
+ body.position.y=.65;body.castShadow=true;car.add(body);
  const hood=new THREE.Mesh(new THREE.BoxGeometry(1.8,.22,1.25),bodyMat);
- hood.position.set(0,.94,-1.2);
- car.add(hood);
-
+ hood.position.set(0,.94,-1.2);car.add(hood);
  const cabin=new THREE.Mesh(new THREE.BoxGeometry(1.48,.85,1.8),glass);
- cabin.position.set(0,1.25,.15);
- cabin.castShadow=true;
- car.add(cabin);
-
+ cabin.position.set(0,1.25,.15);car.add(cabin);
  const roof=new THREE.Mesh(new THREE.BoxGeometry(1.43,.12,1.3),bodyMat);
- roof.position.set(0,1.72,.25);
- car.add(roof);
-
- // Bumpers
+ roof.position.set(0,1.72,.25);car.add(roof);
  for(const z of [-2.03,2.03]){
   const bumper=new THREE.Mesh(new THREE.BoxGeometry(1.9,.22,.18),dark);
-  bumper.position.set(0,.48,z);
-  car.add(bumper);
+  bumper.position.set(0,.48,z);car.add(bumper);
  }
-
- // Headlights and rear lights
  for(const x of [-.62,.62]){
   const head=new THREE.Mesh(new THREE.BoxGeometry(.42,.18,.08),mat(0xdaf6ff,.2));
-  head.position.set(x,.76,-2.03);
-  car.add(head);
+  head.position.set(x,.76,-2.03);car.add(head);
   const tail=new THREE.Mesh(new THREE.BoxGeometry(.42,.2,.08),mat(0xff2020,.25));
-  tail.position.set(x,.76,2.03);
-  car.add(tail);
+  tail.position.set(x,.76,2.03);car.add(tail);
  }
-
- // Wheels
- const wheelMat=mat(0x111318,.8);
- const rimMat=mat(0x8da6b8,.3,.8);
  const wheels=[];
- for(const x of [-1,1]){
-  for(const z of [-1.35,1.35]){
-   const wheel=new THREE.Mesh(new THREE.CylinderGeometry(.42,.42,.27,20),wheelMat);
-   wheel.rotation.z=Math.PI/2;
-   wheel.position.set(x,.43,z);
-   wheel.castShadow=true;
-   car.add(wheel);
-   const rim=new THREE.Mesh(new THREE.CylinderGeometry(.23,.23,.29,16),rimMat);
-   rim.rotation.z=Math.PI/2;
-   rim.position.copy(wheel.position);
-   car.add(rim);
-   wheels.push(wheel);
-  }
+ for(const x of [-1,1])for(const z of [-1.35,1.35]){
+  const wheel=new THREE.Mesh(new THREE.CylinderGeometry(.42,.42,.27,20),mat(0x111318,.8));
+  wheel.rotation.z=Math.PI/2;wheel.position.set(x,.43,z);car.add(wheel);
+  const rim=new THREE.Mesh(new THREE.CylinderGeometry(.23,.23,.29,16),mat(0x8da6b8,.3,.8));
+  rim.rotation.z=Math.PI/2;rim.position.copy(wheel.position);car.add(rim);
+  wheels.push(wheel);
  }
  car.userData.wheels=wheels;
  return car;
 }
 
-const player=createCar(0x078bff);
+const player=createCar();
 player.position.set(0,0,5);
 scene.add(player);
 
-// Traffic
 const traffic=[];
 const trafficColors=[0xf04452,0xf5a623,0xeeeeee,0x19c58a,0x9562ed];
 function addTraffic(z){
  const car=createCar(trafficColors[Math.floor(Math.random()*trafficColors.length)]);
- const lane=[-5.2,0,5.2][Math.floor(Math.random()*3)];
- car.position.set(lane,0,z);
+ car.position.set([-5.2,0,5.2][Math.floor(Math.random()*3)],0,z);
  car.scale.set(.92,.92,.92);
  scene.add(car);
  traffic.push({mesh:car,speed:12+Math.random()*9});
 }
 for(let i=0;i<9;i++)addTraffic(-35-i*43);
 
-// Coins
-const coinMat=new THREE.MeshStandardMaterial({
- color:0xffc83d,metalness:.85,roughness:.18,
- emissive:0x744200,emissiveIntensity:.35
-});
+const coinMat=new THREE.MeshStandardMaterial({color:0xffc83d,metalness:.85,roughness:.18,emissive:0x744200,emissiveIntensity:.35});
 const coins=[];
 function addCoin(z){
  const coin=new THREE.Mesh(new THREE.TorusGeometry(.55,.16,10,24),coinMat);
  coin.position.set([-5.2,0,5.2][Math.floor(Math.random()*3)],1.2,z);
- scene.add(coin);
- coins.push(coin);
+ scene.add(coin);coins.push(coin);
 }
 for(let i=0;i<25;i++)addCoin(-20-i*24);
 
-// Nitro particles
-const particles=[];
-const particleMat=new THREE.MeshBasicMaterial({color:0x35c9ff});
-for(let i=0;i<24;i++){
- const p=new THREE.Mesh(new THREE.SphereGeometry(.09,6,6),particleMat);
- p.visible=false;
- scene.add(p);
- particles.push(p);
-}
-
-// Game state
-const clock=new THREE.Clock();
-let running=false,paused=false,gameOver=false;
-let speed=0,steering=0,distance=0,coinCount=0,nitro=100;
-let nitroActive=false;
-let shake=0;
 const keys={};
+let running=false,paused=false,speed=0,distance=0,coinCount=0,nitro=100;
+let velocityX=0,steering=0,steerVisual=0;
+let nitroActive=false;
+let lastTime=0;
+
 const speedEl=document.getElementById("speed");
 const distanceEl=document.getElementById("distance");
 const coinsEl=document.getElementById("coins");
+const nitroFill=document.getElementById("nitroFill");
 const message=document.getElementById("message");
 const overlay=document.getElementById("overlay");
 const controls=document.getElementById("controls");
-const pauseBtn=document.getElementById("pause");
+const pauseBtn=document.getElementById("pauseBtn");
 
 function startGame(){
- overlay.style.display="none";
- controls.style.display="flex";
- pauseBtn.style.display="block";
- running=true;
- paused=false;
- gameOver=false;
- speed=0;distance=0;coinCount=0;nitro=100;
+ speed=0;distance=0;coinCount=0;nitro=100;velocityX=0;steering=0;
  player.position.set(0,0,5);
  player.rotation.set(0,0,0);
- traffic.forEach((t,i)=>t.mesh.position.z=-35-i*43);
+ traffic.forEach((t,i)=>{
+  t.mesh.position.z=-35-i*43;
+  t.mesh.position.x=[-5.2,0,5.2][Math.floor(Math.random()*3)];
+ });
  coins.forEach((c,i)=>{c.position.z=-20-i*24;c.visible=true});
+ Object.keys(keys).forEach(k=>keys[k]=false);
+ overlay.style.display="none";
+ controls.style.display="flex";
+ running=true;paused=false;
+ pauseBtn.textContent="Ⅱ Pause";
  message.textContent="";
- clock.getDelta();
+ lastTime=performance.now();
 }
-document.getElementById("start").addEventListener("click",startGame);
+document.getElementById("startBtn").addEventListener("click",startGame);
+document.getElementById("restartBtn").addEventListener("click",()=>{
+ if(running||paused)startGame();
+ else startGame();
+});
 
 function endGame(){
- running=false;
- gameOver=true;
+ running=false;paused=false;
  controls.style.display="none";
- pauseBtn.style.display="none";
  overlay.style.display="flex";
- overlay.querySelector(".logo").textContent="RACE FINISHED";
- overlay.querySelector("h1").innerHTML="CRASHED<br><span style='color:#ff5e74'>GAME OVER</span>";
- overlay.querySelector("p").textContent=
-  "Distance: "+Math.floor(distance)+" m  |  Coins: "+coinCount;
- document.getElementById("start").textContent="RACE AGAIN";
+ overlay.querySelector(".menu-kicker").textContent="RACE FINISHED";
+ overlay.querySelector("h2").innerHTML="RACE OVER<br><span style='color:#ff647c'>TRY AGAIN</span>";
+ overlay.querySelector("p").textContent="Distance: "+Math.floor(distance)+" m  |  Coins: "+coinCount;
+ document.getElementById("startBtn").textContent="RACE AGAIN";
 }
 
 function togglePause(){
- if(!running)return;
+ if(!running&&!paused)return;
  paused=!paused;
- pauseBtn.textContent=paused?"▶ RESUME":"Ⅱ PAUSE";
+ pauseBtn.textContent=paused?"▶ Resume":"Ⅱ Pause";
  message.textContent=paused?"PAUSED":"";
- if(!paused)clock.getDelta();
+ lastTime=performance.now();
 }
 pauseBtn.addEventListener("click",togglePause);
 
-function setKey(e,value){
- keys[e.toLowerCase()]=value;
- if(["arrowup","arrowdown","arrowleft","arrowright"," "].includes(e.toLowerCase()))e.preventDefault();
+function setKey(key,value){
+ keys[key]=value;
 }
 addEventListener("keydown",e=>{
- setKey(e.key,true);
- if(e.key.toLowerCase()==="p")togglePause();
+ const k=e.key.toLowerCase();
+ if(["arrowup","arrowdown","arrowleft","arrowright"," "].includes(k))e.preventDefault();
+ setKey(k,true);
+ if(k==="p")togglePause();
 });
-addEventListener("keyup",e=>setKey(e.key,false));
-addEventListener("blur",()=>{for(const k in keys)keys[k]=false});
+addEventListener("keyup",e=>setKey(e.key.toLowerCase(),false));
+addEventListener("blur",()=>Object.keys(keys).forEach(k=>keys[k]=false));
 
-// Mobile buttons
 function bindButton(id,key){
  const b=document.getElementById(id);
  b.addEventListener("pointerdown",e=>{
   e.preventDefault();keys[key]=true;b.classList.add("active");
  });
- const release=e=>{
+ const release=()=>{
   keys[key]=false;b.classList.remove("active");
  };
  b.addEventListener("pointerup",release);
@@ -468,9 +671,8 @@ bindButton("left","arrowleft");
 bindButton("right","arrowright");
 bindButton("accelerate","arrowup");
 bindButton("brake","arrowdown");
-bindButton("nitro","shift");
+bindButton("nitroBtn","shift");
 
-// Camera follow
 const cameraTarget=new THREE.Vector3();
 const lookTarget=new THREE.Vector3();
 
@@ -481,57 +683,58 @@ function update(dt){
  const brake=keys.arrowdown||keys.s;
  const left=keys.arrowleft||keys.a;
  const right=keys.arrowright||keys.d;
- nitroActive=(keys.shift||false)&&nitro>0&&speed>20;
+ const steerInput=(left?-1:0)+(right?1:0);
 
- if(accel)speed+=27*dt;
- else speed-=8*dt;
- if(brake)speed-=42*dt;
+ nitroActive=!!keys.shift&&nitro>0&&speed>18;
 
+ // Smooth acceleration and braking
+ const targetSpeed=accel? (nitroActive?72:54):0;
+ const acceleration=accel?20:9;
+ speed=THREE.MathUtils.damp(speed,targetSpeed,acceleration,dt);
+ if(brake)speed=THREE.MathUtils.damp(speed,0,16,dt);
  if(nitroActive){
-  speed+=38*dt;
-  nitro-=30*dt;
+  speed=Math.min(76,speed+13*dt);
+  nitro=Math.max(0,nitro-29*dt);
  }else{
   nitro=Math.min(100,nitro+5*dt);
  }
- speed=THREE.MathUtils.clamp(speed,0, nitroActive?72:54);
 
- const steer=(left?-1:0)+(right?1:0);
- steering=THREE.MathUtils.damp(steering,steer,8,dt);
-
- player.position.x+=steering*(5+speed*.13)*dt;
+ // Smooth steering with velocity and lateral inertia
+ steering=THREE.MathUtils.damp(steering,steerInput,5.5,dt);
+ const lateralTarget=steering*(3.3+speed*.105);
+ velocityX=THREE.MathUtils.damp(velocityX,lateralTarget,4.5,dt);
+ player.position.x+=velocityX*dt;
  player.position.x=THREE.MathUtils.clamp(player.position.x,-6.1,6.1);
- player.rotation.z=THREE.MathUtils.damp(player.rotation.z,-steering*.19,7,dt);
- player.rotation.y=THREE.MathUtils.damp(player.rotation.y,-steering*.11,6,dt);
+
+ // Natural body lean and steering response
+ const targetRoll=-steering*.13-velocityX*.012;
+ player.rotation.z=THREE.MathUtils.damp(player.rotation.z,targetRoll,5,dt);
+ player.rotation.y=THREE.MathUtils.damp(player.rotation.y,-steering*.085,4,dt);
 
  const move=speed*dt*.65;
  distance+=move*2.4;
 
- // Wheels rotation
  for(const w of player.userData.wheels)w.rotation.x+=move*1.8;
 
- // Move road markings
  laneMarks.forEach(m=>{
   m.position.z+=move;
   if(m.position.z>15)m.position.z-=504;
  });
 
- // City scenery scroll
  buildings.forEach(b=>{
   b.position.z+=move;
   if(b.position.z>25)b.position.z-=500;
  });
- lights.forEach(l=>{
-  l.pole.position.z+=move;
-  l.arm.position.z+=move;
-  l.lamp.position.z+=move;
-  l.glow.position.z+=move;
+
+ streetLights.forEach(l=>{
+  l.pole.position.z+=move;l.arm.position.z+=move;
+  l.lamp.position.z+=move;l.light.position.z+=move;
   if(l.pole.position.z>25){
    l.pole.position.z-=500;l.arm.position.z-=500;
-   l.lamp.position.z-=500;l.glow.position.z-=500;
+   l.lamp.position.z-=500;l.light.position.z-=500;
   }
  });
 
- // Traffic movement
  for(const t of traffic){
   t.mesh.position.z+=move-t.speed*dt*.25;
   t.mesh.userData.wheels.forEach(w=>w.rotation.x+=move*.5);
@@ -541,70 +744,43 @@ function update(dt){
   }
   const dx=Math.abs(t.mesh.position.x-player.position.x);
   const dz=Math.abs(t.mesh.position.z-player.position.z);
-  if(dx<1.65&&dz<2.7){
-   endGame();
-   return;
-  }
+  if(dx<1.65&&dz<2.7){endGame();return;}
  }
 
- // Coins
  for(const c of coins){
   c.position.z+=move;
   c.rotation.y+=dt*3;
   if(c.position.z>15){
-   c.position.z=-450-Math.random()*100;
-   c.visible=true;
+   c.position.z=-450-Math.random()*100;c.visible=true;
   }
-  if(c.visible&&Math.abs(c.position.z-player.position.z)<2.2&&
-    Math.abs(c.position.x-player.position.x)<1.6){
-   c.visible=false;
-   coinCount++;
+  if(c.visible&&Math.abs(c.position.z-player.position.z)<2.2&&Math.abs(c.position.x-player.position.x)<1.6){
+   c.visible=false;coinCount++;
   }
  }
 
- // Nitro particles
- particles.forEach((p,i)=>{
-  p.visible=nitroActive;
-  if(nitroActive){
-   p.position.set(
-    player.position.x+(Math.random()-.5)*.5,
-    .45+Math.random()*.4,
-    player.position.z+2.1+Math.random()*2.5
-   );
-   p.scale.setScalar(.6+Math.random()*1.8);
-  }
- });
-
- // Camera movement
+ // Smooth camera follow
  cameraTarget.set(player.position.x*.35,5.5,11.5);
- camera.position.lerp(cameraTarget,1-Math.exp(-3*dt));
+ camera.position.x=THREE.MathUtils.damp(camera.position.x,cameraTarget.x,3.2,dt);
+ camera.position.y=THREE.MathUtils.damp(camera.position.y,cameraTarget.y,3.2,dt);
+ camera.position.z=THREE.MathUtils.damp(camera.position.z,cameraTarget.z,3.2,dt);
  lookTarget.set(player.position.x*.18,1.1,-13);
  camera.lookAt(lookTarget);
 
- // UI
- speedEl.innerHTML=Math.round(speed*4.2)+' <small style="font-size:11px">KM/H</small>';
+ speedEl.innerHTML=Math.round(speed*4.2)+' <small style="font-size:10px">KM/H</small>';
  distanceEl.textContent=Math.floor(distance)+" m";
  coinsEl.textContent=coinCount;
-
- // Camera shake on nitro
- if(nitroActive)camera.position.y+=Math.sin(performance.now()*.04)*.025;
+ nitroFill.style.width=nitro+"%";
 }
 
-// Render loop
-function animate(){
+function animate(now){
  requestAnimationFrame(animate);
- const dt=Math.min(clock.getDelta(),.04);
- update(dt);
+ let dt=Math.min((now-lastTime)/1000,.04);
+ if(!lastTime)dt=0;
+ lastTime=now;
+ if(running&&!paused)update(dt);
  renderer.render(scene,camera);
 }
-animate();
-
-addEventListener("resize",()=>{
- camera.aspect=innerWidth/innerHeight;
- camera.updateProjectionMatrix();
- renderer.setSize(innerWidth,innerHeight);
- renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));
-});
+requestAnimationFrame(animate);
 </script>
 </body>
 </html>
