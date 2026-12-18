@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#080d1c">
+<meta name="description" content="Play Highway Traffic Racer free online at PlayZone. Dodge traffic, beat your best score and enjoy a fast-paced mobile-friendly highway driving game.">
+<title>Highway Traffic Racer — PlayZone</title>
+<link rel="canonical" href="https://playzone-6rp.pages.dev/games/highway-traffic-racer.html">
+<style>
+:root{--bg:#080d1c;--panel:#101a31;--panel2:#14213d;--blue:#3678ff;--purple:#8758ff;--text:#f4f7ff;--muted:#9eacc8;--line:#263653}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#1b2d58 0,transparent 48%),var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+a{color:inherit;text-decoration:none}.page{width:min(1120px,calc(100% - 28px));margin:auto;padding:22px 0 44px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:22px}.brand{font-weight:900;font-size:22px;letter-spacing:-.7px}.brand span{color:#75a0ff}.back{color:#c5d2ec;border:1px solid var(--line);background:#111b31;padding:10px 14px;border-radius:12px;font-size:13px}
+.intro{text-align:center;margin:0 auto 20px;max-width:760px}.eyebrow{display:inline-block;color:#aebfff;background:#17264a;border:1px solid #304a83;padding:6px 11px;border-radius:99px;font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase}
+h1{font-size:clamp(28px,5vw,43px);letter-spacing:-1.5px;margin:12px 0 8px}.intro p{color:var(--muted);margin:0;line-height:1.6;font-size:14px}
+.game-shell{max-width:760px;margin:auto;background:linear-gradient(145deg,#14213b,#0d1629);border:1px solid #2b3c5e;border-radius:22px;padding:14px;box-shadow:0 22px 70px #0008}
+.hud{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:12px}.stat{background:#0a1224;border:1px solid #263653;border-radius:13px;padding:10px 12px;text-align:center}.stat small{display:block;color:#91a3c5;font-size:10px;text-transform:uppercase;letter-spacing:1px;font-weight:800}.stat strong{display:block;font-size:20px;margin-top:3px;font-variant-numeric:tabular-nums}
+.canvas-wrap{position:relative;overflow:hidden;border-radius:15px;background:#202b3b;line-height:0;touch-action:none}canvas{display:block;width:100%;height:auto;aspect-ratio:3/4;max-height: min(72vh,650px);object-fit:contain}
+.overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:18px;background:#071020b8;backdrop-filter:blur(5px);line-height:1.4}.overlay.hidden{display:none}.modal{width:min(100%,340px);text-align:center;background:linear-gradient(150deg,#172746,#10182b);border:1px solid #3b5480;border-radius:20px;padding:24px 20px;box-shadow:0 20px 60px #0009}.modal .emoji{font-size:42px}.modal h2{margin:8px 0;font-size:25px}.modal p{color:#b4c1da;font-size:13px;line-height:1.6;margin:0 0 16px}
+.primary,.secondary,.control{border:0;border-radius:12px;font-weight:800;cursor:pointer;color:white;transition:transform .12s,filter .12s}.primary:active,.secondary:active,.control:active{transform:scale(.96)}.primary{width:100%;padding:13px 16px;background:linear-gradient(100deg,var(--blue),var(--purple));font-size:14px;box-shadow:0 8px 24px #416dff44}.secondary{padding:10px 14px;background:#1a2946;border:1px solid #34496e;font-size:13px}.game-actions{display:flex;justify-content:center;gap:9px;margin-top:12px;flex-wrap:wrap}
+.mobile-controls{display:flex;justify-content:space-between;gap:14px;max-width:360px;margin:14px auto 0}.control{width:88px;height:58px;background:linear-gradient(145deg,#233b67,#172746);border:1px solid #45618f;font-size:24px;box-shadow:0 5px 14px #0004;touch-action:none;user-select:none;-webkit-user-select:none}.control span{display:block;font-size:9px;letter-spacing:1px;color:#c1d0ec;margin-top:1px}.control:active{background:#315eea}
+.help{text-align:center;color:#91a3c5;font-size:11px;margin:12px 0 0;line-height:1.6}
+.content{max-width:760px;margin:28px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:14px}.info{background:#101a2e;border:1px solid var(--line);border-radius:16px;padding:18px}.info h2{font-size:17px;margin:0 0 10px}.info p,.info li{font-size:13px;color:#aebbd4;line-height:1.7}.info ul{padding-left:18px;margin:0}.info p{margin:0}
+footer{text-align:center;color:#7182a3;font-size:12px;margin-top:28px}
+@media(max-width:600px){.page{width:min(100% - 18px,760px);padding-top:14px}.topbar{margin-bottom:17px}.brand{font-size:19px}.game-shell{padding:9px;border-radius:17px}.hud{gap:6px}.stat{padding:8px 5px}.stat strong{font-size:17px}.stat small{font-size:9px}.content{grid-template-columns:1fr;margin-top:18px}.intro p{font-size:13px}.control{width:100px;height:62px}}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="topbar">
+    <a class="brand" href="../index.html">Play<span>Zone</span></a>
+    <a class="back" href="../index.html">← All Games</a>
+  </header>
+
+  <section class="intro">
+    <span class="eyebrow">Racing • Arcade</span>
+    <h1>Highway Traffic Racer</h1>
+    <p>Take control of your car, dodge busy highway traffic and see how far you can drive. How long can you survive?</p>
+  </section>
+
+  <main class="game-shell">
+    <div class="hud">
+      <div class="stat"><small>Score</small><strong id="score">0</strong></div>
+      <div class="stat"><small>Speed</small><strong><span id="speed">0</span> <small style="display:inline;font-size:9px">KM/H</small></strong></div>
+      <div class="stat"><small>Best</small><strong id="best">0</strong></div>
+    </div>
+
+    <div class="canvas-wrap">
+      <canvas id="game" width="480" height="640" aria-label="Highway racing game"></canvas>
+      <div class="overlay" id="overlay">
+        <div class="modal">
+          <div class="emoji" id="modalEmoji">🏎️</div>
+          <h2 id="modalTitle">Ready to Race?</h2>
+          <p id="modalText">Dodge traffic, avoid crashes and beat your personal best. Use arrow keys or the on-screen controls.</p>
+          <button class="primary" id="startBtn">Start Racing</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="game-actions">
+      <button class="secondary" id="pauseBtn">Ⅱ Pause</button>
+      <button class="secondary" id="soundBtn">♫ Sound: Off</button>
+      <button class="secondary" id="restartBtn">↻ Restart</button>
+    </div>
+    <div class="mobile-controls">
+      <button class="control" id="leftBtn" aria-label="Steer left">←<span>LEFT</span></button>
+      <button class="control" id="rightBtn" aria-label="Steer right">→<span>RIGHT</span></button>
+    </div>
+    <p class="help">Desktop: ← → or A / D to steer • Space to pause • Mobile: use the steering buttons</p>
+  </main>
+
+  <section class="content">
+    <article class="info">
+      <h2>How to Play</h2>
+      <ul>
+        <li>Press Start Racing to begin your drive.</li>
+        <li>Steer left and right to avoid other vehicles.</li>
+        <li>Stay on the road and survive for a higher score.</li>
+        <li>Your best score is saved on this device.</li>
+      </ul>
+    </article>
+    <article class="info">
+      <h2>Game Features</h2>
+      <ul>
+        <li>Endless highway traffic challenge.</li>
+        <li>Progressively increasing driving speed.</li>
+        <li>Keyboard and mobile touch controls.</li>
+        <li>Pause, restart and personal best score.</li>
+      </ul>
+    </article>
+    <article class="info">
+      <h2>Controls</h2>
+      <p>Use the left and right arrow keys or A and D on a computer. On a phone or tablet, tap and hold the large steering buttons below the road.</p>
+    </article>
+    <article class="info">
+      <h2>Can I play for free?</h2>
+      <p>Yes. Highway Traffic Racer is free to play in your browser. No download or account is required. Your best score is stored locally on your device.</p>
+    </article>
+  </section>
+  <footer>© <span id="year"></span> PlayZone. Play free, play smart.</footer>
+</div>
+
+<script>
+(() => {
+  "use strict";
+  const canvas = document.getElementById("game");
+  const ctx = canvas.getContext("2d");
+  const W = canvas.width, H = canvas.height;
+  const road = { x: 70, w: 340, lanes: 4 };
+  const laneW = road.w / road.lanes;
+  const player = { lane: 1, x: 0, y: 510, w: 48, h: 88, color: "#3678ff" };
+  const colors = ["#ffb13b", "#ed536d", "#9b78ff", "#42cda5", "#e9edf7", "#f07836"];
+  let traffic = [], particles = [], running = false, paused = false, crashed = false;
+  let score = 0, speed = 0, roadOffset = 0, spawnTimer = 0, lastTime = 0, soundOn = false;
+  let audioCtx = null;
+  let best = Number(localStorage.getItem("playzoneHighwayBest") || 0);
+  const $ = id => document.getElementById(id);
+  $("best").textContent = best;
+  $("year").textContent = new Date().getFullYear();
+
+  function laneCenter(lane) { return road.x + laneW * lane + laneW / 2; }
+  function roundedRect(c,x,y,w,h,r) {
+    c.beginPath(); c.moveTo(x+r,y); c.arcTo(x+w,y,x+w,y+h,r); c.arcTo(x+w,y+h,x,y+h,r);
+    c.arcTo(x,y+h,x,y,r); c.arcTo(x,y,x+w,y,r); c.closePath();
+  }
+  function drawCar(x,y,w,h,color,isPlayer=false) {
+    ctx.save();
+    ctx.translate(x,y);
+    // soft shadow
+    ctx.fillStyle="#0008"; roundedRect(ctx,-w/2+3,5,w,h,11); ctx.fill();
+    // wheels
+    ctx.fillStyle="#10141d";
+    roundedRect(ctx,-w/2-4,17,8,20,3);ctx.fill();
+    roundedRect(ctx,w/2-4,17,8,20,3);ctx.fill();
+    roundedRect(ctx,-w/2-4,h-37,8,20,3);ctx.fill();
+    roundedRect(ctx,w/2-4,h-37,8,20,3);ctx.fill();
+    // body
+    const grad=ctx.createLinearGradient(-w/2,0,w/2,0);
+    grad.addColorStop(0,"#ffffff22");grad.addColorStop(.22,color);grad.addColorStop(1,"#00000033");
+    ctx.fillStyle=grad; roundedRect(ctx,-w/2,0,w,h,12);ctx.fill();
+    // hood / front glass
+    ctx.fillStyle=isPlayer?"#b9d9ff":"#b9d0df";
+    roundedRect(ctx,-w*.34,12,w*.68,23,7);ctx.fill();
+    ctx.fillStyle="#26384d";roundedRect(ctx,-w*.32,42,w*.64,19,5);ctx.fill();
+    // roof highlight
+    ctx.fillStyle="#ffffff24";roundedRect(ctx,-w*.38,4,w*.76,6,3);ctx.fill();
+    // headlights
+    ctx.fillStyle="#fff5c7";roundedRect(ctx,-w*.39,3,9,6,2);ctx.fill();roundedRect(ctx,w*.39-9,3,9,6,2);ctx.fill();
+    // tail lights
+    ctx.fillStyle="#ff4d5f";roundedRect(ctx,-w*.39,h-9,9,5,2);ctx.fill();roundedRect(ctx,w*.39-9,h-9,9,5,2);ctx.fill();
+    if(isPlayer){ctx.fillStyle="#c8e6ff";roundedRect(ctx,-4,4,8,3,2);ctx.fill();}
+    ctx.restore();
+  }
+  function drawRoad(dt) {
+    ctx.fillStyle="#172a27";ctx.fillRect(0,0,W,H);
+    // roadside texture
+    for(let y=-40+(roadOffset*.65%40);y<H;y+=40){
+      ctx.fillStyle="#244236";ctx.fillRect(15,y,40,18);ctx.fillRect(W-55,y,40,18);
+    }
+    ctx.fillStyle="#353d4b";ctx.fillRect(road.x,0,road.w,H);
+    // road edge lines
+    ctx.fillStyle="#e9e5d2";ctx.fillRect(road.x+5,0,4,H);ctx.fillRect(road.x+road.w-9,0,4,H);
+    // dashed lane markings
+    ctx.fillStyle="#c5cbd2";
+    for(let lane=1;lane<road.lanes;lane++){
+      const x=road.x+laneW*lane-2;
+      for(let y=-70+(roadOffset%90);y<H;y+=90)ctx.fillRect(x,y,4,48);
+    }
+    // subtle road sheen
+    const shade=ctx.createLinearGradient(road.x,0,road.x+road.w,0);
+    shade.addColorStop(0,"#00000020");shade.addColorStop(.5,"#ffffff06");shade.addColorStop(1,"#00000020");
+    ctx.fillStyle=shade;ctx.fillRect(road.x,0,road.w,H);
+  }
+  function drawBackground() {
+    ctx.fillStyle="#182d28";
+    for(let i=0;i<8;i++){
+      const y=(i*105+roadOffset*.55)%760-100;
+      const side=i%2===0?24:W-24;
+      ctx.fillStyle="#254a39";ctx.beginPath();ctx.arc(side,y,13,0,Math.PI*2);ctx.fill();
+      ctx.fillStyle="#315b43";ctx.beginPath();ctx.arc(side-3,y-5,8,0,Math.PI*2);ctx.fill();
+    }
+  }
+  function spawnTraffic() {
+    const lane=Math.floor(Math.random()*road.lanes);
+    // Avoid stacking cars in the same lane near the top
+    if(traffic.some(car=>car.lane===lane && car.y<155))return;
+    const h=78+Math.random()*10;
+    traffic.push({lane,x:laneCenter(lane),y:-h-10,w:43+Math.random()*4,h,color:colors[Math.floor(Math.random()*colors.length)],factor:.72+Math.random()*.22});
+  }
+  function rectsOverlap(a,b) {
+    const ax=a.x-a.w*.36, bx=b.x-b.w*.36;
+    return ax < bx+b.w*.72 && ax+a.w*.72 > bx && a.y < b.y+b.h-8 && a.y+a.h-8 > b.y;
+  }
+  function update(dt) {
+    if(!running||paused||crashed)return;
+    speed=Math.min(210,105+score*.035);
+    const worldSpeed=2.5+speed/45;
+    roadOffset=(roadOffset+worldSpeed*dt*.06)%90;
+    score+=dt*.00012*speed;
+    spawnTimer+=dt;
+    const spawnEvery=Math.max(460,1050-score*.12);
+    if(spawnTimer>spawnEvery){spawnTraffic();spawnTimer=0;}
+    const targetX=laneCenter(player.lane);
+    player.x+=(targetX-player.x)*Math.min(1,dt*.018);
+    for(const car of traffic)car.y+=(worldSpeed*car.factor+1.5)*dt*.06;
+    traffic=traffic.filter(car=>car.y<H+120);
+    const playerBox={x:player.x,y:player.y,w:player.w,h:player.h};
+    for(const car of traffic){
+      if(rectsOverlap(playerBox,{x:car.x,y:car.y,w:car.w,h:car.h})){crash();break;}
+    }
+    if(Math.random()<.12)particles.push({x:player.x+(Math.random()-.5)*24,y:player.y+player.h,v:1+Math.random()*2,a:1});
+    particles.forEach(p=>{p.y+=p.v*dt*.06;p.a-=dt*.0015;});
+    particles=particles.filter(p=>p.a>0);
+    $("score").textContent=Math.floor(score);
+    $("speed").textContent=Math.floor(speed);
+  }
+  function draw() {
+    ctx.clearRect(0,0,W,H);
+    drawBackground();drawRoad();
+    traffic.forEach(car=>drawCar(car.x,car.y,car.w,car.h,car.color));
+    particles.forEach(p=>{ctx.fillStyle=`rgba(120,190,255,${p.a*.45})`;ctx.beginPath();ctx.arc(p.x,p.y,2,0,Math.PI*2);ctx.fill();});
+    if(!crashed)drawCar(player.x,player.y,player.w,player.h,player.color,true);
+    // subtle speed vignette
+    if(running&&!paused&&!crashed&&speed>155){ctx.fillStyle="#8bbaff0a";ctx.fillRect(0,0,W,H);}
+  }
+  function loop(time) {
+    const dt=Math.min(40,time-lastTime||16);lastTime=time;
+    update(dt);draw();requestAnimationFrame(loop);
+  }
+  function showOverlay(title, text, emoji, buttonText) {
+    $("modalTitle").textContent=title;$("modalText").textContent=text;$("modalEmoji").textContent=emoji;
+    $("startBtn").textContent=buttonText;$("overlay").classList.remove("hidden");
+  }
+  function startGame() {
+    traffic=[];particles=[];score=0;speed=0;roadOffset=0;spawnTimer=0;player.lane=1;player.x=laneCenter(1);
+    crashed=false;paused=false;running=true;$("overlay").classList.add("hidden");
+    $("pauseBtn").textContent="Ⅱ Pause";$("score").textContent="0";$("speed").textContent="0";
+  }
+  function crash() {
+    if(crashed)return;
+    crashed=true;running=false;
+    const finalScore=Math.floor(score);
+    if(finalScore>best){best=finalScore;localStorage.setItem("playzoneHighwayBest",best);$("best").textContent=best;}
+    playTone(95,.22);
+    showOverlay("Crash!","You scored "+finalScore+" points. Your best score is "+best+". Ready for another run?","💥","Race Again");
+  }
+  function move(dir) {
+    if(!running||paused||crashed)return;
+    player.lane=Math.max(0,Math.min(road.lanes-1,player.lane+dir));
+    playTone(260,.035);
+  }
+  function togglePause() {
+    if(!running||crashed)return;
+    paused=!paused;
+    if(paused){showOverlay("Game Paused","Take a breather. Press Resume when you are ready to get back on the highway.","⏸️","Resume");}
+    else $("overlay").classList.add("hidden");
+    $("pauseBtn").textContent=paused?"▶ Resume":"Ⅱ Pause";
+  }
+  function playTone(freq,duration) {
+    if(!soundOn)return;
+    try{
+      audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+      const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
+      osc.frequency.value=freq;osc.type="sine";gain.gain.value=.035;
+      osc.connect(gain);gain.connect(audioCtx.destination);osc.start();
+      gain.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+duration);
+      osc.stop(audioCtx.currentTime+duration);
+    }catch(e){}
+  }
+  $("startBtn").addEventListener("click",()=>{if(paused&&running){paused=false;$("overlay").classList.add("hidden");$("pauseBtn").textContent="Ⅱ Pause";}else startGame();});
+  $("restartBtn").addEventListener("click",startGame);
+  $("pauseBtn").addEventListener("click",togglePause);
+  $("soundBtn").addEventListener("click",()=>{soundOn=!soundOn;$("soundBtn").textContent=soundOn?"♫ Sound: On":"♫ Sound: Off";if(soundOn)playTone(440,.08);});
+  $("leftBtn").addEventListener("pointerdown",e=>{e.preventDefault();move(-1);});
+  $("rightBtn").addEventListener("pointerdown",e=>{e.preventDefault();move(1);});
+  window.addEventListener("keydown",e=>{
+    if(["ArrowLeft","ArrowRight"," "].includes(e.key))e.preventDefault();
+    if(e.key==="ArrowLeft"||e.key.toLowerCase()==="a")move(-1);
+    if(e.key==="ArrowRight"||e.key.toLowerCase()==="d")move(1);
+    if(e.key===" "){if(!running&&!crashed)startGame();else togglePause();}
+  });
+  // Keep the canvas crisp and game loop smooth on high-refresh displays.
+  player.x=laneCenter(player.lane);
+  draw();requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
