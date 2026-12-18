@@ -1,0 +1,537 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d1c">
+<title>Commando Mission – Free Online Action Shooter | PlayZone</title>
+<meta name="description" content="Play Commando Mission free online at PlayZone. Complete military missions, defeat enemy guards, collect supplies and take on challenging bosses.">
+<link rel="canonical" href="https://playzone-6rp.pages.dev/games/commando-mission.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Commando Mission – PlayZone">
+<meta property="og:description" content="Join an action-packed commando adventure. Complete missions, fight enemy guards and become a hero.">
+<meta property="og:url" content="https://playzone-6rp.pages.dev/games/commando-mission.html">
+<style>
+:root{--bg:#080d1c;--panel:#101a30;--blue:#3978ff;--purple:#8656ff;--text:#f4f6ff;--muted:#a8b3cc;--border:#263653}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% 0%,#1b2943 0%,#080d1c 58%);color:var(--text);font-family:Arial,Helvetica,sans-serif;min-height:100vh}
+a{color:#8db6ff;text-decoration:none}
+.site-header{height:65px;border-bottom:1px solid var(--border);background:#080d1cef;display:flex;align-items:center;justify-content:space-between;padding:0 max(4%,calc((100% - 1180px)/2));position:sticky;top:0;z-index:5}
+.logo{font-size:23px;font-weight:900;letter-spacing:-1px;color:white}.logo span{color:#6d8dff}
+.nav{display:flex;gap:22px;font-size:14px;color:#c6d0e5}
+main{max-width:1120px;margin:auto;padding:25px 18px 60px}
+.breadcrumb{font-size:13px;color:var(--muted);margin:4px 0 17px}
+h1{font-size:clamp(28px,5vw,42px);margin:0 0 8px;letter-spacing:-1.2px}
+.intro{color:var(--muted);line-height:1.7;margin:0 0 20px;max-width:800px}
+.game-panel{background:linear-gradient(145deg,#111d36,#0c1427);border:1px solid #293b5e;border-radius:18px;padding:15px;box-shadow:0 20px 65px #0007}
+.hud{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:12px}
+.stat{background:#080f20;border:1px solid #233455;border-radius:10px;padding:9px 5px;text-align:center;min-width:0}
+.stat small{display:block;color:#9caecc;font-size:10px;text-transform:uppercase;letter-spacing:.7px;margin-bottom:5px}
+.stat strong{font-size:17px;color:#fff;font-variant-numeric:tabular-nums}
+.bar{height:6px;background:#26334c;border-radius:10px;margin-top:6px;overflow:hidden}
+.fill{height:100%;width:100%;background:linear-gradient(90deg,#ff4c70,#ff9c55)}
+.canvas-wrap{position:relative;background:#030713;border:1px solid #30466e;border-radius:12px;overflow:hidden;line-height:0}
+canvas{display:block;width:100%;height:auto;aspect-ratio:3/2;touch-action:none}
+.overlay{position:absolute;inset:0;background:#050a18e8;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;line-height:1.5}
+.overlay.hidden{display:none}
+.overlay-card{max-width:470px}
+.overlay h2{font-size:clamp(27px,5vw,40px);margin:0 0 9px}
+.overlay p{color:#c0cbe0;line-height:1.65;margin:0 0 20px}
+.primary-btn,.action-btn{border:0;border-radius:10px;padding:12px 20px;font-weight:800;cursor:pointer;color:white;background:linear-gradient(110deg,var(--blue),var(--purple));font-size:14px}
+.action-btn{background:#172644;border:1px solid #30466e;padding:10px 15px}
+.action-btn:disabled{opacity:.4;cursor:not-allowed}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+.controls{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#aab7d0;font-size:12px;margin-top:12px;line-height:1.6}
+.mobile-controls{display:none;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:13px;touch-action:none}
+.mobile-controls button{min-height:51px;border:1px solid #38517b;border-radius:12px;background:#172644;color:white;font-size:19px;font-weight:bold;touch-action:none}
+.mobile-controls .fire{background:linear-gradient(110deg,#315eea,#7659e8);font-size:14px}
+.mobile-controls .reload{font-size:12px;background:#273654}
+.content{margin-top:30px;background:#101a30b8;border:1px solid var(--border);border-radius:15px;padding:22px}
+.content h2{font-size:23px;margin:0 0 12px}
+.content h3{font-size:17px;margin:20px 0 7px}
+.content p,.content li{color:#bac6dc;line-height:1.75;font-size:14px}
+.content ul{padding-left:21px}
+.related{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.related a{background:#182746;border:1px solid #30466e;padding:9px 13px;border-radius:9px;font-size:13px}
+details{border-top:1px solid var(--border);padding:13px 0}
+summary{cursor:pointer;font-weight:bold;font-size:14px}
+footer{text-align:center;color:#8391ad;padding:25px 12px;border-top:1px solid var(--border);font-size:13px}
+@media(max-width:650px){
+.site-header{padding:0 16px}.nav{gap:12px;font-size:12px}
+main{padding:19px 11px 40px}.game-panel{padding:9px;border-radius:13px}
+.hud{gap:5px}.stat{padding:8px 2px}.stat small{font-size:8px;letter-spacing:0}.stat strong{font-size:14px}
+.mobile-controls{display:grid}.controls{font-size:10px}.content{padding:17px}
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+<a class="logo" href="/">Play<span>Zone</span></a>
+<nav class="nav"><a href="/">Home</a><a href="/#games">Games</a><a href="/blog/">Blog</a></nav>
+</header>
+
+<main>
+<div class="breadcrumb"><a href="/">Home</a> / <a href="/#games">Games</a> / Commando Mission</div>
+<h1>Commando Mission</h1>
+<p class="intro">An enemy base has taken control of the region. You are the commando sent to complete the operation. Move through dangerous zones, eliminate enemy guards, collect supplies and complete five challenging missions.</p>
+
+<section class="game-panel" aria-label="Commando Mission game">
+<div class="hud">
+<div class="stat"><small>Score</small><strong id="score">0</strong></div>
+<div class="stat"><small>Health</small><strong id="healthText">100%</strong><div class="bar"><div class="fill" id="healthFill"></div></div></div>
+<div class="stat"><small>Mission</small><strong id="mission">1 / 5</strong></div>
+<div class="stat"><small>Ammo</small><strong id="ammo">24 / 120</strong></div>
+<div class="stat"><small>Best</small><strong id="best">0</strong></div>
+</div>
+<div class="canvas-wrap">
+<canvas id="game" width="900" height="600" aria-label="Commando Mission gameplay area"></canvas>
+<div class="overlay" id="overlay">
+<div class="overlay-card">
+<h2 id="overlayTitle">COMMANDO MISSION</h2>
+<p id="overlayText">Your mission: infiltrate the enemy base, defeat the guards and complete all five operations. Stay alert, soldier!</p>
+<button class="primary-btn" id="startBtn">START MISSION</button>
+</div>
+</div>
+</div>
+<div class="toolbar">
+<button class="action-btn" id="pauseBtn" disabled>Ⅱ Pause</button>
+<button class="action-btn" id="reloadBtn">↻ Reload (R)</button>
+<button class="action-btn" id="weaponBtn">Weapon: Rifle (1)</button>
+<button class="action-btn" id="restartBtn">Restart</button>
+<button class="action-btn" id="soundBtn">♫ Sound: ON</button>
+</div>
+<div class="controls">
+<span>⌨ Move: WASD / Arrow Keys</span>
+<span>🎯 Aim: Mouse / Touch</span>
+<span>🔫 Shoot: Click / SPACE</span>
+<span>R: Reload · 1/2: Weapon · P: Pause</span>
+</div>
+<div class="mobile-controls">
+<button data-key="up">▲</button><button data-key="fire" class="fire">FIRE</button><button data-key="reload" class="reload">RELOAD</button>
+<button data-key="left">◀</button><button data-key="down">▼</button><button data-key="right">▶</button>
+</div>
+</section>
+
+<section class="content">
+<h2>How to Play Commando Mission</h2>
+<p>Control your commando soldier inside enemy territory. Each mission has a different objective. Defeat the required enemy guards to clear the area and advance to the next operation. The fifth mission features a powerful boss guard.</p>
+<h3>Game Controls</h3>
+<ul>
+<li><strong>WASD or Arrow Keys:</strong> Move your commando.</li>
+<li><strong>Mouse:</strong> Aim towards the cursor.</li>
+<li><strong>Click or Spacebar:</strong> Fire your weapon.</li>
+<li><strong>R:</strong> Reload your current weapon.</li>
+<li><strong>1 / 2:</strong> Switch between pistol and rifle.</li>
+<li><strong>P:</strong> Pause or resume.</li>
+<li><strong>Mobile:</strong> Use directional controls and tap the game screen to aim.</li>
+</ul>
+<h3>Weapons and Mission Supplies</h3>
+<p>Your commando begins with a pistol and an assault rifle. Switch weapons depending on the situation. Enemy guards can drop ammunition, health packs and weapon upgrades. Collect these supplies to improve your chances of completing the operation.</p>
+<h3>Mission Strategy</h3>
+<ul>
+<li>Move around the battlefield instead of standing still.</li>
+<li>Keep an eye on your health before entering crowded areas.</li>
+<li>Use the rifle when you need faster firepower.</li>
+<li>Reload between encounters when possible.</li>
+<li>Prepare for the final boss mission.</li>
+</ul>
+<h2>More Free Games</h2>
+<div class="related">
+<a href="/games/space-shooter.html">Space Shooter</a>
+<a href="/games/zombie-survival.html">Zombie Survival</a>
+<a href="/games/2048.html">2048</a>
+<a href="/games/snake.html">Snake</a>
+<a href="/games/ultimate-street-racer.html">Ultimate Street Racer</a>
+</div>
+<h2 style="margin-top:25px">Frequently Asked Questions</h2>
+<details><summary>Is Commando Mission free to play?</summary><p>Yes. It is a free browser-based action shooter on PlayZone.</p></details>
+<details><summary>How many missions are included?</summary><p>The game includes five missions with increasingly difficult enemy encounters.</p></details>
+<details><summary>Can I switch weapons?</summary><p>Yes. Press 1 for pistol and 2 for rifle. You can also use the weapon button.</p></details>
+<details><summary>Can I play on mobile?</summary><p>Yes. Touch controls support movement, aiming and firing on mobile devices.</p></details>
+</section>
+</main>
+<footer>© <span id="year"></span> PlayZone. Free online browser games.</footer>
+
+<script type="application/ld+json">
+{
+ "@context":"https://schema.org",
+ "@type":"VideoGame",
+ "name":"Commando Mission",
+ "url":"https://playzone-6rp.pages.dev/games/commando-mission.html",
+ "description":"A free browser-based commando action shooter with five missions, enemy guards, weapons and a final boss.",
+ "genre":["Action","Arcade","Shooter"],
+ "gamePlatform":["Web Browser","Mobile Web Browser"],
+ "applicationCategory":"Game"
+}
+</script>
+
+<script>
+(()=>{
+"use strict";
+const canvas=document.getElementById("game"),ctx=canvas.getContext("2d");
+const W=900,H=600,$=id=>document.getElementById(id);
+const keys={};
+let player,enemies,bullets,enemyBullets,items,particles,obstacles;
+let score=0,health=100,best=0,mission=1;
+let pistolAmmo=24,pistolReserve=120,rifleAmmo=45,rifleReserve=180;
+let weapon="rifle",running=false,paused=false,gameEnded=false;
+let spawnTimer=0,spawned=0,required=0,shootTimer=0,reloadTimer=0;
+let lastTime=0,missionDelay=0,mouse={x:W/2,y:H/2,down:false};
+let soundOn=true,audio=null,shake=0,animationId=0;
+let touchFire=false,bossSpawned=false;
+try{best=Number(localStorage.getItem("pzCommandoBest")||0)}catch(e){}
+$("best").textContent=best;$("year").textContent=new Date().getFullYear();
+
+const missions=[
+ {name:"OUTSKIRTS",enemies:7,desc:"Clear the outer perimeter."},
+ {name:"CHECKPOINT",enemies:10,desc:"Secure the enemy checkpoint."},
+ {name:"SUPPLY DEPOT",enemies:13,desc:"Take control of the supply depot."},
+ {name:"ENEMY CAMP",enemies:16,desc:"Defeat the camp defenders."},
+ {name:"FINAL OPERATION",enemies:1,desc:"Defeat the enemy commander."}
+];
+function rand(a,b){return Math.random()*(b-a)+a}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+function sound(freq=300,duration=.08,type="sine",volume=.025){
+ if(!soundOn)return;
+ try{
+ audio=audio||new(window.AudioContext||window.webkitAudioContext)();
+ if(audio.state==="suspended")audio.resume();
+ const o=audio.createOscillator(),g=audio.createGain();o.type=type;o.frequency.value=freq;
+ g.gain.setValueAtTime(volume,audio.currentTime);
+ g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+duration);
+ o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+duration);
+ }catch(e){}
+}
+function currentAmmo(){return weapon==="rifle"?rifleAmmo:pistolAmmo}
+function currentReserve(){return weapon==="rifle"?rifleReserve:pistolReserve}
+function setAmmo(a,r){if(weapon==="rifle"){rifleAmmo=a;rifleReserve=r}else{pistolAmmo=a;pistolReserve=r}}
+function updateHUD(){
+ $("score").textContent=score;$("healthText").textContent=Math.ceil(health)+"%";
+ $("healthFill").style.width=health+"%";
+ $("mission").textContent=mission+" / 5";
+ $("ammo").textContent=reloadTimer>0?"Reloading…":currentAmmo()+" / "+currentReserve();
+ $("best").textContent=best;
+ $("weaponBtn").textContent="Weapon: "+(weapon==="rifle"?"Rifle (2)":"Pistol (1)");
+}
+function showOverlay(title,text,button="PLAY AGAIN"){
+ $("overlayTitle").textContent=title;$("overlayText").textContent=text;
+ $("startBtn").textContent=button;$("overlay").classList.remove("hidden");
+}
+function makeObstacles(){
+ obstacles=[];
+ const p=[[150,140],[740,135],[150,460],[750,455],[450,120],[450,480],[290,300],[630,300]];
+ p.forEach(([x,y],i)=>obstacles.push({x,y,w:i%2?76:54,h:i%2?40:58}));
+}
+function reset(){
+ score=0;health=100;mission=1;
+ pistolAmmo=24;pistolReserve=120;rifleAmmo=45;rifleReserve=180;
+ weapon="rifle";spawned=0;required=missions[0].enemies;
+ spawnTimer=.8;shootTimer=0;reloadTimer=0;missionDelay=0;
+ bossSpawned=false;shake=0;
+ player={x:W/2,y:H/2,r:17,speed:240,angle:0,invuln:0};
+ enemies=[];bullets=[];enemyBullets=[];items=[];particles=[];
+ makeObstacles();updateHUD();
+}
+function start(){
+ reset();running=true;paused=false;gameEnded=false;
+ $("overlay").classList.add("hidden");$("pauseBtn").disabled=false;$("pauseBtn").textContent="Ⅱ Pause";
+ lastTime=performance.now();cancelAnimationFrame(animationId);
+ animationId=requestAnimationFrame(loop);sound(500,.12,"triangle");
+}
+function formatTime(t){return Math.floor(t/60)+":"+String(Math.floor(t%60)).padStart(2,"0")}
+function gameOver(){
+ running=false;gameEnded=true;
+ if(score>best){best=score;try{localStorage.setItem("pzCommandoBest",best)}catch(e){}}
+ $("pauseBtn").disabled=true;updateHUD();
+ showOverlay("MISSION FAILED",`Final score: ${score}. You reached mission ${mission}. Best score: ${best}. The operation can be attempted again.`,"RETRY MISSION");
+ sound(100,.4,"sawtooth");
+}
+function winGame(){
+ running=false;gameEnded=true;score+=1000;
+ if(score>best){best=score;try{localStorage.setItem("pzCommandoBest",best)}catch(e){}}
+ $("pauseBtn").disabled=true;updateHUD();
+ showOverlay("MISSION ACCOMPLISHED",`Outstanding work, Commando! All five operations completed. Final score: ${score}.`,"PLAY AGAIN");
+ sound(850,.5,"triangle");
+}
+function togglePause(){
+ if(!running)return;
+ paused=!paused;$("pauseBtn").textContent=paused?"▶ Resume":"Ⅱ Pause";
+ if(paused)showOverlay("MISSION PAUSED","Take a tactical break, soldier.","RESUME");
+ else{$("overlay").classList.add("hidden");lastTime=performance.now();animationId=requestAnimationFrame(loop)}
+}
+function burst(x,y,color,n=12){
+ for(let i=0;i<n;i++){const a=rand(0,Math.PI*2),s=rand(35,180);
+ particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:rand(.2,.65),max:.65,color,size:rand(2,5)})}
+}
+function circleRect(cx,cy,r,o){
+ const x=clamp(cx,o.x-o.w/2,o.x+o.w/2),y=clamp(cy,o.y-o.h/2,o.y+o.h/2);
+ return Math.hypot(cx-x,cy-y)<r;
+}
+function blocked(x,y,r){return obstacles.some(o=>circleRect(x,y,r,o))}
+function movePlayer(dx,dy,dt){
+ const m=Math.hypot(dx,dy)||1;
+ const nx=clamp(player.x+dx/m*player.speed*dt,player.r,W-player.r);
+ const ny=clamp(player.y+dy/m*player.speed*dt,player.r,H-player.r);
+ if(!blocked(nx,player.y,player.r))player.x=nx;
+ if(!blocked(player.x,ny,player.r))player.y=ny;
+}
+function switchWeapon(w){weapon=w;reloadTimer=0;updateHUD();sound(550,.07,"triangle")}
+function reload(){
+ if(!running||paused||reloadTimer>0||currentAmmo()>= (weapon==="rifle"?45:24)||currentReserve()<=0)return;
+ reloadTimer=weapon==="rifle"?1.25:.85;updateHUD();sound(180,.1,"square");
+}
+function fire(){
+ if(!running||paused||reloadTimer>0||shootTimer>0)return;
+ if(currentAmmo()<=0){reload();return}
+ setAmmo(currentAmmo()-1,currentReserve());
+ shootTimer=weapon==="rifle"?.13:.29;
+ const a=player.angle;
+ const spread=weapon==="rifle"?[-.035,.035]:[0];
+ spread.forEach(s=>{
+ const ang=a+s,speed=weapon==="rifle"?680:590;
+ bullets.push({x:player.x+Math.cos(ang)*22,y:player.y+Math.sin(ang)*22,
+ vx:Math.cos(ang)*speed,vy:Math.sin(ang)*speed,life:1.3,r:4,damage:weapon==="rifle"?2:1});
+ });
+ shake=weapon==="rifle"?2:1;sound(weapon==="rifle"?360:520,.055,"sawtooth",.02);updateHUD();
+}
+function spawnEnemy(){
+ const side=Math.floor(rand(0,4));let x,y;
+ if(side===0){x=rand(0,W);y=-25}else if(side===1){x=W+25;y=rand(0,H)}
+ else if(side===2){x=rand(0,W);y=H+25}else{x=-25;y=rand(0,H)}
+ const boss=mission===5;
+ const hp=boss?38:2+Math.floor(mission/2);
+ enemies.push({x,y,r:boss?34:17,hp,maxHp:hp,
+ speed:boss?48:55+mission*10,shoot:rand(1.3,2.6),
+ type:boss?"boss":"guard",attack:rand(.4,1.2),phase:rand(0,6)});
+}
+function dropItem(x,y){
+ if(Math.random()>.3)return;
+ const type=["health","ammo","weapon"][Math.floor(Math.random()*3)];
+ items.push({x,y,type,r:12,phase:rand(0,6),life:12});
+}
+function completeMission(){
+ if(mission>=5){winGame();return}
+ mission++;score+=150;spawned=0;required=missions[mission-1].enemies;
+ bossSpawned=false;spawnTimer=1.8;
+ health=Math.min(100,health+20);
+ pistolReserve=Math.min(180,pistolReserve+24);
+ rifleReserve=Math.min(240,rifleReserve+45);
+ enemies=[];enemyBullets=[];
+ showOverlay("MISSION COMPLETE",`Operation cleared! ${missions[mission-1].name}: ${missions[mission-1].desc} Prepare for the next mission.`,"CONTINUE");
+ paused=true;updateHUD();sound(700,.3,"triangle");
+}
+function update(dt){
+ if(player.invuln>0)player.invuln-=dt;
+ if(reloadTimer>0){
+  reloadTimer-=dt;
+  if(reloadTimer<=0){
+   const cap=weapon==="rifle"?45:24;
+   const amount=Math.min(cap-currentAmmo(),currentReserve());
+   setAmmo(currentAmmo()+amount,currentReserve()-amount);
+   sound(650,.1,"triangle");
+  }
+ }
+ shootTimer=Math.max(0,shootTimer-dt);
+ let dx=0,dy=0;
+ if(keys.ArrowLeft||keys.a||keys.left)dx--;
+ if(keys.ArrowRight||keys.d||keys.right)dx++;
+ if(keys.ArrowUp||keys.w||keys.up)dy--;
+ if(keys.ArrowDown||keys.s||keys.down)dy++;
+ if(dx||dy)movePlayer(dx,dy,dt);
+ const ax=mouse.x-player.x,ay=mouse.y-player.y;
+ if(Math.hypot(ax,ay)>3)player.angle=Math.atan2(ay,ax);
+ if(keys[" "]||keys.fire||touchFire||mouse.down)fire();
+
+ if(spawned<required){
+  spawnTimer-=dt;
+  if(spawnTimer<=0){
+   spawnEnemy();spawned++;
+   spawnTimer=Math.max(.45,1.2-mission*.1);
+  }
+ }
+ bullets.forEach(b=>{
+  b.x+=b.vx*dt;b.y+=b.vy*dt;b.life-=dt;
+  if(obstacles.some(o=>circleRect(b.x,b.y,b.r,o)))b.life=0;
+  enemies.forEach(e=>{
+   if(b.life>0&&Math.hypot(b.x-e.x,b.y-e.y)<b.r+e.r){
+    e.hp-=b.damage;b.life=0;burst(b.x,b.y,"#ffcf8b",3);
+   }
+  });
+ });
+ bullets=bullets.filter(b=>b.life>0&&b.x>-10&&b.x<W+10&&b.y>-10&&b.y<H+10);
+
+ enemies.forEach(e=>{
+  e.phase+=dt*2.5;
+  const vx=player.x-e.x,vy=player.y-e.y,d=Math.hypot(vx,vy)||1;
+  if(d>e.r+player.r+3){
+   const nx=e.x+vx/d*e.speed*dt,ny=e.y+vy/d*e.speed*dt;
+   if(!blocked(nx,e.y,e.r))e.x=nx;
+   if(!blocked(e.x,ny,e.r))e.y=ny;
+  }else{
+   e.attack-=dt;
+   if(e.attack<=0&&player.invuln<=0){
+    e.attack=.85;health=Math.max(0,health-(e.type==="boss"?18:11));
+    player.invuln=.5;shake=8;burst(player.x,player.y,"#ff567e",10);
+    if(health<=0){gameOver();return}
+   }
+  }
+  e.shoot-=dt;
+  if(e.shoot<=0&&d<520){
+   e.shoot=e.type==="boss"?1.0:2.1;
+   const a=Math.atan2(vy,vx);
+   enemyBullets.push({x:e.x,y:e.y,vx:Math.cos(a)*210,vy:Math.sin(a)*210,life:3,r:5,damage:e.type==="boss"?10:5});
+  }
+  if(e.hp<=0){
+   score+=e.type==="boss"?350:30;dropItem(e.x,e.y);
+   burst(e.x,e.y,"#b5d78c",16);e.dead=true;
+  }
+ });
+ enemies=enemies.filter(e=>!e.dead);
+ enemyBullets.forEach(b=>{
+  b.x+=b.vx*dt;b.y+=b.vy*dt;b.life-=dt;
+  if(Math.hypot(b.x-player.x,b.y-player.y)<b.r+player.r&&player.invuln<=0){
+   health=Math.max(0,health-b.damage);player.invuln=.45;b.life=0;shake=5;
+   burst(player.x,player.y,"#ff5577",8);
+   if(health<=0){gameOver();return}
+  }
+  if(obstacles.some(o=>circleRect(b.x,b.y,b.r,o)))b.life=0;
+ });
+ enemyBullets=enemyBullets.filter(b=>b.life>0);
+ items.forEach(p=>{
+  p.life-=dt;p.phase+=dt*3;
+  if(Math.hypot(p.x-player.x,p.y-player.y)<p.r+player.r){
+   if(p.type==="health")health=Math.min(100,health+30);
+   if(p.type==="ammo"){rifleReserve=Math.min(240,rifleReserve+45);pistolReserve=Math.min(180,pistolReserve+24)}
+   if(p.type==="weapon"){weapon="rifle";rifleAmmo=45;score+=35}
+   p.dead=true;score+=10;burst(p.x,p.y,"#65e9cf",12);sound(850,.12,"triangle");
+  }
+ });
+ items=items.filter(p=>!p.dead&&p.life>0);
+ particles.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=.97;p.vy*=.97;p.life-=dt});
+ particles=particles.filter(p=>p.life>0);
+ if(spawned>=required&&enemies.length===0&&enemyBullets.length===0){
+  if(mission===5){winGame();return}
+  completeMission();
+ }
+ if(score>best){best=score;try{localStorage.setItem("pzCommandoBest",best)}catch(e){}}
+ updateHUD();
+}
+function drawGuard(e){
+ ctx.save();ctx.translate(e.x,e.y);ctx.shadowBlur=e.type==="boss"?18:5;ctx.shadowColor=e.type==="boss"?"#ff547e":"#e0a65a";
+ ctx.fillStyle=e.type==="boss"?"#985a72":"#a58a54";
+ ctx.beginPath();ctx.arc(0,0,e.r,0,Math.PI*2);ctx.fill();
+ ctx.shadowBlur=0;ctx.fillStyle="#26313c";
+ ctx.beginPath();ctx.arc(-5,-4,2.5,0,Math.PI*2);ctx.arc(5,-4,2.5,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle="#4d5c70";ctx.fillRect(2,-3,21,6);
+ if(e.type==="boss"){
+  ctx.fillStyle="#fff0b4";ctx.font="bold 12px Arial";ctx.textAlign="center";ctx.fillText("COMMANDER",0,-e.r-10);
+  ctx.fillStyle="#34202a";ctx.fillRect(-e.r,-e.r-6,e.r*2,4);
+  ctx.fillStyle="#ff587a";ctx.fillRect(-e.r,-e.r-6,e.r*2*clamp(e.hp/e.maxHp,0,1),4);
+ }
+ ctx.restore();
+}
+function draw(){
+ ctx.save();
+ if(shake>0){ctx.translate(rand(-shake,shake),rand(-shake,shake));shake*=.82;if(shake<.3)shake=0}
+ ctx.clearRect(-20,-20,W+40,H+40);
+ const bg=ctx.createLinearGradient(0,0,W,H);bg.addColorStop(0,"#202c2b");bg.addColorStop(1,"#101923");ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+ ctx.strokeStyle="#7b96771c";ctx.lineWidth=1;
+ for(let x=0;x<W;x+=50){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke()}
+ for(let y=0;y<H;y+=50){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}
+ // Tactical map markings
+ ctx.strokeStyle="#9cae8d25";ctx.setLineDash([8,8]);ctx.strokeRect(22,22,W-44,H-44);ctx.setLineDash([]);
+ obstacles.forEach(o=>{
+  ctx.fillStyle="#414c4d";ctx.fillRect(o.x-o.w/2,o.y-o.h/2,o.w,o.h);
+  ctx.strokeStyle="#77847d";ctx.strokeRect(o.x-o.w/2,o.y-o.h/2,o.w,o.h);
+  ctx.fillStyle="#202c36";ctx.fillRect(o.x-o.w/2+6,o.y-o.h/2+6,o.w-12,5);
+ });
+ items.forEach(p=>{
+  const c=p.type==="health"?"#ff587e":p.type==="ammo"?"#55aaff":"#d18aff";
+  ctx.save();ctx.translate(p.x,p.y);ctx.rotate(Math.sin(p.phase)*.2);ctx.shadowBlur=15;ctx.shadowColor=c;ctx.fillStyle=c;ctx.fillRect(-11,-11,22,22);
+  ctx.shadowBlur=0;ctx.fillStyle="#101a30";ctx.font="bold 14px Arial";ctx.textAlign="center";ctx.textBaseline="middle";
+  ctx.fillText(p.type==="health"?"+":p.type==="ammo"?"A":"W",0,1);ctx.restore();
+ });
+ bullets.forEach(b=>{ctx.save();ctx.shadowBlur=10;ctx.shadowColor="#ffd17a";ctx.fillStyle="#fff0b2";ctx.fillRect(b.x-3,b.y-3,7,7);ctx.restore()});
+ enemyBullets.forEach(b=>{ctx.save();ctx.shadowBlur=9;ctx.shadowColor="#ff587e";ctx.fillStyle="#ff758d";ctx.beginPath();ctx.arc(b.x,b.y,b.r,0,Math.PI*2);ctx.fill();ctx.restore()});
+ enemies.forEach(drawGuard);
+ if(player){
+  ctx.save();ctx.translate(player.x,player.y);ctx.rotate(player.angle);
+  if(player.invuln>0&&Math.floor(performance.now()/80)%2===0)ctx.globalAlpha=.4;
+  ctx.fillStyle="#4b85a9";ctx.beginPath();ctx.arc(0,0,15,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle="#d5b08b";ctx.beginPath();ctx.arc(5,-3,8,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle="#b2c5d2";ctx.fillRect(6,-4,27,8);
+  ctx.restore();
+ }
+ particles.forEach(p=>{ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill()});
+ ctx.globalAlpha=1;
+ ctx.fillStyle="#e2e9dc";ctx.font="bold 13px Arial";ctx.textAlign="left";
+ ctx.fillText("OPERATION: "+missions[mission-1].name,16,H-17);
+ ctx.textAlign="right";ctx.fillText("GUARDS REMAINING: "+Math.max(0,required-spawned+enemies.length),W-16,H-17);
+ ctx.restore();
+}
+function loop(now){
+ if(!running||paused)return;
+ const dt=Math.min((now-lastTime)/1000,.035);lastTime=now;
+ update(dt);
+ if(!running)return;
+ draw();animationId=requestAnimationFrame(loop);
+}
+function pointer(e){
+ const r=canvas.getBoundingClientRect();
+ mouse.x=(e.clientX-r.left)/r.width*W;mouse.y=(e.clientY-r.top)/r.height*H;
+}
+canvas.addEventListener("pointermove",pointer);
+canvas.addEventListener("pointerdown",e=>{pointer(e);mouse.down=true;});
+window.addEventListener("pointerup",()=>mouse.down=false);
+
+$("startBtn").addEventListener("click",()=>{
+ if(paused){paused=false;$("pauseBtn").textContent="Ⅱ Pause";$("overlay").classList.add("hidden");lastTime=performance.now();animationId=requestAnimationFrame(loop)}
+ else start();
+});
+$("pauseBtn").addEventListener("click",togglePause);
+$("restartBtn").addEventListener("click",start);
+$("reloadBtn").addEventListener("click",reload);
+$("weaponBtn").addEventListener("click",()=>switchWeapon(weapon==="rifle"?"pistol":"rifle"));
+$("soundBtn").addEventListener("click",()=>{
+ soundOn=!soundOn;$("soundBtn").textContent="♫ Sound: "+(soundOn?"ON":"OFF");if(soundOn)sound();
+});
+window.addEventListener("keydown",e=>{
+ const k=e.key.length===1?e.key.toLowerCase():e.key;
+ if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"," "].includes(e.key))e.preventDefault();
+ keys[k]=true;
+ if(k==="r"&&!e.repeat)reload();
+ if(k==="p"&&!e.repeat)togglePause();
+ if(k==="1"&&!e.repeat)switchWeapon("pistol");
+ if(k==="2"&&!e.repeat)switchWeapon("rifle");
+ if(k==="Enter"&&!running&&!paused)start();
+});
+window.addEventListener("keyup",e=>{
+ const k=e.key.length===1?e.key.toLowerCase():e.key;keys[k]=false;
+});
+window.addEventListener("blur",()=>{
+ Object.keys(keys).forEach(k=>keys[k]=false);mouse.down=false;touchFire=false;
+});
+document.querySelectorAll(".mobile-controls button").forEach(btn=>{
+ const key=btn.dataset.key;
+ const down=e=>{
+  e.preventDefault();
+  if(key==="reload"){reload();return}
+  if(key==="fire"){touchFire=true;return}
+  keys[key]=true;
+ };
+ const up=e=>{
+  e.preventDefault();
+  if(key==="fire"){touchFire=false;return}
+  keys[key]=false;
+ };
+ btn.addEventListener("pointerdown",down);
+ btn.addEventListener("pointerup",up);
+ btn.addEventListener("pointercancel",up);
+ btn.addEventListener("pointerleave",up);
+});
+reset();draw();
+})();
+</script>
+</body>
+</html>
