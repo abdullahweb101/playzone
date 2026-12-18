@@ -1,0 +1,690 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d1c">
+<title>Connect Four – Free Online Strategy Game | PlayZone</title>
+<meta name="description" content="Play Connect Four online for free. Connect four discs in a row horizontally, vertically or diagonally. Challenge a friend or play against the computer.">
+<link rel="canonical" href="https://playzone-6rp.pages.dev/games/connect-four.html">
+<meta property="og:title" content="Connect Four | PlayZone">
+<meta property="og:description" content="Connect four discs and beat your opponent in this free strategy game.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://playzone-6rp.pages.dev/games/connect-four.html">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"VideoGame",
+  "name":"Connect Four",
+  "url":"https://playzone-6rp.pages.dev/games/connect-four.html",
+  "description":"A free browser-based Connect Four strategy game.",
+  "genre":["Strategy","Board Game"],
+  "gamePlatform":"Web browser",
+  "playMode":"MultiPlayer",
+  "applicationCategory":"Game"
+}
+</script>
+<style>
+:root {
+  --bg:#080d1c;
+  --panel:#111a30;
+  --panel2:#172441;
+  --blue:#3978ff;
+  --purple:#8657ed;
+  --text:#f4f7ff;
+  --muted:#9ba9c4;
+  --red:#ff5969;
+  --yellow:#ffd34e;
+  --green:#37d99a;
+  --border:rgba(155,177,220,.14);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  min-height:100vh;
+  color:var(--text);
+  font-family:Arial,Helvetica,sans-serif;
+  background:radial-gradient(ellipse at top,#17254b 0%,var(--bg) 50%);
+}
+button,select{font:inherit}
+a{color:#9dbaff;text-decoration:none}
+a:hover{text-decoration:underline}
+.container{width:min(1050px,92%);margin:auto}
+header{
+  position:sticky;top:0;z-index:5;
+  background:rgba(8,13,28,.9);
+  border-bottom:1px solid var(--border);
+  backdrop-filter:blur(12px);
+}
+.nav{
+  min-height:68px;display:flex;align-items:center;
+  justify-content:space-between;gap:12px
+}
+.logo{font-size:23px;font-weight:900;color:white}
+.logo span{color:#7194ff}
+.back{font-size:14px;color:var(--muted)}
+.hero{text-align:center;padding:38px 0 24px}
+.eyebrow{
+  color:#a9baff;font-size:11px;font-weight:800;
+  letter-spacing:2px;text-transform:uppercase
+}
+h1{font-size:clamp(30px,5vw,44px);margin:10px 0}
+.hero p{color:var(--muted);line-height:1.7;max-width:650px;margin:auto}
+.game-layout{
+  display:grid;grid-template-columns:minmax(0,1fr) 270px;
+  gap:20px;align-items:start;padding-bottom:35px
+}
+.panel{
+  padding:20px;border:1px solid var(--border);
+  border-radius:19px;
+  background:linear-gradient(145deg,rgba(21,32,57,.97),rgba(13,22,42,.98));
+  box-shadow:0 16px 45px rgba(0,0,0,.2)
+}
+.controls{
+  display:grid;grid-template-columns:1fr 1fr;gap:12px;
+  margin-bottom:17px
+}
+.field label{
+  display:block;font-size:12px;color:var(--muted);
+  margin-bottom:7px;font-weight:700
+}
+select{
+  width:100%;padding:11px 12px;color:white;
+  background:#0b1429;border:1px solid var(--border);
+  border-radius:10px;outline:none
+}
+select:focus{border-color:var(--blue)}
+.stats{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:9px;margin-bottom:17px
+}
+.stat{
+  padding:12px 7px;text-align:center;
+  background:rgba(5,12,27,.55);
+  border:1px solid var(--border);border-radius:12px
+}
+.stat strong{display:block;font-size:20px}
+.stat span{font-size:11px;color:var(--muted)}
+.turn{
+  display:flex;justify-content:center;align-items:center;
+  gap:10px;margin:0 0 14px;font-weight:800;
+  min-height:28px
+}
+.turn-disc{
+  width:16px;height:16px;border-radius:50%;
+  background:var(--red);box-shadow:0 0 12px currentColor
+}
+.turn-disc.yellow{background:var(--yellow)}
+.board-wrap{
+  max-width:570px;margin:auto;padding:10px;
+  border-radius:17px;
+  background:linear-gradient(145deg,#3476ed,#244dc2);
+  box-shadow:0 14px 35px rgba(20,74,190,.22)
+}
+.board{
+  display:grid;grid-template-columns:repeat(7,minmax(0,1fr));
+  gap:clamp(4px,1.2vw,10px);
+  touch-action:manipulation
+}
+.slot{
+  aspect-ratio:1;border:0;padding:0;
+  border-radius:50%;background:#09142d;
+  box-shadow:inset 0 4px 9px rgba(0,0,0,.45);
+  cursor:pointer;position:relative;
+  transition:transform .12s,background .12s;
+}
+.slot:hover:not(:disabled){transform:scale(.94);background:#122448}
+.slot:disabled{cursor:default}
+.slot.red{
+  background:radial-gradient(circle at 35% 30%,#ff9aa2,var(--red) 52%,#b72b43);
+  box-shadow:inset 0 3px 6px rgba(255,255,255,.2),0 2px 6px rgba(0,0,0,.2)
+}
+.slot.yellow{
+  background:radial-gradient(circle at 35% 30%,#fff0a2,var(--yellow) 52%,#c28b19);
+  box-shadow:inset 0 3px 6px rgba(255,255,255,.2),0 2px 6px rgba(0,0,0,.2)
+}
+.slot.winning{
+  outline:3px solid white;
+  outline-offset:-4px;
+  filter:brightness(1.22);
+  animation:pulse .7s infinite alternate
+}
+@keyframes pulse{to{filter:brightness(1.65)}}
+.message{
+  min-height:23px;text-align:center;
+  color:var(--muted);font-size:13px;margin:14px 0 4px
+}
+.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:15px}
+.btn{
+  border:0;border-radius:10px;padding:11px 17px;
+  cursor:pointer;color:white;font-weight:700;
+  background:linear-gradient(110deg,var(--blue),var(--purple))
+}
+.btn.secondary{background:#253451;border:1px solid var(--border)}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.side-title{font-size:19px;margin:0 0 12px}
+.player-card{
+  display:flex;align-items:center;gap:11px;
+  padding:13px;margin-bottom:10px;
+  border:1px solid var(--border);
+  background:rgba(5,12,27,.45);border-radius:12px
+}
+.player-card.active{border-color:#6d91ff;background:rgba(57,120,255,.1)}
+.player-dot{width:16px;height:16px;border-radius:50%;flex-shrink:0}
+.player-dot.red{background:var(--red)}
+.player-dot.yellow{background:var(--yellow)}
+.player-info{flex:1}
+.player-info strong{display:block;font-size:14px}
+.player-info small{color:var(--muted);font-size:11px}
+.score-value{font-size:20px;font-weight:900}
+.side-copy{font-size:13px;color:var(--muted);line-height:1.7}
+.instructions{padding:24px 0 50px}
+.instructions h2{font-size:23px}
+.instructions h3{margin-top:24px}
+.instructions p,.instructions li{color:var(--muted);line-height:1.8}
+footer{border-top:1px solid var(--border);padding:22px 0;color:var(--muted);font-size:13px}
+@media(max-width:760px){
+  .game-layout{grid-template-columns:1fr}
+  .panel{padding:14px}
+  .side-panel{order:2}
+  .hero{padding-top:28px}
+}
+@media(max-width:390px){
+  .controls{grid-template-columns:1fr}
+  .board-wrap{padding:6px}
+  .board{gap:4px}
+  .actions .btn{flex:1;padding:11px 8px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="container nav">
+    <a class="logo" href="/"><span>Play</span>Zone</a>
+    <a class="back" href="/#games">← All Games</a>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <div class="eyebrow">Free Strategy Game</div>
+    <h1>Connect Four</h1>
+    <p>Drop your discs, plan your moves and connect four in a row before your opponent does!</p>
+  </section>
+
+  <section class="game-layout">
+    <div class="panel">
+      <div class="controls">
+        <div class="field">
+          <label for="mode">GAME MODE</label>
+          <select id="mode">
+            <option value="friend">Two Players</option>
+            <option value="computer">Play vs Computer</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="first">FIRST PLAYER</label>
+          <select id="first">
+            <option value="red">Red</option>
+            <option value="yellow">Yellow</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><strong id="redScore">0</strong><span>RED WINS</span></div>
+        <div class="stat"><strong id="drawScore">0</strong><span>DRAWS</span></div>
+        <div class="stat"><strong id="yellowScore">0</strong><span>YELLOW WINS</span></div>
+      </div>
+
+      <div class="turn">
+        <span class="turn-disc" id="turnDisc"></span>
+        <span id="turnText">Red's turn</span>
+      </div>
+
+      <div class="board-wrap">
+        <div class="board" id="board" aria-label="Connect Four game board"></div>
+      </div>
+
+      <div class="message" id="message" aria-live="polite">Choose a column to drop your disc.</div>
+      <div class="actions">
+        <button class="btn" id="restart">New Game</button>
+        <button class="btn secondary" id="undo">Undo Move</button>
+      </div>
+    </div>
+
+    <aside class="panel side-panel">
+      <h2 class="side-title">Players & Scores</h2>
+      <div class="player-card active" id="redCard">
+        <span class="player-dot red"></span>
+        <div class="player-info">
+          <strong>Player 1 · Red</strong>
+          <small id="redLabel">You play red</small>
+        </div>
+        <span class="score-value" id="redSideScore">0</span>
+      </div>
+      <div class="player-card" id="yellowCard">
+        <span class="player-dot yellow"></span>
+        <div class="player-info">
+          <strong id="yellowName">Player 2 · Yellow</strong>
+          <small id="yellowLabel">You play yellow</small>
+        </div>
+        <span class="score-value" id="yellowSideScore">0</span>
+      </div>
+
+      <h2 class="side-title" style="margin-top:24px">How to Win</h2>
+      <p class="side-copy">Connect four discs of your colour in a horizontal, vertical or diagonal line.</p>
+      <p class="side-copy">Watch your opponent's moves and block their winning combinations while building your own.</p>
+      <p class="side-copy">The board has 7 columns and 6 rows. Discs fall to the lowest available position.</p>
+    </aside>
+  </section>
+
+  <section class="instructions">
+    <h2>How to Play Connect Four</h2>
+    <p>Connect Four is a classic two-player strategy game. Players take turns dropping coloured discs into a vertical grid. The goal is to connect four discs of the same colour in a continuous line before the opponent.</p>
+    <h3>Game Rules</h3>
+    <ul>
+      <li>Red and Yellow take turns dropping one disc at a time.</li>
+      <li>Choose any column that is not full.</li>
+      <li>Your disc falls to the lowest empty space in that column.</li>
+      <li>Connect four discs horizontally, vertically or diagonally to win.</li>
+      <li>If all spaces fill and nobody connects four, the game is a draw.</li>
+    </ul>
+    <h3>Strategy Tips</h3>
+    <p>Try to create multiple possible winning lines. Pay attention to your opponent's potential connections and block them before they reach four. The centre columns can offer more opportunities to build connections in different directions.</p>
+    <h3>Frequently Asked Questions</h3>
+    <h4>Can I play Connect Four with a friend?</h4>
+    <p>Yes. Select Two Players mode and take turns on the same device.</p>
+    <h4>Can I play against the computer?</h4>
+    <p>Yes. Choose Play vs Computer to challenge the built-in computer opponent.</p>
+    <h4>What counts as a win?</h4>
+    <p>Connecting four discs of your colour horizontally, vertically or diagonally wins the game.</p>
+    <h4>Can I play on my phone?</h4>
+    <p>Yes. The board is responsive and supports touch controls on mobile devices.</p>
+    <p>Discover more free games at <a href="/#games">PlayZone</a>.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="container">© <span id="year"></span> PlayZone. Play free, have fun.</div>
+</footer>
+
+<script>
+(() => {
+  "use strict";
+
+  const ROWS = 6;
+  const COLS = 7;
+  const HUMAN = 1;
+  const COMPUTER = 2;
+
+  let board = [];
+  let currentPlayer = HUMAN;
+  let gameOver = false;
+  let history = [];
+  let winningCells = [];
+  let computerThinking = false;
+
+  const scores = {red:0,yellow:0,draw:0};
+
+  const boardEl = document.getElementById("board");
+  const modeEl = document.getElementById("mode");
+  const firstEl = document.getElementById("first");
+  const messageEl = document.getElementById("message");
+  const turnText = document.getElementById("turnText");
+  const turnDisc = document.getElementById("turnDisc");
+  const undoBtn = document.getElementById("undo");
+
+  function getColour(player) {
+    return player===HUMAN ? firstEl.value : (firstEl.value==="red"?"yellow":"red");
+  }
+
+  function playerName(player) {
+    const colour = getColour(player);
+    if (modeEl.value==="computer") {
+      return player===HUMAN ? "Your" : "Computer's";
+    }
+    return colour==="red" ? "Red's" : "Yellow's";
+  }
+
+  function createBoard() {
+    return Array.from({length:ROWS},()=>Array(COLS).fill(0));
+  }
+
+  function renderBoard() {
+    boardEl.innerHTML = "";
+
+    for(let r=0;r<ROWS;r++){
+      for(let c=0;c<COLS;c++){
+        const cell = document.createElement("button");
+        cell.type = "button";
+        cell.className = "slot";
+        cell.dataset.col = c;
+        cell.setAttribute("aria-label",`Drop disc in column ${c+1}`);
+
+        if(board[r][c]===HUMAN) cell.classList.add(getColour(HUMAN));
+        if(board[r][c]===COMPUTER) cell.classList.add(getColour(COMPUTER));
+
+        if(winningCells.some(p=>p.r===r && p.c===c)){
+          cell.classList.add("winning");
+        }
+
+        const columnFull = board[0][c]!==0;
+        cell.disabled = gameOver || columnFull || computerThinking;
+        cell.addEventListener("click",()=>playColumn(c));
+        boardEl.appendChild(cell);
+      }
+    }
+  }
+
+  function updateTurn() {
+    if(gameOver) return;
+    const colour = getColour(currentPlayer);
+    turnDisc.className = "turn-disc"+(colour==="yellow"?" yellow":"");
+    turnText.textContent = `${playerName(currentPlayer)} turn`;
+    document.getElementById("redCard").classList.toggle("active",colour==="red");
+    document.getElementById("yellowCard").classList.toggle("active",colour==="yellow");
+  }
+
+  function updateScores() {
+    document.getElementById("redScore").textContent = scores.red;
+    document.getElementById("yellowScore").textContent = scores.yellow;
+    document.getElementById("drawScore").textContent = scores.draw;
+    document.getElementById("redSideScore").textContent = scores.red;
+    document.getElementById("yellowSideScore").textContent = scores.yellow;
+  }
+
+  function updateModeLabels() {
+    const computerMode = modeEl.value==="computer";
+    document.getElementById("yellowName").textContent =
+      computerMode ? "Computer · Yellow" : "Player 2 · Yellow";
+    document.getElementById("redLabel").textContent =
+      firstEl.value==="red" ? "You play red" : (computerMode?"Computer plays red":"Player 2 plays red");
+    document.getElementById("yellowLabel").textContent =
+      firstEl.value==="yellow" ? "You play yellow" : (computerMode?"Computer plays yellow":"Player 1 plays yellow");
+  }
+
+  function findDropRow(col, state=board) {
+    for(let r=ROWS-1;r>=0;r--){
+      if(state[r][col]===0) return r;
+    }
+    return -1;
+  }
+
+  function winningLine(state, player) {
+    const dirs = [[0,1],[1,0],[1,1],[1,-1]];
+
+    for(let r=0;r<ROWS;r++){
+      for(let c=0;c<COLS;c++){
+        if(state[r][c]!==player) continue;
+
+        for(const [dr,dc] of dirs){
+          const cells = [];
+          for(let i=0;i<4;i++){
+            const nr=r+dr*i, nc=c+dc*i;
+            if(nr<0 || nr>=ROWS || nc<0 || nc>=COLS) break;
+            if(state[nr][nc]!==player) break;
+            cells.push({r:nr,c:nc});
+          }
+          if(cells.length===4) return cells;
+        }
+      }
+    }
+    return null;
+  }
+
+  function isDraw(state=board) {
+    return state[0].every(value=>value!==0);
+  }
+
+  function finishGame(winner) {
+    gameOver = true;
+    computerThinking = false;
+
+    if(winner){
+      winningCells = winningLine(board,winner)||[];
+      const colour = getColour(winner);
+      scores[colour]++;
+      messageEl.textContent = winner===HUMAN && modeEl.value==="computer"
+        ? "🎉 You win! Great game!"
+        : winner===COMPUTER && modeEl.value==="computer"
+          ? "🤖 Computer wins! Try again!"
+          : `🎉 ${colour.toUpperCase()} wins! Four in a row!`;
+    } else {
+      scores.draw++;
+      messageEl.textContent = "🤝 It's a draw! The board is full.";
+    }
+
+    updateScores();
+    renderBoard();
+    undoBtn.disabled = history.length===0;
+  }
+
+  function makeMove(col, player) {
+    const row = findDropRow(col);
+    if(row===-1) return false;
+
+    history.push({
+      board:board.map(line=>[...line]),
+      currentPlayer,
+      gameOver,
+      winningCells:[...winningCells]
+    });
+
+    board[row][col]=player;
+    const win = winningLine(board,player);
+
+    if(win){
+      finishGame(player);
+      return true;
+    }
+
+    if(isDraw()){
+      finishGame(0);
+      return true;
+    }
+
+    currentPlayer = player===HUMAN ? COMPUTER : HUMAN;
+    renderBoard();
+    updateTurn();
+    undoBtn.disabled = history.length===0;
+    return true;
+  }
+
+  function playColumn(col) {
+    if(gameOver || computerThinking) return;
+    if(findDropRow(col)===-1) return;
+
+    const player = currentPlayer;
+    makeMove(col,player);
+
+    if(!gameOver && modeEl.value==="computer" && currentPlayer===COMPUTER){
+      computerThinking = true;
+      renderBoard();
+      messageEl.textContent = "Computer is thinking...";
+      window.setTimeout(()=>{
+        if(gameOver) return;
+        const move = chooseComputerMove();
+        computerThinking = false;
+        if(move!==null) makeMove(move,COMPUTER);
+      },420);
+    }
+  }
+
+  function copyState(state) {
+    return state.map(row=>[...row]);
+  }
+
+  function simulateMove(state,col,player) {
+    const copy = copyState(state);
+    const row = findDropRow(col,copy);
+    if(row===-1) return null;
+    copy[row][col]=player;
+    return copy;
+  }
+
+  function getWinningMove(state,player) {
+    for(let c=0;c<COLS;c++){
+      const next = simulateMove(state,c,player);
+      if(next && winningLine(next,player)) return c;
+    }
+    return null;
+  }
+
+  function evaluateWindow(window,player) {
+    const opponent = player===HUMAN?COMPUTER:HUMAN;
+    const mine = window.filter(x=>x===player).length;
+    const theirs = window.filter(x=>x===opponent).length;
+    const empty = window.filter(x=>x===0).length;
+
+    if(mine===4) return 100;
+    if(mine===3 && empty===1) return 8;
+    if(mine===2 && empty===2) return 3;
+    if(theirs===3 && empty===1) return -9;
+    return 0;
+  }
+
+  function evaluateBoard(state,player) {
+    let score=0;
+
+    for(let r=0;r<ROWS;r++){
+      if(state[r][3]===player) score+=4;
+    }
+
+    for(let r=0;r<ROWS;r++){
+      for(let c=0;c<COLS-3;c++){
+        score+=evaluateWindow(
+          [state[r][c],state[r][c+1],state[r][c+2],state[r][c+3]],player
+        );
+      }
+    }
+
+    for(let c=0;c<COLS;c++){
+      for(let r=0;r<ROWS-3;r++){
+        score+=evaluateWindow(
+          [state[r][c],state[r+1][c],state[r+2][c],state[r+3][c]],player
+        );
+      }
+    }
+
+    for(let r=0;r<ROWS-3;r++){
+      for(let c=0;c<COLS-3;c++){
+        score+=evaluateWindow(
+          [state[r][c],state[r+1][c+1],state[r+2][c+2],state[r+3][c+3]],player
+        );
+      }
+    }
+
+    for(let r=3;r<ROWS;r++){
+      for(let c=0;c<COLS-3;c++){
+        score+=evaluateWindow(
+          [state[r][c],state[r-1][c+1],state[r-2][c+2],state[r-3][c+3]],player
+        );
+      }
+    }
+    return score;
+  }
+
+  function minimax(state,depth,alpha,beta,maximizing) {
+    const valid = [];
+    for(let c=0;c<COLS;c++) if(findDropRow(c,state)!==-1) valid.push(c);
+
+    if(winningLine(state,COMPUTER)) return {score:100000+depth};
+    if(winningLine(state,HUMAN)) return {score:-100000-depth};
+    if(depth===0 || valid.length===0){
+      return {score:evaluateBoard(state,COMPUTER)};
+    }
+
+    if(maximizing){
+      let best={score:-Infinity,col:valid[0]};
+      for(const col of valid){
+        const next=simulateMove(state,col,COMPUTER);
+        const result=minimax(next,depth-1,alpha,beta,false);
+        if(result.score>best.score) best={score:result.score,col};
+        alpha=Math.max(alpha,best.score);
+        if(beta<=alpha) break;
+      }
+      return best;
+    } else {
+      let best={score:Infinity,col:valid[0]};
+      for(const col of valid){
+        const next=simulateMove(state,col,HUMAN);
+        const result=minimax(next,depth-1,alpha,beta,true);
+        if(result.score<best.score) best={score:result.score,col};
+        beta=Math.min(beta,best.score);
+        if(beta<=alpha) break;
+      }
+      return best;
+    }
+  }
+
+  function chooseComputerMove() {
+    // Take an immediate win whenever available.
+    const win = getWinningMove(board,COMPUTER);
+    if(win!==null) return win;
+
+    // Block the player's immediate winning move.
+    const block = getWinningMove(board,HUMAN);
+    if(block!==null) return block;
+
+    const result=minimax(board,4,-Infinity,Infinity,true);
+    return result.col ?? [3,2,4,1,5,0,6].find(c=>findDropRow(c)!==-1) ?? null;
+  }
+
+  function newGame() {
+    board=createBoard();
+    history=[];
+    currentPlayer=firstEl.value==="red"?HUMAN:COMPUTER;
+    gameOver=false;
+    computerThinking=false;
+    winningCells=[];
+    messageEl.textContent="Choose a column to drop your disc.";
+    updateModeLabels();
+    updateTurn();
+    renderBoard();
+    undoBtn.disabled=true;
+
+    if(modeEl.value==="computer" && currentPlayer===COMPUTER){
+      computerThinking=true;
+      renderBoard();
+      messageEl.textContent="Computer is making the first move...";
+      window.setTimeout(()=>{
+        if(gameOver) return;
+        const move=chooseComputerMove();
+        computerThinking=false;
+        if(move!==null) makeMove(move,COMPUTER);
+      },420);
+    }
+  }
+
+  function undoMove() {
+    if(!history.length || computerThinking) return;
+
+    const steps = modeEl.value==="computer" ? Math.min(2,history.length) : 1;
+    let previous;
+    for(let i=0;i<steps;i++) previous=history.pop();
+
+    board=previous.board;
+    currentPlayer=previous.currentPlayer;
+    gameOver=false;
+    winningCells=previous.winningCells;
+    messageEl.textContent="Last move undone.";
+    updateTurn();
+    renderBoard();
+    undoBtn.disabled=history.length===0;
+  }
+
+  document.getElementById("restart").addEventListener("click",newGame);
+  undoBtn.addEventListener("click",undoMove);
+  modeEl.addEventListener("change",newGame);
+  firstEl.addEventListener("change",newGame);
+
+  document.getElementById("year").textContent=new Date().getFullYear();
+  updateScores();
+  newGame();
+})();
+</script>
+</body>
+</html>
