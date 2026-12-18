@@ -1,0 +1,1133 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+
+  <title>Free Online Sudoku – Play Easy, Medium & Hard | PlayZone</title>
+  <meta name="description" content="Play Sudoku online for free at PlayZone. Solve 9x9 number puzzles with easy, medium and hard difficulty, notes, hints and mistake tracking.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://playzone-6rp.pages.dev/games/sudoku.html">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/assets/css/style.css">
+
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8663161313640657" crossorigin="anonymous"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "name": "Sudoku",
+    "url": "https://playzone-6rp.pages.dev/games/sudoku.html",
+    "description": "A free browser-based 9 by 9 Sudoku puzzle game with multiple difficulty levels.",
+    "genre": ["Puzzle", "Logic", "Number Game"],
+    "gamePlatform": "Web browser",
+    "applicationCategory": "Game",
+    "operatingSystem": "Any"
+  }
+  </script>
+
+  <style>
+    :root {
+      --sdk-bg: #0b1020;
+      --sdk-panel: #121a2e;
+      --sdk-panel2: #17223b;
+      --sdk-border: rgba(148,163,184,.17);
+      --sdk-text: #f4f7ff;
+      --sdk-muted: #9aa9c2;
+      --sdk-blue: #315eea;
+      --sdk-purple: #7659e8;
+      --sdk-green: #32d6a0;
+      --sdk-red: #ff647c;
+      --sdk-cell: #111c32;
+    }
+
+    * { box-sizing: border-box; }
+
+    .sdk-page {
+      min-height: 100vh;
+      padding: 25px 14px 65px;
+      color: var(--sdk-text);
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(49,94,234,.15), transparent 43%),
+        var(--sdk-bg);
+      font-family: "DM Sans", sans-serif;
+    }
+
+    .sdk-container {
+      width: min(100%, 1050px);
+      margin: auto;
+    }
+
+    .sdk-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 31px;
+    }
+
+    .sdk-brand {
+      color: white;
+      text-decoration: none;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 23px;
+      font-weight: 800;
+    }
+
+    .sdk-brand span { color: #819aff; }
+
+    .sdk-back {
+      color: #c3d0e8;
+      text-decoration: none;
+      border: 1px solid var(--sdk-border);
+      border-radius: 11px;
+      padding: 10px 14px;
+      font-size: 13px;
+    }
+
+    .sdk-heading {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .sdk-kicker {
+      display: inline-block;
+      padding: 7px 13px;
+      color: #b6a6ff;
+      background: rgba(118,89,232,.12);
+      border: 1px solid rgba(118,89,232,.35);
+      border-radius: 30px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+    }
+
+    .sdk-heading h1 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(30px, 5vw, 46px);
+      line-height: 1.15;
+      letter-spacing: -1.4px;
+      margin: 16px 0 11px;
+    }
+
+    .sdk-gradient {
+      background: linear-gradient(100deg, #7295ff, #b18aff);
+      color: transparent;
+      background-clip: text;
+      -webkit-background-clip: text;
+    }
+
+    .sdk-heading p {
+      max-width: 620px;
+      margin: auto;
+      color: var(--sdk-muted);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .sdk-game {
+      width: min(100%, 650px);
+      margin: auto;
+      padding: 21px;
+      background: linear-gradient(145deg, rgba(23,34,59,.98), rgba(15,23,42,.98));
+      border: 1px solid var(--sdk-border);
+      border-radius: 21px;
+      box-shadow: 0 25px 70px rgba(0,0,0,.25);
+    }
+
+    .sdk-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 15px;
+    }
+
+    .sdk-difficulty {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .sdk-difficulty label {
+      color: var(--sdk-muted);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .sdk-difficulty select {
+      background: #0b1428;
+      color: white;
+      border: 1px solid var(--sdk-border);
+      border-radius: 9px;
+      padding: 10px 11px;
+      font: inherit;
+      font-size: 12px;
+    }
+
+    .sdk-timer {
+      color: #d6e2f8;
+      background: rgba(11,16,32,.65);
+      border: 1px solid var(--sdk-border);
+      padding: 9px 12px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sdk-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+      margin-bottom: 16px;
+    }
+
+    .sdk-stat {
+      text-align: center;
+      padding: 10px 5px;
+      background: rgba(11,16,32,.6);
+      border: 1px solid var(--sdk-border);
+      border-radius: 11px;
+    }
+
+    .sdk-stat span {
+      display: block;
+      color: var(--sdk-muted);
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .7px;
+    }
+
+    .sdk-stat strong {
+      display: block;
+      color: #eaf0ff;
+      font-size: 18px;
+      margin-top: 3px;
+    }
+
+    .sdk-board-wrap {
+      width: min(100%, 510px);
+      margin: auto;
+      padding: 2px;
+      border: 2px solid #829bff;
+      border-radius: 5px;
+      background: #829bff;
+    }
+
+    .sdk-board {
+      display: grid;
+      grid-template-columns: repeat(9, minmax(0, 1fr));
+      grid-template-rows: repeat(9, minmax(0, 1fr));
+      aspect-ratio: 1;
+      gap: 1px;
+      background: #53688f;
+    }
+
+    .sdk-cell {
+      position: relative;
+      display: grid;
+      place-items: center;
+      min-width: 0;
+      min-height: 0;
+      padding: 0;
+      border: 0;
+      background: var(--sdk-cell);
+      color: #a9c0ff;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(13px, 3.2vw, 23px);
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .sdk-cell.given {
+      color: #f2f5ff;
+      background: #172640;
+      font-weight: 800;
+    }
+
+    .sdk-cell.selected {
+      background: #315eea !important;
+      color: white !important;
+    }
+
+    .sdk-cell.related {
+      background: #1d3156;
+    }
+
+    .sdk-cell.same-number {
+      background: #30467a;
+      color: white;
+    }
+
+    .sdk-cell.error {
+      color: #ff9baa;
+      background: #4b2435;
+    }
+
+    .sdk-cell.hinted {
+      color: #6df0bd;
+    }
+
+    .sdk-cell:nth-child(3n):not(:nth-child(9n)) {
+      border-right: 2px solid #829bff;
+    }
+
+    .sdk-cell:nth-child(n+19):nth-child(-n+27),
+    .sdk-cell:nth-child(n+46):nth-child(-n+54) {
+      border-bottom: 2px solid #829bff;
+    }
+
+    .sdk-notes {
+      position: absolute;
+      inset: 2px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+      color: #93a6cc;
+      font-family: "DM Sans", sans-serif;
+      font-size: clamp(5px, 1.25vw, 9px);
+      font-weight: 500;
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .sdk-notes span {
+      display: grid;
+      place-items: center;
+    }
+
+    .sdk-controls {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .sdk-control {
+      border: 1px solid var(--sdk-border);
+      background: rgba(11,16,32,.65);
+      color: #d9e4fa;
+      padding: 10px 13px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .sdk-control:hover {
+      border-color: #829bff;
+      background: #1c2c4b;
+    }
+
+    .sdk-control.active {
+      background: rgba(118,89,232,.25);
+      border-color: #9c87ff;
+      color: white;
+    }
+
+    .sdk-numbers {
+      display: grid;
+      grid-template-columns: repeat(9, 1fr);
+      gap: 7px;
+      margin-top: 17px;
+    }
+
+    .sdk-number {
+      min-width: 0;
+      aspect-ratio: 1;
+      border: 1px solid rgba(118,89,232,.3);
+      border-radius: 10px;
+      background: rgba(49,94,234,.12);
+      color: white;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 17px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .sdk-number:hover {
+      background: rgba(49,94,234,.3);
+      border-color: #829bff;
+    }
+
+    .sdk-number:disabled {
+      opacity: .3;
+      cursor: not-allowed;
+    }
+
+    .sdk-message {
+      min-height: 46px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 11px;
+      margin-top: 13px;
+      background: rgba(11,16,32,.6);
+      border: 1px solid var(--sdk-border);
+      border-radius: 10px;
+      color: var(--sdk-muted);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .sdk-message.success { color: var(--sdk-green); }
+    .sdk-message.error { color: #ff9baa; }
+
+    .sdk-game-over {
+      text-align: center;
+      padding: 15px;
+      margin-top: 12px;
+      border-radius: 12px;
+      background: rgba(50,214,160,.1);
+      border: 1px solid rgba(50,214,160,.25);
+      color: #83f0c7;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .sdk-hidden { display: none !important; }
+
+    .sdk-content {
+      max-width: 850px;
+      margin: 48px auto 0;
+    }
+
+    .sdk-content section {
+      margin-bottom: 23px;
+      padding: 22px;
+      border: 1px solid var(--sdk-border);
+      border-radius: 16px;
+      background: rgba(18,26,46,.72);
+    }
+
+    .sdk-content h2 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 21px;
+      margin: 0 0 12px;
+    }
+
+    .sdk-content h3 {
+      color: #d8e2f5;
+      font-size: 15px;
+      margin: 18px 0 7px;
+    }
+
+    .sdk-content p,
+    .sdk-content li {
+      color: var(--sdk-muted);
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .sdk-content ul { padding-left: 20px; }
+    .sdk-content a { color: #91a9ff; }
+
+    .sdk-footer {
+      text-align: center;
+      color: #8290aa;
+      font-size: 12px;
+      padding-top: 20px;
+    }
+
+    .sdk-footer a {
+      color: #a9baff;
+      text-decoration: none;
+    }
+
+    @media (max-width: 560px) {
+      .sdk-page { padding: 18px 10px 45px; }
+      .sdk-game { padding: 12px; border-radius: 15px; }
+      .sdk-cell { font-size: clamp(12px, 4vw, 19px); }
+      .sdk-number { font-size: 15px; border-radius: 7px; }
+      .sdk-numbers { gap: 5px; }
+      .sdk-toolbar { justify-content: space-between; }
+      .sdk-difficulty { gap: 6px; }
+      .sdk-difficulty select { padding: 9px 6px; }
+      .sdk-content section { padding: 16px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .sdk-page * { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+
+<body>
+
+<main class="sdk-page">
+  <div class="sdk-container">
+
+    <header class="sdk-top">
+      <a class="sdk-brand" href="/">play<span>zone</span></a>
+      <a class="sdk-back" href="/#games">← All Games</a>
+    </header>
+
+    <section class="sdk-heading">
+      <span class="sdk-kicker">BRAIN & LOGIC PUZZLE</span>
+      <h1>Play <span class="sdk-gradient">Sudoku</span> Online</h1>
+      <p>
+        Fill the grid, sharpen your logic and solve the puzzle.
+        Choose your difficulty and challenge yourself.
+      </p>
+    </section>
+
+    <section class="sdk-game" aria-label="Sudoku game">
+
+      <div class="sdk-toolbar">
+        <div class="sdk-difficulty">
+          <label for="difficulty">Level</label>
+          <select id="difficulty">
+            <option value="easy">Easy</option>
+            <option value="medium" selected>Medium</option>
+            <option value="hard">Hard</option>
+          </select>
+        </div>
+
+        <div class="sdk-timer" id="timer" aria-label="Elapsed time">00:00</div>
+      </div>
+
+      <div class="sdk-stats">
+        <div class="sdk-stat">
+          <span>Mistakes</span>
+          <strong id="mistakes">0</strong>
+        </div>
+        <div class="sdk-stat">
+          <span>Filled cells</span>
+          <strong id="filled">0/81</strong>
+        </div>
+        <div class="sdk-stat">
+          <span>Hints left</span>
+          <strong id="hints">3</strong>
+        </div>
+      </div>
+
+      <div class="sdk-board-wrap">
+        <div class="sdk-board" id="board" role="group" aria-label="Sudoku 9 by 9 board"></div>
+      </div>
+
+      <div class="sdk-controls">
+        <button type="button" class="sdk-control" id="notesButton" aria-pressed="false">✎ Notes: Off</button>
+        <button type="button" class="sdk-control" id="eraseButton">⌫ Erase</button>
+        <button type="button" class="sdk-control" id="hintButton">✦ Hint</button>
+        <button type="button" class="sdk-control" id="checkButton">✓ Check</button>
+        <button type="button" class="sdk-control" id="resetButton">↻ Reset</button>
+        <button type="button" class="sdk-control" id="newButton">＋ New Game</button>
+      </div>
+
+      <div class="sdk-numbers" id="numbers" aria-label="Choose a number">
+        <button class="sdk-number" type="button" data-number="1">1</button>
+        <button class="sdk-number" type="button" data-number="2">2</button>
+        <button class="sdk-number" type="button" data-number="3">3</button>
+        <button class="sdk-number" type="button" data-number="4">4</button>
+        <button class="sdk-number" type="button" data-number="5">5</button>
+        <button class="sdk-number" type="button" data-number="6">6</button>
+        <button class="sdk-number" type="button" data-number="7">7</button>
+        <button class="sdk-number" type="button" data-number="8">8</button>
+        <button class="sdk-number" type="button" data-number="9">9</button>
+      </div>
+
+      <div class="sdk-message" id="message" role="status" aria-live="polite">
+        Select an empty cell, then choose a number.
+      </div>
+
+      <div class="sdk-game-over sdk-hidden" id="winMessage" role="status">
+        🎉 Puzzle solved! Excellent work!
+      </div>
+
+    </section>
+
+    <div class="sdk-content">
+
+      <section>
+        <h2>How to Play Sudoku</h2>
+        <p>
+          Sudoku is a number-placement logic puzzle played on a
+          9×9 grid divided into nine smaller 3×3 boxes. The goal
+          is to fill every empty cell with a number from 1 to 9.
+        </p>
+        <ul>
+          <li>Every row must contain numbers 1 through 9 without repetition.</li>
+          <li>Every column must contain numbers 1 through 9 without repetition.</li>
+          <li>Every 3×3 box must contain numbers 1 through 9 without repetition.</li>
+          <li>Use notes to remember possible numbers for empty cells.</li>
+          <li>Complete the entire board to win.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Sudoku Difficulty Levels</h2>
+        <h3>Easy Sudoku</h3>
+        <p>Easy puzzles provide more starting numbers and are suitable for beginners.</p>
+        <h3>Medium Sudoku</h3>
+        <p>Medium puzzles require more careful elimination and logical thinking.</p>
+        <h3>Hard Sudoku</h3>
+        <p>Hard puzzles have fewer starting numbers and require more advanced solving strategies.</p>
+      </section>
+
+      <section>
+        <h2>Sudoku Tips for Beginners</h2>
+        <ul>
+          <li>Start with rows, columns or boxes that already contain many numbers.</li>
+          <li>Look for a number that has only one possible empty position.</li>
+          <li>Use notes to track possible candidates.</li>
+          <li>Check the same row, column and box before placing a number.</li>
+          <li>Work carefully instead of guessing.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Frequently Asked Questions</h2>
+        <h3>Is Sudoku free to play?</h3>
+        <p>Yes. PlayZone Sudoku is free to play in your browser.</p>
+
+        <h3>Do I need to download an app?</h3>
+        <p>No. Open the game page in a supported browser and start playing.</p>
+
+        <h3>What is notes mode?</h3>
+        <p>Notes mode lets you add small candidate numbers to a cell while solving the puzzle.</p>
+
+        <h3>Can I play Sudoku on a mobile phone?</h3>
+        <p>Yes. The number pad and board are designed for touch screens and smaller displays.</p>
+
+        <h3>How do I win?</h3>
+        <p>Fill all 81 cells correctly while following the row, column and 3×3 box rules.</p>
+      </section>
+
+      <section>
+        <h2>More Free Browser Games</h2>
+        <p>
+          Explore <a href="/#games">all PlayZone games</a>,
+          including <a href="/games/2048.html">2048</a>,
+          <a href="/games/snake.html">Snake</a>,
+          <a href="/games/tic-tac-toe.html">Tic Tac Toe</a>,
+          <a href="/games/memory-match.html">Memory Match</a> and
+          <a href="/games/minesweeper.html">Minesweeper</a>.
+        </p>
+      </section>
+
+    </div>
+
+    <footer class="sdk-footer">
+      © <span id="year"></span> PlayZone.
+      <a href="/">Home</a> ·
+      <a href="/about.html">About</a> ·
+      <a href="/contact.html">Contact</a> ·
+      <a href="/privacy-policy.html">Privacy Policy</a>
+    </footer>
+
+  </div>
+</main>
+
+<script>
+(() => {
+  "use strict";
+
+  const SIZE = 9;
+  const BOX = 3;
+
+  const boardElement = document.getElementById("board");
+  const difficultyElement = document.getElementById("difficulty");
+  const timerElement = document.getElementById("timer");
+  const mistakesElement = document.getElementById("mistakes");
+  const filledElement = document.getElementById("filled");
+  const hintsElement = document.getElementById("hints");
+  const messageElement = document.getElementById("message");
+  const winMessage = document.getElementById("winMessage");
+  const notesButton = document.getElementById("notesButton");
+
+  let solution = [];
+  let puzzle = [];
+  let original = [];
+  let notes = [];
+  let selected = -1;
+  let notesMode = false;
+  let mistakes = 0;
+  let hints = 3;
+  let elapsed = 0;
+  let timerId = null;
+  let finished = false;
+
+  function emptyBoard() {
+    return Array.from({ length: SIZE }, () => Array(SIZE).fill(0));
+  }
+
+  function shuffle(array) {
+    const copy = [...array];
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  function pattern(row, col) {
+    return (BOX * (row % BOX) + Math.floor(row / BOX) + col) % SIZE;
+  }
+
+  function makeSolution() {
+    const base = [0, 1, 2];
+    const rows = shuffle(base).flatMap(group =>
+      shuffle(base).map(row => group * BOX + row)
+    );
+    const cols = shuffle(base).flatMap(group =>
+      shuffle(base).map(col => group * BOX + col)
+    );
+    const numbers = shuffle([1,2,3,4,5,6,7,8,9]);
+
+    return rows.map(row =>
+      cols.map(col => numbers[pattern(row, col)])
+    );
+  }
+
+  function countSolutions(grid, limit = 2) {
+    let bestRow = -1;
+    let bestCol = -1;
+    let bestCandidates = null;
+
+    for (let r = 0; r < SIZE; r++) {
+      for (let c = 0; c < SIZE; c++) {
+        if (grid[r][c] !== 0) continue;
+
+        const candidates = [];
+        for (let n = 1; n <= 9; n++) {
+          if (isSafe(grid, r, c, n)) candidates.push(n);
+        }
+
+        if (candidates.length === 0) return 0;
+
+        if (!bestCandidates || candidates.length < bestCandidates.length) {
+          bestRow = r;
+          bestCol = c;
+          bestCandidates = candidates;
+        }
+      }
+    }
+
+    if (!bestCandidates) return 1;
+
+    let total = 0;
+
+    for (const n of bestCandidates) {
+      grid[bestRow][bestCol] = n;
+      total += countSolutions(grid, limit - total);
+      grid[bestRow][bestCol] = 0;
+
+      if (total >= limit) return total;
+    }
+
+    return total;
+  }
+
+  function isSafe(grid, row, col, num) {
+    for (let i = 0; i < SIZE; i++) {
+      if (grid[row][i] === num || grid[i][col] === num) return false;
+    }
+
+    const startRow = Math.floor(row / BOX) * BOX;
+    const startCol = Math.floor(col / BOX) * BOX;
+
+    for (let r = startRow; r < startRow + BOX; r++) {
+      for (let c = startCol; c < startCol + BOX; c++) {
+        if (grid[r][c] === num) return false;
+      }
+    }
+
+    return true;
+  }
+
+  function createPuzzle() {
+    const level = difficultyElement.value;
+    const removals = level === "easy" ? 38 : level === "medium" ? 48 : 54;
+
+    solution = makeSolution();
+    puzzle = solution.map(row => [...row]);
+
+    const positions = shuffle(
+      Array.from({ length: 81 }, (_, i) => i)
+    );
+
+    let removed = 0;
+
+    for (const position of positions) {
+      if (removed >= removals) break;
+
+      const r = Math.floor(position / 9);
+      const c = position % 9;
+      const oldValue = puzzle[r][c];
+
+      puzzle[r][c] = 0;
+
+      const testGrid = puzzle.map(row => [...row]);
+      if (countSolutions(testGrid, 2) !== 1) {
+        puzzle[r][c] = oldValue;
+      } else {
+        removed++;
+      }
+    }
+
+    original = puzzle.map(row => [...row]);
+    notes = Array.from({ length: 81 }, () => new Set());
+
+    selected = -1;
+    notesMode = false;
+    mistakes = 0;
+    hints = 3;
+    elapsed = 0;
+    finished = false;
+
+    notesButton.classList.remove("active");
+    notesButton.textContent = "✎ Notes: Off";
+
+    winMessage.classList.add("sdk-hidden");
+    messageElement.textContent = "Select an empty cell, then choose a number.";
+    messageElement.className = "sdk-message";
+
+    stopTimer();
+    startTimer();
+    render();
+  }
+
+  function startTimer() {
+    timerId = setInterval(() => {
+      if (finished) return;
+      elapsed++;
+      timerElement.textContent = formatTime(elapsed);
+    }, 1000);
+  }
+
+  function stopTimer() {
+    if (timerId !== null) {
+      clearInterval(timerId);
+      timerId = null;
+    }
+  }
+
+  function formatTime(seconds) {
+    const mins = Math.floor(seconds / 60);
+    const secs = seconds % 60;
+    return String(mins).padStart(2, "0") + ":" + String(secs).padStart(2, "0");
+  }
+
+  function getCellValue(index) {
+    return puzzle[Math.floor(index / 9)][index % 9];
+  }
+
+  function render() {
+    boardElement.innerHTML = "";
+
+    const selectedValue = selected >= 0 ? getCellValue(selected) : 0;
+    const selectedRow = selected >= 0 ? Math.floor(selected / 9) : -1;
+    const selectedCol = selected >= 0 ? selected % 9 : -1;
+
+    for (let index = 0; index < 81; index++) {
+      const row = Math.floor(index / 9);
+      const col = index % 9;
+      const value = puzzle[row][col];
+
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "sdk-cell";
+      button.dataset.index = index;
+      button.setAttribute("aria-label",
+        `Row ${row + 1}, column ${col + 1}, ${value || "empty"}`
+      );
+
+      if (original[row][col] !== 0) button.classList.add("given");
+      if (index === selected) button.classList.add("selected");
+
+      if (
+        selected >= 0 &&
+        (row === selectedRow || col === selectedCol ||
+         (Math.floor(row / 3) === Math.floor(selectedRow / 3) &&
+          Math.floor(col / 3) === Math.floor(selectedCol / 3)))
+      ) {
+        button.classList.add("related");
+      }
+
+      if (value && selectedValue && value === selectedValue) {
+        button.classList.add("same-number");
+      }
+
+      if (value && value !== solution[row][col]) {
+        button.classList.add("error");
+      }
+
+      if (value === solution[row][col] && original[row][col] === 0 && value) {
+        // Correct user entries retain the normal blue number styling.
+      }
+
+      if (value) {
+        button.textContent = value;
+      } else if (notes[index].size > 0) {
+        const noteGrid = document.createElement("span");
+        noteGrid.className = "sdk-notes";
+
+        for (let n = 1; n <= 9; n++) {
+          const span = document.createElement("span");
+          span.textContent = notes[index].has(n) ? n : "";
+          noteGrid.appendChild(span);
+        }
+
+        button.appendChild(noteGrid);
+      }
+
+      button.addEventListener("click", () => {
+        selected = index;
+        render();
+      });
+
+      boardElement.appendChild(button);
+    }
+
+    updateStats();
+    updateNumberButtons();
+  }
+
+  function updateStats() {
+    const filled = puzzle.flat().filter(value => value !== 0).length;
+
+    mistakesElement.textContent = mistakes;
+    filledElement.textContent = `${filled}/81`;
+    hintsElement.textContent = hints;
+    timerElement.textContent = formatTime(elapsed);
+  }
+
+  function updateNumberButtons() {
+    document.querySelectorAll(".sdk-number").forEach(button => {
+      const n = Number(button.dataset.number);
+      const count = puzzle.flat().filter(value => value === n).length;
+      button.disabled = count >= 9;
+    });
+  }
+
+  function placeNumber(num) {
+    if (finished || selected < 0) {
+      messageElement.textContent = "First select an empty cell.";
+      messageElement.className = "sdk-message";
+      return;
+    }
+
+    const row = Math.floor(selected / 9);
+    const col = selected % 9;
+
+    if (original[row][col] !== 0) {
+      messageElement.textContent = "This is a fixed cell. Choose an empty cell.";
+      return;
+    }
+
+    if (notesMode) {
+      if (puzzle[row][col] !== 0) return;
+
+      if (notes[selected].has(num)) {
+        notes[selected].delete(num);
+      } else {
+        notes[selected].add(num);
+      }
+
+      render();
+      return;
+    }
+
+    if (puzzle[row][col] === num) return;
+
+    puzzle[row][col] = num;
+    notes[selected].clear();
+
+    if (num !== solution[row][col]) {
+      mistakes++;
+      messageElement.textContent = "That number is incorrect. Try another number.";
+      messageElement.className = "sdk-message error";
+    } else {
+      messageElement.textContent = "Correct number!";
+      messageElement.className = "sdk-message success";
+      removeRelatedNotes(row, col, num);
+    }
+
+    render();
+    checkWin();
+  }
+
+  function removeRelatedNotes(row, col, num) {
+    for (let i = 0; i < 9; i++) {
+      notes[row * 9 + i].delete(num);
+      notes[i * 9 + col].delete(num);
+    }
+
+    const startRow = Math.floor(row / 3) * 3;
+    const startCol = Math.floor(col / 3) * 3;
+
+    for (let r = startRow; r < startRow + 3; r++) {
+      for (let c = startCol; c < startCol + 3; c++) {
+        notes[r * 9 + c].delete(num);
+      }
+    }
+  }
+
+  function checkWin() {
+    if (!puzzle.every((row, r) =>
+      row.every((value, c) => value === solution[r][c])
+    )) return;
+
+    finished = true;
+    stopTimer();
+
+    messageElement.textContent = "Perfect! Every number is correct.";
+    messageElement.className = "sdk-message success";
+    winMessage.textContent = `🎉 Puzzle solved in ${formatTime(elapsed)}! Excellent work!`;
+    winMessage.classList.remove("sdk-hidden");
+
+    render();
+  }
+
+  function eraseCell() {
+    if (finished || selected < 0) return;
+
+    const row = Math.floor(selected / 9);
+    const col = selected % 9;
+
+    if (original[row][col] !== 0) return;
+
+    puzzle[row][col] = 0;
+    notes[selected].clear();
+
+    messageElement.textContent = "Cell cleared.";
+    messageElement.className = "sdk-message";
+    render();
+  }
+
+  function giveHint() {
+    if (finished || selected < 0) {
+      messageElement.textContent = "Select an empty cell first to use a hint.";
+      return;
+    }
+
+    if (hints <= 0) {
+      messageElement.textContent = "No hints left. Start a new game for more.";
+      return;
+    }
+
+    const row = Math.floor(selected / 9);
+    const col = selected % 9;
+
+    if (original[row][col] !== 0 || puzzle[row][col] !== 0) {
+      messageElement.textContent = "Choose an empty cell for a hint.";
+      return;
+    }
+
+    puzzle[row][col] = solution[row][col];
+    notes[selected].clear();
+    hints--;
+
+    removeRelatedNotes(row, col, solution[row][col]);
+
+    messageElement.textContent = "Hint added! The correct number is revealed.";
+    messageElement.className = "sdk-message success";
+
+    render();
+    checkWin();
+  }
+
+  function checkBoard() {
+    if (finished) return;
+
+    let incorrect = 0;
+    let empty = 0;
+
+    for (let r = 0; r < 9; r++) {
+      for (let c = 0; c < 9; c++) {
+        if (puzzle[r][c] === 0) empty++;
+        else if (puzzle[r][c] !== solution[r][c]) incorrect++;
+      }
+    }
+
+    if (incorrect > 0) {
+      messageElement.textContent = `${incorrect} incorrect cell(s) found. Review the red numbers.`;
+      messageElement.className = "sdk-message error";
+    } else if (empty > 0) {
+      messageElement.textContent = `All entered numbers are correct. ${empty} cells remaining.`;
+      messageElement.className = "sdk-message success";
+    } else {
+      checkWin();
+    }
+  }
+
+  function resetPuzzle() {
+    if (finished) return;
+
+    puzzle = original.map(row => [...row]);
+    notes = Array.from({ length: 81 }, () => new Set());
+    selected = -1;
+    mistakes = 0;
+    elapsed = 0;
+
+    messageElement.textContent = "Puzzle reset. Try again!";
+    messageElement.className = "sdk-message";
+
+    stopTimer();
+    startTimer();
+    render();
+  }
+
+  document.querySelectorAll(".sdk-number").forEach(button => {
+    button.addEventListener("click", () => {
+      placeNumber(Number(button.dataset.number));
+    });
+  });
+
+  notesButton.addEventListener("click", () => {
+    notesMode = !notesMode;
+    notesButton.classList.toggle("active", notesMode);
+    notesButton.textContent = notesMode ? "✎ Notes: On" : "✎ Notes: Off";
+    notesButton.setAttribute("aria-pressed", String(notesMode));
+  });
+
+  document.getElementById("eraseButton").addEventListener("click", eraseCell);
+  document.getElementById("hintButton").addEventListener("click", giveHint);
+  document.getElementById("checkButton").addEventListener("click", checkBoard);
+  document.getElementById("resetButton").addEventListener("click", resetPuzzle);
+
+  document.getElementById("newButton").addEventListener("click", createPuzzle);
+  difficultyElement.addEventListener("change", createPuzzle);
+
+  document.addEventListener("keydown", event => {
+    if (event.key >= "1" && event.key <= "9") {
+      placeNumber(Number(event.key));
+    } else if (event.key === "Backspace" || event.key === "Delete") {
+      eraseCell();
+    } else if (event.key === "ArrowUp" && selected >= 9) {
+      selected -= 9;
+      render();
+    } else if (event.key === "ArrowDown" && selected < 72 && selected >= 0) {
+      selected += 9;
+      render();
+    } else if (event.key === "ArrowLeft" && selected % 9 !== 0 && selected >= 0) {
+      selected--;
+      render();
+    } else if (event.key === "ArrowRight" && selected >= 0 && selected % 9 !== 8) {
+      selected++;
+      render();
+    }
+  });
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  createPuzzle();
+})();
+</script>
+
+</body>
+</html>
