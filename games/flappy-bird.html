@@ -1,0 +1,963 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#0b1020">
+
+  <title>Flappy Bird Game Online – Play Free | PlayZone</title>
+  <meta name="description" content="Play Flappy Bird online for free. Tap to fly, dodge the pipes and beat your high score in this fun arcade game.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://playzone-6rp.pages.dev/games/flappy-bird.html">
+
+  <meta property="og:type" content="game">
+  <meta property="og:title" content="Flappy Bird Game | PlayZone">
+  <meta property="og:description" content="Fly through the pipes, avoid obstacles and beat your high score in this free browser game.">
+  <meta property="og:url" content="https://playzone-6rp.pages.dev/games/flappy-bird.html">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "name": "Flappy Bird",
+    "description": "A free browser arcade game where players guide a bird through gaps between pipes.",
+    "genre": ["Arcade", "Casual"],
+    "gamePlatform": "Web Browser",
+    "applicationCategory": "Game",
+    "operatingSystem": "Any",
+    "url": "https://playzone-6rp.pages.dev/games/flappy-bird.html",
+    "author": {
+      "@type": "Organization",
+      "name": "PlayZone"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #080d1b;
+      --panel: #111a30;
+      --border: rgba(148,163,184,.15);
+      --text: #f4f7ff;
+      --muted: #9ba9c5;
+      --blue: #4777ff;
+      --purple: #895cf6;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 15% 0%, rgba(71,119,255,.16), transparent 30%),
+        radial-gradient(circle at 90% 20%, rgba(137,92,246,.13), transparent 28%),
+        var(--bg);
+      color: var(--text);
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    button { font: inherit; }
+
+    .fb-wrap {
+      width: min(850px, calc(100% - 28px));
+      margin: auto;
+    }
+
+    .fb-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 19px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .fb-logo {
+      font-size: 23px;
+      font-weight: 900;
+      letter-spacing: -.8px;
+    }
+
+    .fb-logo span {
+      background: linear-gradient(90deg, #5e91ff, #a37bff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .fb-back {
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.04);
+      border-radius: 11px;
+      color: #dce6ff;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .fb-hero {
+      text-align: center;
+      padding: 30px 0 20px;
+    }
+
+    .fb-tag {
+      display: inline-block;
+      background: rgba(71,119,255,.13);
+      color: #91b2ff;
+      border: 1px solid rgba(71,119,255,.25);
+      border-radius: 30px;
+      padding: 7px 13px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .fb-hero h1 {
+      font-size: clamp(30px, 5vw, 44px);
+      margin: 13px 0 8px;
+      letter-spacing: -1.5px;
+    }
+
+    .fb-hero p {
+      max-width: 560px;
+      margin: auto;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .fb-panel {
+      background: linear-gradient(145deg, rgba(20,31,55,.97), rgba(13,22,41,.97));
+      border: 1px solid var(--border);
+      border-radius: 19px;
+      padding: 16px;
+      box-shadow: 0 15px 45px rgba(0,0,0,.16);
+    }
+
+    .fb-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+      margin-bottom: 13px;
+    }
+
+    .fb-stat {
+      text-align: center;
+      padding: 10px 6px;
+      background: rgba(255,255,255,.035);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+    }
+
+    .fb-stat small {
+      display: block;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .7px;
+    }
+
+    .fb-stat strong {
+      display: block;
+      margin-top: 4px;
+      font-size: 21px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .fb-game {
+      position: relative;
+      width: min(100%, 420px);
+      margin: auto;
+      overflow: hidden;
+      border: 1px solid rgba(112,153,255,.3);
+      border-radius: 14px;
+      background: #79c9ed;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    #fbCanvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      touch-action: none;
+    }
+
+    .fb-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: rgba(6,13,30,.48);
+      backdrop-filter: blur(3px);
+      text-align: center;
+    }
+
+    .fb-overlay.hidden { display: none; }
+
+    .fb-overlay-card {
+      width: 100%;
+      max-width: 300px;
+      padding: 22px;
+      border-radius: 16px;
+      background: rgba(14,25,48,.95);
+      border: 1px solid rgba(148,163,184,.22);
+      box-shadow: 0 15px 40px rgba(0,0,0,.3);
+    }
+
+    .fb-overlay-card h2 {
+      margin: 0 0 8px;
+      font-size: 25px;
+    }
+
+    .fb-overlay-card p {
+      color: #b5c2dc;
+      font-size: 13px;
+      line-height: 1.6;
+      margin: 0 0 16px;
+    }
+
+    .fb-btn {
+      border: 0;
+      border-radius: 10px;
+      padding: 12px 18px;
+      color: white;
+      background: linear-gradient(110deg, var(--blue), var(--purple));
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .fb-btn:active { transform: scale(.97); }
+
+    .fb-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 15px;
+    }
+
+    .fb-actions .fb-btn.secondary {
+      background: #263655;
+      border: 1px solid var(--border);
+    }
+
+    .fb-help {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.7;
+      margin: 14px 0 0;
+    }
+
+    .fb-content {
+      padding: 25px 0 55px;
+    }
+
+    .fb-content h2 {
+      font-size: 21px;
+      margin: 23px 0 10px;
+    }
+
+    .fb-content p, .fb-content li {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .fb-content ul { padding-left: 20px; }
+
+    .fb-faq {
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.025);
+      border-radius: 12px;
+      padding: 15px;
+      margin: 10px 0;
+    }
+
+    .fb-faq h3 {
+      font-size: 14px;
+      margin: 0 0 7px;
+    }
+
+    .fb-faq p {
+      font-size: 13px;
+      margin: 0;
+    }
+
+    .fb-footer {
+      border-top: 1px solid var(--border);
+      padding: 22px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .fb-footer a { color: #9cb9ff; }
+
+    @media (max-width: 480px) {
+      .fb-wrap { width: calc(100% - 18px); }
+      .fb-header { padding: 14px 0; }
+      .fb-logo { font-size: 20px; }
+      .fb-back { font-size: 11px; padding: 9px 10px; }
+      .fb-panel { padding: 10px; }
+      .fb-stat strong { font-size: 19px; }
+      .fb-hero { padding-top: 24px; }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="fb-wrap fb-header">
+    <a class="fb-logo" href="/">Play<span>Zone</span></a>
+    <a class="fb-back" href="/#games">← All Games</a>
+  </header>
+
+  <main class="fb-wrap">
+    <section class="fb-hero">
+      <span class="fb-tag">Free Arcade Challenge</span>
+      <h1>Flappy Bird</h1>
+      <p>Tap to fly, dodge the pipes and see how far you can go. One small mistake can end your run!</p>
+    </section>
+
+    <section class="fb-panel">
+      <div class="fb-stats">
+        <div class="fb-stat">
+          <small>Score</small>
+          <strong id="fbScore">0</strong>
+        </div>
+        <div class="fb-stat">
+          <small>Best Score</small>
+          <strong id="fbBest">0</strong>
+        </div>
+        <div class="fb-stat">
+          <small>Status</small>
+          <strong id="fbStatus">Ready</strong>
+        </div>
+      </div>
+
+      <div class="fb-game">
+        <canvas id="fbCanvas" width="420" height="600" aria-label="Flappy Bird game. Tap or press space to fly."></canvas>
+
+        <div class="fb-overlay" id="fbOverlay">
+          <div class="fb-overlay-card">
+            <h2 id="fbOverlayTitle">Flappy Bird</h2>
+            <p id="fbOverlayText">Tap the screen or press Space to flap your wings. Fly between the pipes and avoid crashing!</p>
+            <button class="fb-btn" id="fbOverlayButton">Start Playing</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="fb-actions">
+        <button class="fb-btn" id="fbStart">Start / Flap</button>
+        <button class="fb-btn secondary" id="fbPause">Pause</button>
+        <button class="fb-btn secondary" id="fbRestart">Restart</button>
+      </div>
+
+      <p class="fb-help">
+        Desktop: Press SPACE, ↑ or click to flap.<br>
+        Mobile: Tap anywhere inside the game to fly.
+      </p>
+    </section>
+
+    <section class="fb-content">
+      <div class="fb-panel">
+        <h2>About Flappy Bird</h2>
+        <p>Flappy Bird is a simple arcade-style challenge that tests timing and concentration. Control the bird by making it flap upward while gravity continuously pulls it down. Your goal is to pass through gaps between pipes without touching them or the ground.</p>
+
+        <h2>How to Play</h2>
+        <ul>
+          <li>Press Start Playing to begin.</li>
+          <li>Tap, click or press Space to make the bird flap.</li>
+          <li>Fly through the gaps between the pipes.</li>
+          <li>Each successfully passed pipe adds one point.</li>
+          <li>A collision with a pipe, ceiling or ground ends the game.</li>
+          <li>Restart to try to beat your best score.</li>
+        </ul>
+
+        <h2>Tips to Get a Higher Score</h2>
+        <ul>
+          <li>Use short, controlled taps instead of holding the button.</li>
+          <li>Watch the next gap and adjust your bird's height early.</li>
+          <li>Avoid tapping too rapidly, which can send the bird too high.</li>
+          <li>Stay calm and focus on the centre of each opening.</li>
+        </ul>
+
+        <h2>Frequently Asked Questions</h2>
+
+        <div class="fb-faq">
+          <h3>Is Flappy Bird free to play?</h3>
+          <p>Yes. This PlayZone version is free to play in your browser and does not require an account.</p>
+        </div>
+
+        <div class="fb-faq">
+          <h3>Can I play on my phone?</h3>
+          <p>Yes. The game supports touch input on smartphones and tablets, including responsive mobile screens.</p>
+        </div>
+
+        <div class="fb-faq">
+          <h3>How do I make the bird fly?</h3>
+          <p>Tap or click inside the game area, or press Space or the Up Arrow key on your keyboard.</p>
+        </div>
+
+        <div class="fb-faq">
+          <h3>How is the score calculated?</h3>
+          <p>You earn one point each time the bird successfully passes a pair of pipes.</p>
+        </div>
+
+        <div class="fb-faq">
+          <h3>Is my best score saved?</h3>
+          <p>Your best score is saved in your browser on the device you use to play. Clearing browser data may remove it.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="fb-footer">
+    <div class="fb-wrap">
+      © <span id="fbYear"></span> PlayZone. Play, relax and challenge yourself.
+      <br><br>
+      <a href="/">Home</a> · <a href="/#games">More Games</a>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const canvas = document.getElementById("fbCanvas");
+      const ctx = canvas.getContext("2d");
+
+      const W = 420;
+      const H = 600;
+      const GROUND_H = 78;
+
+      const scoreEl = document.getElementById("fbScore");
+      const bestEl = document.getElementById("fbBest");
+      const statusEl = document.getElementById("fbStatus");
+
+      const overlay = document.getElementById("fbOverlay");
+      const overlayTitle = document.getElementById("fbOverlayTitle");
+      const overlayText = document.getElementById("fbOverlayText");
+      const overlayButton = document.getElementById("fbOverlayButton");
+
+      let bird;
+      let pipes = [];
+      let score = 0;
+      let best = 0;
+      let state = "ready";
+      let animationId = null;
+      let lastTime = 0;
+      let elapsed = 0;
+      let groundOffset = 0;
+
+      const gravity = 1450;
+      const flapPower = -430;
+      const pipeWidth = 68;
+      const pipeGap = 164;
+      const pipeSpeed = 170;
+      const pipeInterval = 1.65;
+
+      const clouds = [
+        { x: 45, y: 95, s: 1 },
+        { x: 245, y: 165, s: .75 },
+        { x: 350, y: 65, s: .65 }
+      ];
+
+      try {
+        best = Number(localStorage.getItem("playzoneFlappyBest")) || 0;
+      } catch (_) {
+        best = 0;
+      }
+
+      document.getElementById("fbYear").textContent = new Date().getFullYear();
+      bestEl.textContent = best;
+
+      function createBird() {
+        return {
+          x: 112,
+          y: 270,
+          velocity: 0,
+          radius: 15,
+          rotation: 0,
+          wing: 0
+        };
+      }
+
+      function updateStats() {
+        scoreEl.textContent = score;
+        bestEl.textContent = best;
+
+        if (state === "ready") statusEl.textContent = "Ready";
+        else if (state === "running") statusEl.textContent = "Playing";
+        else if (state === "paused") statusEl.textContent = "Paused";
+        else statusEl.textContent = "Game Over";
+      }
+
+      function saveBest() {
+        if (score > best) {
+          best = score;
+          try {
+            localStorage.setItem("playzoneFlappyBest", String(best));
+          } catch (_) {}
+        }
+        updateStats();
+      }
+
+      function showOverlay(title, text, buttonText) {
+        overlayTitle.textContent = title;
+        overlayText.textContent = text;
+        overlayButton.textContent = buttonText;
+        overlay.classList.remove("hidden");
+      }
+
+      function hideOverlay() {
+        overlay.classList.add("hidden");
+      }
+
+      function resetGame() {
+        if (animationId !== null) {
+          cancelAnimationFrame(animationId);
+          animationId = null;
+        }
+
+        bird = createBird();
+        pipes = [];
+        score = 0;
+        elapsed = 0;
+        groundOffset = 0;
+        lastTime = 0;
+        state = "ready";
+
+        updateStats();
+        draw();
+
+        showOverlay(
+          "Flappy Bird",
+          "Tap the screen or press Space to flap your wings. Fly between the pipes and avoid crashing!",
+          "Start Playing"
+        );
+      }
+
+      function addPipe() {
+        const margin = 95;
+        const available = H - GROUND_H - pipeGap - margin * 2;
+        const topHeight = margin + Math.random() * Math.max(1, available);
+
+        pipes.push({
+          x: W + 8,
+          top: topHeight,
+          passed: false
+        });
+      }
+
+      function flap() {
+        if (state === "ready") {
+          state = "running";
+          hideOverlay();
+          addPipe();
+          bird.velocity = flapPower;
+          updateStats();
+          lastTime = 0;
+          animationId = requestAnimationFrame(loop);
+          return;
+        }
+
+        if (state === "paused") return;
+        if (state === "over") return;
+
+        bird.velocity = flapPower;
+        bird.wing = 1;
+      }
+
+      function startGame() {
+        if (state === "ready") {
+          flap();
+        } else if (state === "paused") {
+          state = "running";
+          updateStats();
+          hideOverlay();
+          lastTime = 0;
+          animationId = requestAnimationFrame(loop);
+        } else if (state === "over") {
+          resetGame();
+          flap();
+        } else {
+          flap();
+        }
+      }
+
+      function pauseGame() {
+        if (state !== "running") return;
+
+        state = "paused";
+
+        if (animationId !== null) {
+          cancelAnimationFrame(animationId);
+          animationId = null;
+        }
+
+        updateStats();
+        showOverlay("Game Paused", "Your game is paused. Resume whenever you're ready.", "Resume");
+      }
+
+      function endGame() {
+        if (state !== "running") return;
+
+        state = "over";
+        saveBest();
+
+        if (animationId !== null) {
+          cancelAnimationFrame(animationId);
+          animationId = null;
+        }
+
+        updateStats();
+
+        showOverlay(
+          "Game Over!",
+          `Your score: ${score}. Best score: ${best}. Try again and beat your record!`,
+          "Play Again"
+        );
+      }
+
+      function circleRectCollision(cx, cy, radius, rx, ry, rw, rh) {
+        const closestX = Math.max(rx, Math.min(cx, rx + rw));
+        const closestY = Math.max(ry, Math.min(cy, ry + rh));
+        const dx = cx - closestX;
+        const dy = cy - closestY;
+        return dx * dx + dy * dy < radius * radius;
+      }
+
+      function checkCollision() {
+        const groundY = H - GROUND_H;
+
+        if (bird.y - bird.radius <= 0 || bird.y + bird.radius >= groundY) {
+          endGame();
+          return true;
+        }
+
+        for (const pipe of pipes) {
+          const bottomY = pipe.top + pipeGap;
+          const bottomHeight = groundY - bottomY;
+
+          const hitTop = circleRectCollision(
+            bird.x, bird.y, bird.radius,
+            pipe.x, 0, pipeWidth, pipe.top
+          );
+
+          const hitBottom = circleRectCollision(
+            bird.x, bird.y, bird.radius,
+            pipe.x, bottomY, pipeWidth, bottomHeight
+          );
+
+          if (hitTop || hitBottom) {
+            endGame();
+            return true;
+          }
+        }
+
+        return false;
+      }
+
+      function update(dt) {
+        if (state !== "running") return;
+
+        elapsed += dt;
+        bird.velocity += gravity * dt;
+        bird.y += bird.velocity * dt;
+        bird.rotation = Math.max(-.45, Math.min(1.15, bird.velocity / 650));
+        bird.wing = Math.max(0, bird.wing - dt * 3);
+
+        groundOffset = (groundOffset + pipeSpeed * dt) % 36;
+
+        if (elapsed >= pipeInterval) {
+          elapsed = 0;
+          addPipe();
+        }
+
+        pipes.forEach(pipe => {
+          pipe.x -= pipeSpeed * dt;
+
+          if (!pipe.passed && pipe.x + pipeWidth < bird.x) {
+            pipe.passed = true;
+            score++;
+            saveBest();
+          }
+        });
+
+        pipes = pipes.filter(pipe => pipe.x + pipeWidth > -10);
+
+        checkCollision();
+      }
+
+      function drawCloud(x, y, scale) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.scale(scale, scale);
+        ctx.fillStyle = "rgba(255,255,255,.58)";
+        ctx.beginPath();
+        ctx.arc(0, 9, 17, 0, Math.PI * 2);
+        ctx.arc(18, 0, 22, 0, Math.PI * 2);
+        ctx.arc(40, 10, 16, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawBackground() {
+        const sky = ctx.createLinearGradient(0, 0, 0, H);
+        sky.addColorStop(0, "#65c4ee");
+        sky.addColorStop(.68, "#b2e4ef");
+        sky.addColorStop(1, "#e5edc1");
+
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, W, H);
+
+        clouds.forEach(cloud => {
+          const movement = state === "running" ? (performance.now() * .008) % 500 : 0;
+          let x = (cloud.x - movement) % 500;
+          if (x < -70) x += 500;
+          drawCloud(x, cloud.y, cloud.s);
+        });
+
+        // Distant hills.
+        ctx.fillStyle = "#9bd59d";
+        ctx.beginPath();
+        ctx.moveTo(0, H - GROUND_H);
+        ctx.quadraticCurveTo(95, 420, 190, H - GROUND_H);
+        ctx.quadraticCurveTo(300, 430, 420, H - GROUND_H);
+        ctx.lineTo(W, H);
+        ctx.lineTo(0, H);
+        ctx.fill();
+      }
+
+      function drawPipe(pipe) {
+        const groundY = H - GROUND_H;
+        const bottomY = pipe.top + pipeGap;
+
+        // Top pipe body.
+        const topGradient = ctx.createLinearGradient(pipe.x, 0, pipe.x + pipeWidth, 0);
+        topGradient.addColorStop(0, "#16864e");
+        topGradient.addColorStop(.25, "#45d47b");
+        topGradient.addColorStop(.7, "#27b963");
+        topGradient.addColorStop(1, "#116e42");
+
+        ctx.fillStyle = topGradient;
+        ctx.fillRect(pipe.x, 0, pipeWidth, pipe.top - 14);
+
+        ctx.fillStyle = "#25b85e";
+        ctx.fillRect(pipe.x - 5, pipe.top - 15, pipeWidth + 10, 15);
+
+        ctx.fillStyle = "rgba(255,255,255,.2)";
+        ctx.fillRect(pipe.x + 8, 0, 7, Math.max(0, pipe.top - 17));
+
+        // Bottom pipe body.
+        ctx.fillStyle = topGradient;
+        ctx.fillRect(pipe.x, bottomY + 14, pipeWidth, groundY - bottomY - 14);
+
+        ctx.fillStyle = "#25b85e";
+        ctx.fillRect(pipe.x - 5, bottomY, pipeWidth + 10, 15);
+
+        ctx.fillStyle = "rgba(255,255,255,.2)";
+        ctx.fillRect(pipe.x + 8, bottomY + 17, 7, Math.max(0, groundY - bottomY - 17));
+
+        // Pipe edges.
+        ctx.strokeStyle = "rgba(0,75,40,.35)";
+        ctx.lineWidth = 2;
+        ctx.strokeRect(pipe.x, 0, pipeWidth, pipe.top - 14);
+        ctx.strokeRect(pipe.x, bottomY + 14, pipeWidth, groundY - bottomY - 14);
+      }
+
+      function drawGround() {
+        const y = H - GROUND_H;
+
+        ctx.fillStyle = "#d6c17a";
+        ctx.fillRect(0, y, W, GROUND_H);
+
+        ctx.fillStyle = "#75c85b";
+        ctx.fillRect(0, y, W, 13);
+
+        ctx.fillStyle = "#4eaa48";
+        ctx.fillRect(0, y, W, 4);
+
+        ctx.fillStyle = "rgba(145,104,48,.17)";
+        for (let x = -36 + groundOffset; x < W + 36; x += 36) {
+          ctx.beginPath();
+          ctx.moveTo(x, y + 22);
+          ctx.lineTo(x + 16, y + 22);
+          ctx.lineTo(x + 6, y + 32);
+          ctx.lineTo(x - 10, y + 32);
+          ctx.fill();
+        }
+      }
+
+      function drawBird() {
+        ctx.save();
+        ctx.translate(bird.x, bird.y);
+        ctx.rotate(bird.rotation);
+
+        // Tail.
+        ctx.fillStyle = "#ed9b29";
+        ctx.beginPath();
+        ctx.moveTo(-12, 1);
+        ctx.lineTo(-25, -7);
+        ctx.lineTo(-22, 8);
+        ctx.closePath();
+        ctx.fill();
+
+        // Body.
+        ctx.fillStyle = "#ffd447";
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 17, 14, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = "#d99323";
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        // Wing.
+        ctx.fillStyle = "#f4ad2d";
+        ctx.beginPath();
+        ctx.ellipse(-4, 5 - bird.wing * 8, 9, 6, -.3, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Eye.
+        ctx.fillStyle = "#fff";
+        ctx.beginPath();
+        ctx.arc(8, -5, 5.2, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#17233b";
+        ctx.beginPath();
+        ctx.arc(10, -5, 2.2, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Beak.
+        ctx.fillStyle = "#ff793d";
+        ctx.beginPath();
+        ctx.moveTo(13, 1);
+        ctx.lineTo(26, 5);
+        ctx.lineTo(13, 9);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.restore();
+      }
+
+      function drawScore() {
+        ctx.save();
+        ctx.font = "bold 44px system-ui, sans-serif";
+        ctx.textAlign = "center";
+        ctx.lineWidth = 5;
+        ctx.strokeStyle = "rgba(0,0,0,.25)";
+        ctx.strokeText(String(score), W / 2, 68);
+        ctx.fillStyle = "#fff";
+        ctx.fillText(String(score), W / 2, 68);
+        ctx.restore();
+      }
+
+      function draw() {
+        drawBackground();
+        pipes.forEach(drawPipe);
+        drawGround();
+        drawBird();
+        drawScore();
+      }
+
+      function loop(timestamp) {
+        if (state !== "running") return;
+
+        if (!lastTime) lastTime = timestamp;
+
+        const dt = Math.min((timestamp - lastTime) / 1000, .035);
+        lastTime = timestamp;
+
+        update(dt);
+        draw();
+
+        if (state === "running") {
+          animationId = requestAnimationFrame(loop);
+        }
+      }
+
+      function handleInput(event) {
+        if (event) event.preventDefault();
+
+        if (state === "ready") {
+          startGame();
+        } else if (state === "running") {
+          flap();
+        } else if (state === "over") {
+          resetGame();
+          startGame();
+        }
+      }
+
+      canvas.addEventListener("pointerdown", handleInput);
+
+      window.addEventListener("keydown", event => {
+        const key = event.code;
+
+        if (key === "Space" || key === "ArrowUp") {
+          event.preventDefault();
+
+          if (state === "paused") return;
+          handleInput();
+        }
+
+        if (key === "Escape" && state === "running") {
+          pauseGame();
+        }
+      });
+
+      document.getElementById("fbStart").addEventListener("click", () => {
+        handleInput();
+      });
+
+      document.getElementById("fbPause").addEventListener("click", () => {
+        if (state === "running") {
+          pauseGame();
+        } else if (state === "paused") {
+          startGame();
+        }
+      });
+
+      document.getElementById("fbRestart").addEventListener("click", resetGame);
+
+      overlayButton.addEventListener("click", () => {
+        if (state === "paused") {
+          startGame();
+        } else if (state === "over") {
+          resetGame();
+          startGame();
+        } else {
+          startGame();
+        }
+      });
+
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden && state === "running") {
+          pauseGame();
+        }
+      });
+
+      resetGame();
+    })();
+  </script>
+</body>
+</html>
