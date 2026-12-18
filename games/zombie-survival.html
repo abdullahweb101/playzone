@@ -1,0 +1,534 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d1c">
+<title>Zombie Survival – Free Online Zombie Shooter | PlayZone</title>
+<meta name="description" content="Survive endless zombie waves in this free online zombie survival shooter. Collect weapons, defeat boss zombies and beat your high score on PlayZone.">
+<link rel="canonical" href="https://playzone-6rp.pages.dev/games/zombie-survival.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Zombie Survival – PlayZone">
+<meta property="og:description" content="Fight zombie hordes, upgrade your weapons and survive as long as possible in this free arcade shooter.">
+<meta property="og:url" content="https://playzone-6rp.pages.dev/games/zombie-survival.html">
+<style>
+:root{--bg:#080d1c;--panel:#101a30;--blue:#3978ff;--purple:#8656ff;--text:#f4f6ff;--muted:#a8b3cc;--border:#263653}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% 0%,#1b2943 0%,#080d1c 58%);color:var(--text);font-family:Arial,Helvetica,sans-serif;min-height:100vh}
+a{color:#8db6ff;text-decoration:none}
+a:hover{color:#c0aaff}
+.site-header{height:65px;border-bottom:1px solid var(--border);background:#080d1cef;display:flex;align-items:center;justify-content:space-between;padding:0 max(4%,calc((100% - 1180px)/2));position:sticky;top:0;z-index:5}
+.logo{font-size:23px;font-weight:900;letter-spacing:-1px;color:white}.logo span{color:#6d8dff}
+.nav{display:flex;gap:22px;font-size:14px;color:#c6d0e5}
+main{max-width:1120px;margin:auto;padding:25px 18px 60px}
+.breadcrumb{font-size:13px;color:var(--muted);margin:4px 0 17px}
+h1{font-size:clamp(28px,5vw,42px);margin:0 0 8px;letter-spacing:-1.2px}
+.intro{color:var(--muted);line-height:1.7;margin:0 0 20px;max-width:800px}
+.game-panel{background:linear-gradient(145deg,#111d36,#0c1427);border:1px solid #293b5e;border-radius:18px;padding:15px;box-shadow:0 20px 65px #0007}
+.hud{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:12px}
+.stat{background:#080f20;border:1px solid #233455;border-radius:10px;padding:9px 5px;text-align:center;min-width:0}
+.stat small{display:block;color:#9caecc;font-size:10px;text-transform:uppercase;letter-spacing:.8px;margin-bottom:5px}
+.stat strong{font-size:18px;color:#fff;font-variant-numeric:tabular-nums}
+.health-track{height:7px;background:#26334c;border-radius:10px;margin-top:6px;overflow:hidden}
+.health-fill{height:100%;width:100%;background:linear-gradient(90deg,#ff4c70,#ff9c55);transition:width .15s}
+.canvas-wrap{position:relative;background:#030713;border:1px solid #30466e;border-radius:12px;overflow:hidden;line-height:0}
+canvas{display:block;width:100%;height:auto;aspect-ratio:3/2;touch-action:none}
+.overlay{position:absolute;inset:0;background:#050a18e8;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;line-height:1.5}
+.overlay.hidden{display:none}
+.overlay-card{max-width:450px}
+.overlay h2{font-size:clamp(27px,5vw,42px);margin:0 0 9px}
+.overlay p{color:#c0cbe0;line-height:1.65;margin:0 0 20px}
+.primary-btn,.action-btn{border:0;border-radius:10px;padding:12px 20px;font-weight:800;cursor:pointer;color:white;background:linear-gradient(110deg,var(--blue),var(--purple));font-size:14px}
+.action-btn{background:#172644;border:1px solid #30466e;padding:10px 15px}
+.action-btn:disabled{opacity:.4;cursor:not-allowed}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+.controls{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#aab7d0;font-size:12px;margin-top:12px;line-height:1.6}
+.mobile-controls{display:none;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:13px;touch-action:none}
+.mobile-controls button{min-height:52px;border:1px solid #38517b;border-radius:12px;background:#172644;color:white;font-size:19px;font-weight:bold;touch-action:none}
+.mobile-controls .fire{background:linear-gradient(110deg,#315eea,#7659e8);font-size:14px}
+.mobile-controls .reload{background:#273654;font-size:13px}
+.content{margin-top:30px;background:#101a30b8;border:1px solid var(--border);border-radius:15px;padding:22px}
+.content h2{font-size:23px;margin:0 0 12px}
+.content h3{font-size:17px;margin:20px 0 7px}
+.content p,.content li{color:#bac6dc;line-height:1.75;font-size:14px}
+.content ul{padding-left:21px}
+.related{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.related a{background:#182746;border:1px solid #30466e;padding:9px 13px;border-radius:9px;font-size:13px}
+details{border-top:1px solid var(--border);padding:13px 0}
+summary{cursor:pointer;font-weight:bold;font-size:14px}
+footer{text-align:center;color:#8391ad;padding:25px 12px;border-top:1px solid var(--border);font-size:13px}
+@media(max-width:650px){
+ .site-header{padding:0 16px}.nav{gap:12px;font-size:12px}
+ main{padding:19px 11px 40px}.game-panel{padding:9px;border-radius:13px}
+ .hud{gap:5px}.stat{padding:8px 2px}.stat small{font-size:8px;letter-spacing:0}.stat strong{font-size:15px}
+ .mobile-controls{display:grid}.controls{font-size:10px}.content{padding:17px}
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+<a class="logo" href="/">Play<span>Zone</span></a>
+<nav class="nav"><a href="/">Home</a><a href="/#games">Games</a><a href="/blog/">Blog</a></nav>
+</header>
+
+<main>
+<div class="breadcrumb"><a href="/">Home</a> / <a href="/#games">Games</a> / Zombie Survival</div>
+<h1>Zombie Survival</h1>
+<p class="intro">The city has fallen. Zombies are everywhere, and you are one of the last survivors. Grab your weapon, defend yourself against endless undead waves and see how long you can survive!</p>
+
+<section class="game-panel" aria-label="Zombie Survival game">
+<div class="hud">
+ <div class="stat"><small>Score</small><strong id="score">0</strong></div>
+ <div class="stat"><small>Health</small><strong id="healthText">100%</strong><div class="health-track"><div class="health-fill" id="healthFill"></div></div></div>
+ <div class="stat"><small>Wave</small><strong id="wave">1</strong></div>
+ <div class="stat"><small>Ammo</small><strong id="ammo">12 / 60</strong></div>
+ <div class="stat"><small>Best</small><strong id="best">0</strong></div>
+</div>
+<div class="canvas-wrap">
+<canvas id="game" width="900" height="600" aria-label="Zombie Survival gameplay area"></canvas>
+<div class="overlay" id="overlay">
+ <div class="overlay-card">
+  <h2 id="overlayTitle">ZOMBIE SURVIVAL</h2>
+  <p id="overlayText">The undead are coming! Survive the zombie hordes, collect supplies and defend the last safe zone.</p>
+  <button class="primary-btn" id="startBtn">START SURVIVAL</button>
+ </div>
+</div>
+</div>
+<div class="toolbar">
+<button class="action-btn" id="pauseBtn" disabled>Ⅱ Pause</button>
+<button class="action-btn" id="reloadBtn">↻ Reload (R)</button>
+<button class="action-btn" id="restartBtn">Restart</button>
+<button class="action-btn" id="soundBtn">♫ Sound: ON</button>
+</div>
+<div class="controls">
+<span>⌨ Move: WASD / Arrow Keys</span>
+<span>🎯 Aim: Mouse / Touch</span>
+<span>🔫 Shoot: Click / SPACE</span>
+<span>R: Reload · P: Pause</span>
+</div>
+<div class="mobile-controls">
+<button data-key="up">▲</button><button data-key="fire" class="fire">FIRE</button><button data-key="reload" class="reload">RELOAD</button>
+<button data-key="left">◀</button><button data-key="down">▼</button><button data-key="right">▶</button>
+</div>
+</section>
+
+<section class="content">
+<h2>How to Play Zombie Survival</h2>
+<p>Move your survivor around the abandoned city and shoot approaching zombies. Enemies follow your position, so keep moving and avoid getting surrounded. Survive each wave to face stronger enemies.</p>
+<h3>Game Controls</h3>
+<ul>
+<li><strong>WASD or Arrow Keys:</strong> Move your character.</li>
+<li><strong>Mouse:</strong> Aim your weapon towards the cursor.</li>
+<li><strong>Click or Spacebar:</strong> Shoot.</li>
+<li><strong>R:</strong> Reload your weapon.</li>
+<li><strong>P:</strong> Pause or resume.</li>
+<li><strong>Mobile:</strong> Use the directional controls and FIRE button. Touch the game area to aim.</li>
+</ul>
+<h3>Weapons and Supplies</h3>
+<p>Start with a pistol and collect supply drops from defeated zombies. Weapon upgrades increase your damage and magazine capacity. Health supplies restore your health, while ammunition packs replenish your bullets.</p>
+<h3>Survival Tips</h3>
+<ul>
+<li>Keep moving to avoid being surrounded.</li>
+<li>Reload when there is enough distance between you and the zombies.</li>
+<li>Prioritise fast zombies because they approach quickly.</li>
+<li>Use weapon upgrades to survive tougher waves.</li>
+<li>Watch your health and collect health supplies whenever possible.</li>
+</ul>
+<h2>More Free Games</h2>
+<div class="related">
+<a href="/games/space-shooter.html">Space Shooter</a>
+<a href="/games/2048.html">2048</a>
+<a href="/games/brick-breaker.html">Brick Breaker</a>
+<a href="/games/snake.html">Snake</a>
+<a href="/games/car-parking-master.html">Car Parking Master</a>
+</div>
+<h2 style="margin-top:25px">Frequently Asked Questions</h2>
+<details><summary>Is Zombie Survival free?</summary><p>Yes. You can play this browser-based zombie shooter for free on PlayZone.</p></details>
+<details><summary>Can I play on a mobile phone?</summary><p>Yes. The game includes touch controls for movement, aiming and shooting.</p></details>
+<details><summary>How do I reload?</summary><p>Press R or tap the Reload button to refill your magazine.</p></details>
+<details><summary>Do zombies become stronger?</summary><p>Yes. New waves increase the challenge with more zombies and stronger enemy types.</p></details>
+</section>
+</main>
+<footer>© <span id="year"></span> PlayZone. Free online browser games.</footer>
+
+<script type="application/ld+json">
+{
+ "@context":"https://schema.org",
+ "@type":"VideoGame",
+ "name":"Zombie Survival",
+ "url":"https://playzone-6rp.pages.dev/games/zombie-survival.html",
+ "description":"A free browser-based zombie survival shooter. Defeat undead enemies, collect supplies and survive increasingly difficult waves.",
+ "genre":["Arcade","Action","Shooter"],
+ "gamePlatform":["Web Browser","Mobile Web Browser"],
+ "applicationCategory":"Game"
+}
+</script>
+
+<script>
+(()=>{
+"use strict";
+const canvas=document.getElementById("game"),ctx=canvas.getContext("2d");
+const W=900,H=600,$=id=>document.getElementById(id);
+const keys={};
+let player,zombies,bullets,supplies,particles,obstacles;
+let score=0,health=100,wave=1,best=0;
+let ammo=12,reserve=60,magSize=12,weaponLevel=1,damage=1;
+let running=false,paused=false,gameEnded=false;
+let lastTime=0,spawnTimer=0,spawned=0,required=8;
+let reloadTimer=0,shootTimer=0,survivalTime=0;
+let mouse={x:W/2,y:H/2,down:false};
+let soundOn=true,audio=null,boss=null,shake=0;
+let animationId=0;
+let touchFire=false;
+
+try{best=Number(localStorage.getItem("pzZombieBest")||0)}catch(e){}
+$("best").textContent=best;
+$("year").textContent=new Date().getFullYear();
+
+function rand(a,b){return Math.random()*(b-a)+a}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+function sound(freq=300,duration=.08,type="sine",volume=.025){
+ if(!soundOn)return;
+ try{
+  audio=audio||new(window.AudioContext||window.webkitAudioContext)();
+  if(audio.state==="suspended")audio.resume();
+  const o=audio.createOscillator(),g=audio.createGain();
+  o.type=type;o.frequency.value=freq;
+  g.gain.setValueAtTime(volume,audio.currentTime);
+  g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+duration);
+  o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+duration);
+ }catch(e){}
+}
+function updateHUD(){
+ $("score").textContent=score;
+ $("healthText").textContent=Math.ceil(health)+"%";
+ $("healthFill").style.width=health+"%";
+ $("wave").textContent=wave;
+ $("ammo").textContent=reloadTimer>0?"Reloading…":ammo+" / "+reserve;
+ $("best").textContent=best;
+}
+function overlay(title,text,button="PLAY AGAIN"){
+ $("overlayTitle").textContent=title;$("overlayText").textContent=text;
+ $("startBtn").textContent=button;$("overlay").classList.remove("hidden");
+}
+function makeWorld(){
+ obstacles=[];
+ // Abandoned city road barriers and broken concrete blocks.
+ const positions=[[140,150],[760,145],[120,430],[775,420],[450,125],[455,480],[280,300],[640,300]];
+ positions.forEach(([x,y],i)=>obstacles.push({x,y,w:i%2?65:48,h:i%2?35:52}));
+}
+function reset(){
+ score=0;health=100;wave=1;ammo=12;reserve=60;magSize=12;weaponLevel=1;damage=1;
+ spawned=0;required=8;spawnTimer=1;reloadTimer=0;shootTimer=0;survivalTime=0;
+ boss=null;shake=0;
+ player={x:W/2,y:H/2,r:17,speed:235,angle:0,invuln:0};
+ zombies=[];bullets=[];supplies=[];particles=[];
+ makeWorld();updateHUD();
+}
+function start(){
+ reset();running=true;paused=false;gameEnded=false;
+ $("overlay").classList.add("hidden");$("pauseBtn").disabled=false;$("pauseBtn").textContent="Ⅱ Pause";
+ lastTime=performance.now();cancelAnimationFrame(animationId);
+ animationId=requestAnimationFrame(loop);
+ sound(480,.1,"triangle");
+}
+function showGameOver(){
+ running=false;gameEnded=true;
+ if(score>best){best=score;try{localStorage.setItem("pzZombieBest",best)}catch(e){}}
+ updateHUD();$("pauseBtn").disabled=true;
+ overlay("YOU DID NOT SURVIVE",`Final score: ${score}. You survived ${formatTime(survivalTime)} and reached wave ${wave}. Best score: ${best}.`,"TRY AGAIN");
+ sound(90,.5,"sawtooth");
+}
+function formatTime(t){return Math.floor(t/60)+":"+String(Math.floor(t%60)).padStart(2,"0")}
+function togglePause(){
+ if(!running)return;
+ paused=!paused;$("pauseBtn").textContent=paused?"▶ Resume":"Ⅱ Pause";
+ if(paused)overlay("GAME PAUSED","The city is quiet for now. Your survival mission is on hold.","RESUME");
+ else{$("overlay").classList.add("hidden");lastTime=performance.now();animationId=requestAnimationFrame(loop)}
+}
+function burst(x,y,color,n=12){
+ for(let i=0;i<n;i++){
+  const a=rand(0,Math.PI*2),s=rand(35,180);
+  particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:rand(.2,.65),max:.65,color,size:rand(2,5)});
+ }
+}
+function circleRect(cx,cy,r,o){
+ const x=clamp(cx,o.x-o.w/2,o.x+o.w/2),y=clamp(cy,o.y-o.h/2,o.y+o.h/2);
+ return Math.hypot(cx-x,cy-y)<r;
+}
+function blocked(x,y,r){
+ return obstacles.some(o=>circleRect(x,y,r,o));
+}
+function movePlayer(dx,dy,dt){
+ const m=Math.hypot(dx,dy)||1;
+ const nx=clamp(player.x+dx/m*player.speed*dt,player.r,W-player.r);
+ const ny=clamp(player.y+dy/m*player.speed*dt,player.r,H-player.r);
+ if(!blocked(nx,player.y,player.r))player.x=nx;
+ if(!blocked(player.x,ny,player.r))player.y=ny;
+}
+function reload(){
+ if(!running||paused||reloadTimer>0||ammo>=magSize||reserve<=0)return;
+ reloadTimer=1.05;sound(210,.09,"square",.015);updateHUD();
+}
+function fire(){
+ if(!running||paused||reloadTimer>0||shootTimer>0)return;
+ if(ammo<=0){reload();return}
+ ammo--;shootTimer=weaponLevel>=3?.13:.23;
+ const a=player.angle;
+ const spread=weaponLevel>=3?[-.09,0,.09]:weaponLevel===2?[-.045,.045]:[0];
+ spread.forEach(s=>{
+  const angle=a+s;
+  bullets.push({x:player.x+Math.cos(angle)*22,y:player.y+Math.sin(angle)*22,
+   vx:Math.cos(angle)*620,vy:Math.sin(angle)*620,life:1.25,r:4,damage});
+ });
+ shake=2;sound(weaponLevel>=3?480:370,.055,"sawtooth",.022);
+ updateHUD();
+}
+function spawnZombie(){
+ const side=Math.floor(rand(0,4));let x,y;
+ if(side===0){x=rand(0,W);y=-28}
+ else if(side===1){x=W+28;y=rand(0,H)}
+ else if(side===2){x=rand(0,W);y=H+28}
+ else{x=-28;y=rand(0,H)}
+ const bossType=wave%5===0&&spawned===required-1;
+ const fast=!bossType&&Math.random()<Math.min(.4,.15+wave*.012);
+ const hp=bossType?16+wave*3:fast?1:2+Math.floor(wave/5);
+ zombies.push({
+  x,y,r:bossType?32:fast?12:17,
+  hp,maxHp:hp,speed:bossType?48:fast?105+wave*2:54+wave*2,
+  damage:bossType?20:fast?9:12,
+  type:bossType?"boss":fast?"fast":"normal",
+  attack:rand(.4,1.1),hit:0,phase:rand(0,6.28)
+ });
+}
+function dropSupply(x,y){
+ if(Math.random()>.22)return;
+ const types=["ammo","health","weapon"];
+ const type=types[Math.floor(Math.random()*types.length)];
+ supplies.push({x,y,type,r:12,life:12,phase:rand(0,6)});
+}
+function update(dt){
+ survivalTime+=dt;
+ if(player.invuln>0)player.invuln-=dt;
+ if(reloadTimer>0){
+  reloadTimer-=dt;
+  if(reloadTimer<=0){
+   const amount=Math.min(magSize-ammo,reserve);
+   ammo+=amount;reserve-=amount;sound(620,.1,"triangle");
+  }
+ }
+ shootTimer=Math.max(0,shootTimer-dt);
+ if(keys.ArrowLeft||keys.a||keys.left)movePlayer(-1,0,dt);
+ if(keys.ArrowRight||keys.d||keys.right)movePlayer(1,0,dt);
+ if(keys.ArrowUp||keys.w||keys.up)movePlayer(0,-1,dt);
+ if(keys.ArrowDown||keys.s||keys.down)movePlayer(0,1,dt);
+ if(keys[" "]||keys.fire||touchFire||mouse.down)fire();
+
+ // Aiming from mouse or most recent touch position.
+ const targetX=mouse.x-player.x,targetY=mouse.y-player.y;
+ if(Math.hypot(targetX,targetY)>4)player.angle=Math.atan2(targetY,targetX);
+
+ spawnTimer-=dt;
+ if(spawnTimer<=0&&spawned<required){
+  spawnZombie();spawned++;
+  spawnTimer=Math.max(.35,1.35-wave*.055);
+ }
+ if(spawned>=required&&zombies.length===0&&!boss){
+  wave++;spawned=0;required=8+wave*2;
+  spawnTimer=2;
+  if(wave%5===0){required=1;spawned=1;spawnZombie()}
+  else sound(650,.2,"triangle");
+ }
+
+ bullets.forEach(b=>{
+  b.x+=b.vx*dt;b.y+=b.vy*dt;b.life-=dt;
+  if(obstacles.some(o=>circleRect(b.x,b.y,b.r,o)))b.life=0;
+  zombies.forEach(z=>{
+   if(b.life>0&&Math.hypot(b.x-z.x,b.y-z.y)<z.r+b.r){
+    z.hp-=b.damage;b.life=0;z.hit=.12;burst(b.x,b.y,"#ffd18a",3);
+   }
+  });
+ });
+ bullets=bullets.filter(b=>b.life>0&&b.x>-10&&b.x<W+10&&b.y>-10&&b.y<H+10);
+
+ zombies.forEach(z=>{
+  z.phase+=dt*3;if(z.hit>0)z.hit-=dt;
+  const dx=player.x-z.x,dy=player.y-z.y,d=Math.hypot(dx,dy)||1;
+  if(d>z.r+player.r+3){
+   const nx=z.x+dx/d*z.speed*dt,ny=z.y+dy/d*z.speed*dt;
+   if(!blocked(nx,z.y,z.r))z.x=nx;
+   if(!blocked(z.x,ny,z.r))z.y=ny;
+  }else{
+   z.attack-=dt;
+   if(z.attack<=0&&player.invuln<=0){
+    z.attack=z.type==="boss"?.65:.9;
+    health=Math.max(0,health-z.damage);player.invuln=.45;
+    shake=8;burst(player.x,player.y,"#ff5577",10);
+    sound(100,.13,"sawtooth");
+    if(health<=0){showGameOver();return}
+   }
+  }
+  if(z.hp<=0){
+   score+=z.type==="boss"?250:z.type==="fast"?25:15;
+   dropSupply(z.x,z.y);burst(z.x,z.y,z.type==="boss"?"#d36bff":"#9bd878",18);
+   z.dead=true;
+  }
+ });
+ zombies=zombies.filter(z=>!z.dead);
+
+ supplies.forEach(p=>{
+  p.life-=dt;p.phase+=dt*3;
+  if(Math.hypot(p.x-player.x,p.y-player.y)<p.r+player.r){
+   if(p.type==="ammo"){reserve=Math.min(180,reserve+24);score+=5}
+   if(p.type==="health"){health=Math.min(100,health+28);score+=5}
+   if(p.type==="weapon"){weaponLevel=Math.min(3,weaponLevel+1);damage=Math.min(3,damage+1);score+=20}
+   p.dead=true;burst(p.x,p.y,"#62e7ce",12);sound(850,.13,"triangle");
+  }
+ });
+ supplies=supplies.filter(p=>!p.dead&&p.life>0);
+ particles.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=.97;p.vy*=.97;p.life-=dt});
+ particles=particles.filter(p=>p.life>0);
+ if(score>best){best=score;try{localStorage.setItem("pzZombieBest",best)}catch(e){}}
+ updateHUD();
+}
+function drawZombie(z){
+ ctx.save();ctx.translate(z.x,z.y);
+ const col=z.type==="boss"?"#9c55bd":z.type==="fast"?"#b5d65c":"#668c55";
+ ctx.shadowBlur=z.type==="boss"?18:5;ctx.shadowColor=col;
+ ctx.fillStyle=z.hit>0?"#ffffff":col;
+ ctx.beginPath();ctx.ellipse(0,1,z.r*.75,z.r,0,0,Math.PI*2);ctx.fill();
+ ctx.shadowBlur=0;
+ ctx.fillStyle="#28352b";
+ ctx.beginPath();ctx.arc(-z.r*.27,-z.r*.15,z.r*.13,0,Math.PI*2);ctx.arc(z.r*.27,-z.r*.15,z.r*.13,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle="#e9f5bd";ctx.fillRect(-z.r*.36,z.r*.22,z.r*.72,3);
+ ctx.strokeStyle=col;ctx.lineWidth=5;ctx.lineCap="round";
+ const swing=Math.sin(z.phase)*5;
+ ctx.beginPath();ctx.moveTo(-z.r*.5,0);ctx.lineTo(-z.r*.9,-z.r*.55+swing);ctx.moveTo(z.r*.5,0);ctx.lineTo(z.r*.9,-z.r*.55-swing);ctx.stroke();
+ if(z.type==="boss"){
+  ctx.fillStyle="#ffcc5c";ctx.font="bold 12px Arial";ctx.textAlign="center";ctx.fillText("BOSS",0,-z.r-9);
+  ctx.fillStyle="#301b36";ctx.fillRect(-z.r,-z.r-6,z.r*2,4);
+  ctx.fillStyle="#ff577e";ctx.fillRect(-z.r,-z.r-6,z.r*2*clamp(z.hp/z.maxHp,0,1),4);
+ }
+ ctx.restore();
+}
+function drawPlayer(){
+ ctx.save();ctx.translate(player.x,player.y);ctx.rotate(player.angle);
+ if(player.invuln>0&&Math.floor(performance.now()/80)%2===0)ctx.globalAlpha=.4;
+ // Survivor body
+ ctx.fillStyle="#3879d9";ctx.beginPath();ctx.arc(0,0,15,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle="#e5c19a";ctx.beginPath();ctx.arc(5,-3,8,0,Math.PI*2);ctx.fill();
+ // Gun points in facing direction
+ ctx.fillStyle="#9baec8";ctx.fillRect(5,-4,24,8);
+ ctx.fillStyle="#28384e";ctx.fillRect(17,-2,15,4);
+ ctx.restore();
+}
+function draw(){
+ ctx.save();
+ if(shake>0){ctx.translate(rand(-shake,shake),rand(-shake,shake));shake*=.82;if(shake<.3)shake=0}
+ ctx.clearRect(-15,-15,W+30,H+30);
+ const bg=ctx.createLinearGradient(0,0,W,H);bg.addColorStop(0,"#151e28");bg.addColorStop(1,"#0a111c");ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+ // Grid and city ground
+ ctx.strokeStyle="#263b382a";ctx.lineWidth=1;
+ for(let x=0;x<W;x+=48){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke()}
+ for(let y=0;y<H;y+=48){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}
+ // Scattered ground markings
+ for(let i=0;i<20;i++){
+  const x=(i*137+40)%W,y=(i*97+65)%H;
+  ctx.fillStyle="#687b6620";ctx.fillRect(x,y,rand(8,22),3);
+ }
+ obstacles.forEach(o=>{
+  ctx.fillStyle="#303b49";ctx.fillRect(o.x-o.w/2,o.y-o.h/2,o.w,o.h);
+  ctx.strokeStyle="#56667b";ctx.strokeRect(o.x-o.w/2,o.y-o.h/2,o.w,o.h);
+  ctx.fillStyle="#192638";ctx.fillRect(o.x-o.w/2+5,o.y-o.h/2+5,o.w-10,5);
+ });
+ supplies.forEach(p=>{
+  const c=p.type==="health"?"#ff587e":p.type==="ammo"?"#55aaff":"#d18aff";
+  ctx.save();ctx.translate(p.x,p.y);ctx.rotate(Math.sin(p.phase)*.2);
+  ctx.shadowBlur=15;ctx.shadowColor=c;ctx.fillStyle=c;ctx.fillRect(-11,-11,22,22);
+  ctx.shadowBlur=0;ctx.fillStyle="#101a30";ctx.font="bold 14px Arial";ctx.textAlign="center";ctx.textBaseline="middle";
+  ctx.fillText(p.type==="health"?"+":p.type==="ammo"?"A":"W",0,1);ctx.restore();
+ });
+ bullets.forEach(b=>{
+  ctx.save();ctx.shadowBlur=10;ctx.shadowColor="#ffd17a";ctx.fillStyle="#fff1b5";
+  ctx.beginPath();ctx.arc(b.x,b.y,b.r,0,Math.PI*2);ctx.fill();ctx.restore();
+ });
+ zombies.forEach(drawZombie);
+ if(player)drawPlayer();
+ particles.forEach(p=>{
+  ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.fillStyle=p.color;
+  ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill();
+ });
+ ctx.globalAlpha=1;
+ // Small weapon information in game area
+ ctx.fillStyle="#dce6d0";ctx.font="bold 13px Arial";ctx.textAlign="left";
+ ctx.fillText("WEAPON LEVEL "+weaponLevel,16,H-17);
+ ctx.fillStyle="#b2c4b7";ctx.textAlign="right";ctx.fillText("SURVIVED "+formatTime(survivalTime),W-16,H-17);
+ ctx.restore();
+}
+function loop(now){
+ if(!running||paused)return;
+ const dt=Math.min((now-lastTime)/1000,.035);lastTime=now;
+ update(dt);
+ if(!running)return;
+ draw();animationId=requestAnimationFrame(loop);
+}
+function pointerPosition(e){
+ const r=canvas.getBoundingClientRect();
+ mouse.x=(e.clientX-r.left)/r.width*W;
+ mouse.y=(e.clientY-r.top)/r.height*H;
+}
+canvas.addEventListener("pointermove",e=>pointerPosition(e));
+canvas.addEventListener("pointerdown",e=>{
+ pointerPosition(e);
+ if(e.pointerType==="touch"){mouse.down=true;fire()}
+ else mouse.down=true;
+});
+window.addEventListener("pointerup",()=>{mouse.down=false});
+$("startBtn").addEventListener("click",()=>{
+ if(paused){paused=false;$("pauseBtn").textContent="Ⅱ Pause";$("overlay").classList.add("hidden");lastTime=performance.now();animationId=requestAnimationFrame(loop)}
+ else start();
+});
+$("pauseBtn").addEventListener("click",togglePause);
+$("restartBtn").addEventListener("click",start);
+$("reloadBtn").addEventListener("click",reload);
+$("soundBtn").addEventListener("click",()=>{
+ soundOn=!soundOn;$("soundBtn").textContent="♫ Sound: "+(soundOn?"ON":"OFF");if(soundOn)sound();
+});
+window.addEventListener("keydown",e=>{
+ const k=e.key.length===1?e.key.toLowerCase():e.key;
+ if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"," "].includes(e.key))e.preventDefault();
+ keys[k]=true;
+ if(k==="r"&&!e.repeat)reload();
+ if(k==="p"&&!e.repeat)togglePause();
+ if(k==="Enter"&&!running&&!paused)start();
+});
+window.addEventListener("keyup",e=>{
+ const k=e.key.length===1?e.key.toLowerCase():e.key;keys[k]=false;
+});
+window.addEventListener("blur",()=>{
+ Object.keys(keys).forEach(k=>keys[k]=false);mouse.down=false;touchFire=false;
+});
+document.querySelectorAll(".mobile-controls button").forEach(btn=>{
+ const key=btn.dataset.key;
+ const down=e=>{
+  e.preventDefault();
+  if(key==="reload"){reload();return}
+  if(key==="fire"){touchFire=true;return}
+  keys[key]=true;
+ };
+ const up=e=>{
+  e.preventDefault();
+  if(key==="fire"){touchFire=false;return}
+  keys[key]=false;
+ };
+ btn.addEventListener("pointerdown",down);
+ btn.addEventListener("pointerup",up);
+ btn.addEventListener("pointercancel",up);
+ btn.addEventListener("pointerleave",up);
+});
+reset();draw();
+})();
+</script>
+</body>
+</html>
