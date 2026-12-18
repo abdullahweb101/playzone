@@ -345,6 +345,141 @@ function damage(){
  if(lives<=0)gameOver();
 }
 
+// Realistic detailed chicken artwork
+function chicken(x,y,scale=1,armored=false){
+ ctx.save();
+ ctx.translate(x,y);
+ ctx.scale(scale,scale);
+
+ // Ground shadow
+ ctx.fillStyle="#0008";
+ ctx.beginPath();
+ ctx.ellipse(0,18,23,6,0,0,Math.PI*2);
+ ctx.fill();
+
+ // Legs
+ ctx.strokeStyle="#d88922";
+ ctx.lineWidth=3;
+ ctx.lineCap="round";
+ ctx.beginPath();
+ ctx.moveTo(-7,12);ctx.lineTo(-9,23);
+ ctx.moveTo(9,12);ctx.lineTo(11,23);
+ ctx.stroke();
+
+ // Claws
+ ctx.beginPath();
+ ctx.moveTo(-9,23);ctx.lineTo(-16,25);
+ ctx.moveTo(-9,23);ctx.lineTo(-4,26);
+ ctx.moveTo(11,23);ctx.lineTo(18,25);
+ ctx.moveTo(11,23);ctx.lineTo(6,26);
+ ctx.stroke();
+
+ // Tail feathers
+ for(let i=0;i<4;i++){
+  ctx.save();
+  ctx.translate(-16,-2+i*4);
+  ctx.rotate(-.6-i*.13);
+
+  let feather=ctx.createLinearGradient(0,-5,0,5);
+  feather.addColorStop(0,"#fffdf2");
+  feather.addColorStop(1,"#c7bda9");
+
+  ctx.fillStyle=feather;
+  ctx.beginPath();
+  ctx.ellipse(-4,0,12,4,0,0,Math.PI*2);
+  ctx.fill();
+  ctx.restore();
+ }
+
+ // Body gradient
+ let body=ctx.createRadialGradient(-8,-5,2,0,2,27);
+ body.addColorStop(0,armored?"#f0f7ff":"#ffffff");
+ body.addColorStop(.55,armored?"#9dbbd5":"#eee7d8");
+ body.addColorStop(1,armored?"#405b83":"#9b927f");
+
+ ctx.fillStyle=body;
+ ctx.beginPath();
+ ctx.ellipse(0,2,22,17,-.08,0,Math.PI*2);
+ ctx.fill();
+
+ // Wing
+ ctx.fillStyle=armored?"#7899bb":"#d6cbb7";
+ ctx.beginPath();
+ ctx.ellipse(-5,5,14,8,-.5,0,Math.PI*2);
+ ctx.fill();
+
+ // Wing feather lines
+ ctx.strokeStyle=armored?"#d8eaff":"#fffaf0";
+ ctx.lineWidth=1.3;
+
+ for(let i=0;i<4;i++){
+  ctx.beginPath();
+  ctx.moveTo(-14+i*3,5+i);
+  ctx.quadraticCurveTo(-4+i*2,10+i*2,4+i,5+i);
+  ctx.stroke();
+ }
+
+ // Head
+ let head=ctx.createRadialGradient(3,-17,1,7,-12,15);
+ head.addColorStop(0,"#fff");
+ head.addColorStop(1,armored?"#8daecc":"#cfc6b4");
+
+ ctx.fillStyle=head;
+ ctx.beginPath();
+ ctx.arc(7,-12,12,0,Math.PI*2);
+ ctx.fill();
+
+ // Red comb
+ let red=ctx.createLinearGradient(0,-27,0,-19);
+ red.addColorStop(0,"#ff7777");
+ red.addColorStop(1,"#a90021");
+
+ ctx.fillStyle=red;
+ ctx.beginPath();
+ ctx.arc(1,-23,5,0,Math.PI*2);
+ ctx.arc(8,-26,5,0,Math.PI*2);
+ ctx.arc(15,-22,5,0,Math.PI*2);
+ ctx.fill();
+
+ // Beak
+ let beak=ctx.createLinearGradient(16,-12,27,-6);
+ beak.addColorStop(0,"#ffe06a");
+ beak.addColorStop(1,"#d97706");
+
+ ctx.fillStyle=beak;
+ ctx.beginPath();
+ ctx.moveTo(17,-13);
+ ctx.lineTo(29,-8);
+ ctx.lineTo(17,-5);
+ ctx.closePath();
+ ctx.fill();
+
+ // Eye
+ ctx.fillStyle="#fff";
+ ctx.beginPath();
+ ctx.arc(11,-16,4,0,Math.PI*2);
+ ctx.fill();
+
+ ctx.fillStyle="#111";
+ ctx.beginPath();
+ ctx.arc(12,-16,2,0,Math.PI*2);
+ ctx.fill();
+
+ // Armor glow
+ if(armored){
+  ctx.strokeStyle="#72d5ff";
+  ctx.lineWidth=3;
+  ctx.shadowColor="#38bdf8";
+  ctx.shadowBlur=10;
+  ctx.beginPath();
+  ctx.ellipse(0,2,25,20,0,0,Math.PI*2);
+  ctx.stroke();
+  ctx.shadowBlur=0;
+ }
+
+ ctx.restore();
+}
+
 function update(dt){
  stars.forEach(s=>{
   s.y+=s.v*dt;
@@ -423,7 +558,7 @@ function update(dt){
   }
  }
 
- // Boss movement and shooting
+ // Boss
  if(boss){
   boss.t+=dt;
   boss.x+=boss.dir*(105+wave*2)*dt;
@@ -465,7 +600,7 @@ function update(dt){
   }
  }
 
- // Collect power-ups
+ // Power-ups
  drops.forEach(d=>d.y+=d.vy*dt);
 
  for(let i=drops.length-1;i>=0;i--){
@@ -486,7 +621,7 @@ function update(dt){
   }
  }
 
- // Eggs hitting player
+ // Egg collisions
  for(let i=eggs.length-1;i>=0;i--){
   let e=eggs[i];
 
@@ -496,16 +631,15 @@ function update(dt){
   }
  }
 
- // Move to next wave
+ // Next wave
  if(!boss&&enemies.length===0&&score>=wave*250){
   wave++;
   hud();
 
-  if(wave%5===0){
-   spawnBoss();
-  }
+  if(wave%5===0)spawnBoss();
  }
 
+ // Explosions
  particles.forEach(p=>{
   p.x+=p.vx*dt;
   p.y+=p.vy*dt;
@@ -513,74 +647,11 @@ function update(dt){
   p.vy*=.985;
   p.life-=dt;
  });
+
  particles=particles.filter(p=>p.life>0);
 
  if(shake>0)shake=Math.max(0,shake-35*dt);
  hud();
-}
-
-// Draw a cartoon chicken
-function chicken(x,y,scale=1,armored=false){
- ctx.save();
- ctx.translate(x,y);
- ctx.scale(scale,scale);
-
- ctx.strokeStyle="#f59e0b";
- ctx.lineWidth=3;
- ctx.beginPath();
- ctx.moveTo(-7,14);ctx.lineTo(-9,22);ctx.lineTo(-15,22);
- ctx.moveTo(7,14);ctx.lineTo(9,22);ctx.lineTo(15,22);
- ctx.stroke();
-
- ctx.fillStyle="#f5f0dc";
- ctx.beginPath();
- ctx.ellipse(-19,3,10,5,-.6,0,Math.PI*2);
- ctx.ellipse(-21,-5,9,4,-.8,0,Math.PI*2);
- ctx.fill();
-
- ctx.fillStyle=armored?"#a9c7df":"#fff4d9";
- ctx.beginPath();
- ctx.ellipse(0,2,20,16,0,0,Math.PI*2);
- ctx.fill();
-
- ctx.fillStyle=armored?"#6685b5":"#e7d8b7";
- ctx.beginPath();
- ctx.ellipse(-2,5,11,7,-.4,0,Math.PI*2);
- ctx.fill();
-
- ctx.fillStyle=armored?"#c2d9ed":"#fff8e8";
- ctx.beginPath();
- ctx.arc(7,-12,11,0,Math.PI*2);
- ctx.fill();
-
- ctx.fillStyle="#ef4444";
- ctx.beginPath();
- ctx.arc(2,-22,4,0,Math.PI*2);
- ctx.arc(8,-24,4,0,Math.PI*2);
- ctx.arc(14,-21,4,0,Math.PI*2);
- ctx.fill();
-
- ctx.fillStyle="#f59e0b";
- ctx.beginPath();
- ctx.moveTo(16,-12);
- ctx.lineTo(27,-8);
- ctx.lineTo(16,-5);
- ctx.fill();
-
- ctx.fillStyle="#111827";
- ctx.beginPath();
- ctx.arc(10,-15,1.8,0,Math.PI*2);
- ctx.fill();
-
- if(armored){
-  ctx.strokeStyle="#60a5fa";
-  ctx.lineWidth=3;
-  ctx.beginPath();
-  ctx.ellipse(0,1,23,19,0,0,Math.PI*2);
-  ctx.stroke();
- }
-
- ctx.restore();
 }
 
 function draw(){
@@ -590,12 +661,14 @@ function draw(){
   ctx.translate(rand(-shake,shake),rand(-shake,shake));
  }
 
+ // Space background
  let g=ctx.createLinearGradient(0,0,0,H);
  g.addColorStop(0,"#091638");
  g.addColorStop(1,"#08091c");
  ctx.fillStyle=g;
  ctx.fillRect(0,0,W,H);
 
+ // Stars
  stars.forEach(s=>{
   ctx.globalAlpha=.35+s.s*.25;
   ctx.fillStyle=s.s>1.8?"#b8dcff":"#fff";
@@ -605,12 +678,18 @@ function draw(){
 
  // Eggs
  eggs.forEach(e=>{
-  ctx.fillStyle="#ffcf6e";
+  let egg=ctx.createLinearGradient(e.x-6,e.y-10,e.x+6,e.y+10);
+  egg.addColorStop(0,"#fff3c5");
+  egg.addColorStop(.5,"#f6c35b");
+  egg.addColorStop(1,"#b96c21");
+
+  ctx.fillStyle=egg;
   ctx.beginPath();
   ctx.ellipse(e.x,e.y,7,10,0,0,Math.PI*2);
   ctx.fill();
+
   ctx.strokeStyle="#fff2bd";
-  ctx.lineWidth=2;
+  ctx.lineWidth=1.2;
   ctx.stroke();
  });
 
@@ -619,7 +698,7 @@ function draw(){
   chicken(e.x,e.y,e.type==="armored"?1.12:1,e.type==="armored");
  });
 
- // Boss
+ // Boss chicken
  if(boss){
   ctx.save();
   ctx.translate(boss.x,boss.y);
@@ -629,8 +708,10 @@ function draw(){
 
   ctx.fillStyle="#30132a";
   ctx.fillRect(boss.x-75,boss.y-75,150,8);
+
   ctx.fillStyle="#fb4b75";
   ctx.fillRect(boss.x-75,boss.y-75,150*Math.max(0,boss.hp/boss.max),8);
+
   ctx.strokeStyle="#fff";
   ctx.strokeRect(boss.x-75,boss.y-75,150,8);
 
@@ -646,20 +727,24 @@ function draw(){
   ctx.translate(d.x,d.y);
   ctx.shadowBlur=18;
   ctx.shadowColor="#ffe66d";
+
   ctx.fillStyle=d.type==="drum"?"#facc15":d.type==="heart"?"#fb7185":"#38bdf8";
+
   ctx.beginPath();
   ctx.arc(0,0,12,0,Math.PI*2);
   ctx.fill();
+
   ctx.shadowBlur=0;
   ctx.fillStyle="#172033";
   ctx.font="bold 14px Arial";
   ctx.textAlign="center";
   ctx.textBaseline="middle";
   ctx.fillText(d.type==="drum"?"★":d.type==="heart"?"♥":"✚",0,1);
+
   ctx.restore();
  });
 
- // Player
+ // Detailed metallic spaceship
  if(player){
   ctx.save();
   ctx.translate(player.x,player.y);
@@ -668,45 +753,133 @@ function draw(){
    ctx.globalAlpha=.35;
   }
 
+  // Energy shield
   if(shield){
    ctx.strokeStyle="#5ee7ff";
    ctx.lineWidth=3;
-   ctx.shadowBlur=15;
+   ctx.shadowBlur=18;
    ctx.shadowColor="#38bdf8";
    ctx.beginPath();
-   ctx.arc(0,0,34,0,Math.PI*2);
+   ctx.arc(0,0,39,0,Math.PI*2);
    ctx.stroke();
    ctx.shadowBlur=0;
   }
 
-  ctx.fillStyle="#38bdf8";
+  // Engine flames
+  let flame=ctx.createLinearGradient(0,15,0,43);
+  flame.addColorStop(0,"#fff7ae");
+  flame.addColorStop(.4,"#38bdf8");
+  flame.addColorStop(1,"#2563eb");
+
+  ctx.fillStyle=flame;
+
   ctx.beginPath();
-  ctx.moveTo(0,-28);
-  ctx.lineTo(23,22);
-  ctx.lineTo(0,13);
+  ctx.moveTo(-13,16);
+  ctx.lineTo(-8,40+Math.random()*7);
+  ctx.lineTo(-2,17);
+  ctx.fill();
+
+  ctx.beginPath();
+  ctx.moveTo(2,17);
+  ctx.lineTo(9,40+Math.random()*7);
+  ctx.lineTo(14,16);
+  ctx.fill();
+
+  // Wings
+  let wing=ctx.createLinearGradient(-25,0,25,0);
+  wing.addColorStop(0,"#263c65");
+  wing.addColorStop(.5,"#dceaff");
+  wing.addColorStop(1,"#526e9d");
+
+  ctx.fillStyle=wing;
+
+  ctx.beginPath();
+  ctx.moveTo(-7,-7);
+  ctx.lineTo(-35,18);
   ctx.lineTo(-23,22);
+  ctx.lineTo(-8,15);
   ctx.closePath();
   ctx.fill();
 
-  ctx.fillStyle="#c4b5fd";
   ctx.beginPath();
-  ctx.moveTo(0,-18);
-  ctx.lineTo(8,14);
-  ctx.lineTo(0,9);
-  ctx.lineTo(-8,14);
+  ctx.moveTo(7,-7);
+  ctx.lineTo(35,18);
+  ctx.lineTo(23,22);
+  ctx.lineTo(8,15);
   ctx.closePath();
   ctx.fill();
 
-  ctx.fillStyle="#fbbf24";
+  // Metallic body
+  let metal=ctx.createLinearGradient(-24,0,24,0);
+  metal.addColorStop(0,"#40577d");
+  metal.addColorStop(.2,"#a9c4e9");
+  metal.addColorStop(.48,"#ffffff");
+  metal.addColorStop(.7,"#8ba9d4");
+  metal.addColorStop(1,"#263e66");
+
+  ctx.fillStyle=metal;
   ctx.beginPath();
-  ctx.moveTo(-7,21);
-  ctx.lineTo(0,34+Math.random()*6);
-  ctx.lineTo(7,21);
+  ctx.moveTo(0,-34);
+  ctx.quadraticCurveTo(11,-18,15,5);
+  ctx.lineTo(22,23);
+  ctx.lineTo(0,15);
+  ctx.lineTo(-22,23);
+  ctx.lineTo(-15,5);
+  ctx.quadraticCurveTo(-11,-18,0,-34);
+  ctx.closePath();
   ctx.fill();
 
-  ctx.fillStyle="#fff";
+  ctx.strokeStyle="#e4f2ff";
+  ctx.lineWidth=1.4;
+  ctx.stroke();
+
+  // Glass cockpit
+  let glass=ctx.createLinearGradient(-8,-24,8,0);
+  glass.addColorStop(0,"#e0faff");
+  glass.addColorStop(.35,"#38bdf8");
+  glass.addColorStop(1,"#123a76");
+
+  ctx.fillStyle=glass;
   ctx.beginPath();
-  ctx.ellipse(0,-3,5,9,0,0,Math.PI*2);
+  ctx.moveTo(0,-25);
+  ctx.quadraticCurveTo(9,-12,7,-2);
+  ctx.quadraticCurveTo(0,5,-7,-2);
+  ctx.quadraticCurveTo(-9,-12,0,-25);
+  ctx.fill();
+
+  ctx.strokeStyle="#d5f5ff";
+  ctx.lineWidth=1;
+  ctx.stroke();
+
+  // Wing panel lines
+  ctx.strokeStyle="#344d75";
+  ctx.lineWidth=1.5;
+  ctx.beginPath();
+  ctx.moveTo(-13,7);
+  ctx.lineTo(-29,17);
+  ctx.moveTo(13,7);
+  ctx.lineTo(29,17);
+  ctx.stroke();
+
+  // Weapon barrels
+  ctx.fillStyle="#455d7e";
+  ctx.fillRect(-17,10,5,13);
+  ctx.fillRect(12,10,5,13);
+
+  ctx.fillStyle="#38bdf8";
+  ctx.shadowColor="#38bdf8";
+  ctx.shadowBlur=8;
+  ctx.fillRect(-17,20,5,3);
+  ctx.fillRect(12,20,5,3);
+  ctx.shadowBlur=0;
+
+  // Cockpit reflection
+  ctx.fillStyle="#ffffff99";
+  ctx.beginPath();
+  ctx.moveTo(-3,-19);
+  ctx.lineTo(2,-14);
+  ctx.lineTo(-1,-8);
+  ctx.closePath();
   ctx.fill();
 
   ctx.restore();
@@ -729,8 +902,8 @@ function draw(){
   ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
   ctx.fill();
  });
- ctx.globalAlpha=1;
 
+ ctx.globalAlpha=1;
  ctx.restore();
 }
 
@@ -743,6 +916,7 @@ function loop(t){
 }
 requestAnimationFrame(loop);
 
+// Controls
 $("startBtn").addEventListener("click",()=>{
  if(state==="paused"){pause();return}
  start();
