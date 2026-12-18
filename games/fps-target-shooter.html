@@ -1,0 +1,558 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#080d1c">
+<title>FPS Target Shooter – Free 3D Shooting Game | PlayZone</title>
+<meta name="description" content="Play FPS Target Shooter free online. Test your aim in a 3D shooting range with moving targets, bullseye bonuses and timed challenges.">
+<link rel="canonical" href="https://playzone-6rp.pages.dev/games/fps-target-shooter.html">
+<meta property="og:title" content="FPS Target Shooter | PlayZone">
+<meta property="og:description" content="Enter a 3D shooting range and test your accuracy in a timed target challenge.">
+<meta property="og:url" content="https://playzone-6rp.pages.dev/games/fps-target-shooter.html">
+<meta property="og:type" content="website">
+<style>
+:root{--bg:#080d1c;--panel:#101a30;--blue:#3978ff;--purple:#8656ff;--text:#f4f6ff;--muted:#a8b3cc;--border:#263653}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,#1b2943,#080d1c 65%);color:var(--text);font-family:Arial,Helvetica,sans-serif}
+a{color:#91b6ff;text-decoration:none}
+header{height:64px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 max(4%,calc((100% - 1180px)/2));background:#080d1cf0}
+.logo{font-size:23px;font-weight:900;color:white;letter-spacing:-1px}.logo span{color:#7393ff}
+nav{display:flex;gap:20px;font-size:13px}
+main{max-width:1160px;margin:auto;padding:22px 16px 50px}
+.breadcrumb{font-size:12px;color:var(--muted);margin-bottom:14px}
+h1{font-size:clamp(27px,4vw,40px);margin:0 0 8px}
+.intro{color:var(--muted);line-height:1.7;font-size:14px;margin:0 0 18px;max-width:850px}
+.shell{background:linear-gradient(145deg,#111d36,#0c1427);border:1px solid #293b5e;border-radius:17px;padding:13px;box-shadow:0 20px 60px #0008}
+.hud{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:10px}
+.stat{background:#080f20;border:1px solid #233455;border-radius:9px;padding:8px 5px;text-align:center}
+.stat small{display:block;color:#9caecc;font-size:10px;text-transform:uppercase;letter-spacing:.6px;margin-bottom:4px}
+.stat strong{font-size:17px;font-variant-numeric:tabular-nums}
+#stage{position:relative;background:#101923;border:1px solid #34496b;border-radius:11px;overflow:hidden;line-height:0;touch-action:none}
+canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;touch-action:none}
+#crosshair{position:absolute;left:50%;top:50%;width:24px;height:24px;transform:translate(-50%,-50%);pointer-events:none}
+#crosshair:before,#crosshair:after{content:"";position:absolute;background:#fff;box-shadow:0 0 4px #000}
+#crosshair:before{width:2px;height:22px;left:11px;top:1px}
+#crosshair:after{height:2px;width:22px;top:11px;left:1px}
+#overlay{position:absolute;inset:0;background:#050a18e5;display:flex;align-items:center;justify-content:center;text-align:center;padding:18px;line-height:1.5;z-index:2}
+#overlay.hidden{display:none}
+.overlay-card{max-width:480px}
+.overlay-card h2{font-size:clamp(27px,5vw,42px);margin:0 0 10px}
+.overlay-card p{color:#c1cde0;line-height:1.7;font-size:14px;margin:0 0 19px}
+.primary{border:0;border-radius:10px;padding:13px 24px;background:linear-gradient(110deg,var(--blue),var(--purple));color:white;font-weight:800;cursor:pointer}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.action{background:#172644;color:#eaf0ff;border:1px solid #30466e;border-radius:9px;padding:10px 14px;font-weight:bold;cursor:pointer;font-size:12px}
+.action:disabled{opacity:.4}
+.mobile-ui{display:none;justify-content:space-between;align-items:center;gap:10px;margin-top:12px}
+.mobile-ui button{height:58px;min-width:78px;border:1px solid #47618a;border-radius:12px;color:white;background:#192a49;font-weight:bold;touch-action:none}
+.mobile-ui .fire{background:linear-gradient(110deg,#315eea,#7659e8);min-width:110px;height:68px;font-size:16px}
+.mobile-ui .reload{background:#283752}
+.hint{font-size:10px;color:#aebbd1;text-align:center;margin-top:5px}
+.content{margin-top:27px;padding:22px;background:#101a30c9;border:1px solid var(--border);border-radius:15px}
+.content h2{font-size:22px;margin:0 0 12px}
+.content h3{font-size:16px;margin:20px 0 6px}
+.content p,.content li{font-size:14px;line-height:1.75;color:#bdc9de}
+.content ul{padding-left:21px}
+.related{display:flex;flex-wrap:wrap;gap:9px}
+.related a{padding:9px 12px;border-radius:8px;background:#182746;border:1px solid #30466e;font-size:12px}
+details{padding:12px 0;border-top:1px solid var(--border)}
+summary{cursor:pointer;font-weight:bold;font-size:14px}
+footer{text-align:center;border-top:1px solid var(--border);padding:23px;color:#8493af;font-size:12px}
+@media(max-width:650px){
+ header{padding:0 14px}nav{gap:10px;font-size:11px}
+ main{padding:17px 9px 35px}
+ .shell{padding:8px;border-radius:12px}
+ .hud{gap:4px}.stat{padding:7px 2px}.stat small{font-size:8px;letter-spacing:0}.stat strong{font-size:13px}
+ .mobile-ui{display:flex}.mobile-ui button{min-width:0;flex:1;height:53px}.mobile-ui .fire{height:62px;flex:1.25}
+ .content{padding:16px}
+}
+</style>
+</head>
+<body>
+<header>
+<a class="logo" href="/">Play<span>Zone</span></a>
+<nav><a href="/">Home</a><a href="/#games">Games</a><a href="/blog/">Blog</a></nav>
+</header>
+<main>
+<div class="breadcrumb"><a href="/">Home</a> / Games / FPS Target Shooter</div>
+<h1>FPS Target Shooter</h1>
+<p class="intro">Step into a 3D shooting range and test your reflexes. Hit moving targets, aim for the bullseye, collect bonus points and beat the clock in this first-person shooting challenge.</p>
+
+<section class="shell">
+<div class="hud">
+<div class="stat"><small>Score</small><strong id="score">0</strong></div>
+<div class="stat"><small>Time</small><strong id="time">60</strong></div>
+<div class="stat"><small>Ammo</small><strong id="ammo">12 / 120</strong></div>
+<div class="stat"><small>Accuracy</small><strong id="accuracy">100%</strong></div>
+<div class="stat"><small>Best</small><strong id="best">0</strong></div>
+</div>
+<div id="stage">
+<canvas id="game"></canvas>
+<div id="crosshair"></div>
+<div id="overlay">
+<div class="overlay-card">
+<h2 id="overlayTitle">TARGET SHOOTER</h2>
+<p id="overlayText">Welcome to the shooting range! You have 60 seconds to hit as many targets as possible. Aim for the centre of each target to earn bonus points.</p>
+<button class="primary" id="startBtn">START CHALLENGE</button>
+</div>
+</div>
+</div>
+<div class="toolbar">
+<button class="action" id="pauseBtn" disabled>Ⅱ Pause</button>
+<button class="action" id="reloadBtn">↻ Reload (R)</button>
+<button class="action" id="weaponBtn">Weapon: Rifle</button>
+<button class="action" id="fullBtn">⛶ Fullscreen</button>
+<button class="action" id="restartBtn">Restart</button>
+<button class="action" id="soundBtn">♫ Sound: ON</button>
+</div>
+<div class="hint">Desktop: WASD to move · Mouse to aim · Click to shoot · R to reload</div>
+<div class="mobile-ui">
+<button id="mobileAim">CENTER AIM</button>
+<button class="reload" id="mobileReload">RELOAD</button>
+<button class="fire" id="mobileFire">FIRE</button>
+</div>
+</section>
+
+<section class="content">
+<h2>How to Play FPS Target Shooter</h2>
+<p>Take your position in a 3D shooting range. Targets appear at different distances and move across the range. Aim with your mouse or touchscreen and shoot before the timer runs out.</p>
+<h3>Controls</h3>
+<ul>
+<li>Mouse movement – Aim around the shooting range.</li>
+<li>Left click – Shoot.</li>
+<li>WASD or arrow keys – Move around the range.</li>
+<li>R – Reload your weapon.</li>
+<li>1 / 2 – Switch weapon modes.</li>
+<li>P – Pause or resume the challenge.</li>
+<li>Mobile – Drag on the screen to aim and tap FIRE to shoot.</li>
+</ul>
+<h3>Scoring System</h3>
+<ul>
+<li>Outer target ring: 10 points.</li>
+<li>Middle ring: 25 points.</li>
+<li>Bullseye: 50 points.</li>
+<li>Bonus targets: Extra points.</li>
+<li>Missed shots reduce your accuracy percentage.</li>
+</ul>
+<h3>Tips to Improve Your Aim</h3>
+<p>Track moving targets before firing. Avoid wasting ammunition and reload when the range is quiet. Focus on the centre of the target to earn the highest score.</p>
+<h2>More Free Games</h2>
+<div class="related">
+<a href="/games/commando-mission.html">Commando Mission</a>
+<a href="/games/space-shooter.html">Space Shooter</a>
+<a href="/games/zombie-survival.html">Zombie Survival</a>
+<a href="/games/neon-drift-racer.html">Neon Drift Racer</a>
+<a href="/games/2048.html">2048</a>
+</div>
+<h2 style="margin-top:25px">Frequently Asked Questions</h2>
+<details><summary>Is FPS Target Shooter free?</summary><p>Yes. You can play this browser game for free on PlayZone.</p></details>
+<details><summary>How long does each round last?</summary><p>Each standard challenge lasts 60 seconds.</p></details>
+<details><summary>How do I get bonus points?</summary><p>Aim for the centre of the targets and hit special bonus targets when they appear.</p></details>
+<details><summary>Can I play on mobile?</summary><p>Yes. Touch aiming and a dedicated fire button are included.</p></details>
+</section>
+</main>
+<footer>© <span id="year"></span> PlayZone. Free online browser games.</footer>
+
+<script type="application/ld+json">
+{
+ "@context":"https://schema.org",
+ "@type":"VideoGame",
+ "name":"FPS Target Shooter",
+ "url":"https://playzone-6rp.pages.dev/games/fps-target-shooter.html",
+ "description":"A free 3D first-person shooting range game with moving targets and timed challenges.",
+ "genre":["Action","Shooter","Arcade"],
+ "gamePlatform":["Web Browser","Mobile Web Browser"],
+ "applicationCategory":"Game"
+}
+</script>
+
+<script type="module">
+import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
+
+const $=id=>document.getElementById(id);
+const canvas=$("game"),stage=$("stage");
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x9bb8c4);
+scene.fog=new THREE.Fog(0x9bb8c4,35,100);
+
+const camera=new THREE.PerspectiveCamera(75,16/9,.1,150);
+camera.rotation.order="YXZ";
+camera.position.set(0,1.7,8);
+scene.add(camera);
+
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:"high-performance"});
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+renderer.setSize(960,540,false);
+renderer.shadowMap.enabled=true;
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.15;
+
+scene.add(new THREE.HemisphereLight(0xd9eaff,0x515c62,2));
+const sun=new THREE.DirectionalLight(0xffe4bd,2.2);
+sun.position.set(-12,25,10);
+sun.castShadow=true;
+sun.shadow.mapSize.set(1024,1024);
+scene.add(sun);
+
+const mat=(c,r=.85,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
+const floorMat=mat(0x48545c),wallMat=mat(0x626e76),darkMat=mat(0x263541),woodMat=mat(0x80664b);
+const whiteMat=mat(0xe0e7e9),metalMat=mat(0x4a535d,.4,.65);
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(100,100),floorMat);
+floor.rotation.x=-Math.PI/2;floor.position.y=-.08;floor.receiveShadow=true;scene.add(floor);
+
+function box(x,y,z,w,h,d,material){
+ const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);
+ o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;scene.add(o);return o;
+}
+box(0,5,-32,48,10,1,wallMat);
+box(-24,5,-10,1,10,45,wallMat);
+box(24,5,-10,1,10,45,wallMat);
+box(0,10,-10,48,.5,45,darkMat);
+
+// Shooting lane dividers
+for(let x=-18;x<=18;x+=9){
+ box(x,1.3,-14,.18,2.6,32,metalMat);
+ box(x,2.7,-14,.5,.15,32,whiteMat);
+}
+// Back wall target panels
+for(let x=-18;x<=18;x+=6){
+ box(x,2.4,-31,4.7,4.8,.5,darkMat);
+ box(x,4.95,-30.7,4.7,.13,.15,whiteMat);
+}
+// Floor lane stripes
+for(let x=-18;x<=18;x+=6){
+ const stripe=new THREE.Mesh(new THREE.PlaneGeometry(.12,36),whiteMat);
+ stripe.rotation.x=-Math.PI/2;stripe.position.set(x,.015,-13);scene.add(stripe);
+}
+// Ceiling lights
+for(let x=-15;x<=15;x+=10){
+ const light=new THREE.PointLight(0xffe7c4,35,22);
+ light.position.set(x,8,-14);scene.add(light);
+ const bulb=new THREE.Mesh(new THREE.BoxGeometry(3,.15,.8),whiteMat);
+ bulb.position.set(x,8,-14);scene.add(bulb);
+}
+
+const targets=[];
+const targetMaterials={
+ outer:mat(0x222c39,.55),
+ red:mat(0xc93842,.55),
+ white:mat(0xf0eee4,.55),
+ blue:mat(0x3466b6,.55),
+ gold:mat(0xf2bd43,.45)
+};
+
+function makeTarget(x,y,z,bonus=false){
+ const group=new THREE.Group();
+ const outer=new THREE.Mesh(new THREE.TorusGeometry(.78,.12,8,36),targetMaterials.outer);
+ group.add(outer);
+ const disc=new THREE.Mesh(new THREE.CircleGeometry(.7,36),targetMaterials.white);
+ disc.position.z=-.015;group.add(disc);
+ const redRing=new THREE.Mesh(new THREE.RingGeometry(.43,.55,36),targetMaterials.red);
+ redRing.position.z=.01;group.add(redRing);
+ const blueRing=new THREE.Mesh(new THREE.RingGeometry(.24,.35,36),targetMaterials.blue);
+ blueRing.position.z=.02;group.add(blueRing);
+ const bull=new THREE.Mesh(new THREE.CircleGeometry(.2,32),targetMaterials.gold);
+ bull.position.z=.03;bull.userData.bullseye=true;group.add(bull);
+ const post=box(x,y/2,z,.13,y,.13,metalMat);
+ post.visible=true;
+ group.position.set(x,y,z);
+ group.userData.bonus=bonus;
+ scene.add(group);
+ targets.push({
+  group,post,x,y,z,baseY:y,
+  phase:Math.random()*6.28,
+  speed:THREE.MathUtils.randFloat(.5,1.2),
+  amplitude:THREE.MathUtils.randFloat(.25,1.1),
+  direction:Math.random()<.5?-1:1,
+  bonus,life:bonus?5:10
+ });
+}
+
+function spawnTarget(){
+ if(targets.length>=7)return;
+ const x=THREE.MathUtils.randFloat(-17,17);
+ const z=THREE.MathUtils.randFloat(-28,-13);
+ const distance=Math.abs(z-camera.position.z);
+ const y=THREE.MathUtils.clamp(1.6+distance*.07,2,4.2);
+ const bonus=Math.random()<.16;
+ makeTarget(x,y,z,bonus);
+}
+
+const gun=new THREE.Group();
+const gunBody=new THREE.Mesh(new THREE.BoxGeometry(.24,.22,.8),darkMat);
+gun.add(gunBody);
+const barrel=new THREE.Mesh(new THREE.CylinderGeometry(.045,.045,.7,10),metalMat);
+barrel.rotation.x=Math.PI/2;barrel.position.set(0,.04,-.66);gun.add(barrel);
+const stock=new THREE.Mesh(new THREE.BoxGeometry(.2,.17,.35),woodMat);
+stock.position.set(0,-.04,.5);gun.add(stock);
+const sight=new THREE.Mesh(new THREE.BoxGeometry(.07,.09,.14),metalMat);
+sight.position.set(0,.15,-.15);gun.add(sight);
+const magazine=new THREE.Mesh(new THREE.BoxGeometry(.13,.3,.2),darkMat);
+magazine.position.set(0,-.22,-.08);gun.add(magazine);
+const hand=new THREE.Mesh(new THREE.BoxGeometry(.18,.15,.25),mat(0xb68d6c));
+hand.position.set(-.17,-.18,-.12);gun.add(hand);
+const hand2=hand.clone();hand2.position.set(.17,-.16,.24);gun.add(hand2);
+gun.position.set(.36,-.34,-.68);
+camera.add(gun);
+const muzzle=new THREE.PointLight(0xffc16b,0,3);
+muzzle.position.set(0,0,-1);gun.add(muzzle);
+
+let running=false,paused=false,ended=false;
+let score=0,timeLeft=60,ammo=12,reserve=120;
+let shots=0,hits=0,fireDelay=0,reloading=false,reloadEnd=0;
+let yaw=0,pitch=0,elapsed=0,recoil=0,flash=0;
+let spawnClock=0,bonusClock=8,last=0;
+let weapon="rifle",soundOn=true,audio=null;
+let mobileFire=false,touchLook=null,locked=false;
+let animationId=0;
+let best=0;
+const keys={};
+const raycaster=new THREE.Raycaster();
+
+try{best=Number(localStorage.getItem("pzTargetBest")||0)}catch(e){}
+$("best").textContent=best;
+$("year").textContent=new Date().getFullYear();
+
+function sound(freq=300,duration=.07,type="sine",volume=.025){
+ if(!soundOn)return;
+ try{
+  audio=audio||new(window.AudioContext||window.webkitAudioContext)();
+  if(audio.state==="suspended")audio.resume();
+  const o=audio.createOscillator(),g=audio.createGain();
+  o.type=type;o.frequency.value=freq;
+  g.gain.setValueAtTime(volume,audio.currentTime);
+  g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+duration);
+  o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+duration);
+ }catch(e){}
+}
+function updateHUD(){
+ $("score").textContent=score;
+ $("time").textContent=Math.ceil(timeLeft);
+ $("ammo").textContent=reloading?"Reloading...":ammo+" / "+reserve;
+ $("accuracy").textContent=(shots?Math.round(hits/shots*100):100)+"%";
+ $("best").textContent=best;
+}
+function removeTarget(t){
+ scene.remove(t.group);scene.remove(t.post);
+ const i=targets.indexOf(t);if(i>=0)targets.splice(i,1);
+}
+function clearTargets(){[...targets].forEach(removeTarget)}
+function reset(){
+ clearTargets();
+ score=0;timeLeft=60;ammo=12;reserve=120;shots=0;hits=0;
+ fireDelay=0;reloading=false;elapsed=0;spawnClock=.4;bonusClock=8;
+ yaw=0;pitch=0;recoil=0;flash=0;weapon="rifle";
+ camera.position.set(0,1.7,8);camera.rotation.set(0,0,0);
+ $("weaponBtn").textContent="Weapon: Rifle";
+ updateHUD();
+}
+function showOverlay(title,text,button){
+ $("overlayTitle").textContent=title;
+ $("overlayText").textContent=text;
+ $("startBtn").textContent=button;
+ $("overlay").classList.remove("hidden");
+}
+function start(){
+ reset();running=true;paused=false;ended=false;
+ $("pauseBtn").disabled=false;$("pauseBtn").textContent="Ⅱ Pause";
+ $("overlay").classList.add("hidden");
+ last=performance.now();cancelAnimationFrame(animationId);
+ animationId=requestAnimationFrame(loop);
+ sound(500,.12,"triangle");
+ if(matchMedia("(pointer:fine)").matches)requestLock();
+}
+function requestLock(){
+ try{canvas.requestPointerLock()}catch(e){}
+}
+canvas.addEventListener("click",()=>{
+ if(running&&!paused&&!matchMedia("(pointer:coarse)").matches)requestLock();
+});
+document.addEventListener("pointerlockchange",()=>{
+ locked=document.pointerLockElement===canvas;
+});
+document.addEventListener("mousemove",e=>{
+ if(!locked||!running||paused)return;
+ yaw-=e.movementX*.0023;
+ pitch=THREE.MathUtils.clamp(pitch-e.movementY*.0023,-1.15,1.15);
+});
+function pause(){
+ if(!running)return;
+ paused=!paused;
+ $("pauseBtn").textContent=paused?"▶ Resume":"Ⅱ Pause";
+ if(paused)showOverlay("CHALLENGE PAUSED","Your shooting challenge is paused.","RESUME");
+ else{$("overlay").classList.add("hidden");last=performance.now();animationId=requestAnimationFrame(loop)}
+}
+function endGame(){
+ running=false;ended=true;
+ if(document.pointerLockElement)document.exitPointerLock();
+ $("pauseBtn").disabled=true;
+ if(score>best){best=score;try{localStorage.setItem("pzTargetBest",best)}catch(e){}}
+ updateHUD();
+ showOverlay("TIME'S UP!",`Final score: ${score}. Accuracy: ${shots?Math.round(hits/shots*100):100}%. Best score: ${best}. Ready for another round?`,"PLAY AGAIN");
+ sound(180,.35,"triangle");
+}
+function reload(){
+ if(!running||paused||reloading||ammo>=12||reserve<=0)return;
+ reloading=true;reloadEnd=performance.now()+1100;
+ sound(180,.1,"square");updateHUD();
+}
+function shoot(){
+ if(!running||paused||reloading||fireDelay>0)return;
+ if(ammo<=0){reload();return}
+ ammo--;shots++;
+ fireDelay=weapon==="rifle"?.16:.3;
+ recoil=Math.min(recoil+.1,.25);flash=.06;
+ const dir=new THREE.Vector3(0,0,-1).applyQuaternion(camera.quaternion);
+ raycaster.set(camera.position,dir);
+ raycaster.far=70;
+ const all=targets.flatMap(t=>t.group.children);
+ const hit=raycaster.intersectObjects(all,false)[0];
+ if(hit){
+  const target=targets.find(t=>t.group===hit.object.parent);
+  if(target){
+   hits++;
+   const bull=hit.object.userData.bullseye===true;
+   const points=(bull?50:20)*(target.bonus?2:1);
+   score+=points;
+   sound(bull?850:550,.07,"triangle");
+   removeTarget(target);
+  }
+ }else sound(weapon==="rifle"?125:190,.055,"sawtooth",.018);
+ if(ammo===0)reload();
+ updateHUD();
+}
+function movement(dt){
+ let forward=0,side=0;
+ if(keys.w||keys.ArrowUp)forward++;
+ if(keys.s||keys.ArrowDown)forward--;
+ if(keys.a||keys.ArrowLeft)side--;
+ if(keys.d||keys.ArrowRight)side++;
+ const speed=5*dt;
+ const dx=(side*Math.cos(yaw)+forward*Math.sin(yaw))*speed;
+ const dz=(-forward*Math.cos(yaw)+side*Math.sin(yaw))*speed;
+ camera.position.x=THREE.MathUtils.clamp(camera.position.x+dx,-20,20);
+ camera.position.z=THREE.MathUtils.clamp(camera.position.z+dz,-3,12);
+}
+function update(dt){
+ elapsed+=dt;timeLeft=Math.max(0,timeLeft-dt);
+ if(timeLeft<=0){endGame();return}
+ fireDelay=Math.max(0,fireDelay-dt);
+ recoil=Math.max(0,recoil-dt*.8);
+ flash=Math.max(0,flash-dt);
+ if(reloading&&performance.now()>=reloadEnd){
+  const amount=Math.min(12-ammo,reserve);
+  ammo+=amount;reserve-=amount;reloading=false;sound(650,.08,"triangle");
+ }
+ movement(dt);
+ camera.rotation.set(pitch,yaw,0,"YXZ");
+ spawnClock-=dt;bonusClock-=dt;
+ if(spawnClock<=0){
+  spawnTarget();spawnClock=THREE.MathUtils.randFloat(.8,1.45);
+ }
+ if(bonusClock<=0){
+  if(targets.length<7)spawnTarget();
+  bonusClock=9;
+ }
+ targets.forEach(t=>{
+  t.phase+=dt*t.speed;
+  t.group.position.x=t.x+Math.sin(t.phase)*t.amplitude*2;
+  t.group.position.y=t.baseY+Math.sin(t.phase*1.7)*.22;
+  t.life-=dt;
+  if(t.life<=0)removeTarget(t);
+ });
+ if(mobileFire)shoot();
+ updateHUD();
+}
+function render(){
+ gun.position.y=-.34+Math.sin(elapsed*8)*.008-recoil*.4;
+ gun.rotation.x=-recoil;
+ muzzle.intensity=flash>0?3:0;
+ renderer.render(scene,camera);
+}
+function loop(now){
+ if(!running||paused)return;
+ const dt=Math.min((now-last)/1000,.04);last=now;
+ update(dt);render();
+ if(running)animationId=requestAnimationFrame(loop);
+}
+function resize(){
+ const w=Math.max(300,stage.clientWidth),h=w*9/16;
+ renderer.setSize(w,h,false);
+ camera.aspect=w/h;camera.updateProjectionMatrix();
+}
+new ResizeObserver(resize).observe(stage);resize();
+
+$("startBtn").addEventListener("click",()=>{
+ if(paused&&!ended){
+  paused=false;$("overlay").classList.add("hidden");
+  last=performance.now();animationId=requestAnimationFrame(loop);
+  if(matchMedia("(pointer:fine)").matches)requestLock();
+ }else start();
+});
+$("pauseBtn").addEventListener("click",pause);
+$("restartBtn").addEventListener("click",start);
+$("reloadBtn").addEventListener("click",reload);
+$("weaponBtn").addEventListener("click",()=>{
+ weapon=weapon==="rifle"?"pistol":"rifle";
+ $("weaponBtn").textContent="Weapon: "+(weapon==="rifle"?"Rifle":"Pistol");
+ sound(480,.07,"triangle");
+});
+$("soundBtn").addEventListener("click",()=>{
+ soundOn=!soundOn;
+ $("soundBtn").textContent="♫ Sound: "+(soundOn?"ON":"OFF");
+ if(soundOn)sound();
+});
+$("fullBtn").addEventListener("click",async()=>{
+ try{
+  if(!document.fullscreenElement)await stage.requestFullscreen();
+  else await document.exitFullscreen();
+ }catch(e){}
+ resize();
+});
+document.addEventListener("fullscreenchange",resize);
+
+window.addEventListener("keydown",e=>{
+ const k=e.key.length===1?e.key.toLowerCase():e.key;
+ if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"," "].includes(e.key))e.preventDefault();
+ keys[k]=true;
+ if(k==="r"&&!e.repeat)reload();
+ if(k==="p"&&!e.repeat)pause();
+ if(k==="1"&&!e.repeat)weapon="pistol";
+ if(k==="2"&&!e.repeat)weapon="rifle";
+});
+window.addEventListener("keyup",e=>{
+ const k=e.key.length===1?e.key.toLowerCase():e.key;keys[k]=false;
+});
+canvas.addEventListener("pointerdown",e=>{
+ if(e.pointerType==="mouse"&&e.button===0&&running&&!paused&&locked)shoot();
+ if(e.pointerType==="touch"&&running&&!paused){
+  touchLook={id:e.pointerId,x:e.clientX,y:e.clientY};
+  try{canvas.setPointerCapture(e.pointerId)}catch(err){}
+ }
+});
+canvas.addEventListener("pointermove",e=>{
+ if(!touchLook||touchLook.id!==e.pointerId||!running||paused)return;
+ const dx=e.clientX-touchLook.x,dy=e.clientY-touchLook.y;
+ yaw-=dx*.006;pitch=THREE.MathUtils.clamp(pitch-dy*.006,-1.15,1.15);
+ touchLook.x=e.clientX;touchLook.y=e.clientY;
+});
+canvas.addEventListener("pointerup",e=>{if(touchLook&&touchLook.id===e.pointerId)touchLook=null});
+canvas.addEventListener("pointercancel",()=>touchLook=null);
+$("mobileFire").addEventListener("pointerdown",e=>{e.preventDefault();mobileFire=true});
+["pointerup","pointercancel","pointerleave"].forEach(ev=>$("mobileFire").addEventListener(ev,()=>mobileFire=false));
+$("mobileReload").addEventListener("click",reload);
+$("mobileAim").addEventListener("click",()=>{
+ yaw=0;pitch=0;camera.position.set(0,1.7,8);sound(450,.06,"triangle");
+});
+window.addEventListener("blur",()=>{
+ Object.keys(keys).forEach(k=>keys[k]=false);mobileFire=false;touchLook=null;
+});
+document.addEventListener("visibilitychange",()=>{
+ if(document.hidden&&running&&!paused)pause();
+});
+updateHUD();render();
+</script>
+</body>
+</html>
