@@ -3,100 +3,93 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#080d1b">
-<title>Neon Drift Racer — PlayZone</title>
-<meta name="description" content="Play Neon Drift Racer free on PlayZone. Drive a sports car, master realistic-feeling steering, drift around a neon circuit and beat your best score.">
+<title>Neon Drift Racer — 3D Drift Simulator | PlayZone</title>
+<meta name="description" content="Play Neon Drift Racer, a free 3D browser drift simulator. Drive a sports car, control realistic-feeling slides, race around a neon circuit and improve your driving skills.">
 <link rel="canonical" href="https://playzone-6rp.pages.dev/games/neon-drift-racer.html">
 <meta property="og:title" content="Neon Drift Racer — PlayZone">
-<meta property="og:description" content="Take control of a neon sports car and master the drift circuit. Play free on PlayZone.">
-<meta property="og:url" content="https://playzone-6rp.pages.dev/games/neon-drift-racer.html">
+<meta property="og:description" content="Drive, drift and master the neon circuit in this free 3D browser racing game.">
 <meta property="og:type" content="website">
-<style>
-*{box-sizing:border-box}
-:root{--blue:#3478ff;--purple:#8655ff;--bg:#080d1b;--panel:#111a2d;--muted:#9aa9c5}
-body{margin:0;background:var(--bg);color:#f5f7ff;font-family:Arial,Helvetica,sans-serif}
-a{color:#8eafff;text-decoration:none}
-a:hover{color:#c3d4ff}
-.site-header{height:68px;border-bottom:1px solid #202c45;background:#0c1425;display:flex;align-items:center;justify-content:space-between;padding:0 max(20px,calc((100% - 1180px)/2));}
-.logo{font-size:24px;font-weight:900;letter-spacing:-1px;color:white}
-.logo span{color:#638dff}
-.nav{display:flex;gap:22px;font-size:14px}
-main{max-width:1180px;margin:auto;padding:24px 18px 55px}
-.breadcrumb{font-size:13px;color:var(--muted);margin-bottom:16px}
-h1{font-size:clamp(27px,5vw,42px);margin:0 0 10px;letter-spacing:-1.2px}
-.intro{color:#aebbd2;line-height:1.7;max-width:850px;margin:0 0 22px}
-.game-panel{background:#10192b;border:1px solid #263653;border-radius:18px;padding:12px;box-shadow:0 20px 70px #0006}
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:5px 4px 13px}
-.stats{display:flex;gap:9px;flex-wrap:wrap}
-.stat{background:#1a2740;border:1px solid #30415f;border-radius:10px;padding:8px 12px;min-width:90px}
-.stat small{display:block;color:#9eacc6;font-size:10px;text-transform:uppercase;letter-spacing:1px}
-.stat strong{font-size:17px}
-.actions{display:flex;gap:8px;flex-wrap:wrap}
-button{font:inherit;cursor:pointer;border:1px solid #3a4c70;color:white;background:#1a2944;border-radius:9px;padding:9px 13px;font-weight:700}
-button:hover{background:#2a4169}
-.primary{background:linear-gradient(110deg,#2869ef,#7850e9);border:0}
-#gameStage{height:min(66vw,650px);min-height:370px;position:relative;overflow:hidden;border-radius:12px;background:#070b16}
-#gameCanvas{display:block;width:100%;height:100%;touch-action:none}
-.overlay{position:absolute;inset:0;background:#050a15d9;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;z-index:5}
-.overlay.hidden{display:none}
-.overlay-card{max-width:430px}
-.overlay h2{font-size:34px;margin:0 0 10px}
-.overlay p{color:#bac7df;line-height:1.6}
-.overlay button{margin-top:10px;padding:13px 25px}
-.mobile-controls{display:flex;justify-content:space-between;gap:12px;margin-top:12px;user-select:none}
-.control-group{display:flex;gap:10px}
-.control-btn{width:65px;height:58px;font-size:22px;border-radius:14px;touch-action:none;background:#1a2945}
-.control-btn:active,.control-btn.active{background:#3478ff}
-.control-btn.wide{width:83px;font-size:13px}
-.control-note{font-size:12px;color:#91a2c1;text-align:center;margin:10px 0 3px}
-.content{margin-top:30px;background:#10192b;border:1px solid #263653;border-radius:16px;padding:24px}
-.content h2{font-size:23px;margin-top:0}
-.content h3{font-size:17px;margin-bottom:7px}
-.content p,.content li{color:#b3c0d7;line-height:1.75}
-.content ul{padding-left:20px}
-.related{display:flex;gap:10px;flex-wrap:wrap}
-.related a{background:#1a2945;border:1px solid #344768;padding:10px 14px;border-radius:9px}
-footer{text-align:center;color:#8594ae;padding:25px 15px;border-top:1px solid #202c45}
-#gameStage:fullscreen{width:100vw;height:100vh;min-height:0;border-radius:0}
-#gameStage:fullscreen #gameCanvas{width:100%;height:100%}
-@media(max-width:650px){
- .site-header{height:58px;padding:0 15px}
- .nav{gap:12px;font-size:12px}
- main{padding:18px 10px 40px}
- .game-panel{padding:8px}
- #gameStage{height:65vh;min-height:360px}
- .stat{min-width:72px;padding:7px 9px}
- .stat strong{font-size:15px}
- .control-btn{width:57px;height:55px}
- .control-btn.wide{width:70px}
- .content{padding:18px}
-}
-</style>
+<meta property="og:url" content="https://playzone-6rp.pages.dev/games/neon-drift-racer.html">
+
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
 </script>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080d1b;color:#f4f7ff;font-family:Arial,sans-serif}
+a{color:#9bbaff;text-decoration:none}
+.site-header{height:65px;background:#0d1527;border-bottom:1px solid #24324d;display:flex;align-items:center;justify-content:space-between;padding:0 max(18px,calc((100% - 1180px)/2))}
+.logo{font-size:24px;font-weight:900;color:white}.logo span{color:#648cff}
+.nav{display:flex;gap:20px;font-size:14px}
+main{max-width:1180px;margin:auto;padding:24px 16px 50px}
+.breadcrumb{font-size:13px;color:#99a9c4;margin-bottom:15px}
+h1{font-size:clamp(28px,5vw,42px);margin:0 0 10px}
+.intro{color:#b0bdd3;line-height:1.7;max-width:850px;margin:0 0 22px}
+.game-panel{background:#111a2d;border:1px solid #2a3a59;padding:12px;border-radius:17px;box-shadow:0 18px 65px #0007}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:4px 2px 13px}
+.stats{display:flex;gap:8px;flex-wrap:wrap}
+.stat{background:#1b2943;border:1px solid #344968;border-radius:9px;padding:8px 12px;min-width:85px}
+.stat small{display:block;color:#a5b5d0;font-size:10px;text-transform:uppercase;letter-spacing:1px}
+.stat strong{font-size:17px}
+.actions{display:flex;gap:7px;flex-wrap:wrap}
+button{border:1px solid #405477;background:#1b2a46;color:white;border-radius:9px;padding:9px 12px;font-weight:bold;cursor:pointer}
+button:hover{background:#2b4168}
+.primary{background:linear-gradient(110deg,#2869ef,#7950e8);border:0}
+#gameStage{position:relative;height:min(65vw,650px);min-height:390px;background:#070b16;overflow:hidden;border-radius:11px}
+#gameCanvas{width:100%;height:100%;display:block;touch-action:none}
+.overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#060b17df;text-align:center;padding:20px;z-index:5}
+.overlay.hidden{display:none}
+.overlay-card{max-width:430px}
+.overlay h2{font-size:34px;margin:0 0 10px}
+.overlay p{color:#c0cce0;line-height:1.6}
+.overlay button{padding:13px 25px;margin-top:10px}
+.mobile-controls{display:flex;justify-content:space-between;gap:10px;margin-top:12px;user-select:none}
+.control-group{display:flex;gap:8px}
+.control{width:60px;height:56px;font-size:21px;touch-action:none;user-select:none}
+.control.wide{width:76px;font-size:12px}
+.control.active,.control:active{background:#3478ff}
+.hint{text-align:center;color:#91a3c2;font-size:12px;margin:10px 0 3px}
+.content{background:#111a2d;border:1px solid #293956;border-radius:15px;padding:23px;margin-top:25px}
+.content h2{margin-top:0}
+.content p,.content li{color:#b5c2d8;line-height:1.75}
+.content li{margin:5px 0}
+.links{display:flex;gap:9px;flex-wrap:wrap}
+.links a{background:#1b2943;border:1px solid #354969;border-radius:9px;padding:10px 13px}
+footer{text-align:center;color:#8b9bb5;padding:25px;border-top:1px solid #23314a}
+#gameStage:fullscreen{height:100vh;width:100vw;min-height:0;border-radius:0}
+@media(max-width:650px){
+ .site-header{height:57px;padding:0 13px}.nav{gap:12px;font-size:12px}
+ main{padding:17px 9px 40px}.game-panel{padding:8px}
+ #gameStage{height:64vh;min-height:370px}
+ .stat{min-width:69px;padding:7px 8px}.stat strong{font-size:15px}
+ .control{width:52px;height:53px}.control.wide{width:64px}
+ .content{padding:17px}
+}
+</style>
 </head>
+
 <body>
 <header class="site-header">
  <a class="logo" href="/">Play<span>Zone</span></a>
- <nav class="nav">
-  <a href="/">Home</a>
-  <a href="/#games">All Games</a>
- </nav>
+ <nav class="nav"><a href="/">Home</a><a href="/#games">All Games</a></nav>
 </header>
 
 <main>
- <div class="breadcrumb"><a href="/">Home</a> / <a href="/#games">Games</a> / Neon Drift Racer</div>
+ <div class="breadcrumb"><a href="/">Home</a> / Games / Neon Drift Racer</div>
  <h1>Neon Drift Racer</h1>
- <p class="intro">Take control of a powerful sports car and race around a glowing neon circuit. Build speed, control your steering, use the handbrake to slide through corners and chase your highest drift score.</p>
+ <p class="intro">Take the wheel of a powerful rear-wheel-drive sports car. Build speed, brake into corners, initiate controlled drifts and master the neon racing circuit.</p>
 
  <section class="game-panel">
-  <div class="topbar">
+  <div class="toolbar">
    <div class="stats">
     <div class="stat"><small>Speed</small><strong><span id="speed">0</span> km/h</strong></div>
+    <div class="stat"><small>Gear</small><strong id="gear">N</strong></div>
+    <div class="stat"><small>RPM</small><strong id="rpm">900</strong></div>
     <div class="stat"><small>Drift score</small><strong id="score">0</strong></div>
-    <div class="stat"><small>Best score</small><strong id="best">0</strong></div>
+    <div class="stat"><small>Best</small><strong id="best">0</strong></div>
    </div>
    <div class="actions">
     <button id="pauseBtn">Ⅱ Pause</button>
@@ -110,50 +103,50 @@ footer{text-align:center;color:#8594ae;padding:25px 15px;border-top:1px solid #2
    <div class="overlay" id="overlay">
     <div class="overlay-card">
      <h2 id="overlayTitle">NEON DRIFT RACER</h2>
-     <p id="overlayText">Drive, drift and master the neon circuit. Use WASD or arrow keys. Spacebar activates the handbrake.</p>
-     <button class="primary" id="startBtn">START RACING</button>
+     <p id="overlayText">A rear-wheel-drive drift experience. Use WASD or arrow keys. Space activates the handbrake.</p>
+     <button class="primary" id="startBtn">START ENGINE</button>
     </div>
    </div>
   </div>
 
   <div class="mobile-controls">
    <div class="control-group">
-    <button class="control-btn" data-control="left">◀</button>
-    <button class="control-btn" data-control="right">▶</button>
+    <button class="control" data-key="left">◀</button>
+    <button class="control" data-key="right">▶</button>
    </div>
    <div class="control-group">
-    <button class="control-btn wide" data-control="brake">BRAKE</button>
-    <button class="control-btn wide" data-control="handbrake">DRIFT</button>
-    <button class="control-btn wide primary" data-control="gas">GAS</button>
+    <button class="control wide" data-key="brake">BRAKE</button>
+    <button class="control wide" data-key="handbrake">DRIFT</button>
+    <button class="control wide primary" data-key="gas">GAS</button>
    </div>
   </div>
-  <p class="control-note">Keyboard: W / ↑ Accelerate · S / ↓ Brake · A / ← Left · D / → Right · Space Handbrake · F Fullscreen · P Pause</p>
+  <p class="hint">W / ↑ Gas · S / ↓ Brake · A / ← Left · D / → Right · Space Handbrake · F Fullscreen · P Pause</p>
  </section>
 
  <section class="content">
   <h2>How to Play Neon Drift Racer</h2>
-  <p>Drive around the neon circuit and build your drift score. Smooth steering helps you maintain control at high speed. Use the handbrake to initiate a slide, then balance the throttle and steering to keep the drift going.</p>
-  <h3>Game controls</h3>
+  <p>Drive around the neon circuit and earn points by maintaining controlled slides. This game uses an arcade-simulation physics model with separate front and rear grip, acceleration, braking and vehicle inertia.</p>
+  <h3>Controls</h3>
   <ul>
-   <li><strong>W or Up Arrow:</strong> Accelerate.</li>
-   <li><strong>S or Down Arrow:</strong> Brake and reverse.</li>
-   <li><strong>A or Left Arrow:</strong> Steer left.</li>
-   <li><strong>D or Right Arrow:</strong> Steer right.</li>
-   <li><strong>Space:</strong> Handbrake for drifting.</li>
-   <li><strong>F:</strong> Toggle fullscreen. Press Escape to leave fullscreen.</li>
+   <li>W or Up Arrow: accelerate.</li>
+   <li>S or Down Arrow: brake and reverse.</li>
+   <li>A or Left Arrow: steer left.</li>
+   <li>D or Right Arrow: steer right.</li>
+   <li>Space: handbrake and initiate a drift.</li>
+   <li>F: fullscreen. Escape exits fullscreen.</li>
   </ul>
   <h3>Drifting tips</h3>
   <ul>
    <li>Build speed before entering a corner.</li>
-   <li>Steer into the turn and briefly use the handbrake.</li>
-   <li>Counter-steer gently to control the slide.</li>
-   <li>Avoid spinning out by easing off the throttle when the car slides too far.</li>
+   <li>Turn into the corner and briefly apply the handbrake.</li>
+   <li>Counter-steer to control the rear slide.</li>
+   <li>Ease off the throttle if the car begins to spin.</li>
   </ul>
  </section>
 
  <section class="content">
   <h2>More free games on PlayZone</h2>
-  <div class="related">
+  <div class="links">
    <a href="/games/ultimate-street-racer.html">Ultimate Street Racer</a>
    <a href="/games/3d-highway-legends.html">3D Highway Legends</a>
    <a href="/games/mini-racing-championship.html">Mini Racing Championship</a>
@@ -166,13 +159,11 @@ footer{text-align:center;color:#8594ae;padding:25px 15px;border-top:1px solid #2
  <section class="content">
   <h2>Frequently Asked Questions</h2>
   <h3>Is Neon Drift Racer free?</h3>
-  <p>Yes. You can play this browser game for free on PlayZone.</p>
-  <h3>Can I play on a mobile phone?</h3>
-  <p>Yes. Touch controls are provided for mobile phones and tablets.</p>
+  <p>Yes. It is free to play in a modern web browser.</p>
+  <h3>Can I play on mobile?</h3>
+  <p>Yes. Touch controls are available for mobile phones and tablets.</p>
   <h3>How do I drift?</h3>
-  <p>Build speed, turn into a corner and use the handbrake briefly. Control the slide with gentle counter-steering.</p>
-  <h3>Can I play in fullscreen?</h3>
-  <p>Yes. Press F or select the fullscreen button. Press Escape to exit fullscreen.</p>
+  <p>Build speed, turn into a corner, briefly apply the handbrake and counter-steer to control the slide.</p>
  </section>
 </main>
 
@@ -188,7 +179,7 @@ footer{text-align:center;color:#8594ae;padding:25px 15px;border-top:1px solid #2
  "applicationCategory":"Game",
  "operatingSystem":"Any",
  "url":"https://playzone-6rp.pages.dev/games/neon-drift-racer.html",
- "description":"A free browser-based neon racing and drifting game."
+ "description":"A free browser-based 3D neon drift racing game."
 }
 </script>
 
@@ -199,459 +190,522 @@ const stage=document.getElementById("gameStage");
 const canvas=document.getElementById("gameCanvas");
 const overlay=document.getElementById("overlay");
 const startBtn=document.getElementById("startBtn");
-const overlayTitle=document.getElementById("overlayTitle");
-const overlayText=document.getElementById("overlayText");
+const pauseBtn=document.getElementById("pauseBtn");
 const speedEl=document.getElementById("speed");
+const gearEl=document.getElementById("gear");
+const rpmEl=document.getElementById("rpm");
 const scoreEl=document.getElementById("score");
 const bestEl=document.getElementById("best");
-const pauseBtn=document.getElementById("pauseBtn");
-const restartBtn=document.getElementById("restartBtn");
 const fullscreenBtn=document.getElementById("fullscreenBtn");
 
 document.getElementById("year").textContent=new Date().getFullYear();
 
-let best=Number(localStorage.getItem("pzNeonDriftBest")||0);
-bestEl.textContent=best;
-
 const scene=new THREE.Scene();
 scene.background=new THREE.Color(0x070b17);
-scene.fog=new THREE.Fog(0x070b17,45,150);
+scene.fog=new THREE.Fog(0x070b17,75,190);
 
-const camera=new THREE.PerspectiveCamera(62,1,0.1,300);
-camera.position.set(0,8,13);
-
-const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false});
-renderer.setPixelRatio(Math.min(devicePixelRatio,1.8));
-renderer.shadowMap.enabled=true;
-renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+const camera=new THREE.PerspectiveCamera(65,1,.1,400);
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));
 renderer.outputColorSpace=THREE.SRGBColorSpace;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure=1.15;
+renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 
-scene.add(new THREE.HemisphereLight(0x8daaff,0x151020,2.0));
-const sun=new THREE.DirectionalLight(0xffffff,2.2);
-sun.position.set(-12,22,10);
-sun.castShadow=true;
-scene.add(sun);
+scene.add(new THREE.HemisphereLight(0xa7c8ff,0x171326,2));
+const sunlight=new THREE.DirectionalLight(0xffffff,2.2);
+sunlight.position.set(-30,55,25);
+sunlight.castShadow=true;
+scene.add(sunlight);
 
 const ground=new THREE.Mesh(
- new THREE.PlaneGeometry(300,300),
- new THREE.MeshStandardMaterial({color:0x101426,roughness:1})
+ new THREE.PlaneGeometry(400,400),
+ new THREE.MeshStandardMaterial({color:0x101525,roughness:1})
 );
 ground.rotation.x=-Math.PI/2;
-ground.position.y=-0.15;
+ground.position.y=-.3;
 ground.receiveShadow=true;
 scene.add(ground);
 
-const grid=new THREE.GridHelper(300,70,0x1d315b,0x16213b);
-grid.position.y=-0.13;
-scene.add(grid);
-
-// Oval circuit: its long axis runs along X.
-const RX=34,RZ=23,ROAD=11;
-const trackGroup=new THREE.Group();
-scene.add(trackGroup);
-
-function makeRing(inner,outer,color,y){
- const shape=new THREE.Shape();
- shape.absellipse(0,0,outer*RX/RX,outer*RZ/RZ,0,Math.PI*2,false,0);
- const hole=new THREE.Path();
- hole.absellipse(0,0,inner*RX/RX,inner*RZ/RZ,0,Math.PI*2,true,0);
- shape.holes.push(hole);
- const geo=new THREE.ShapeGeometry(shape,100);
- const mesh=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color,roughness:.9,side:THREE.DoubleSide}));
- mesh.rotation.x=-Math.PI/2;
- mesh.position.y=y;
- trackGroup.add(mesh);
- return mesh;
-}
-
-// The road is built from concentric oval rings.
+const RX=38,RZ=25,ROAD=12;
 const roadShape=new THREE.Shape();
 roadShape.absellipse(0,0,RX+ROAD/2,RZ+ROAD/2,0,Math.PI*2,false,0);
 const roadHole=new THREE.Path();
 roadHole.absellipse(0,0,RX-ROAD/2,RZ-ROAD/2,0,Math.PI*2,true,0);
 roadShape.holes.push(roadHole);
+
 const road=new THREE.Mesh(
- new THREE.ShapeGeometry(roadShape,160),
- new THREE.MeshStandardMaterial({color:0x242b3e,roughness:.85,side:THREE.DoubleSide})
+ new THREE.ShapeGeometry(roadShape,180),
+ new THREE.MeshStandardMaterial({color:0x292f40,roughness:.9,side:THREE.DoubleSide})
 );
 road.rotation.x=-Math.PI/2;
-road.position.y=0;
 road.receiveShadow=true;
-trackGroup.add(road);
+scene.add(road);
 
-function makeOvalLine(rx,rz,color,radius){
+function ovalLine(rx,rz,color,radius){
  const points=[];
- for(let i=0;i<=240;i++){
-  const a=i/240*Math.PI*2;
-  points.push(new THREE.Vector3(rx*Math.cos(a),.08,rz*Math.sin(a)));
+ for(let i=0;i<=300;i++){
+  const a=i/300*Math.PI*2;
+  points.push(new THREE.Vector3(rx*Math.cos(a),.07,rz*Math.sin(a)));
  }
  const curve=new THREE.CatmullRomCurve3(points);
  const mesh=new THREE.Mesh(
-  new THREE.TubeGeometry(curve,240,radius,6,false),
+  new THREE.TubeGeometry(curve,300,radius,6,false),
   new THREE.MeshBasicMaterial({color})
  );
  scene.add(mesh);
- return mesh;
 }
-makeOvalLine(RX+ROAD/2,RZ+ROAD/2,0x00cfff,.13);
-makeOvalLine(RX-ROAD/2,RZ-ROAD/2,0x8a4dff,.13);
-makeOvalLine(RX,RZ,0xffffff,.045);
+ovalLine(RX+ROAD/2,RZ+ROAD/2,0x00d9ff,.15);
+ovalLine(RX-ROAD/2,RZ-ROAD/2,0x9a50ff,.15);
+ovalLine(RX,RZ,0xb5c3df,.045);
 
-// Dashed center markings.
-const dashMat=new THREE.MeshBasicMaterial({color:0xa6b7d7});
-for(let i=0;i<64;i++){
- const a=i/64*Math.PI*2;
- const dash=new THREE.Mesh(new THREE.BoxGeometry(1.2,.035,.12),dashMat);
- dash.position.set(RX*Math.cos(a),.055,RZ*Math.sin(a));
+// Road dashes.
+for(let i=0;i<90;i++){
+ const a=i/90*Math.PI*2;
+ const dash=new THREE.Mesh(
+  new THREE.BoxGeometry(1.05,.035,.12),
+  new THREE.MeshBasicMaterial({color:0xd2d9e9})
+ );
+ dash.position.set(RX*Math.cos(a),.06,RZ*Math.sin(a));
  dash.rotation.y=Math.atan2(-RZ*Math.cos(a),-RX*Math.sin(a));
  scene.add(dash);
 }
 
-// Neon pillars around the circuit.
-for(let i=0;i<32;i++){
- const a=i/32*Math.PI*2;
- const x=(RX+ROAD/2+2)*Math.cos(a);
- const z=(RZ+ROAD/2+2)*Math.sin(a);
+// Barriers around both sides of the circuit.
+for(let i=0;i<120;i++){
+ const a=i/120*Math.PI*2;
+ for(const side of [-1,1]){
+  const rx=RX+side*(ROAD/2+.65);
+  const rz=RZ+side*(ROAD/2+.65);
+  const block=new THREE.Mesh(
+   new THREE.BoxGeometry(2.1,.75,.55),
+   new THREE.MeshStandardMaterial({
+    color:i%2?0x25344d:0x37415a,
+    emissive:i%2?0x07152a:0x170b24,
+    emissiveIntensity:.5
+   })
+  );
+  block.position.set(rx*Math.cos(a),.35,rz*Math.sin(a));
+  block.rotation.y=Math.atan2(-rz*Math.cos(a),-rx*Math.sin(a));
+  block.castShadow=true;
+  scene.add(block);
+ }
+}
+
+// Trackside lights.
+for(let i=0;i<36;i++){
+ const a=i/36*Math.PI*2;
+ const x=(RX+ROAD/2+3)*Math.cos(a);
+ const z=(RZ+ROAD/2+3)*Math.sin(a);
  const pole=new THREE.Mesh(
-  new THREE.CylinderGeometry(.12,.16,2.6,8),
-  new THREE.MeshStandardMaterial({color:0x263858,emissive:0x1748a8,emissiveIntensity:1.5})
+  new THREE.CylinderGeometry(.1,.14,3.8,8),
+  new THREE.MeshStandardMaterial({color:0x243451,emissive:0x122b58})
  );
- pole.position.set(x,1.25,z);
+ pole.position.set(x,1.9,z);
  scene.add(pole);
- const orb=new THREE.PointLight(i%2?0x00cfff:0x9b50ff,1.8,9);
- orb.position.set(x,2.7,z);
- scene.add(orb);
+ const lamp=new THREE.PointLight(i%2?0x00cfff:0x9b54ff,2.5,13);
+ lamp.position.set(x,3.8,z);
+ scene.add(lamp);
 }
 
-// Decorative skyline.
-for(let i=0;i<55;i++){
- const a=i/55*Math.PI*2;
- const radius=58+Math.random()*17;
- const x=Math.cos(a)*radius;
- const z=Math.sin(a)*radius;
- const h=4+Math.random()*19;
- const b=new THREE.Mesh(
-  new THREE.BoxGeometry(3+Math.random()*4,h,3+Math.random()*4),
-  new THREE.MeshStandardMaterial({color:0x121c32,emissive:0x101d3a,emissiveIntensity:.5,roughness:.8})
+// Distant buildings.
+for(let i=0;i<65;i++){
+ const a=i/65*Math.PI*2;
+ const radius=65+Math.random()*35;
+ const h=5+Math.random()*22;
+ const building=new THREE.Mesh(
+  new THREE.BoxGeometry(4+Math.random()*5,h,4+Math.random()*5),
+  new THREE.MeshStandardMaterial({
+   color:0x141e32,
+   emissive:0x101d37,
+   emissiveIntensity:.65,
+   roughness:.85
+  })
  );
- b.position.set(x,h/2-.1,z);
- scene.add(b);
+ building.position.set(Math.cos(a)*radius,h/2,Math.sin(a)*radius);
+ scene.add(building);
 }
 
-// Create the player's car. Local forward direction is -Z.
+// Starting grid.
+const startLine=new THREE.Mesh(
+ new THREE.BoxGeometry(.3,.08,ROAD),
+ new THREE.MeshBasicMaterial({color:0xffffff})
+);
+startLine.position.set(0,.09,-RZ);
+scene.add(startLine);
+
+// Car model. Local forward direction is -Z.
 const car=new THREE.Group();
 scene.add(car);
 
-const bodyMat=new THREE.MeshStandardMaterial({color:0x1c67ff,metalness:.65,roughness:.27});
-const darkMat=new THREE.MeshStandardMaterial({color:0x101725,metalness:.3,roughness:.3});
-const glassMat=new THREE.MeshStandardMaterial({color:0x172c48,metalness:.5,roughness:.2});
-const neonMat=new THREE.MeshBasicMaterial({color:0x00d9ff});
-const redMat=new THREE.MeshBasicMaterial({color:0xff304d});
+const paint=new THREE.MeshStandardMaterial({color:0x176aff,metalness:.7,roughness:.23});
+const black=new THREE.MeshStandardMaterial({color:0x10131d,roughness:.5});
+const glass=new THREE.MeshStandardMaterial({color:0x18314c,metalness:.5,roughness:.2});
+const cyan=new THREE.MeshBasicMaterial({color:0x00eaff});
+const red=new THREE.MeshBasicMaterial({color:0xff254c});
 
-const chassis=new THREE.Mesh(new THREE.BoxGeometry(2.15,.52,4.3),bodyMat);
-chassis.position.y=.75;
-chassis.castShadow=true;
-car.add(chassis);
+const body=new THREE.Mesh(new THREE.BoxGeometry(2.12,.52,4.25),paint);
+body.position.y=.78;
+body.castShadow=true;
+car.add(body);
 
-const hood=new THREE.Mesh(new THREE.BoxGeometry(1.95,.18,1.25),bodyMat);
-hood.position.set(0,1.03,-1.25);
-car.add(hood);
+const bonnet=new THREE.Mesh(new THREE.BoxGeometry(1.96,.17,1.3),paint);
+bonnet.position.set(0,1.04,-1.25);
+car.add(bonnet);
 
-const cabin=new THREE.Mesh(new THREE.BoxGeometry(1.65,.72,1.9),glassMat);
-cabin.position.set(0,1.22,.05);
+const cabin=new THREE.Mesh(new THREE.BoxGeometry(1.65,.68,1.85),glass);
+cabin.position.set(0,1.27,.08);
 car.add(cabin);
 
-const roof=new THREE.Mesh(new THREE.BoxGeometry(1.55,.12,1.6),darkMat);
-roof.position.set(0,1.62,.08);
+const roof=new THREE.Mesh(new THREE.BoxGeometry(1.55,.12,1.45),black);
+roof.position.set(0,1.65,.1);
 car.add(roof);
 
-const frontLip=new THREE.Mesh(new THREE.BoxGeometry(2.12,.16,.22),darkMat);
-frontLip.position.set(0,.55,-2.12);
-car.add(frontLip);
+const frontBumper=new THREE.Mesh(new THREE.BoxGeometry(2.12,.16,.22),black);
+frontBumper.position.set(0,.57,-2.12);
+car.add(frontBumper);
 
-const rearWing=new THREE.Mesh(new THREE.BoxGeometry(2.15,.12,.38),darkMat);
-rearWing.position.set(0,1.3,1.9);
-car.add(rearWing);
+const rearBumper=new THREE.Mesh(new THREE.BoxGeometry(2.12,.16,.22),black);
+rearBumper.position.set(0,.57,2.12);
+car.add(rearBumper);
 
-for(const x of [-.73,.73]){
- const head=new THREE.Mesh(new THREE.BoxGeometry(.48,.16,.06),neonMat);
- head.position.set(x,.83,-2.17);
+const wing=new THREE.Mesh(new THREE.BoxGeometry(2.1,.12,.32),black);
+wing.position.set(0,1.28,1.88);
+car.add(wing);
+
+for(const x of [-.72,.72]){
+ const head=new THREE.Mesh(new THREE.BoxGeometry(.45,.14,.05),cyan);
+ head.position.set(x,.85,-2.15);
  car.add(head);
- const tail=new THREE.Mesh(new THREE.BoxGeometry(.48,.16,.06),redMat);
- tail.position.set(x,.82,2.17);
+ const tail=new THREE.Mesh(new THREE.BoxGeometry(.45,.14,.05),red);
+ tail.position.set(x,.83,2.15);
  car.add(tail);
 }
 
 const wheels=[];
-for(const x of [-1.12,1.12]){
+const frontPivots=[];
+for(const x of [-1.1,1.1]){
  for(const z of [-1.35,1.35]){
-  const wheel=new THREE.Mesh(
-   new THREE.CylinderGeometry(.43,.43,.28,20),
-   new THREE.MeshStandardMaterial({color:0x080a10,roughness:.85})
+  const pivot=new THREE.Group();
+  pivot.position.set(x,.47,z);
+  car.add(pivot);
+
+  const tyre=new THREE.Mesh(
+   new THREE.CylinderGeometry(.43,.43,.29,24),
+   new THREE.MeshStandardMaterial({color:0x090b11,roughness:.9})
   );
-  wheel.rotation.z=Math.PI/2;
-  wheel.position.set(x,.48,z);
-  wheel.castShadow=true;
-  car.add(wheel);
-  wheels.push(wheel);
+  tyre.rotation.z=Math.PI/2;
+  tyre.castShadow=true;
+  pivot.add(tyre);
+
+  const hub=new THREE.Mesh(
+   new THREE.CylinderGeometry(.2,.2,.3,16),
+   new THREE.MeshStandardMaterial({color:0x9aa8c2,metalness:.8,roughness:.25})
+  );
+  hub.rotation.z=Math.PI/2;
+  pivot.add(hub);
+
+  wheels.push({pivot,tyre,z});
+  if(z<0)frontPivots.push(pivot);
  }
 }
 
-// Neon underglow.
-const glow=new THREE.PointLight(0x087dff,2.5,8);
-glow.position.set(0,.25,0);
-car.add(glow);
+const underglow=new THREE.PointLight(0x087dff,2.5,8);
+underglow.position.set(0,.15,0);
+car.add(underglow);
 
-// Tire smoke.
-const smokeParticles=[];
-const smokeMat=new THREE.MeshBasicMaterial({color:0x9eb6d5,transparent:true,opacity:.25});
-for(let i=0;i<22;i++){
- const p=new THREE.Mesh(new THREE.SphereGeometry(.22,8,8),smokeMat.clone());
- p.visible=false;
- scene.add(p);
- smokeParticles.push(p);
+// Smoke particles.
+const smoke=[];
+for(let i=0;i<20;i++){
+ const mesh=new THREE.Mesh(
+  new THREE.SphereGeometry(.22,8,8),
+  new THREE.MeshBasicMaterial({color:0xb4c3d7,transparent:true,opacity:.25})
+ );
+ mesh.visible=false;
+ scene.add(mesh);
+ smoke.push(mesh);
 }
 
-const state={
- x:0,z:0,yaw:Math.PI/2,
- forward:0,lateral:0,
+const controls={left:false,right:false,gas:false,brake:false,handbrake:false};
+const keys={};
+
+let running=false,paused=false;
+let best=Number(localStorage.getItem("pzDriftBest")||0);
+bestEl.textContent=best;
+
+const carState={
+ x:0,z:-RZ,
+ yaw:0,
+ vx:0,
+ vz:0,
  yawRate:0,
- steering:0,
- speed:0,
- score:0,
- driftTime:0,
- started:false,
- paused:false,
- finished:false
+ steer:0,
+ roll:0,
+ pitch:0,
+ score:0
 };
 
-const keys={};
-const touch={left:false,right:false,gas:false,brake:false,handbrake:false};
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+function damp(a,b,k,dt){return a+(b-a)*(1-Math.exp(-k*dt))}
+function wrapAngle(a){return Math.atan2(Math.sin(a),Math.cos(a))}
 
-function clamp(v,min,max){return Math.max(min,Math.min(max,v))}
-function damp(a,b,rate,dt){return a+(b-a)*(1-Math.exp(-rate*dt))}
-function angleWrap(a){return Math.atan2(Math.sin(a),Math.cos(a))}
-function roadCoordinates(x,z){
+function key(name){
+ if(name==="left")return controls.left||keys.a||keys.arrowleft;
+ if(name==="right")return controls.right||keys.d||keys.arrowright;
+ if(name==="gas")return controls.gas||keys.w||keys.arrowup;
+ if(name==="brake")return controls.brake||keys.s||keys.arrowdown;
+ if(name==="handbrake")return controls.handbrake||keys[" "];
+ return false;
+}
+
+function roadRadius(x,z){
  return Math.sqrt((x/RX)**2+(z/RZ)**2);
 }
-function onRoad(x,z){
- const r=roadCoordinates(x,z);
- const approxRadius=Math.sqrt(RX*RZ);
- const width=ROAD/approxRadius;
- return Math.abs(r-1)<width/2;
+function insideRoad(x,z){
+ const r=roadRadius(x,z);
+ const average=(RX+RZ)/2;
+ return Math.abs(r-1)<ROAD/(2*average);
 }
 
-function resetCar(){
- state.x=0;
- state.z=-RZ;
- state.yaw=0;
- state.forward=0;
- state.lateral=0;
- state.yawRate=0;
- state.steering=0;
- state.speed=0;
- state.score=0;
- state.driftTime=0;
- state.finished=false;
- car.position.set(state.x,.08,state.z);
- car.rotation.set(0,state.yaw,0);
+function reset(){
+ carState.x=0;
+ carState.z=-RZ;
+ carState.yaw=0;
+ carState.vx=0;
+ carState.vz=0;
+ carState.yawRate=0;
+ carState.steer=0;
+ carState.roll=0;
+ carState.pitch=0;
+ carState.score=0;
  scoreEl.textContent="0";
  speedEl.textContent="0";
+ rpmEl.textContent="900";
+ gearEl.textContent="N";
+ car.position.set(0,.08,-RZ);
+ car.rotation.set(0,0,0);
 }
 
-function setOverlay(title,message,button){
- overlayTitle.textContent=title;
- overlayText.textContent=message;
- startBtn.textContent=button;
- overlay.classList.remove("hidden");
-}
-
-function startGame(){
- resetCar();
- state.started=true;
- state.paused=false;
- state.finished=false;
+function start(){
+ reset();
+ running=true;
+ paused=false;
  pauseBtn.textContent="Ⅱ Pause";
  overlay.classList.add("hidden");
 }
 
-function togglePause(){
- if(!state.started||state.finished)return;
- state.paused=!state.paused;
- pauseBtn.textContent=state.paused?"▶ Resume":"Ⅱ Pause";
- if(state.paused)setOverlay("PAUSED","Take a break. Your drift session is paused.","RESUME");
+function showOverlay(title,message,button){
+ document.getElementById("overlayTitle").textContent=title;
+ document.getElementById("overlayText").textContent=message;
+ startBtn.textContent=button;
+ overlay.classList.remove("hidden");
+}
+
+function pause(){
+ if(!running)return;
+ paused=!paused;
+ pauseBtn.textContent=paused?"▶ Resume":"Ⅱ Pause";
+ if(paused)showOverlay("PAUSED","Your car is safely stopped. Resume when you are ready.","RESUME");
  else overlay.classList.add("hidden");
 }
 
 startBtn.addEventListener("click",()=>{
- if(state.paused){state.paused=false;pauseBtn.textContent="Ⅱ Pause";overlay.classList.add("hidden");}
- else startGame();
+ if(paused){
+  paused=false;
+  pauseBtn.textContent="Ⅱ Pause";
+  overlay.classList.add("hidden");
+ }else start();
 });
-pauseBtn.addEventListener("click",togglePause);
-restartBtn.addEventListener("click",startGame);
+pauseBtn.addEventListener("click",pause);
+restartBtn.addEventListener("click",start);
 
-// Keyboard input.
+// Keyboard controls.
 window.addEventListener("keydown",e=>{
  const k=e.key.toLowerCase();
  if(["arrowup","arrowdown","arrowleft","arrowright"," "].includes(k))e.preventDefault();
  keys[k]=true;
- if(k==="p"&&!e.repeat)togglePause();
+ if(k==="p"&&!e.repeat)pause();
  if(k==="f"&&!e.repeat){e.preventDefault();toggleFullscreen();}
 });
-window.addEventListener("keyup",e=>{keys[e.key.toLowerCase()]=false;});
-window.addEventListener("blur",()=>{for(const k in keys)keys[k]=false;});
+window.addEventListener("keyup",e=>keys[e.key.toLowerCase()]=false);
+window.addEventListener("blur",()=>Object.keys(keys).forEach(k=>keys[k]=false));
 
-// Mobile buttons use the exact same steering convention as the keyboard.
-document.querySelectorAll("[data-control]").forEach(btn=>{
- const control=btn.dataset.control;
- const down=e=>{e.preventDefault();touch[control]=true;btn.classList.add("active");};
- const up=e=>{e.preventDefault();touch[control]=false;btn.classList.remove("active");};
- btn.addEventListener("pointerdown",down);
- btn.addEventListener("pointerup",up);
- btn.addEventListener("pointercancel",up);
- btn.addEventListener("pointerleave",up);
+// Touch controls.
+document.querySelectorAll("[data-key]").forEach(button=>{
+ const name=button.dataset.key;
+ const down=e=>{e.preventDefault();controls[name]=true;button.classList.add("active");};
+ const up=e=>{e.preventDefault();controls[name]=false;button.classList.remove("active");};
+ button.addEventListener("pointerdown",down);
+ button.addEventListener("pointerup",up);
+ button.addEventListener("pointercancel",up);
+ button.addEventListener("pointerleave",up);
 });
 
-function input(name){
- if(name==="left")return keys.a||keys.arrowleft||touch.left;
- if(name==="right")return keys.d||keys.arrowright||touch.right;
- if(name==="gas")return keys.w||keys.arrowup||touch.gas;
- if(name==="brake")return keys.s||keys.arrowdown||touch.brake;
- if(name==="handbrake")return keys[" "]||touch.handbrake;
- return false;
-}
-
-// Correct direction: positive steering means RIGHT.
-// In Three.js, positive yaw turns the car's -Z forward vector to the LEFT.
-// Therefore we subtract steering from yaw to turn right when steering is positive.
+// Physics: world velocity is transformed into the car's local forward/right axes.
+// Positive steering is RIGHT. The yaw sign is deliberately inverted because
+// Three.js local forward is -Z.
 function updatePhysics(dt){
- const left=input("left"),right=input("right");
+ const left=key("left"),right=key("right");
  const steerInput=(right?1:0)-(left?1:0);
- const gas=input("gas"),brake=input("brake"),handbrake=input("handbrake");
+ const gas=key("gas"),brake=key("brake"),handbrake=key("handbrake");
 
- state.steering=damp(state.steering,steerInput,11,dt);
+ const forwardX=-Math.sin(carState.yaw);
+ const forwardZ=-Math.cos(carState.yaw);
+ const rightX=Math.cos(carState.yaw);
+ const rightZ=-Math.sin(carState.yaw);
 
- const speedAbs=Math.abs(state.forward);
- const maxForward=30;
- const engine=gas?17:0;
- const brakeForce=brake?26:0;
+ // Resolve current world velocity into local vehicle velocity.
+ let forwardSpeed=carState.vx*forwardX+carState.vz*forwardZ;
+ let lateralSpeed=carState.vx*rightX+carState.vz*rightZ;
 
- // Engine and braking.
- if(engine>0)state.forward+=engine*dt;
- if(brakeForce>0){
-  if(state.forward>1)state.forward=Math.max(0,state.forward-brakeForce*dt);
-  else state.forward-=brakeForce*.48*dt;
+ const speed=Math.abs(forwardSpeed);
+ carState.steer=damp(carState.steer,steerInput,8.5,dt);
+
+ // Engine force and braking.
+ let acceleration=0;
+ if(gas)acceleration=19;
+ if(brake){
+  if(forwardSpeed>1)acceleration=-30;
+  else acceleration=-10;
+ }
+ forwardSpeed+=acceleration*dt;
+
+ // Air and rolling resistance.
+ forwardSpeed-=forwardSpeed*(.035+speed*.0018)*dt;
+ forwardSpeed=clamp(forwardSpeed,-10,37);
+
+ // Rear-wheel drive: power adds a small amount of rear slip under hard throttle.
+ const throttleSlip=gas&&speed>13?carState.steer*.0+Math.min(.65,(speed/37)*.65):0;
+
+ // Tyre grip: rear grip falls sharply with handbrake.
+ const frontGrip=9.5;
+ const rearGrip=handbrake?1.5:7.2;
+
+ // Front wheel steering angle.
+ const wheelAngle=carState.steer*.48*clamp(speed/7,.12,1);
+ const wheelBase=2.7;
+
+ // Bicycle-model yaw rate. Forward movement determines turn direction.
+ const targetYawRate=forwardSpeed/wheelBase*Math.tan(wheelAngle);
+ carState.yawRate=damp(carState.yawRate,targetYawRate,handbrake?2.7:7.0,dt);
+
+ // Rear axle loses grip during handbrake; lateral momentum persists as a slide.
+ const lateralGrip=handbrake?rearGrip:frontGrip;
+ lateralSpeed=damp(lateralSpeed,0,lateralGrip,dt);
+
+ if(handbrake&&speed>7){
+  lateralSpeed+=carState.steer*forwardSpeed*.52*dt;
+ }
+ if(throttleSlip>0){
+  lateralSpeed+=carState.steer*throttleSlip*1.3*dt;
+ }
+ lateralSpeed=clamp(lateralSpeed,-15,15);
+
+ // Integrate heading. Positive steering turns right (negative Three.js yaw).
+ carState.yaw-=carState.yawRate*dt;
+
+ // Convert local velocity back to world space using updated heading.
+ const fx=-Math.sin(carState.yaw);
+ const fz=-Math.cos(carState.yaw);
+ const rx=Math.cos(carState.yaw);
+ const rz=-Math.sin(carState.yaw);
+
+ carState.vx=fx*forwardSpeed+rx*lateralSpeed;
+ carState.vz=fz*forwardSpeed+rz*lateralSpeed;
+
+ const oldX=carState.x,oldZ=carState.z;
+ carState.x+=carState.vx*dt;
+ carState.z+=carState.vz*dt;
+
+ // Keep the car on the circuit with a gradual loss of grip off the asphalt.
+ if(!insideRoad(carState.x,carState.z)){
+  carState.vx*=Math.pow(.18,dt);
+  carState.vz*=Math.pow(.18,dt);
+  carState.x=oldX+(carState.x-oldX)*.35;
+  carState.z=oldZ+(carState.z-oldZ)*.35;
  }
 
- // Rolling resistance and aerodynamic drag.
- state.forward-=state.forward*(.025+speedAbs*.0016)*dt;
- state.forward=clamp(state.forward,-9,maxForward);
-
- // Vehicle lateral grip: reduced at the rear while handbrake is held.
- const grip=handbrake?1.25:7.8;
- state.lateral=damp(state.lateral,0,grip,dt);
-
- // Steering sensitivity increases with speed but remains predictable.
- const speedFactor=clamp(speedAbs/9,0,1);
- const reverseFactor=state.forward>=0?1:-.65;
- const desiredYawRate=state.steering*(.25+speedFactor*1.15)*reverseFactor;
- state.yawRate=damp(state.yawRate,desiredYawRate,handbrake?2.8:6.5,dt);
-
- // Rotate the vehicle. The minus sign is essential for intuitive left/right controls.
- state.yaw-=state.yawRate*dt*(.55+speedFactor*.75);
-
- // Handbrake creates a rear slide, but does not reverse the steering direction.
- if(handbrake&&speedAbs>5){
-  state.lateral+=state.steering*state.forward*.12*dt;
-  state.lateral=clamp(state.lateral,-12,12);
- }else{
-  state.lateral=damp(state.lateral,0,5.5,dt);
- }
-
- // Local vehicle velocity to world coordinates.
- const forwardX=-Math.sin(state.yaw);
- const forwardZ=-Math.cos(state.yaw);
- const rightX=Math.cos(state.yaw);
- const rightZ=-Math.sin(state.yaw);
-
- const oldX=state.x,oldZ=state.z;
- state.x+=(forwardX*state.forward+rightX*state.lateral)*dt;
- state.z+=(forwardZ*state.forward+rightZ*state.lateral)*dt;
-
- // Keep the car on the circuit; soft slowdown rather than abrupt teleporting.
- if(!onRoad(state.x,state.z)){
-  state.forward*=Math.pow(.22,dt);
-  state.lateral*=Math.pow(.2,dt);
-  state.x=oldX+(state.x-oldX)*.35;
-  state.z=oldZ+(state.z-oldZ)*.35;
- }
-
- // Drift points are awarded when the car is moving sideways at speed.
- const driftAngle=Math.abs(Math.atan2(state.lateral,Math.max(1,Math.abs(state.forward))));
- const drifting=speedAbs>8&&driftAngle>.16;
+ // Drift score: speed and slip angle both matter.
+ const slipAngle=Math.abs(Math.atan2(lateralSpeed,Math.max(1,Math.abs(forwardSpeed))));
+ const drifting=speed>8&&slipAngle>.13;
  if(drifting){
-  state.driftTime+=dt;
-  state.score+=Math.round((driftAngle*speedAbs*3.5)*dt);
- }else{
-  state.driftTime=Math.max(0,state.driftTime-dt*1.8);
+  const points=(slipAngle*speed*5)*dt;
+  carState.score+=points;
  }
+ const score=Math.floor(carState.score);
+ scoreEl.textContent=score.toLocaleString();
 
- state.speed=Math.round(Math.abs(state.forward)*5.5);
- speedEl.textContent=state.speed;
- scoreEl.textContent=Math.floor(state.score).toLocaleString();
-
- const current=Math.floor(state.score);
- if(current>best){
-  best=current;
+ if(score>best){
+  best=score;
   bestEl.textContent=best.toLocaleString();
-  localStorage.setItem("pzNeonDriftBest",String(best));
+  localStorage.setItem("pzDriftBest",String(best));
  }
 
- // Animate the wheels.
- for(const wheel of wheels)wheel.rotation.x+=state.forward*dt*1.8;
+ // Speedometer, gear and RPM.
+ speedEl.textContent=Math.round(speed*5.2);
+ let gear="N";
+ if(forwardSpeed>1)gear=String(clamp(Math.floor(speed/7)+1,1,5));
+ if(forwardSpeed< -1)gear="R";
+ gearEl.textContent=gear;
+ const rpm=forwardSpeed<0?1000+Math.abs(forwardSpeed)*150:900+(speed%7)*720;
+ rpmEl.textContent=Math.round(clamp(rpm,900,7200));
 
- // Body roll and pitch provide visual feedback.
- car.position.set(state.x,.08+Math.abs(state.lateral)*.006,state.z);
- car.rotation.y=state.yaw;
- car.rotation.z=clamp(-state.steering*state.forward*.008,-.13,.13);
- car.rotation.x=clamp(-state.forward*.001,-.035,.035);
+ // Visual suspension movement and body roll.
+ const targetRoll=clamp(-carState.steer*forwardSpeed*.007,-.16,.16);
+ const targetPitch=clamp(-acceleration*.004,-.10,.10);
+ carState.roll=damp(carState.roll,targetRoll,5,dt);
+ carState.pitch=damp(carState.pitch,targetPitch,5,dt);
 
- // Rear tire smoke during a strong slide.
- const smokeActive=drifting&&Math.abs(state.lateral)>1.5;
- for(let i=0;i<smokeParticles.length;i++){
-  const p=smokeParticles[i];
-  if(smokeActive&&i<2){
+ car.position.set(carState.x,.08+Math.abs(lateralSpeed)*.004,carState.z);
+ car.rotation.order="YXZ";
+ car.rotation.y=carState.yaw;
+ car.rotation.z=carState.roll;
+ car.rotation.x=carState.pitch;
+
+ // Front wheels turn with steering; all wheels rotate with travel.
+ for(const wheel of wheels){
+  wheel.tyre.rotation.x+=forwardSpeed*dt*1.9;
+  if(wheel.z<0)wheel.pivot.rotation.y=-wheelAngle;
+ }
+
+ // Smoke at rear tyres during a controlled slide.
+ for(let i=0;i<smoke.length;i++){
+  const p=smoke[i];
+  if(drifting&&Math.abs(lateralSpeed)>2&&i<2){
    const side=i===0?-1:1;
-   const local=new THREE.Vector3(side*.9,.2,1.5);
-   local.applyAxisAngle(new THREE.Vector3(0,1,0),state.yaw);
-   p.position.set(state.x+local.x,.15+Math.random()*.4,state.z+local.z);
-   p.scale.setScalar(.6+Math.random()*.6);
+   const local=new THREE.Vector3(side*.9,.15,1.6);
+   local.applyAxisAngle(new THREE.Vector3(0,1,0),carState.yaw);
+   p.position.set(carState.x+local.x,.2+Math.random()*.25,carState.z+local.z);
+   p.scale.setScalar(.55+Math.random()*.8);
    p.visible=true;
-  }else{
-   p.visible=false;
-  }
+  }else p.visible=false;
  }
 }
 
-// Camera follows the car smoothly and looks slightly ahead.
-const cameraTarget=new THREE.Vector3();
-const lookTarget=new THREE.Vector3();
+// Smooth chase camera.
+const cameraPosition=new THREE.Vector3();
+const cameraLook=new THREE.Vector3();
 function updateCamera(dt){
- const forwardX=-Math.sin(state.yaw);
- const forwardZ=-Math.cos(state.yaw);
+ const fx=-Math.sin(carState.yaw);
+ const fz=-Math.cos(carState.yaw);
+ const speed=Math.sqrt(carState.vx**2+carState.vz**2);
+
  const desired=new THREE.Vector3(
-  state.x-forwardX*10,
-  7.2+Math.min(Math.abs(state.forward)*.035,1.8),
-  state.z-forwardZ*10
+  carState.x-fx*(10+speed*.12),
+  6.5+speed*.035,
+  carState.z-fz*(10+speed*.12)
  );
- camera.position.lerp(desired,1-Math.exp(-4.2*dt));
- lookTarget.set(state.x+forwardX*5,1.1,state.z+forwardZ*5);
- camera.lookAt(lookTarget);
+ camera.position.lerp(desired,1-Math.exp(-3.6*dt));
+
+ cameraLook.set(
+  carState.x+fx*(4+speed*.08),
+  1.0,
+  carState.z+fz*(4+speed*.08)
+ );
+ camera.lookAt(cameraLook);
 }
 
-// Responsive canvas.
 function resize(){
  const w=stage.clientWidth,h=stage.clientHeight;
  if(!w||!h)return;
@@ -660,42 +714,36 @@ function resize(){
  camera.updateProjectionMatrix();
 }
 window.addEventListener("resize",resize);
-const resizeObserver=new ResizeObserver(resize);
-resizeObserver.observe(stage);
+new ResizeObserver(resize).observe(stage);
 resize();
 
 async function toggleFullscreen(){
  try{
   if(!document.fullscreenElement)await stage.requestFullscreen();
   else await document.exitFullscreen();
- }catch(err){console.warn("Fullscreen unavailable",err);}
+ }catch(error){console.warn(error);}
 }
 fullscreenBtn.addEventListener("click",toggleFullscreen);
 document.addEventListener("fullscreenchange",()=>{
  fullscreenBtn.textContent=document.fullscreenElement?"⛶ Exit Fullscreen":"⛶ Fullscreen (F)";
- setTimeout(resize,80);
+ setTimeout(resize,100);
 });
 
-// Render loop.
 let previous=performance.now();
 function animate(now){
  requestAnimationFrame(animate);
- const dt=Math.min((now-previous)/1000,.04);
+ const dt=Math.min((now-previous)/1000,.035);
  previous=now;
 
- if(state.started&&!state.paused&&!state.finished){
-  updatePhysics(dt);
-  updateCamera(dt);
- }else{
-  updateCamera(dt);
- }
+ if(running&&!paused)updatePhysics(dt);
+ updateCamera(dt);
  renderer.render(scene,camera);
 }
 requestAnimationFrame(animate);
 
-resetCar();
+reset();
 updateCamera(1/60);
-setOverlay("NEON DRIFT RACER","Drive, drift and master the neon circuit. Right turns right. Left turns left. Use Space for handbrake.","START RACING");
+showOverlay("NEON DRIFT RACER","Start your engine. Build speed, turn into corners and use the handbrake to drift. Right turns right; left turns left.","START ENGINE");
 </script>
 </body>
 </html>
