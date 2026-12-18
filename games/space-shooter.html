@@ -1,0 +1,474 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d1c">
+<title>Space Shooter – Play Free Online | PlayZone</title>
+<meta name="description" content="Play Space Shooter free online at PlayZone. Pilot your spaceship, blast alien enemies, collect power-ups and defeat powerful bosses. No downloads required.">
+<meta name="keywords" content="space shooter game, free space game, online arcade shooter, alien shooting game">
+<link rel="canonical" href="https://playzone-6rp.pages.dev/games/space-shooter.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Space Shooter – Play Free Online | PlayZone">
+<meta property="og:description" content="Fly your spaceship, defeat alien waves and challenge powerful bosses in this free arcade shooter.">
+<meta property="og:url" content="https://playzone-6rp.pages.dev/games/space-shooter.html">
+<style>
+:root{--bg:#080d1c;--panel:#101a30;--blue:#3978ff;--purple:#8656ff;--text:#f4f6ff;--muted:#a8b3cc;--border:#263653}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% 0%,#18264a 0%,#080d1c 58%);color:var(--text);font-family:Arial,Helvetica,sans-serif;min-height:100vh}
+a{color:#8db6ff;text-decoration:none}
+a:hover{color:#c0aaff}
+.site-header{height:65px;border-bottom:1px solid var(--border);background:#080d1ceF;display:flex;align-items:center;justify-content:space-between;padding:0 max(4%,calc((100% - 1180px)/2));position:sticky;top:0;z-index:5}
+.logo{font-size:23px;font-weight:900;letter-spacing:-1px;color:white}.logo span{color:#6d8dff}
+.nav{display:flex;gap:22px;font-size:14px;color:#c6d0e5}
+main{max-width:1120px;margin:auto;padding:25px 18px 60px}
+.breadcrumb{font-size:13px;color:var(--muted);margin:4px 0 17px}
+h1{font-size:clamp(28px,5vw,42px);margin:0 0 8px;letter-spacing:-1.2px}
+.intro{color:var(--muted);line-height:1.7;margin:0 0 20px;max-width:780px}
+.game-panel{background:linear-gradient(145deg,#111d36,#0c1427);border:1px solid #293b5e;border-radius:18px;padding:15px;box-shadow:0 20px 65px #0007}
+.hud{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:12px}
+.stat{background:#080f20;border:1px solid #233455;border-radius:10px;padding:10px;text-align:center}
+.stat small{display:block;color:#9caecc;font-size:11px;text-transform:uppercase;letter-spacing:1px;margin-bottom:5px}
+.stat strong{font-size:20px;color:#fff;font-variant-numeric:tabular-nums}
+#bossBarWrap{display:none;background:#080f20;border:1px solid #4b315d;border-radius:20px;height:9px;margin:0 0 10px;overflow:hidden}
+#bossBar{height:100%;width:100%;background:linear-gradient(90deg,#ff477d,#a64dff);transition:width .12s}
+.canvas-wrap{position:relative;background:#030713;border:1px solid #30466e;border-radius:12px;overflow:hidden;line-height:0}
+canvas{display:block;width:100%;height:auto;aspect-ratio:3/2;touch-action:none}
+.overlay{position:absolute;inset:0;background:#050a18d9;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;line-height:1.5}
+.overlay.hidden{display:none}
+.overlay-card{max-width:430px}
+.overlay h2{font-size:clamp(27px,5vw,42px);margin:0 0 9px}
+.overlay p{color:#c0cbe0;line-height:1.65;margin:0 0 20px}
+.primary-btn,.action-btn{border:0;border-radius:10px;padding:12px 20px;font-weight:800;cursor:pointer;color:white;background:linear-gradient(110deg,var(--blue),var(--purple));font-size:14px}
+.primary-btn:hover,.action-btn:hover{filter:brightness(1.13)}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+.action-btn{background:#172644;border:1px solid #30466e;padding:10px 15px}
+.action-btn:disabled{opacity:.45;cursor:not-allowed}
+.controls{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;color:#aab7d0;font-size:12px;margin-top:12px;line-height:1.6}
+.mobile-controls{display:none;grid-template-columns:1fr 1fr 1fr;gap:9px;margin-top:13px;touch-action:none}
+.mobile-controls button{min-height:54px;border:1px solid #38517b;border-radius:12px;background:#172644;color:white;font-size:20px;font-weight:bold;touch-action:none}
+.mobile-controls .fire{background:linear-gradient(110deg,#315eea,#7659e8);font-size:15px}
+.content{margin-top:30px;background:#101a30b8;border:1px solid var(--border);border-radius:15px;padding:22px}
+.content h2{font-size:23px;margin:0 0 12px}
+.content h3{font-size:17px;margin:20px 0 7px}
+.content p,.content li{color:#bac6dc;line-height:1.75;font-size:14px}
+.content ul{padding-left:21px}
+.related{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.related a{background:#182746;border:1px solid #30466e;padding:9px 13px;border-radius:9px;font-size:13px}
+details{border-top:1px solid var(--border);padding:13px 0}
+summary{cursor:pointer;font-weight:bold;font-size:14px}
+footer{text-align:center;color:#8391ad;padding:25px 12px;border-top:1px solid var(--border);font-size:13px}
+@media(max-width:650px){
+ .site-header{padding:0 16px}.nav{gap:12px;font-size:12px}
+ main{padding:19px 11px 40px}.game-panel{padding:9px;border-radius:13px}
+ .hud{gap:5px}.stat{padding:8px 3px}.stat small{font-size:9px}.stat strong{font-size:17px}
+ .mobile-controls{display:grid}.controls{font-size:11px}
+ .content{padding:17px}
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+<a class="logo" href="/">Play<span>Zone</span></a>
+<nav class="nav">
+<a href="/">Home</a>
+<a href="/#games">Games</a>
+<a href="/blog/">Blog</a>
+</nav>
+</header>
+
+<main>
+<div class="breadcrumb"><a href="/">Home</a> / <a href="/#games">Games</a> / Space Shooter</div>
+<h1>Space Shooter</h1>
+<p class="intro">Take control of your spaceship and defend the galaxy! Destroy alien enemies, dodge incoming attacks, collect powerful upgrades and defeat challenging bosses. Play this free arcade shooting game directly in your browser.</p>
+
+<section class="game-panel" aria-label="Space Shooter game">
+<div class="hud">
+<div class="stat"><small>Score</small><strong id="score">0</strong></div>
+<div class="stat"><small>Lives</small><strong id="lives">♥ ♥ ♥</strong></div>
+<div class="stat"><small>Wave</small><strong id="wave">1</strong></div>
+<div class="stat"><small>Best</small><strong id="best">0</strong></div>
+</div>
+<div id="bossBarWrap"><div id="bossBar"></div></div>
+<div class="canvas-wrap">
+<canvas id="game" width="900" height="600" aria-label="Space Shooter gameplay area"></canvas>
+<div class="overlay" id="overlay">
+<div class="overlay-card">
+<h2 id="overlayTitle">SPACE SHOOTER</h2>
+<p id="overlayText">The galaxy needs a hero. Pilot your spaceship, destroy alien invaders and survive as many waves as possible!</p>
+<button class="primary-btn" id="startBtn">START GAME</button>
+</div>
+</div>
+</div>
+<div class="toolbar">
+<button class="action-btn" id="pauseBtn" disabled>Ⅱ Pause</button>
+<button class="action-btn" id="restartBtn">↻ Restart</button>
+<button class="action-btn" id="soundBtn">♫ Sound: ON</button>
+</div>
+<div class="controls">
+<span>⌨ Move: WASD / Arrow Keys</span>
+<span>🚀 Shoot: SPACE</span>
+<span>⏸ Pause: P</span>
+</div>
+<div class="mobile-controls">
+<button data-key="left">◀</button>
+<button data-key="up">▲</button>
+<button class="fire" data-key="fire">FIRE</button>
+<button data-key="down">▼</button>
+<button data-key="right">▶</button>
+<button data-key="fire">🔥</button>
+</div>
+</section>
+
+<section class="content">
+<h2>How to Play Space Shooter</h2>
+<p>Your mission is to protect your spaceship from waves of alien enemies. Move around the screen, shoot enemies before they reach you and avoid enemy projectiles. Every new wave becomes more challenging.</p>
+<h3>Game Controls</h3>
+<ul>
+<li><strong>Arrow keys or WASD:</strong> Move your spaceship in four directions.</li>
+<li><strong>Spacebar:</strong> Fire lasers at incoming enemies.</li>
+<li><strong>P:</strong> Pause or resume the game.</li>
+<li><strong>Mobile:</strong> Use the on-screen directional and fire buttons.</li>
+</ul>
+<h3>Power-ups and Boss Battles</h3>
+<p>Collect glowing power-ups dropped by enemies. Weapon upgrades increase your firing power, shield power-ups protect you from damage, and extra-life power-ups give you another chance. A powerful boss appears every third wave, so prepare for a tougher challenge!</p>
+<h3>Tips to Get a Higher Score</h3>
+<ul>
+<li>Keep moving instead of staying in one position.</li>
+<li>Destroy smaller enemies quickly before their numbers grow.</li>
+<li>Collect power-ups whenever it is safe.</li>
+<li>Watch enemy projectiles and avoid their paths.</li>
+<li>Save your lives for the boss battles.</li>
+</ul>
+<h2>More Free Games</h2>
+<p>Enjoy more free browser games on PlayZone:</p>
+<div class="related">
+<a href="/games/2048.html">2048</a>
+<a href="/games/brick-breaker.html">Brick Breaker</a>
+<a href="/games/flappy-bird.html">Flappy Bird</a>
+<a href="/games/snake.html">Snake</a>
+<a href="/games/space-shooter.html">Space Shooter</a>
+</div>
+<h2 style="margin-top:25px">Frequently Asked Questions</h2>
+<details><summary>Is Space Shooter free to play?</summary><p>Yes. Space Shooter is free to play in your browser on PlayZone.</p></details>
+<details><summary>Can I play Space Shooter on mobile?</summary><p>Yes. The game includes on-screen touch controls for smartphones and tablets.</p></details>
+<details><summary>Do I need to download anything?</summary><p>No download or installation is required. Open the game page and start playing.</p></details>
+<details><summary>How do I defeat the boss?</summary><p>Keep moving to avoid incoming attacks and continuously fire at the boss. Collect power-ups to improve your chances.</p></details>
+</section>
+</main>
+<footer>© <span id="year"></span> PlayZone. Free online browser games.</footer>
+
+<script type="application/ld+json">
+{
+ "@context":"https://schema.org",
+ "@type":"VideoGame",
+ "name":"Space Shooter",
+ "url":"https://playzone-6rp.pages.dev/games/space-shooter.html",
+ "description":"A free browser-based arcade space shooter. Destroy alien enemies, collect power-ups and defeat bosses.",
+ "genre":["Arcade","Shooter"],
+ "gamePlatform":["Web Browser","Mobile Web Browser"],
+ "applicationCategory":"Game"
+}
+</script>
+
+<script>
+(() => {
+"use strict";
+const canvas=document.getElementById("game");
+const ctx=canvas.getContext("2d");
+const W=900,H=600;
+const $=id=>document.getElementById(id);
+const overlay=$("overlay");
+const keys={};
+let player,bullets,enemies,enemyShots,powerups,particles,stars;
+let score=0,lives=3,wave=1,best=0;
+let running=false,paused=false,gameOver=false;
+let lastTime=0,spawnTimer=0,waveKills=0,boss=null;
+let soundOn=true,audio=null,fireTimer=0,invulnerable=0;
+let animationId=0;
+
+try{best=Number(localStorage.getItem("pzSpaceBest")||0)}catch(e){}
+$("best").textContent=best;
+$("year").textContent=new Date().getFullYear();
+
+function sound(freq=500,duration=.07,type="sine",volume=.035){
+ if(!soundOn)return;
+ try{
+  audio=audio||new (window.AudioContext||window.webkitAudioContext)();
+  if(audio.state==="suspended")audio.resume();
+  const osc=audio.createOscillator(),gain=audio.createGain();
+  osc.type=type;osc.frequency.value=freq;
+  gain.gain.setValueAtTime(volume,audio.currentTime);
+  gain.gain.exponentialRampToValueAtTime(.001,audio.currentTime+duration);
+  osc.connect(gain);gain.connect(audio.destination);
+  osc.start();osc.stop(audio.currentTime+duration);
+ }catch(e){}
+}
+function rand(a,b){return Math.random()*(b-a)+a}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+function makeStars(){
+ stars=Array.from({length:115},()=>({x:rand(0,W),y:rand(0,H),s:rand(.6,2.1),v:rand(12,65),a:rand(.25,.9)}));
+}
+function reset(){
+ score=0;lives=3;wave=1;waveKills=0;spawnTimer=.6;
+ player={x:W/2,y:H-85,r:19,speed:330,weapon:1,shield:0,rapid:0};
+ bullets=[];enemies=[];enemyShots=[];powerups=[];particles=[];
+ boss=null;fireTimer=0;invulnerable=1.5;
+ gameOver=false;paused=false;
+ makeStars();updateHUD();
+}
+function updateHUD(){
+ $("score").textContent=score;
+ $("lives").textContent=lives>0?"♥ ".repeat(lives).trim():"0";
+ $("wave").textContent=wave;
+ $("best").textContent=best;
+ $("bossBarWrap").style.display=boss?"block":"none";
+ if(boss)$("bossBar").style.width=(100*boss.hp/boss.maxHp)+"%";
+}
+function showOverlay(title,message,button="PLAY AGAIN"){
+ $("overlayTitle").textContent=title;
+ $("overlayText").textContent=message;
+ $("startBtn").textContent=button;
+ overlay.classList.remove("hidden");
+}
+function start(){
+ reset();running=true;overlay.classList.add("hidden");
+ $("pauseBtn").disabled=false;$("pauseBtn").textContent="Ⅱ Pause";
+ lastTime=performance.now();
+ cancelAnimationFrame(animationId);
+ animationId=requestAnimationFrame(loop);
+ sound(600,.12,"triangle");
+}
+function endGame(){
+ running=false;gameOver=true;
+ if(score>best){
+  best=score;
+  try{localStorage.setItem("pzSpaceBest",best)}catch(e){}
+ }
+ updateHUD();$("pauseBtn").disabled=true;
+ showOverlay("MISSION OVER",`Your score: ${score}. You reached wave ${wave}. Best score: ${best}. Ready for another mission?`,"PLAY AGAIN");
+ sound(100,.4,"sawtooth");
+}
+function togglePause(){
+ if(!running)return;
+ paused=!paused;
+ $("pauseBtn").textContent=paused?"▶ Resume":"Ⅱ Pause";
+ if(paused)showOverlay("GAME PAUSED","Take a breather, pilot. Your mission is waiting.","RESUME");
+ else{overlay.classList.add("hidden");lastTime=performance.now();animationId=requestAnimationFrame(loop)}
+}
+function burst(x,y,color,count=12){
+ for(let i=0;i<count;i++){
+  const a=rand(0,Math.PI*2),s=rand(45,220);
+  particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:rand(.25,.65),max:.65,color,size:rand(2,5)});
+ }
+}
+function shoot(){
+ const spread=player.weapon>=3?[-.22,0,.22]:player.weapon===2?[-.12,.12]:[0];
+ spread.forEach(a=>bullets.push({x:player.x,y:player.y-18,vx:Math.sin(a)*260,vy:-620,damage:1,r:4}));
+ sound(740,.045,"square",.012);
+}
+function spawnEnemy(){
+ const type=wave>=4&&Math.random()<.25?"heavy":Math.random()<.25?"fast":"normal";
+ const data=type==="heavy"?{hp:4,r:23,speed:65,score:40,color:"#b15cff"}:
+ type==="fast"?{hp:1,r:13,speed:175,score:20,color:"#ffb04a"}:
+ {hp:2,r:17,speed:95,score:15,color:"#ff557f"};
+ enemies.push({x:rand(35,W-35),y:-30,...data,phase:rand(0,6.28),shoot:rand(1.4,3.5)});
+}
+function spawnBoss(){
+ boss={x:W/2,y:105,hp:30+wave*5,maxHp:30+wave*5,r:52,vx:110,shoot:1.2,phase:0};
+ $("bossBarWrap").style.display="block";
+ sound(120,.45,"sawtooth");
+}
+function dropPower(x,y){
+ if(Math.random()>.19)return;
+ const types=["weapon","shield","life","rapid"];
+ const type=types[Math.floor(Math.random()*types.length)];
+ powerups.push({x,y,type,r:13,vy:100,phase:0});
+}
+function hitPlayer(){
+ if(invulnerable>0||player.shield>0)return;
+ lives--;invulnerable=1.5;
+ burst(player.x,player.y,"#ff567e",24);
+ sound(150,.2,"sawtooth");
+ if(lives<=0)endGame();
+ updateHUD();
+}
+function collide(a,b){return Math.hypot(a.x-b.x,a.y-b.y)<(a.r||5)+(b.r||5)}
+function update(dt){
+ stars.forEach(s=>{s.y+=s.v*dt;if(s.y>H){s.y=0;s.x=rand(0,W)}});
+ if(invulnerable>0)invulnerable-=dt;
+ if(player.shield>0)player.shield-=dt;
+ if(player.rapid>0)player.rapid-=dt;
+
+ let dx=0,dy=0;
+ if(keys.ArrowLeft||keys.a||keys.left)dx--;
+ if(keys.ArrowRight||keys.d||keys.right)dx++;
+ if(keys.ArrowUp||keys.w||keys.up)dy--;
+ if(keys.ArrowDown||keys.s||keys.down)dy++;
+ const mag=Math.hypot(dx,dy)||1;
+ player.x=clamp(player.x+dx/mag*player.speed*dt,22,W-22);
+ player.y=clamp(player.y+dy/mag*player.speed*dt,30,H-28);
+
+ fireTimer-=dt;
+ if((keys[" "]||keys.fire)&&fireTimer<=0){
+  shoot();fireTimer=player.rapid>0?.105:.24;
+ }
+ bullets.forEach(b=>{b.x+=b.vx*dt;b.y+=b.vy*dt});
+ bullets=bullets.filter(b=>b.y>-20&&b.x>-20&&b.x<W+20);
+
+ if(boss){
+  boss.phase+=dt;
+  boss.x+=boss.vx*dt;
+  if(boss.x<boss.r+15||boss.x>W-boss.r-15)boss.vx*=-1;
+  boss.y=100+Math.sin(boss.phase*1.7)*22;
+  boss.shoot-=dt;
+  if(boss.shoot<=0){
+   boss.shoot=1.0;
+   [-.32,0,.32].forEach(a=>enemyShots.push({x:boss.x,y:boss.y+boss.r*.6,vx:Math.sin(a)*210,vy:260,r:7}));
+  }
+  bullets.forEach(b=>{
+   if(collide(b,boss)){boss.hp-=b.damage;b.y=-50;burst(b.x,b.y,"#ff6bd6",2)}
+  });
+  if(boss.hp<=0){
+   score+=500+wave*30;burst(boss.x,boss.y,"#ff62d5",65);boss=null;
+   waveKills=0;updateHUD();sound(880,.35,"triangle");
+  }
+ }else{
+  spawnTimer-=dt;
+  if(spawnTimer<=0){
+   spawnEnemy();spawnTimer=Math.max(.35,1.15-wave*.055);
+  }
+  enemies.forEach(e=>{
+   e.phase+=dt*2;
+   e.y+=e.speed*dt;
+   e.x+=Math.sin(e.phase)*35*dt;
+   e.shoot-=dt;
+   if(e.shoot<=0&&e.y>0&&e.y<H-150){
+    e.shoot=rand(2.1,4);
+    enemyShots.push({x:e.x,y:e.y+e.r,vx:(player.x-e.x)*.18,vy:230+wave*7,r:5});
+   }
+   bullets.forEach(b=>{
+    if(b.y>-10&&collide(b,e)){e.hp-=b.damage;b.y=-60;burst(b.x,b.y,"#8cb9ff",3)}
+   });
+   if(e.hp<=0){
+    score+=e.score;waveKills++;dropPower(e.x,e.y);burst(e.x,e.y,e.color,12);e.dead=true;
+   }
+   if(e.y>H+30){e.dead=true}
+  });
+  enemies=enemies.filter(e=>!e.dead);
+  if(waveKills>=10+wave*2&&enemies.length===0){
+   wave++;waveKills=0;spawnTimer=1.2;
+   if(wave%3===0)spawnBoss();
+   updateHUD();
+  }
+ }
+ enemyShots.forEach(b=>{b.x+=b.vx*dt;b.y+=b.vy*dt});
+ enemyShots=enemyShots.filter(b=>b.y<H+20&&b.x>-20&&b.x<W+20);
+
+ enemyShots.forEach(b=>{if(collide(b,player)){b.y=H+50;hitPlayer()}});
+ enemies.forEach(e=>{if(collide(e,player)){e.dead=true;hitPlayer()}});
+ if(boss&&collide(boss,player))hitPlayer();
+
+ powerups.forEach(p=>{
+  p.y+=p.vy*dt;p.phase+=dt*4;
+  if(collide(p,player)){
+   if(p.type==="weapon")player.weapon=Math.min(3,player.weapon+1);
+   if(p.type==="shield")player.shield=8;
+   if(p.type==="life")lives=Math.min(5,lives+1);
+   if(p.type==="rapid")player.rapid=8;
+   p.dead=true;score+=10;burst(p.x,p.y,"#61f5dc",14);sound(950,.16,"sine");
+   updateHUD();
+  }
+ });
+ powerups=powerups.filter(p=>!p.dead&&p.y<H+20);
+ particles.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=.98;p.vy*=.98;p.life-=dt});
+ particles=particles.filter(p=>p.life>0);
+ if(score>best){best=score;try{localStorage.setItem("pzSpaceBest",best)}catch(e){}}
+ updateHUD();
+}
+function drawShip(x,y){
+ ctx.save();ctx.translate(x,y);
+ ctx.shadowBlur=22;ctx.shadowColor="#388aff";
+ ctx.fillStyle="#49a5ff";
+ ctx.beginPath();ctx.moveTo(0,-25);ctx.lineTo(20,17);ctx.lineTo(7,12);ctx.lineTo(0,18);ctx.lineTo(-7,12);ctx.lineTo(-20,17);ctx.closePath();ctx.fill();
+ ctx.shadowBlur=0;
+ ctx.fillStyle="#c8f4ff";ctx.beginPath();ctx.ellipse(0,-5,6,12,0,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle="#a75cff";ctx.beginPath();ctx.moveTo(-7,15);ctx.lineTo(0,29+rand(0,7));ctx.lineTo(7,15);ctx.fill();
+ if(player.shield>0){ctx.strokeStyle="#55edff";ctx.lineWidth=3;ctx.shadowBlur=16;ctx.shadowColor="#55edff";ctx.beginPath();ctx.arc(0,0,31,0,Math.PI*2);ctx.stroke()}
+ ctx.restore();
+}
+function drawEnemy(e){
+ ctx.save();ctx.translate(e.x,e.y);ctx.shadowBlur=17;ctx.shadowColor=e.color;
+ ctx.fillStyle=e.color;
+ if(e.r>20){
+  ctx.beginPath();ctx.moveTo(-e.r,0);ctx.lineTo(-e.r*.55,-e.r*.7);ctx.lineTo(0,-e.r*.35);ctx.lineTo(e.r*.55,-e.r*.7);ctx.lineTo(e.r,0);ctx.lineTo(e.r*.5,e.r*.7);ctx.lineTo(-e.r*.5,e.r*.7);ctx.closePath();ctx.fill();
+ }else{
+  ctx.beginPath();ctx.ellipse(0,0,e.r,e.r*.72,0,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle="#fff";ctx.fillRect(-8,-3,5,5);ctx.fillRect(4,-3,5,5);
+ }
+ ctx.restore();
+}
+function draw(){
+ ctx.clearRect(0,0,W,H);
+ const bg=ctx.createLinearGradient(0,0,0,H);bg.addColorStop(0,"#080e25");bg.addColorStop(1,"#030713");ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+ stars.forEach(s=>{ctx.globalAlpha=s.a;ctx.fillStyle="#b9d6ff";ctx.fillRect(s.x,s.y,s.s,s.s*1.7)});ctx.globalAlpha=1;
+ // distant nebula
+ const glow=ctx.createRadialGradient(460,220,10,460,220,300);glow.addColorStop(0,"#24205a44");glow.addColorStop(1,"#11152b00");ctx.fillStyle=glow;ctx.fillRect(0,0,W,H);
+ bullets.forEach(b=>{ctx.save();ctx.shadowBlur=14;ctx.shadowColor="#5deaff";ctx.fillStyle="#a9faff";ctx.fillRect(b.x-2,b.y-12,4,18);ctx.restore()});
+ enemies.forEach(drawEnemy);
+ if(boss){
+  ctx.save();ctx.translate(boss.x,boss.y);ctx.shadowBlur=28;ctx.shadowColor="#ff43b7";
+  ctx.fillStyle="#8f36c9";ctx.beginPath();ctx.moveTo(-55,-10);ctx.lineTo(-36,-45);ctx.lineTo(-12,-30);ctx.lineTo(0,-48);ctx.lineTo(12,-30);ctx.lineTo(36,-45);ctx.lineTo(55,-10);ctx.lineTo(45,35);ctx.lineTo(0,48);ctx.lineTo(-45,35);ctx.closePath();ctx.fill();
+  ctx.fillStyle="#ffbadf";ctx.fillRect(-24,-8,13,9);ctx.fillRect(11,-8,13,9);ctx.restore();
+ }
+ enemyShots.forEach(b=>{ctx.save();ctx.shadowBlur=13;ctx.shadowColor="#ff547d";ctx.fillStyle="#ff7191";ctx.beginPath();ctx.arc(b.x,b.y,b.r,0,Math.PI*2);ctx.fill();ctx.restore()});
+ powerups.forEach(p=>{
+  const colors={weapon:"#58aaff",shield:"#4ce8e4",life:"#ff638d",rapid:"#d58aff"};
+  ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.phase);ctx.shadowBlur=17;ctx.shadowColor=colors[p.type];ctx.fillStyle=colors[p.type];ctx.fillRect(-10,-10,20,20);ctx.fillStyle="#071020";ctx.font="bold 14px Arial";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(({weapon:"W",shield:"S",life:"+",rapid:"R"})[p.type],0,1);ctx.restore();
+ });
+ particles.forEach(p=>{ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill()});ctx.globalAlpha=1;
+ if(player&&(!invulnerable||Math.floor(performance.now()/90)%2===0))drawShip(player.x,player.y);
+ // wave intro label
+ ctx.fillStyle="#dbe8ff";ctx.globalAlpha=.12;ctx.font="bold 50px Arial";ctx.textAlign="center";ctx.fillText("WAVE "+wave,W/2,55);ctx.globalAlpha=1;
+}
+function loop(now){
+ if(!running||paused)return;
+ const dt=Math.min((now-lastTime)/1000,.035);lastTime=now;
+ update(dt);draw();
+ if(running&&!paused)animationId=requestAnimationFrame(loop);
+}
+$("startBtn").addEventListener("click",()=>{
+ if(paused){paused=false;$("pauseBtn").textContent="Ⅱ Pause";overlay.classList.add("hidden");lastTime=performance.now();animationId=requestAnimationFrame(loop)}
+ else start();
+});
+$("pauseBtn").addEventListener("click",togglePause);
+$("restartBtn").addEventListener("click",start);
+$("soundBtn").addEventListener("click",()=>{
+ soundOn=!soundOn;$("soundBtn").textContent="♫ Sound: "+(soundOn?"ON":"OFF");if(soundOn)sound();
+});
+window.addEventListener("keydown",e=>{
+ const k=e.key.length===1?e.key.toLowerCase():e.key;
+ if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"," "].includes(e.key))e.preventDefault();
+ keys[k]=true;
+ if(k==="p"&&!e.repeat)togglePause();
+ if(k==="Enter"&&!running&&!paused)start();
+});
+window.addEventListener("keyup",e=>{
+ const k=e.key.length===1?e.key.toLowerCase():e.key;keys[k]=false;
+});
+window.addEventListener("blur",()=>{Object.keys(keys).forEach(k=>keys[k]=false)});
+document.querySelectorAll(".mobile-controls button").forEach(btn=>{
+ const key=btn.dataset.key;
+ const down=e=>{e.preventDefault();keys[key]=true};
+ const up=e=>{e.preventDefault();keys[key]=false};
+ btn.addEventListener("pointerdown",down);
+ btn.addEventListener("pointerup",up);
+ btn.addEventListener("pointercancel",up);
+ btn.addEventListener("pointerleave",up);
+});
+reset();draw();
+})();
+</script>
+</body>
+</html>
