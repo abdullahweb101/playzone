@@ -6,47 +6,192 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#080d22">
 <title>Chicken Invaders - Free Arcade Game | PlayZone</title>
-<meta name="description" content="Play Chicken Invaders, a fun arcade space shooter. Blast chicken waves, dodge falling eggs, collect power-ups and defeat giant boss chickens.">
+<meta name="description" content="Play Chicken Invaders, a fun arcade space shooter. Destroy chicken waves, dodge eggs, collect upgrades and defeat giant boss chickens.">
 <link rel="canonical" href="https://playzone-6rp.pages.dev/games/chicken-invaders.html">
 <meta property="og:title" content="Chicken Invaders | PlayZone">
-<meta property="og:description" content="Blast chicken waves, dodge eggs and survive the galaxy.">
+<meta property="og:description" content="Defend the galaxy from the chicken invasion in this free arcade shooter.">
 <meta property="og:type" content="website">
+
+<script type="application/ld+json">
+{
+ "@context":"https://schema.org",
+ "@type":"VideoGame",
+ "name":"Chicken Invaders",
+ "genre":["Arcade","Shooter"],
+ "gamePlatform":"Web browser",
+ "applicationCategory":"Game",
+ "operatingSystem":"Any",
+ "description":"A chicken-themed arcade shooter with enemy waves, egg attacks, upgrades and boss battles.",
+ "url":"https://playzone-6rp.pages.dev/games/chicken-invaders.html"
+}
+</script>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;padding:15px;background:#080d22;color:#fff;font-family:Arial,sans-serif}
+body{
+ margin:0;
+ padding:14px;
+ background:#080d22;
+ color:#fff;
+ font-family:Arial,sans-serif;
+}
 .wrap{max-width:1050px;margin:auto}
-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
-.logo{font-size:23px;font-weight:900;color:white;text-decoration:none}
+header{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin-bottom:18px;
+}
+.logo{
+ font-size:23px;
+ font-weight:900;
+ color:white;
+ text-decoration:none;
+}
 .logo span{color:#38bdf8}
-.back{color:#cbd5e1;text-decoration:none;border:1px solid #35466e;padding:9px 13px;border-radius:9px}
-h1{text-align:center;font-size:clamp(25px,5vw,39px);margin:10px 0}
+.back{
+ color:#cbd5e1;
+ text-decoration:none;
+ border:1px solid #35466e;
+ padding:9px 13px;
+ border-radius:9px;
+}
+h1{
+ text-align:center;
+ font-size:clamp(25px,5vw,39px);
+ margin:10px 0;
+}
 h1 span{color:#fbbf24}
-.subtitle{text-align:center;color:#aab8d5;margin-bottom:18px}
-.game{background:#111a35;border:1px solid #34466e;border-radius:17px;padding:12px;box-shadow:0 20px 60px #0008}
-.hud{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-bottom:10px}
-.stat{background:#091229;border:1px solid #293b65;border-radius:9px;text-align:center;padding:8px 3px}
-.stat small{display:block;color:#9aadd2;font-size:10px;text-transform:uppercase}
+.subtitle{
+ text-align:center;
+ color:#aab8d5;
+ margin-bottom:18px;
+}
+.game{
+ background:#111a35;
+ border:1px solid #34466e;
+ border-radius:17px;
+ padding:12px;
+ box-shadow:0 20px 60px #0008;
+}
+.hud{
+ display:grid;
+ grid-template-columns:repeat(5,1fr);
+ gap:7px;
+ margin-bottom:10px;
+}
+.stat{
+ background:#091229;
+ border:1px solid #293b65;
+ border-radius:9px;
+ text-align:center;
+ padding:8px 3px;
+}
+.stat small{
+ display:block;
+ color:#9aadd2;
+ font-size:10px;
+ text-transform:uppercase;
+}
 .stat b{font-size:17px}
-.stage{position:relative;overflow:hidden;border-radius:10px;background:#050a1c;border:1px solid #35466e}
-canvas{display:block;width:100%;height:auto;aspect-ratio:800/560;touch-action:none}
-.overlay{position:absolute;inset:0;background:#05091be8;display:flex;justify-content:center;align-items:center;text-align:center;padding:20px}
+.stage{
+ position:relative;
+ overflow:hidden;
+ border-radius:10px;
+ background:#050a1c;
+ border:1px solid #35466e;
+}
+canvas{
+ display:block;
+ width:100%;
+ height:auto;
+ aspect-ratio:800/560;
+ touch-action:none;
+}
+.overlay{
+ position:absolute;
+ inset:0;
+ background:#05091be8;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ text-align:center;
+ padding:20px;
+}
 .overlay.hide{display:none}
 .modal{max-width:440px}
 .modal h2{font-size:34px;margin:0 0 10px}
 .modal p{color:#c1cce3;line-height:1.6}
 button{cursor:pointer}
-.start{background:linear-gradient(90deg,#38bdf8,#9b75ff);border:0;border-radius:10px;padding:13px 24px;font-weight:900;font-size:15px;color:#071020}
-.toolbar{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:11px}
-.toolbar button,.mobile button{background:#192747;color:white;border:1px solid #3b4e79;border-radius:9px;padding:10px 15px}
-.mobile{display:none;grid-template-columns:1fr 1fr 1fr;gap:9px;margin-top:12px}
-.mobile button{padding:16px 5px;font-weight:bold;touch-action:none}
-.mobile .fire{background:linear-gradient(120deg,#7c3aed,#2563eb);border:0}
-.hint{text-align:center;color:#aab8d5;font-size:12px;margin-top:12px}
-.content{max-width:850px;margin:20px auto;display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.content article{background:#111a35;border:1px solid #293b65;border-radius:12px;padding:15px}
+.start{
+ background:linear-gradient(90deg,#38bdf8,#9b75ff);
+ border:0;
+ border-radius:10px;
+ padding:13px 24px;
+ font-weight:900;
+ font-size:15px;
+ color:#071020;
+}
+.toolbar{
+ display:flex;
+ justify-content:center;
+ gap:8px;
+ flex-wrap:wrap;
+ margin-top:11px;
+}
+.toolbar button,.mobile button{
+ background:#192747;
+ color:white;
+ border:1px solid #3b4e79;
+ border-radius:9px;
+ padding:10px 15px;
+}
+.mobile{
+ display:none;
+ grid-template-columns:1fr 1fr 1fr;
+ gap:9px;
+ margin-top:12px;
+}
+.mobile button{
+ padding:16px 5px;
+ font-weight:bold;
+ touch-action:none;
+}
+.mobile .fire{
+ background:linear-gradient(120deg,#7c3aed,#2563eb);
+ border:0;
+}
+.hint{
+ text-align:center;
+ color:#aab8d5;
+ font-size:12px;
+ margin-top:12px;
+}
+.content{
+ max-width:850px;
+ margin:20px auto;
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
+}
+.content article{
+ background:#111a35;
+ border:1px solid #293b65;
+ border-radius:12px;
+ padding:15px;
+}
 .content h2{font-size:17px;margin-top:0}
-.content p,.content li{font-size:13px;color:#b7c4e1;line-height:1.7}
-footer{text-align:center;color:#8494b5;font-size:12px;margin:22px}
+.content p,.content li{
+ font-size:13px;
+ color:#b7c4e1;
+ line-height:1.7;
+}
+footer{
+ text-align:center;
+ color:#8494b5;
+ font-size:12px;
+ margin:22px;
+}
 @media(max-width:650px){
  body{padding:10px 7px}
  .game{padding:7px}
@@ -59,20 +204,8 @@ footer{text-align:center;color:#8494b5;font-size:12px;margin:22px}
  .modal h2{font-size:27px}
 }
 </style>
-<script type="application/ld+json">
-{
- "@context":"https://schema.org",
- "@type":"VideoGame",
- "name":"Chicken Invaders",
- "genre":["Arcade","Shooter"],
- "gamePlatform":"Web browser",
- "applicationCategory":"Game",
- "operatingSystem":"Any",
- "description":"A chicken-themed arcade space shooter with enemy waves, eggs, power-ups and boss battles.",
- "url":"https://playzone-6rp.pages.dev/games/chicken-invaders.html"
-}
-</script>
 </head>
+
 <body>
 <div class="wrap">
 
@@ -87,67 +220,88 @@ footer{text-align:center;color:#8494b5;font-size:12px;margin:22px}
 <div class="game">
 
 <div class="hud">
-<div class="stat"><small>Score</small><b id="score">0</b></div>
-<div class="stat"><small>Lives</small><b id="lives">❤❤❤</b></div>
-<div class="stat"><small>Wave</small><b id="wave">1</b></div>
-<div class="stat"><small>Weapon</small><b id="weapon">1</b></div>
-<div class="stat"><small>Best</small><b id="best">0</b></div>
+ <div class="stat"><small>Score</small><b id="score">0</b></div>
+ <div class="stat"><small>Egg Hits</small><b id="lives">0/10</b></div>
+ <div class="stat"><small>Wave</small><b id="wave">1</b></div>
+ <div class="stat"><small>Weapon</small><b id="weapon">1</b></div>
+ <div class="stat"><small>Best</small><b id="best">0</b></div>
 </div>
 
 <div class="stage" id="stage">
-<canvas id="game" width="800" height="560"></canvas>
+ <canvas id="game" width="800" height="560"></canvas>
 
-<div class="overlay" id="overlay">
-<div class="modal">
-<h2 id="overlayTitle">🐔 Chicken Invaders!</h2>
-<p id="overlayText">The chicken army is invading the galaxy! Blast the flock, dodge their eggs, collect golden power-ups and defeat the giant Mother Hen!</p>
-<button class="start" id="startBtn">START GAME</button>
-<p style="font-size:12px">Move: A/D or Arrow Keys<br>Shoot: Space | Pause: P</p>
-</div>
-</div>
+ <div class="overlay" id="overlay">
+  <div class="modal">
+   <h2 id="overlayTitle">🐔 Chicken Invaders!</h2>
+   <p id="overlayText">
+    The chicken army is invading the galaxy! Destroy the flock,
+    dodge their eggs, collect upgrades and defeat the giant Mother Hen!
+    You can survive 10 egg hits.
+   </p>
+   <button class="start" id="startBtn">START GAME</button>
+   <p style="font-size:12px">
+    Move: A/D or Arrow Keys<br>
+    Shoot: Space | Pause: P
+   </p>
+  </div>
+ </div>
 </div>
 
 <div class="toolbar">
-<button id="pauseBtn">Ⅱ Pause</button>
-<button id="soundBtn">🔊 Sound On</button>
-<button id="restartBtn">↻ Restart</button>
-<button id="fullBtn">⛶ Fullscreen</button>
+ <button id="pauseBtn">Ⅱ Pause</button>
+ <button id="soundBtn">🔊 Sound On</button>
+ <button id="restartBtn">↻ Restart</button>
+ <button id="fullBtn">⛶ Fullscreen</button>
 </div>
 
 <div class="mobile">
-<button id="leftBtn">◀ LEFT</button>
-<button class="fire" id="fireBtn">🔥 FIRE</button>
-<button id="rightBtn">RIGHT ▶</button>
+ <button id="leftBtn">◀ LEFT</button>
+ <button class="fire" id="fireBtn">🔥 FIRE</button>
+ <button id="rightBtn">RIGHT ▶</button>
 </div>
 
-<p class="hint">Desktop: A/D or Arrow Keys · Hold SPACE to shoot · P to pause</p>
+<p class="hint">
+ Desktop: A/D or Arrow Keys · Hold SPACE to shoot · P to pause
+</p>
 </div>
 
 <section class="content">
-<article>
-<h2>🎮 How to Play</h2>
-<ul>
-<li>Move your spaceship left and right.</li>
-<li>Destroy chickens before they reach you.</li>
-<li>Dodge falling eggs.</li>
-<li>Collect golden power-ups.</li>
-<li>Defeat the giant boss chicken.</li>
-</ul>
-</article>
-<article>
-<h2>⚡ Power-ups</h2>
-<p>Golden stars upgrade your weapon. Hearts restore one life. Blue shields protect you from the next hit. Collect as many as possible!</p>
-</article>
-<article>
-<h2>🔥 Game Features</h2>
-<p>Multiple enemy types, increasingly difficult waves, boss battles, weapon upgrades, explosions, sound effects and mobile controls.</p>
-</article>
-<article>
-<h2>❓ FAQs</h2>
-<p><b>Is it free?</b> Yes. Play directly in your browser.</p>
-<p><b>Does it work on mobile?</b> Yes, use the on-screen controls.</p>
-<p><b>Is the best score saved?</b> Yes, on your device.</p>
-</article>
+ <article>
+  <h2>🎮 How to Play</h2>
+  <ul>
+   <li>Move your spaceship left and right.</li>
+   <li>Destroy chickens before they reach you.</li>
+   <li>Dodge falling eggs.</li>
+   <li>Collect golden power-ups.</li>
+   <li>Survive 10 egg hits.</li>
+   <li>Defeat the giant boss chicken.</li>
+  </ul>
+ </article>
+
+ <article>
+  <h2>⚡ Power-ups</h2>
+  <p>
+   Golden stars upgrade your weapon. Hearts restore one hit
+   allowance. Blue shields protect you from the next egg hit.
+  </p>
+ </article>
+
+ <article>
+  <h2>🔥 Game Features</h2>
+  <p>
+   Detailed spaceship graphics, tilting movement, multiple chicken
+   enemies, increasingly difficult waves, boss battles, weapon
+   upgrades, explosions and mobile controls.
+  </p>
+ </article>
+
+ <article>
+  <h2>❓ FAQs</h2>
+  <p><b>Is it free?</b> Yes. Play directly in your browser.</p>
+  <p><b>Does it work on mobile?</b> Yes, use the on-screen controls.</p>
+  <p><b>How many hits can I take?</b> Ten egg hits before Game Over.</p>
+  <p><b>Is my best score saved?</b> Yes, on your device.</p>
+ </article>
 </section>
 
 <footer>© PlayZone · Free Browser Games</footer>
@@ -163,16 +317,19 @@ const W=800,H=560;
 const $=id=>document.getElementById(id);
 
 let state="menu";
-let score=0,lives=3,wave=1,weapon=1,shield=0;
+let score=0,hits=0,maxHits=10,wave=1,weapon=1,shield=0;
 let best=Number(localStorage.getItem("pzChickenBest")||0);
 let player,shots=[],eggs=[],enemies=[],drops=[],particles=[];
 let boss=null,spawnTimer=0,fireTimer=0,last=0;
-let keys={},sound=true,audioCtx=null;
+let keys={};
+let sound=true,audioCtx=null;
 let moveTouch=0,fireTouch=false,shake=0;
+let waveKills=0,waveTarget=8;
+let waveComplete=false;
 
 $("best").textContent=best;
 
-let stars=Array.from({length:110},()=>({
+let stars=Array.from({length:120},()=>({
  x:Math.random()*W,
  y:Math.random()*H,
  s:.5+Math.random()*2,
@@ -198,17 +355,44 @@ function audio(freq=440,dur=.07,type="sine",vol=.035){
 
 function hud(){
  $("score").textContent=score;
- $("lives").textContent="❤".repeat(Math.max(0,lives))||"—";
+ $("lives").textContent=hits+"/"+maxHits;
  $("wave").textContent=wave;
  $("weapon").textContent=weapon+(shield?" ✦":"");
  $("best").textContent=best;
+
+ const hitBox=$("lives");
+ hitBox.style.color=hits>=7?"#fb7185":hits>=4?"#fbbf24":"#fff";
 }
 
 function reset(){
- score=0;lives=3;wave=1;weapon=1;shield=0;
- player={x:W/2,y:H-66,inv:0};
- shots=[];eggs=[];enemies=[];drops=[];particles=[];
- boss=null;spawnTimer=.5;fireTimer=0;
+ score=0;
+ hits=0;
+ maxHits=10;
+ wave=1;
+ weapon=1;
+ shield=0;
+
+ player={
+  x:W/2,
+  y:H-66,
+  inv:0,
+  tilt:0
+ };
+
+ shots=[];
+ eggs=[];
+ enemies=[];
+ drops=[];
+ particles=[];
+ boss=null;
+
+ spawnTimer=.5;
+ fireTimer=0;
+ waveKills=0;
+ waveTarget=8;
+ waveComplete=false;
+ shake=0;
+
  hud();
 }
 
@@ -242,10 +426,16 @@ function rand(a,b){return a+Math.random()*(b-a)}
 
 function burst(x,y,color,n=12){
  for(let i=0;i<n;i++){
-  let a=Math.random()*Math.PI*2,v=rand(35,180);
+  let a=Math.random()*Math.PI*2;
+  let v=rand(35,180);
+
   particles.push({
-   x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,
-   life:rand(.25,.7),color,r:rand(2,5)
+   x,y,
+   vx:Math.cos(a)*v,
+   vy:Math.sin(a)*v,
+   life:rand(.25,.7),
+   color,
+   r:rand(2,5)
   });
  }
 }
@@ -253,25 +443,40 @@ function burst(x,y,color,n=12){
 function spawnEnemy(){
  let r=Math.random();
  let type=r<.2?"armored":r<.42?"diver":"normal";
- let hp=type==="armored"?3:1;
 
  enemies.push({
-  x:rand(42,W-42),y:-35,
-  w:type==="armored"?48:40,h:38,
-  hp,type,vx:rand(-45,45),
+  x:rand(42,W-42),
+  y:-35,
+  w:type==="armored"?48:40,
+  h:38,
+  hp:type==="armored"?3:1,
+  type,
+  vx:rand(-45,45),
   vy:rand(35,65)+wave*3,
-  t:rand(0,6),egg:rand(1.2,3),
+  t:rand(0,6),
+  egg:rand(1.2,3),
   phase:rand(0,6)
  });
 }
 
 function spawnBoss(){
  let hp=45+wave*7;
- boss={x:W/2,y:105,w:150,h:105,hp,max:hp,t:0,dir:1,egg:1.1};
+ boss={
+  x:W/2,
+  y:105,
+  w:150,
+  h:105,
+  hp,
+  max:hp,
+  t:0,
+  dir:1,
+  egg:1.1
+ };
 }
 
 function drop(x,y){
  let r=Math.random();
+
  drops.push({
   x,y,
   type:r<.62?"drum":r<.82?"heart":"shield",
@@ -285,16 +490,21 @@ function hitEnemy(e){
 
  if(e.hp<=0){
   score+=e.type==="armored"?35:15;
+  waveKills++;
   burst(e.x,e.y,"#ff9f43",18);
+
   if(Math.random()<.16)drop(e.x,e.y);
+
   audio(150,.06,"triangle");
   return true;
  }
+
  return false;
 }
 
 function fire(){
  if(fireTimer>0)return;
+
  fireTimer=weapon>=4?.105:.19;
 
  let spread=Math.min(weapon-1,3);
@@ -313,14 +523,20 @@ function fire(){
 
 function gameOver(){
  state="over";
+
  if(score>best){
   best=score;
   localStorage.setItem("pzChickenBest",best);
  }
+
  hud();
- overlay("GAME OVER",
- "You scored "+score+" points and reached wave "+wave+". The galaxy needs a rematch!",
- "PLAY AGAIN");
+
+ overlay(
+  "GAME OVER",
+  "Your spaceship received "+hits+" out of "+maxHits+
+  " egg hits. You scored "+score+" points and reached wave "+wave+".",
+  "PLAY AGAIN"
+ );
 }
 
 function damage(){
@@ -328,30 +544,34 @@ function damage(){
 
  if(shield){
   shield=0;
-  player.inv=1;
+  player.inv=.7;
   burst(player.x,player.y,"#60d9ff",22);
   audio(300,.2);
   hud();
   return;
  }
 
- lives--;
- player.inv=1.5;
+ hits++;
+ player.inv=.65;
  shake=9;
- burst(player.x,player.y,"#ff5577",25);
+
+ burst(player.x,player.y,"#ff5577",18);
  audio(95,.25,"sawtooth");
+
  hud();
 
- if(lives<=0)gameOver();
+ if(hits>=maxHits){
+  gameOver();
+ }
 }
 
-// Realistic detailed chicken artwork
+// Detailed chicken model
 function chicken(x,y,scale=1,armored=false){
  ctx.save();
  ctx.translate(x,y);
  ctx.scale(scale,scale);
 
- // Ground shadow
+ // Shadow
  ctx.fillStyle="#0008";
  ctx.beginPath();
  ctx.ellipse(0,18,23,6,0,0,Math.PI*2);
@@ -362,16 +582,22 @@ function chicken(x,y,scale=1,armored=false){
  ctx.lineWidth=3;
  ctx.lineCap="round";
  ctx.beginPath();
- ctx.moveTo(-7,12);ctx.lineTo(-9,23);
- ctx.moveTo(9,12);ctx.lineTo(11,23);
+ ctx.moveTo(-7,12);
+ ctx.lineTo(-9,23);
+ ctx.moveTo(9,12);
+ ctx.lineTo(11,23);
  ctx.stroke();
 
  // Claws
  ctx.beginPath();
- ctx.moveTo(-9,23);ctx.lineTo(-16,25);
- ctx.moveTo(-9,23);ctx.lineTo(-4,26);
- ctx.moveTo(11,23);ctx.lineTo(18,25);
- ctx.moveTo(11,23);ctx.lineTo(6,26);
+ ctx.moveTo(-9,23);
+ ctx.lineTo(-16,25);
+ ctx.moveTo(-9,23);
+ ctx.lineTo(-4,26);
+ ctx.moveTo(11,23);
+ ctx.lineTo(18,25);
+ ctx.moveTo(11,23);
+ ctx.lineTo(6,26);
  ctx.stroke();
 
  // Tail feathers
@@ -391,7 +617,7 @@ function chicken(x,y,scale=1,armored=false){
   ctx.restore();
  }
 
- // Body gradient
+ // Body
  let body=ctx.createRadialGradient(-8,-5,2,0,2,27);
  body.addColorStop(0,armored?"#f0f7ff":"#ffffff");
  body.addColorStop(.55,armored?"#9dbbd5":"#eee7d8");
@@ -408,7 +634,7 @@ function chicken(x,y,scale=1,armored=false){
  ctx.ellipse(-5,5,14,8,-.5,0,Math.PI*2);
  ctx.fill();
 
- // Wing feather lines
+ // Wing feathers
  ctx.strokeStyle=armored?"#d8eaff":"#fffaf0";
  ctx.lineWidth=1.3;
 
@@ -429,7 +655,7 @@ function chicken(x,y,scale=1,armored=false){
  ctx.arc(7,-12,12,0,Math.PI*2);
  ctx.fill();
 
- // Red comb
+ // Comb
  let red=ctx.createLinearGradient(0,-27,0,-19);
  red.addColorStop(0,"#ff7777");
  red.addColorStop(1,"#a90021");
@@ -465,17 +691,210 @@ function chicken(x,y,scale=1,armored=false){
  ctx.arc(12,-16,2,0,Math.PI*2);
  ctx.fill();
 
- // Armor glow
  if(armored){
   ctx.strokeStyle="#72d5ff";
   ctx.lineWidth=3;
   ctx.shadowColor="#38bdf8";
   ctx.shadowBlur=10;
+
   ctx.beginPath();
   ctx.ellipse(0,2,25,20,0,0,Math.PI*2);
   ctx.stroke();
+
   ctx.shadowBlur=0;
  }
+
+ ctx.restore();
+}
+
+// Premium fighter spaceship
+function spaceship(){
+ ctx.save();
+ ctx.translate(player.x,player.y);
+ ctx.rotate(player.tilt);
+
+ // Invulnerability flash
+ if(player.inv>0&&Math.floor(performance.now()/80)%2===0){
+  ctx.globalAlpha=.35;
+ }
+
+ // Shield
+ if(shield){
+  ctx.strokeStyle="#5ee7ff";
+  ctx.lineWidth=3;
+  ctx.shadowBlur=18;
+  ctx.shadowColor="#38bdf8";
+  ctx.beginPath();
+  ctx.ellipse(0,0,42,45,0,0,Math.PI*2);
+  ctx.stroke();
+  ctx.shadowBlur=0;
+ }
+
+ // Engine flames
+ let flame=ctx.createLinearGradient(0,12,0,48);
+ flame.addColorStop(0,"#fff7ae");
+ flame.addColorStop(.4,"#38bdf8");
+ flame.addColorStop(1,"#2563eb");
+
+ ctx.fillStyle=flame;
+
+ for(let side of [-1,1]){
+  ctx.beginPath();
+  ctx.moveTo(side*13,13);
+  ctx.lineTo(side*11,43+Math.random()*7);
+  ctx.lineTo(side*3,15);
+  ctx.closePath();
+  ctx.fill();
+ }
+
+ // Engine nozzles
+ for(let side of [-1,1]){
+  let eg=ctx.createLinearGradient(side*15,10,side*15,23);
+  eg.addColorStop(0,"#eaf6ff");
+  eg.addColorStop(.5,"#536d94");
+  eg.addColorStop(1,"#172d4c");
+
+  ctx.fillStyle=eg;
+  ctx.beginPath();
+  ctx.roundRect(side*15-5,10,10,14,3);
+  ctx.fill();
+
+  ctx.strokeStyle="#a9c8ed";
+  ctx.lineWidth=1;
+  ctx.stroke();
+ }
+
+ // Wing metal gradient
+ let wing=ctx.createLinearGradient(-35,0,35,0);
+ wing.addColorStop(0,"#263c65");
+ wing.addColorStop(.2,"#b7d1ee");
+ wing.addColorStop(.5,"#f2f8ff");
+ wing.addColorStop(.8,"#90aed7");
+ wing.addColorStop(1,"#263e66");
+
+ // Left wing
+ ctx.fillStyle=wing;
+ ctx.beginPath();
+ ctx.moveTo(-9,-11);
+ ctx.lineTo(-40,16);
+ ctx.lineTo(-34,25);
+ ctx.lineTo(-17,21);
+ ctx.lineTo(-8,12);
+ ctx.closePath();
+ ctx.fill();
+
+ ctx.strokeStyle="#e4f2ff";
+ ctx.lineWidth=1.3;
+ ctx.stroke();
+
+ // Right wing
+ ctx.beginPath();
+ ctx.moveTo(9,-11);
+ ctx.lineTo(40,16);
+ ctx.lineTo(34,25);
+ ctx.lineTo(17,21);
+ ctx.lineTo(8,12);
+ ctx.closePath();
+ ctx.fill();
+ ctx.stroke();
+
+ // Wing panel lines
+ ctx.strokeStyle="#526e94";
+ ctx.lineWidth=1.3;
+
+ ctx.beginPath();
+ ctx.moveTo(-13,-2);
+ ctx.lineTo(-33,17);
+ ctx.lineTo(-19,15);
+ ctx.moveTo(13,-2);
+ ctx.lineTo(33,17);
+ ctx.lineTo(19,15);
+ ctx.stroke();
+
+ // Main body metal
+ let metal=ctx.createLinearGradient(-25,0,25,0);
+ metal.addColorStop(0,"#40577d");
+ metal.addColorStop(.18,"#a9c4e9");
+ metal.addColorStop(.45,"#ffffff");
+ metal.addColorStop(.7,"#8ba9d4");
+ metal.addColorStop(1,"#263e66");
+
+ ctx.fillStyle=metal;
+ ctx.beginPath();
+ ctx.moveTo(0,-43);
+ ctx.bezierCurveTo(12,-31,18,-9,16,10);
+ ctx.lineTo(23,27);
+ ctx.lineTo(0,18);
+ ctx.lineTo(-23,27);
+ ctx.lineTo(-16,10);
+ ctx.bezierCurveTo(-18,-9,-12,-31,0,-43);
+ ctx.closePath();
+ ctx.fill();
+
+ ctx.strokeStyle="#e4f2ff";
+ ctx.lineWidth=1.5;
+ ctx.stroke();
+
+ // Body centre highlight
+ ctx.strokeStyle="#ffffffaa";
+ ctx.lineWidth=1.5;
+ ctx.beginPath();
+ ctx.moveTo(0,-35);
+ ctx.lineTo(0,12);
+ ctx.stroke();
+
+ // Cockpit
+ let glass=ctx.createLinearGradient(-9,-30,9,-2);
+ glass.addColorStop(0,"#e0faff");
+ glass.addColorStop(.35,"#38bdf8");
+ glass.addColorStop(1,"#123a76");
+
+ ctx.fillStyle=glass;
+ ctx.beginPath();
+ ctx.moveTo(0,-32);
+ ctx.bezierCurveTo(11,-21,10,-8,6,-2);
+ ctx.quadraticCurveTo(0,4,-6,-2);
+ ctx.bezierCurveTo(-10,-8,-11,-21,0,-32);
+ ctx.fill();
+
+ ctx.strokeStyle="#d5f5ff";
+ ctx.lineWidth=1.5;
+ ctx.stroke();
+
+ // Cockpit reflection
+ ctx.fillStyle="#ffffffaa";
+ ctx.beginPath();
+ ctx.moveTo(-4,-25);
+ ctx.lineTo(1,-20);
+ ctx.lineTo(-2,-11);
+ ctx.closePath();
+ ctx.fill();
+
+ // Wing cannons
+ for(let side of [-1,1]){
+  ctx.fillStyle="#314969";
+  ctx.beginPath();
+  ctx.roundRect(side*19-3,10,6,16,2);
+  ctx.fill();
+
+  ctx.fillStyle="#38bdf8";
+  ctx.shadowColor="#38bdf8";
+  ctx.shadowBlur=9;
+  ctx.fillRect(side*19-3,23,6,4);
+  ctx.shadowBlur=0;
+ }
+
+ // Small red navigation lights
+ ctx.fillStyle="#fb7185";
+ ctx.beginPath();
+ ctx.arc(-33,18,2.5,0,Math.PI*2);
+ ctx.arc(33,18,2.5,0,Math.PI*2);
+ ctx.fill();
+
+ // Engine details
+ ctx.fillStyle="#b9e8ff";
+ ctx.fillRect(-13,17,4,2);
+ ctx.fillRect(9,17,4,2);
 
  ctx.restore();
 }
@@ -483,37 +902,49 @@ function chicken(x,y,scale=1,armored=false){
 function update(dt){
  stars.forEach(s=>{
   s.y+=s.v*dt;
-  if(s.y>H){s.y=0;s.x=Math.random()*W}
+  if(s.y>H){
+   s.y=0;
+   s.x=Math.random()*W;
+  }
  });
 
  if(state!=="playing")return;
 
- if(keys.ArrowLeft||keys.a||keys.A)player.x-=330*dt;
- if(keys.ArrowRight||keys.d||keys.D)player.x+=330*dt;
- if(moveTouch)player.x+=moveTouch*330*dt;
+ let moving=0;
 
- player.x=Math.max(27,Math.min(W-27,player.x));
+ if(keys.ArrowLeft||keys.a||keys.A)moving-=1;
+ if(keys.ArrowRight||keys.d||keys.D)moving+=1;
+
+ moving+=moveTouch;
+ moving=Math.max(-1,Math.min(1,moving));
+
+ player.x+=moving*360*dt;
+ player.x=Math.max(42,Math.min(W-42,player.x));
+
+ // Natural tilt
+ let targetTilt=moving*.30;
+ player.tilt+=(targetTilt-player.tilt)*Math.min(1,dt*8);
 
  if(player.inv>0)player.inv-=dt;
  if(fireTimer>0)fireTimer-=dt;
+
  if(keys[" "]||fireTouch)fire();
 
- spawnTimer-=dt;
+ // Spawn a limited formation per wave
+ if(!boss&&!waveComplete){
+  spawnTimer-=dt;
 
- if(spawnTimer<=0&&!boss){
-  spawnEnemy();
-  spawnTimer=Math.max(.25,.85-wave*.035)*rand(.65,1.25);
+  if(spawnTimer<=0&&waveKills+enemies.length<waveTarget){
+   spawnEnemy();
+   spawnTimer=Math.max(.3,.75-wave*.025)*rand(.7,1.25);
+  }
  }
 
+ // Player bullets
  shots.forEach(s=>s.y-=s.v*dt);
  shots=shots.filter(s=>s.y>-20);
 
- eggs.forEach(e=>{
-  e.y+=e.v*dt;
-  e.x+=Math.sin(e.y*.025+e.phase)*25*dt;
- });
- eggs=eggs.filter(e=>e.y<H+20);
-
+ // Enemy movement
  enemies.forEach(e=>{
   e.t+=dt;
   e.x+=Math.sin(e.t*1.8+e.phase)*e.vx*dt;
@@ -527,7 +958,8 @@ function update(dt){
 
   if(e.egg<=0){
    eggs.push({
-    x:e.x,y:e.y+15,
+    x:e.x,
+    y:e.y+15,
     v:190+wave*5,
     phase:rand(0,6)
    });
@@ -535,15 +967,20 @@ function update(dt){
   }
  });
 
+ // Enemy collision with bullets
  for(let i=enemies.length-1;i>=0;i--){
-  let e=enemies[i],dead=false;
+  let e=enemies[i];
+  let dead=false;
 
   for(let j=shots.length-1;j>=0;j--){
    let s=shots[j];
 
    if(Math.abs(s.x-e.x)<e.w*.48&&Math.abs(s.y-e.y)<e.h*.48){
     shots.splice(j,1);
-    if(hitEnemy(e)){dead=true;break}
+    if(hitEnemy(e)){
+     dead=true;
+     break;
+    }
    }
   }
 
@@ -552,13 +989,12 @@ function update(dt){
    continue;
   }
 
-  if(e.y>H-35){
+  if(e.y>H+20){
    enemies.splice(i,1);
-   damage();
   }
  }
 
- // Boss
+ // Boss movement and attack
  if(boss){
   boss.t+=dt;
   boss.x+=boss.dir*(105+wave*2)*dt;
@@ -600,7 +1036,7 @@ function update(dt){
   }
  }
 
- // Power-ups
+ // Drops
  drops.forEach(d=>d.y+=d.vy*dt);
 
  for(let i=drops.length-1;i>=0;i--){
@@ -608,7 +1044,9 @@ function update(dt){
 
   if(Math.abs(d.x-player.x)<30&&Math.abs(d.y-player.y)<30){
    if(d.type==="drum")weapon=Math.min(5,weapon+1);
-   if(d.type==="heart")lives=Math.min(5,lives+1);
+
+   if(d.type==="heart")hits=Math.max(0,hits-1);
+
    if(d.type==="shield")shield=1;
 
    score+=10;
@@ -621,25 +1059,55 @@ function update(dt){
   }
  }
 
- // Egg collisions
+ // Eggs
+ eggs.forEach(e=>{
+  e.y+=e.v*dt;
+  e.x+=Math.sin(e.y*.025+e.phase)*25*dt;
+ });
+
  for(let i=eggs.length-1;i>=0;i--){
   let e=eggs[i];
 
-  if(Math.abs(e.x-player.x)<22&&Math.abs(e.y-player.y)<24){
+  if(e.y>H+20){
+   eggs.splice(i,1);
+   continue;
+  }
+
+  if(Math.abs(e.x-player.x)<22&&Math.abs(e.y-player.y)<25){
    eggs.splice(i,1);
    damage();
   }
  }
 
- // Next wave
- if(!boss&&enemies.length===0&&score>=wave*250){
-  wave++;
-  hud();
-
-  if(wave%5===0)spawnBoss();
+ // Wave complete only after all enemies are destroyed
+ if(!boss&&!waveComplete&&waveKills>=waveTarget&&enemies.length===0){
+  waveComplete=true;
+  spawnTimer=2;
  }
 
- // Explosions
+ if(waveComplete){
+  spawnTimer-=dt;
+
+  if(spawnTimer<=0){
+   wave++;
+   waveKills=0;
+   waveTarget=8+wave*2;
+   waveComplete=false;
+   spawnTimer=1;
+
+   if(wave%5===0){
+    spawnBoss();
+   }
+
+   hud();
+  }
+ }
+
+ // Boss defeated: next wave
+ if(!boss&&wave%5===0&&waveComplete===false&&waveKills===0&&waveTarget>0){
+  // Boss completion is handled below by the boss-cleared flag.
+ }
+
  particles.forEach(p=>{
   p.x+=p.vx*dt;
   p.y+=p.vy*dt;
@@ -651,6 +1119,7 @@ function update(dt){
  particles=particles.filter(p=>p.life>0);
 
  if(shake>0)shake=Math.max(0,shake-35*dt);
+
  hud();
 }
 
@@ -661,10 +1130,10 @@ function draw(){
   ctx.translate(rand(-shake,shake),rand(-shake,shake));
  }
 
- // Space background
  let g=ctx.createLinearGradient(0,0,0,H);
  g.addColorStop(0,"#091638");
  g.addColorStop(1,"#08091c");
+
  ctx.fillStyle=g;
  ctx.fillRect(0,0,W,H);
 
@@ -674,6 +1143,7 @@ function draw(){
   ctx.fillStyle=s.s>1.8?"#b8dcff":"#fff";
   ctx.fillRect(s.x,s.y,s.s,s.s*2);
  });
+
  ctx.globalAlpha=1;
 
  // Eggs
@@ -693,12 +1163,12 @@ function draw(){
   ctx.stroke();
  });
 
- // Enemy chickens
+ // Chickens
  enemies.forEach(e=>{
   chicken(e.x,e.y,e.type==="armored"?1.12:1,e.type==="armored");
  });
 
- // Boss chicken
+ // Mother Hen boss
  if(boss){
   ctx.save();
   ctx.translate(boss.x,boss.y);
@@ -710,7 +1180,12 @@ function draw(){
   ctx.fillRect(boss.x-75,boss.y-75,150,8);
 
   ctx.fillStyle="#fb4b75";
-  ctx.fillRect(boss.x-75,boss.y-75,150*Math.max(0,boss.hp/boss.max),8);
+  ctx.fillRect(
+   boss.x-75,
+   boss.y-75,
+   150*Math.max(0,boss.hp/boss.max),
+   8
+  );
 
   ctx.strokeStyle="#fff";
   ctx.strokeRect(boss.x-75,boss.y-75,150,8);
@@ -725,10 +1200,12 @@ function draw(){
  drops.forEach(d=>{
   ctx.save();
   ctx.translate(d.x,d.y);
+
   ctx.shadowBlur=18;
   ctx.shadowColor="#ffe66d";
 
-  ctx.fillStyle=d.type==="drum"?"#facc15":d.type==="heart"?"#fb7185":"#38bdf8";
+  ctx.fillStyle=d.type==="drum"?"#facc15":
+   d.type==="heart"?"#fb7185":"#38bdf8";
 
   ctx.beginPath();
   ctx.arc(0,0,12,0,Math.PI*2);
@@ -739,153 +1216,19 @@ function draw(){
   ctx.font="bold 14px Arial";
   ctx.textAlign="center";
   ctx.textBaseline="middle";
-  ctx.fillText(d.type==="drum"?"★":d.type==="heart"?"♥":"✚",0,1);
+
+  ctx.fillText(
+   d.type==="drum"?"★":d.type==="heart"?"♥":"✚",
+   0,1
+  );
 
   ctx.restore();
  });
 
- // Detailed metallic spaceship
- if(player){
-  ctx.save();
-  ctx.translate(player.x,player.y);
+ // Spaceship
+ if(player)spaceship();
 
-  if(player.inv>0&&Math.floor(performance.now()/80)%2===0){
-   ctx.globalAlpha=.35;
-  }
-
-  // Energy shield
-  if(shield){
-   ctx.strokeStyle="#5ee7ff";
-   ctx.lineWidth=3;
-   ctx.shadowBlur=18;
-   ctx.shadowColor="#38bdf8";
-   ctx.beginPath();
-   ctx.arc(0,0,39,0,Math.PI*2);
-   ctx.stroke();
-   ctx.shadowBlur=0;
-  }
-
-  // Engine flames
-  let flame=ctx.createLinearGradient(0,15,0,43);
-  flame.addColorStop(0,"#fff7ae");
-  flame.addColorStop(.4,"#38bdf8");
-  flame.addColorStop(1,"#2563eb");
-
-  ctx.fillStyle=flame;
-
-  ctx.beginPath();
-  ctx.moveTo(-13,16);
-  ctx.lineTo(-8,40+Math.random()*7);
-  ctx.lineTo(-2,17);
-  ctx.fill();
-
-  ctx.beginPath();
-  ctx.moveTo(2,17);
-  ctx.lineTo(9,40+Math.random()*7);
-  ctx.lineTo(14,16);
-  ctx.fill();
-
-  // Wings
-  let wing=ctx.createLinearGradient(-25,0,25,0);
-  wing.addColorStop(0,"#263c65");
-  wing.addColorStop(.5,"#dceaff");
-  wing.addColorStop(1,"#526e9d");
-
-  ctx.fillStyle=wing;
-
-  ctx.beginPath();
-  ctx.moveTo(-7,-7);
-  ctx.lineTo(-35,18);
-  ctx.lineTo(-23,22);
-  ctx.lineTo(-8,15);
-  ctx.closePath();
-  ctx.fill();
-
-  ctx.beginPath();
-  ctx.moveTo(7,-7);
-  ctx.lineTo(35,18);
-  ctx.lineTo(23,22);
-  ctx.lineTo(8,15);
-  ctx.closePath();
-  ctx.fill();
-
-  // Metallic body
-  let metal=ctx.createLinearGradient(-24,0,24,0);
-  metal.addColorStop(0,"#40577d");
-  metal.addColorStop(.2,"#a9c4e9");
-  metal.addColorStop(.48,"#ffffff");
-  metal.addColorStop(.7,"#8ba9d4");
-  metal.addColorStop(1,"#263e66");
-
-  ctx.fillStyle=metal;
-  ctx.beginPath();
-  ctx.moveTo(0,-34);
-  ctx.quadraticCurveTo(11,-18,15,5);
-  ctx.lineTo(22,23);
-  ctx.lineTo(0,15);
-  ctx.lineTo(-22,23);
-  ctx.lineTo(-15,5);
-  ctx.quadraticCurveTo(-11,-18,0,-34);
-  ctx.closePath();
-  ctx.fill();
-
-  ctx.strokeStyle="#e4f2ff";
-  ctx.lineWidth=1.4;
-  ctx.stroke();
-
-  // Glass cockpit
-  let glass=ctx.createLinearGradient(-8,-24,8,0);
-  glass.addColorStop(0,"#e0faff");
-  glass.addColorStop(.35,"#38bdf8");
-  glass.addColorStop(1,"#123a76");
-
-  ctx.fillStyle=glass;
-  ctx.beginPath();
-  ctx.moveTo(0,-25);
-  ctx.quadraticCurveTo(9,-12,7,-2);
-  ctx.quadraticCurveTo(0,5,-7,-2);
-  ctx.quadraticCurveTo(-9,-12,0,-25);
-  ctx.fill();
-
-  ctx.strokeStyle="#d5f5ff";
-  ctx.lineWidth=1;
-  ctx.stroke();
-
-  // Wing panel lines
-  ctx.strokeStyle="#344d75";
-  ctx.lineWidth=1.5;
-  ctx.beginPath();
-  ctx.moveTo(-13,7);
-  ctx.lineTo(-29,17);
-  ctx.moveTo(13,7);
-  ctx.lineTo(29,17);
-  ctx.stroke();
-
-  // Weapon barrels
-  ctx.fillStyle="#455d7e";
-  ctx.fillRect(-17,10,5,13);
-  ctx.fillRect(12,10,5,13);
-
-  ctx.fillStyle="#38bdf8";
-  ctx.shadowColor="#38bdf8";
-  ctx.shadowBlur=8;
-  ctx.fillRect(-17,20,5,3);
-  ctx.fillRect(12,20,5,3);
-  ctx.shadowBlur=0;
-
-  // Cockpit reflection
-  ctx.fillStyle="#ffffff99";
-  ctx.beginPath();
-  ctx.moveTo(-3,-19);
-  ctx.lineTo(2,-14);
-  ctx.lineTo(-1,-8);
-  ctx.closePath();
-  ctx.fill();
-
-  ctx.restore();
- }
-
- // Player bullets
+ // Bullets
  shots.forEach(s=>{
   ctx.fillStyle="#a5f3fc";
   ctx.shadowBlur=12;
@@ -916,9 +1259,12 @@ function loop(t){
 }
 requestAnimationFrame(loop);
 
-// Controls
+// Keyboard controls
 $("startBtn").addEventListener("click",()=>{
- if(state==="paused"){pause();return}
+ if(state==="paused"){
+  pause();
+  return;
+ }
  start();
 });
 
@@ -933,6 +1279,7 @@ $("soundBtn").addEventListener("click",()=>{
 
 $("fullBtn").addEventListener("click",()=>{
  let el=$("stage");
+
  if(!document.fullscreenElement){
   if(el.requestFullscreen)el.requestFullscreen();
  }else{
@@ -948,6 +1295,7 @@ window.addEventListener("keydown",e=>{
  }
 
  if(e.key.toLowerCase()==="p")pause();
+
  if(state==="menu"&&e.key==="Enter")start();
 });
 
