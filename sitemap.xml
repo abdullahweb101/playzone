@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://playzone-6rp.pages.dev/</loc></url>
   <url><loc>https://playzone-6rp.pages.dev/games/2048.html</loc></url>
@@ -13,10 +13,14 @@
   <url><loc>https://playzone-6rp.pages.dev/games/tic-tac-toe.html</loc></url>
   <url><loc>https://playzone-6rp.pages.dev/games/whack-a-mole.html</loc></url>
   <url><loc>https://playzone-6rp.pages.dev/games/word-search.html</loc></url>
+  <url><loc>https://playzone-6rp.pages.dev/games/car-parking-master.html</loc></url>
+  <url><loc>https://playzone-6rp.pages.dev/games/mini-racing-championship.html</loc></url>
+  <url><loc>https://playzone-6rp.pages.dev/games/ultimate-street-racer.html</loc></url>
+  <url><loc>https://playzone-6rp.pages.dev/games/neon-drift-racer.html</loc></url>
   <url><loc>https://playzone-6rp.pages.dev/about.html</loc></url>
   <url><loc>https://playzone-6rp.pages.dev/contact.html</loc></url>
   <url><loc>https://playzone-6rp.pages.dev/privacy-policy.html</loc></url>
   <url><loc>https://playzone-6rp.pages.dev/terms-and-conditions.html</loc></url>
   <url><loc>https://playzone-6rp.pages.dev/disclaimer.html</loc></url>
   <url><loc>https://playzone-6rp.pages.dev/cookie-policy.html</loc></url>
-</urlset>
+<url><loc>https://playzone-6rp.pages.dev/blog/</loc></url><url><loc>https://playzone-6rp.pages.dev/blog/best-free-browser-games.html</loc></url><url><loc>https://playzone-6rp.pages.dev/blog/2048-tips-for-beginners.html</loc></url><url><loc>https://playzone-6rp.pages.dev/blog/sudoku-for-beginners.html</loc></url><url><loc>https://playzone-6rp.pages.dev/blog/car-parking-game-tips.html</loc></url></urlset>
