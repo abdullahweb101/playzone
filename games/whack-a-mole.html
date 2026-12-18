@@ -1,0 +1,881 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+
+  <title>Whack-a-Mole Online – Free Reaction Game | PlayZone</title>
+  <meta name="description" content="Play Whack-a-Mole online for free at PlayZone. Test your reaction speed, hit the popping moles, beat your high score and enjoy three difficulty levels.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://playzone-6rp.pages.dev/games/whack-a-mole.html">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/assets/css/style.css">
+
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8663161313640657" crossorigin="anonymous"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "name": "Whack-a-Mole",
+    "url": "https://playzone-6rp.pages.dev/games/whack-a-mole.html",
+    "description": "A free browser-based reaction game where players hit popping moles before time runs out.",
+    "genre": ["Arcade", "Reaction", "Casual"],
+    "gamePlatform": "Web browser",
+    "applicationCategory": "Game",
+    "operatingSystem": "Any"
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #121a2e;
+      --panel2: #182540;
+      --border: rgba(148,163,184,.17);
+      --text: #f4f7ff;
+      --muted: #9aa9c2;
+      --blue: #315eea;
+      --purple: #7659e8;
+      --green: #32d6a0;
+      --red: #ff647c;
+    }
+
+    * { box-sizing: border-box; }
+
+    body { margin: 0; }
+
+    .mole-page {
+      min-height: 100vh;
+      padding: 24px 14px 60px;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(49,94,234,.17), transparent 43%),
+        var(--bg);
+      font-family: "DM Sans", sans-serif;
+    }
+
+    .mole-container {
+      width: min(100%, 950px);
+      margin: auto;
+    }
+
+    .mole-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .mole-brand {
+      color: white;
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 800;
+      font-size: 23px;
+      text-decoration: none;
+    }
+
+    .mole-brand span { color: #819aff; }
+
+    .mole-back {
+      color: #c3d0e8;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 13px;
+    }
+
+    .mole-heading {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .mole-kicker {
+      display: inline-block;
+      padding: 7px 13px;
+      color: #b6a6ff;
+      background: rgba(118,89,232,.12);
+      border: 1px solid rgba(118,89,232,.35);
+      border-radius: 30px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+    }
+
+    .mole-heading h1 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(30px, 5vw, 46px);
+      letter-spacing: -1.4px;
+      margin: 16px 0 10px;
+    }
+
+    .mole-heading h1 span {
+      color: transparent;
+      background: linear-gradient(100deg, #7295ff, #b18aff);
+      background-clip: text;
+      -webkit-background-clip: text;
+    }
+
+    .mole-heading p {
+      max-width: 610px;
+      margin: auto;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .mole-game {
+      max-width: 690px;
+      margin: auto;
+      padding: 20px;
+      background: linear-gradient(145deg, rgba(23,34,59,.98), rgba(15,23,42,.98));
+      border: 1px solid var(--border);
+      border-radius: 21px;
+      box-shadow: 0 25px 70px rgba(0,0,0,.25);
+    }
+
+    .mole-settings {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 17px;
+    }
+
+    .mole-settings select {
+      min-width: 125px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: white;
+      background: #0b1428;
+      font: inherit;
+      font-size: 12px;
+    }
+
+    .mole-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 9px;
+      margin-bottom: 17px;
+    }
+
+    .mole-stat {
+      padding: 11px 5px;
+      text-align: center;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      background: rgba(11,16,32,.6);
+    }
+
+    .mole-stat span {
+      display: block;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .6px;
+    }
+
+    .mole-stat strong {
+      display: block;
+      margin-top: 4px;
+      font-size: 21px;
+      font-family: "Space Grotesk", sans-serif;
+    }
+
+    .mole-stat.score strong { color: #9bb1ff; }
+    .mole-stat.time strong { color: #75e8bf; }
+    .mole-stat.best strong { color: #f3c86c; }
+
+    .mole-status {
+      min-height: 38px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      margin-bottom: 13px;
+      color: #bdcbed;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .mole-board {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(10px, 3vw, 19px);
+      padding: clamp(12px, 3vw, 22px);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 17px;
+      background:
+        radial-gradient(ellipse at center, rgba(49,94,234,.12), transparent 75%),
+        #0b1428;
+    }
+
+    .mole-hole {
+      position: relative;
+      display: grid;
+      place-items: center;
+      min-width: 0;
+      aspect-ratio: 1.12;
+      padding: 0;
+      overflow: hidden;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    .mole-hole::after {
+      content: "";
+      position: absolute;
+      bottom: 8%;
+      left: 7%;
+      width: 86%;
+      height: 35%;
+      border-radius: 50%;
+      background: radial-gradient(ellipse, #030711 20%, #17223b 72%, #273957);
+      box-shadow: 0 5px 10px rgba(0,0,0,.5);
+      z-index: 2;
+    }
+
+    .mole-character {
+      position: absolute;
+      bottom: 15%;
+      left: 50%;
+      width: 69%;
+      height: 67%;
+      display: grid;
+      place-items: center;
+      transform: translate(-50%, 110%) scale(.7);
+      transition: transform .12s ease-out;
+      font-size: clamp(35px, 9vw, 62px);
+      z-index: 1;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    .mole-hole.active .mole-character {
+      transform: translate(-50%, 0) scale(1);
+    }
+
+    .mole-hole.hit .mole-character {
+      transform: translate(-50%, 110%) scale(.6);
+    }
+
+    .mole-hole.active::after {
+      background: radial-gradient(ellipse, #030711 20%, #17223b 72%, #273957);
+    }
+
+    .mole-hole:focus-visible {
+      outline: 3px solid #829bff;
+      outline-offset: 2px;
+    }
+
+    .mole-controls {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 17px;
+    }
+
+    .mole-btn {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 18px;
+      color: #dce6fa;
+      background: rgba(11,16,32,.7);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .mole-btn:hover {
+      border-color: #829bff;
+      background: #1c2c4b;
+    }
+
+    .mole-btn.primary {
+      border-color: transparent;
+      color: white;
+      background: linear-gradient(110deg, var(--blue), var(--purple));
+    }
+
+    .mole-btn:disabled {
+      opacity: .45;
+      cursor: not-allowed;
+    }
+
+    .mole-result {
+      display: none;
+      margin-top: 17px;
+      padding: 17px;
+      text-align: center;
+      border-radius: 13px;
+      background: rgba(50,214,160,.1);
+      border: 1px solid rgba(50,214,160,.25);
+    }
+
+    .mole-result.show { display: block; }
+
+    .mole-result h2 {
+      margin: 0 0 8px;
+      color: #83f0c7;
+      font-size: 21px;
+    }
+
+    .mole-result p {
+      margin: 5px 0;
+      color: #b8d8d0;
+      font-size: 13px;
+    }
+
+    .mole-content {
+      max-width: 850px;
+      margin: 45px auto 0;
+    }
+
+    .mole-content section {
+      margin-bottom: 22px;
+      padding: 22px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: rgba(18,26,46,.72);
+    }
+
+    .mole-content h2 {
+      margin: 0 0 12px;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 21px;
+    }
+
+    .mole-content h3 {
+      margin: 18px 0 7px;
+      color: #dce5f8;
+      font-size: 15px;
+    }
+
+    .mole-content p,
+    .mole-content li {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .mole-content ul { padding-left: 20px; }
+    .mole-content a { color: #91a9ff; }
+
+    .mole-footer {
+      padding-top: 20px;
+      text-align: center;
+      color: #8290aa;
+      font-size: 12px;
+    }
+
+    .mole-footer a {
+      color: #a9baff;
+      text-decoration: none;
+    }
+
+    @media(max-width: 540px) {
+      .mole-page { padding: 17px 10px 45px; }
+      .mole-game { padding: 12px; }
+      .mole-stats { gap: 5px; }
+      .mole-stat { padding: 9px 2px; }
+      .mole-stat span { font-size: 8px; }
+      .mole-stat strong { font-size: 18px; }
+      .mole-board { gap: 8px; padding: 10px; }
+      .mole-content section { padding: 16px; }
+      .mole-btn { padding: 10px 13px; }
+    }
+
+    @media(prefers-reduced-motion: reduce) {
+      .mole-page * { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+
+<body>
+<main class="mole-page">
+  <div class="mole-container">
+
+    <header class="mole-top">
+      <a class="mole-brand" href="/">play<span>zone</span></a>
+      <a class="mole-back" href="/#games">← All Games</a>
+    </header>
+
+    <section class="mole-heading">
+      <span class="mole-kicker">ARCADE & REACTION GAME</span>
+      <h1>Whack-a-<span>Mole</span></h1>
+      <p>
+        Quick! The moles are popping up everywhere.
+        Test your reflexes, hit as many as you can and beat your best score.
+      </p>
+    </section>
+
+    <section class="mole-game" aria-label="Whack-a-Mole game">
+
+      <div class="mole-settings">
+        <select id="duration" aria-label="Game duration">
+          <option value="30">30 Seconds</option>
+          <option value="60">60 Seconds</option>
+        </select>
+
+        <select id="difficulty" aria-label="Difficulty">
+          <option value="easy">Easy</option>
+          <option value="medium" selected>Medium</option>
+          <option value="hard">Hard</option>
+        </select>
+      </div>
+
+      <div class="mole-stats">
+        <div class="mole-stat score">
+          <span>Score</span>
+          <strong id="score">0</strong>
+        </div>
+
+        <div class="mole-stat time">
+          <span>Time</span>
+          <strong id="time">30</strong>
+        </div>
+
+        <div class="mole-stat best">
+          <span>Best</span>
+          <strong id="best">0</strong>
+        </div>
+
+        <div class="mole-stat">
+          <span>Misses</span>
+          <strong id="misses">0</strong>
+        </div>
+      </div>
+
+      <div class="mole-status" id="status" role="status" aria-live="polite">
+        Press Start Game when you're ready!
+      </div>
+
+      <div class="mole-board" id="board" aria-label="Nine mole holes">
+        <button class="mole-hole" type="button" aria-label="Hole 1"><span class="mole-character">🐹</span></button>
+        <button class="mole-hole" type="button" aria-label="Hole 2"><span class="mole-character">🐹</span></button>
+        <button class="mole-hole" type="button" aria-label="Hole 3"><span class="mole-character">🐹</span></button>
+        <button class="mole-hole" type="button" aria-label="Hole 4"><span class="mole-character">🐹</span></button>
+        <button class="mole-hole" type="button" aria-label="Hole 5"><span class="mole-character">🐹</span></button>
+        <button class="mole-hole" type="button" aria-label="Hole 6"><span class="mole-character">🐹</span></button>
+        <button class="mole-hole" type="button" aria-label="Hole 7"><span class="mole-character">🐹</span></button>
+        <button class="mole-hole" type="button" aria-label="Hole 8"><span class="mole-character">🐹</span></button>
+        <button class="mole-hole" type="button" aria-label="Hole 9"><span class="mole-character">🐹</span></button>
+      </div>
+
+      <div class="mole-controls">
+        <button type="button" class="mole-btn primary" id="startButton">▶ Start Game</button>
+        <button type="button" class="mole-btn" id="pauseButton" disabled>Ⅱ Pause</button>
+        <button type="button" class="mole-btn" id="restartButton">↻ Restart</button>
+      </div>
+
+      <div class="mole-result" id="result" aria-live="polite">
+        <h2>🎉 Time's Up!</h2>
+        <p id="resultScore">Your score: 0</p>
+        <p id="resultAccuracy">Accuracy: 0%</p>
+        <p id="resultBest">Best score: 0</p>
+      </div>
+    </section>
+
+    <div class="mole-content">
+
+      <section>
+        <h2>How to Play Whack-a-Mole</h2>
+        <p>
+          Whack-a-Mole is a fast-paced arcade reaction game.
+          Moles appear randomly from holes on the board.
+          Tap or click a mole before it disappears to earn points.
+        </p>
+        <ul>
+          <li>Press Start Game to begin the countdown.</li>
+          <li>Tap or click the mole whenever it appears.</li>
+          <li>Each successful hit earns one point.</li>
+          <li>Avoid clicking empty holes.</li>
+          <li>Try to beat your personal best before time runs out.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Choose Your Difficulty</h2>
+        <h3>Easy</h3>
+        <p>Moles stay visible longer, giving beginners more time to react.</p>
+        <h3>Medium</h3>
+        <p>A balanced challenge for players who want to improve their reaction speed.</p>
+        <h3>Hard</h3>
+        <p>Moles appear and disappear quickly. Stay focused and react fast.</p>
+      </section>
+
+      <section>
+        <h2>Tips to Get a Higher Score</h2>
+        <ul>
+          <li>Keep your eyes near the middle of the board.</li>
+          <li>Use quick, controlled taps rather than random clicks.</li>
+          <li>Stay relaxed and focus on accuracy.</li>
+          <li>Start with Easy mode before trying Hard mode.</li>
+          <li>Practise regularly to improve your reaction time.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Frequently Asked Questions</h2>
+
+        <h3>Is Whack-a-Mole free?</h3>
+        <p>Yes. You can play this browser game for free on PlayZone.</p>
+
+        <h3>Can I play on my phone?</h3>
+        <p>Yes. The game supports touch input on mobile phones and tablets.</p>
+
+        <h3>How do I earn points?</h3>
+        <p>Each successful hit on a visible mole earns one point.</p>
+
+        <h3>What happens when time runs out?</h3>
+        <p>The game ends and displays your final score and hit accuracy.</p>
+
+        <h3>Does the game save my best score?</h3>
+        <p>Your best score is saved locally in your browser on the same device.</p>
+      </section>
+
+      <section>
+        <h2>Play More Free Games</h2>
+        <p>
+          Explore <a href="/#games">all PlayZone games</a>,
+          including <a href="/games/snake.html">Snake</a>,
+          <a href="/games/2048.html">2048</a>,
+          <a href="/games/tic-tac-toe.html">Tic Tac Toe</a>,
+          <a href="/games/memory-match.html">Memory Match</a>,
+          <a href="/games/minesweeper.html">Minesweeper</a> and
+          <a href="/games/sudoku.html">Sudoku</a>.
+        </p>
+      </section>
+
+    </div>
+
+    <footer class="mole-footer">
+      © <span id="year"></span> PlayZone.
+      <a href="/">Home</a> ·
+      <a href="/about.html">About</a> ·
+      <a href="/contact.html">Contact</a> ·
+      <a href="/privacy-policy.html">Privacy Policy</a>
+    </footer>
+
+  </div>
+</main>
+
+<script>
+(() => {
+  "use strict";
+
+  const holes = [...document.querySelectorAll(".mole-hole")];
+  const scoreElement = document.getElementById("score");
+  const timeElement = document.getElementById("time");
+  const bestElement = document.getElementById("best");
+  const missesElement = document.getElementById("misses");
+  const statusElement = document.getElementById("status");
+  const resultElement = document.getElementById("result");
+
+  const durationSelect = document.getElementById("duration");
+  const difficultySelect = document.getElementById("difficulty");
+
+  const startButton = document.getElementById("startButton");
+  const pauseButton = document.getElementById("pauseButton");
+  const restartButton = document.getElementById("restartButton");
+
+  let score = 0;
+  let misses = 0;
+  let remaining = 30;
+  let best = 0;
+  let activeHole = -1;
+  let gameState = "ready";
+  let timerInterval = null;
+  let moleTimeout = null;
+  let moleStartedAt = 0;
+  let moleRemaining = 0;
+  let moleDuration = 1000;
+
+  const BEST_KEY = "playzone_whack_mole_best_v1";
+
+  try {
+    best = Number(localStorage.getItem(BEST_KEY)) || 0;
+  } catch (_) {
+    best = 0;
+  }
+
+  bestElement.textContent = best;
+
+  function getDuration() {
+    return Number(durationSelect.value);
+  }
+
+  function getMoleSpeed() {
+    const difficulty = difficultySelect.value;
+
+    if (difficulty === "easy") return 1500;
+    if (difficulty === "hard") return 650;
+    return 1000;
+  }
+
+  function updateStats() {
+    scoreElement.textContent = score;
+    timeElement.textContent = remaining;
+    bestElement.textContent = best;
+    missesElement.textContent = misses;
+  }
+
+  function hideMoles() {
+    holes.forEach(hole => {
+      hole.classList.remove("active", "hit");
+    });
+
+    activeHole = -1;
+  }
+
+  function clearMoleTimeout() {
+    if (moleTimeout !== null) {
+      clearTimeout(moleTimeout);
+      moleTimeout = null;
+    }
+  }
+
+  function saveBest() {
+    if (score > best) {
+      best = score;
+
+      try {
+        localStorage.setItem(BEST_KEY, String(best));
+      } catch (_) {
+        // Game remains playable if storage is unavailable.
+      }
+    }
+  }
+
+  function showMole() {
+    if (gameState !== "running") return;
+
+    hideMoles();
+
+    let nextHole = Math.floor(Math.random() * holes.length);
+
+    if (holes.length > 1 && nextHole === activeHole) {
+      nextHole = (nextHole + 1 + Math.floor(Math.random() * (holes.length - 1))) % holes.length;
+    }
+
+    activeHole = nextHole;
+    holes[activeHole].classList.add("active");
+
+    const baseSpeed = getMoleSpeed();
+    const progress = (getDuration() - remaining) / getDuration();
+
+    moleDuration = Math.max(400, baseSpeed - Math.floor(progress * 180));
+    moleRemaining = moleDuration;
+    moleStartedAt = Date.now();
+
+    moleTimeout = setTimeout(() => {
+      if (gameState !== "running") return;
+
+      hideMoles();
+      misses++;
+      updateStats();
+      scheduleNextMole();
+    }, moleDuration);
+  }
+
+  function scheduleNextMole() {
+    if (gameState !== "running") return;
+
+    const delay = 180 + Math.floor(Math.random() * 220);
+
+    moleTimeout = setTimeout(() => {
+      moleTimeout = null;
+      showMole();
+    }, delay);
+  }
+
+  function startGame() {
+    if (gameState === "running") return;
+
+    if (gameState === "ready" || gameState === "over") {
+      resetGame();
+    }
+
+    gameState = "running";
+    statusElement.textContent = "Go! Hit the moles as quickly as you can!";
+    startButton.disabled = true;
+    pauseButton.disabled = false;
+    pauseButton.textContent = "Ⅱ Pause";
+
+    if (activeHole === -1) {
+      showMole();
+    } else if (moleRemaining > 0) {
+      moleStartedAt = Date.now();
+      moleTimeout = setTimeout(() => {
+        if (gameState !== "running") return;
+        hideMoles();
+        misses++;
+        updateStats();
+        scheduleNextMole();
+      }, moleRemaining);
+    }
+
+    timerInterval = setInterval(() => {
+      if (gameState !== "running") return;
+
+      remaining--;
+      updateStats();
+
+      if (remaining <= 0) {
+        endGame();
+      }
+    }, 1000);
+  }
+
+  function pauseGame() {
+    if (gameState !== "running") return;
+
+    if (activeHole !== -1) {
+      const passed = Date.now() - moleStartedAt;
+      moleRemaining = Math.max(0, moleDuration - passed);
+    }
+
+    gameState = "paused";
+    clearInterval(timerInterval);
+    timerInterval = null;
+    clearMoleTimeout();
+
+    pauseButton.textContent = "▶ Resume";
+    startButton.disabled = true;
+    statusElement.textContent = "Game paused. Take a breath!";
+  }
+
+  function resumeGame() {
+    if (gameState !== "paused") return;
+    startGame();
+  }
+
+  function endGame() {
+    gameState = "over";
+
+    clearInterval(timerInterval);
+    timerInterval = null;
+    clearMoleTimeout();
+    hideMoles();
+
+    saveBest();
+    updateStats();
+
+    const attempts = score + misses;
+    const accuracy = attempts ? Math.round((score / attempts) * 100) : 0;
+
+    document.getElementById("resultScore").textContent =
+      `Your score: ${score}`;
+
+    document.getElementById("resultAccuracy").textContent =
+      `Hit accuracy: ${accuracy}%`;
+
+    document.getElementById("resultBest").textContent =
+      `Best score: ${best}`;
+
+    resultElement.classList.add("show");
+
+    statusElement.textContent = "Time is up! Great effort.";
+    startButton.disabled = false;
+    startButton.textContent = "▶ Play Again";
+    pauseButton.disabled = true;
+  }
+
+  function resetGame() {
+    clearInterval(timerInterval);
+    timerInterval = null;
+    clearMoleTimeout();
+
+    gameState = "ready";
+    score = 0;
+    misses = 0;
+    remaining = getDuration();
+    activeHole = -1;
+    moleRemaining = 0;
+
+    hideMoles();
+    resultElement.classList.remove("show");
+
+    startButton.disabled = false;
+    startButton.textContent = "▶ Start Game";
+    pauseButton.disabled = true;
+    pauseButton.textContent = "Ⅱ Pause";
+
+    statusElement.textContent = "Press Start Game when you're ready!";
+
+    updateStats();
+  }
+
+  function hitMole(index) {
+    if (gameState !== "running") return;
+
+    if (index === activeHole && holes[index].classList.contains("active")) {
+      clearMoleTimeout();
+
+      holes[index].classList.add("hit");
+      holes[index].classList.remove("active");
+
+      score++;
+      saveBest();
+      updateStats();
+
+      statusElement.textContent = "Nice hit! Keep going!";
+
+      activeHole = -1;
+      scheduleNextMole();
+    } else {
+      misses++;
+      updateStats();
+      statusElement.textContent = "Miss! Wait for a mole to appear.";
+    }
+  }
+
+  holes.forEach((hole, index) => {
+    hole.addEventListener("click", () => hitMole(index));
+  });
+
+  startButton.addEventListener("click", () => {
+    if (gameState === "over") {
+      resetGame();
+      startGame();
+      return;
+    }
+
+    startGame();
+  });
+
+  pauseButton.addEventListener("click", () => {
+    if (gameState === "running") {
+      pauseGame();
+    } else if (gameState === "paused") {
+      resumeGame();
+    }
+  });
+
+  restartButton.addEventListener("click", resetGame);
+
+  durationSelect.addEventListener("change", resetGame);
+  difficultySelect.addEventListener("change", resetGame);
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  resetGame();
+})();
+</script>
+</body>
+</html>
