@@ -1,0 +1,818 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#080d22">
+<title>Chicken Invaders - Free Arcade Game | PlayZone</title>
+<meta name="description" content="Play Chicken Invaders, a fun arcade space shooter. Blast chicken waves, dodge falling eggs, collect power-ups and defeat giant boss chickens.">
+<link rel="canonical" href="https://playzone-6rp.pages.dev/games/chicken-invaders.html">
+<meta property="og:title" content="Chicken Invaders | PlayZone">
+<meta property="og:description" content="Blast chicken waves, dodge eggs and survive the galaxy.">
+<meta property="og:type" content="website">
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:15px;background:#080d22;color:#fff;font-family:Arial,sans-serif}
+.wrap{max-width:1050px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.logo{font-size:23px;font-weight:900;color:white;text-decoration:none}
+.logo span{color:#38bdf8}
+.back{color:#cbd5e1;text-decoration:none;border:1px solid #35466e;padding:9px 13px;border-radius:9px}
+h1{text-align:center;font-size:clamp(25px,5vw,39px);margin:10px 0}
+h1 span{color:#fbbf24}
+.subtitle{text-align:center;color:#aab8d5;margin-bottom:18px}
+.game{background:#111a35;border:1px solid #34466e;border-radius:17px;padding:12px;box-shadow:0 20px 60px #0008}
+.hud{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-bottom:10px}
+.stat{background:#091229;border:1px solid #293b65;border-radius:9px;text-align:center;padding:8px 3px}
+.stat small{display:block;color:#9aadd2;font-size:10px;text-transform:uppercase}
+.stat b{font-size:17px}
+.stage{position:relative;overflow:hidden;border-radius:10px;background:#050a1c;border:1px solid #35466e}
+canvas{display:block;width:100%;height:auto;aspect-ratio:800/560;touch-action:none}
+.overlay{position:absolute;inset:0;background:#05091be8;display:flex;justify-content:center;align-items:center;text-align:center;padding:20px}
+.overlay.hide{display:none}
+.modal{max-width:440px}
+.modal h2{font-size:34px;margin:0 0 10px}
+.modal p{color:#c1cce3;line-height:1.6}
+button{cursor:pointer}
+.start{background:linear-gradient(90deg,#38bdf8,#9b75ff);border:0;border-radius:10px;padding:13px 24px;font-weight:900;font-size:15px;color:#071020}
+.toolbar{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:11px}
+.toolbar button,.mobile button{background:#192747;color:white;border:1px solid #3b4e79;border-radius:9px;padding:10px 15px}
+.mobile{display:none;grid-template-columns:1fr 1fr 1fr;gap:9px;margin-top:12px}
+.mobile button{padding:16px 5px;font-weight:bold;touch-action:none}
+.mobile .fire{background:linear-gradient(120deg,#7c3aed,#2563eb);border:0}
+.hint{text-align:center;color:#aab8d5;font-size:12px;margin-top:12px}
+.content{max-width:850px;margin:20px auto;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.content article{background:#111a35;border:1px solid #293b65;border-radius:12px;padding:15px}
+.content h2{font-size:17px;margin-top:0}
+.content p,.content li{font-size:13px;color:#b7c4e1;line-height:1.7}
+footer{text-align:center;color:#8494b5;font-size:12px;margin:22px}
+@media(max-width:650px){
+ body{padding:10px 7px}
+ .game{padding:7px}
+ .hud{gap:4px}
+ .stat{padding:6px 2px}
+ .stat small{font-size:8px}
+ .stat b{font-size:13px}
+ .mobile{display:grid}
+ .content{grid-template-columns:1fr}
+ .modal h2{font-size:27px}
+}
+</style>
+<script type="application/ld+json">
+{
+ "@context":"https://schema.org",
+ "@type":"VideoGame",
+ "name":"Chicken Invaders",
+ "genre":["Arcade","Shooter"],
+ "gamePlatform":"Web browser",
+ "applicationCategory":"Game",
+ "operatingSystem":"Any",
+ "description":"A chicken-themed arcade space shooter with enemy waves, eggs, power-ups and boss battles.",
+ "url":"https://playzone-6rp.pages.dev/games/chicken-invaders.html"
+}
+</script>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+<a class="logo" href="../index.html">PLAY<span>ZONE</span></a>
+<a class="back" href="../index.html">← All Games</a>
+</header>
+
+<h1>🐔 <span>CHICKEN INVADERS</span></h1>
+<p class="subtitle">Defend the galaxy. Dodge the eggs. Destroy the chicken army!</p>
+
+<div class="game">
+
+<div class="hud">
+<div class="stat"><small>Score</small><b id="score">0</b></div>
+<div class="stat"><small>Lives</small><b id="lives">❤❤❤</b></div>
+<div class="stat"><small>Wave</small><b id="wave">1</b></div>
+<div class="stat"><small>Weapon</small><b id="weapon">1</b></div>
+<div class="stat"><small>Best</small><b id="best">0</b></div>
+</div>
+
+<div class="stage" id="stage">
+<canvas id="game" width="800" height="560"></canvas>
+
+<div class="overlay" id="overlay">
+<div class="modal">
+<h2 id="overlayTitle">🐔 Chicken Invaders!</h2>
+<p id="overlayText">The chicken army is invading the galaxy! Blast the flock, dodge their eggs, collect golden power-ups and defeat the giant Mother Hen!</p>
+<button class="start" id="startBtn">START GAME</button>
+<p style="font-size:12px">Move: A/D or Arrow Keys<br>Shoot: Space | Pause: P</p>
+</div>
+</div>
+</div>
+
+<div class="toolbar">
+<button id="pauseBtn">Ⅱ Pause</button>
+<button id="soundBtn">🔊 Sound On</button>
+<button id="restartBtn">↻ Restart</button>
+<button id="fullBtn">⛶ Fullscreen</button>
+</div>
+
+<div class="mobile">
+<button id="leftBtn">◀ LEFT</button>
+<button class="fire" id="fireBtn">🔥 FIRE</button>
+<button id="rightBtn">RIGHT ▶</button>
+</div>
+
+<p class="hint">Desktop: A/D or Arrow Keys · Hold SPACE to shoot · P to pause</p>
+</div>
+
+<section class="content">
+<article>
+<h2>🎮 How to Play</h2>
+<ul>
+<li>Move your spaceship left and right.</li>
+<li>Destroy chickens before they reach you.</li>
+<li>Dodge falling eggs.</li>
+<li>Collect golden power-ups.</li>
+<li>Defeat the giant boss chicken.</li>
+</ul>
+</article>
+<article>
+<h2>⚡ Power-ups</h2>
+<p>Golden stars upgrade your weapon. Hearts restore one life. Blue shields protect you from the next hit. Collect as many as possible!</p>
+</article>
+<article>
+<h2>🔥 Game Features</h2>
+<p>Multiple enemy types, increasingly difficult waves, boss battles, weapon upgrades, explosions, sound effects and mobile controls.</p>
+</article>
+<article>
+<h2>❓ FAQs</h2>
+<p><b>Is it free?</b> Yes. Play directly in your browser.</p>
+<p><b>Does it work on mobile?</b> Yes, use the on-screen controls.</p>
+<p><b>Is the best score saved?</b> Yes, on your device.</p>
+</article>
+</section>
+
+<footer>© PlayZone · Free Browser Games</footer>
+</div>
+
+<script>
+(()=>{
+"use strict";
+
+const canvas=document.getElementById("game");
+const ctx=canvas.getContext("2d");
+const W=800,H=560;
+const $=id=>document.getElementById(id);
+
+let state="menu";
+let score=0,lives=3,wave=1,weapon=1,shield=0;
+let best=Number(localStorage.getItem("pzChickenBest")||0);
+let player,shots=[],eggs=[],enemies=[],drops=[],particles=[];
+let boss=null,spawnTimer=0,fireTimer=0,last=0;
+let keys={},sound=true,audioCtx=null;
+let moveTouch=0,fireTouch=false,shake=0;
+
+$("best").textContent=best;
+
+let stars=Array.from({length:110},()=>({
+ x:Math.random()*W,
+ y:Math.random()*H,
+ s:.5+Math.random()*2,
+ v:15+Math.random()*50
+}));
+
+function audio(freq=440,dur=.07,type="sine",vol=.035){
+ if(!sound)return;
+ try{
+  audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();
+  let o=audioCtx.createOscillator();
+  let g=audioCtx.createGain();
+  o.type=type;
+  o.frequency.value=freq;
+  g.gain.value=vol;
+  o.connect(g);
+  g.connect(audioCtx.destination);
+  o.start();
+  g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+dur);
+  o.stop(audioCtx.currentTime+dur);
+ }catch(e){}
+}
+
+function hud(){
+ $("score").textContent=score;
+ $("lives").textContent="❤".repeat(Math.max(0,lives))||"—";
+ $("wave").textContent=wave;
+ $("weapon").textContent=weapon+(shield?" ✦":"");
+ $("best").textContent=best;
+}
+
+function reset(){
+ score=0;lives=3;wave=1;weapon=1;shield=0;
+ player={x:W/2,y:H-66,inv:0};
+ shots=[];eggs=[];enemies=[];drops=[];particles=[];
+ boss=null;spawnTimer=.5;fireTimer=0;
+ hud();
+}
+
+function overlay(title,text,button){
+ $("overlayTitle").textContent=title;
+ $("overlayText").textContent=text;
+ $("startBtn").textContent=button;
+ $("overlay").classList.remove("hide");
+}
+
+function start(){
+ reset();
+ state="playing";
+ $("overlay").classList.add("hide");
+ last=performance.now();
+ audio(620,.12);
+}
+
+function pause(){
+ if(state==="playing"){
+  state="paused";
+  overlay("PAUSED","Take a breather, pilot. The chicken fleet is waiting.","RESUME");
+ }else if(state==="paused"){
+  state="playing";
+  $("overlay").classList.add("hide");
+  last=performance.now();
+ }
+}
+
+function rand(a,b){return a+Math.random()*(b-a)}
+
+function burst(x,y,color,n=12){
+ for(let i=0;i<n;i++){
+  let a=Math.random()*Math.PI*2,v=rand(35,180);
+  particles.push({
+   x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,
+   life:rand(.25,.7),color,r:rand(2,5)
+  });
+ }
+}
+
+function spawnEnemy(){
+ let r=Math.random();
+ let type=r<.2?"armored":r<.42?"diver":"normal";
+ let hp=type==="armored"?3:1;
+
+ enemies.push({
+  x:rand(42,W-42),y:-35,
+  w:type==="armored"?48:40,h:38,
+  hp,type,vx:rand(-45,45),
+  vy:rand(35,65)+wave*3,
+  t:rand(0,6),egg:rand(1.2,3),
+  phase:rand(0,6)
+ });
+}
+
+function spawnBoss(){
+ let hp=45+wave*7;
+ boss={x:W/2,y:105,w:150,h:105,hp,max:hp,t:0,dir:1,egg:1.1};
+}
+
+function drop(x,y){
+ let r=Math.random();
+ drops.push({
+  x,y,
+  type:r<.62?"drum":r<.82?"heart":"shield",
+  vy:70
+ });
+}
+
+function hitEnemy(e){
+ e.hp--;
+ burst(e.x,e.y,"#ffdb75",5);
+
+ if(e.hp<=0){
+  score+=e.type==="armored"?35:15;
+  burst(e.x,e.y,"#ff9f43",18);
+  if(Math.random()<.16)drop(e.x,e.y);
+  audio(150,.06,"triangle");
+  return true;
+ }
+ return false;
+}
+
+function fire(){
+ if(fireTimer>0)return;
+ fireTimer=weapon>=4?.105:.19;
+
+ let spread=Math.min(weapon-1,3);
+
+ for(let i=-spread;i<=spread;i++){
+  shots.push({
+   x:player.x+i*10,
+   y:player.y-22,
+   v:470,
+   damage:weapon>=5?2:1
+  });
+ }
+
+ audio(720,.035,"square",.012);
+}
+
+function gameOver(){
+ state="over";
+ if(score>best){
+  best=score;
+  localStorage.setItem("pzChickenBest",best);
+ }
+ hud();
+ overlay("GAME OVER",
+ "You scored "+score+" points and reached wave "+wave+". The galaxy needs a rematch!",
+ "PLAY AGAIN");
+}
+
+function damage(){
+ if(player.inv>0)return;
+
+ if(shield){
+  shield=0;
+  player.inv=1;
+  burst(player.x,player.y,"#60d9ff",22);
+  audio(300,.2);
+  hud();
+  return;
+ }
+
+ lives--;
+ player.inv=1.5;
+ shake=9;
+ burst(player.x,player.y,"#ff5577",25);
+ audio(95,.25,"sawtooth");
+ hud();
+
+ if(lives<=0)gameOver();
+}
+
+function update(dt){
+ stars.forEach(s=>{
+  s.y+=s.v*dt;
+  if(s.y>H){s.y=0;s.x=Math.random()*W}
+ });
+
+ if(state!=="playing")return;
+
+ if(keys.ArrowLeft||keys.a||keys.A)player.x-=330*dt;
+ if(keys.ArrowRight||keys.d||keys.D)player.x+=330*dt;
+ if(moveTouch)player.x+=moveTouch*330*dt;
+
+ player.x=Math.max(27,Math.min(W-27,player.x));
+
+ if(player.inv>0)player.inv-=dt;
+ if(fireTimer>0)fireTimer-=dt;
+ if(keys[" "]||fireTouch)fire();
+
+ spawnTimer-=dt;
+
+ if(spawnTimer<=0&&!boss){
+  spawnEnemy();
+  spawnTimer=Math.max(.25,.85-wave*.035)*rand(.65,1.25);
+ }
+
+ shots.forEach(s=>s.y-=s.v*dt);
+ shots=shots.filter(s=>s.y>-20);
+
+ eggs.forEach(e=>{
+  e.y+=e.v*dt;
+  e.x+=Math.sin(e.y*.025+e.phase)*25*dt;
+ });
+ eggs=eggs.filter(e=>e.y<H+20);
+
+ enemies.forEach(e=>{
+  e.t+=dt;
+  e.x+=Math.sin(e.t*1.8+e.phase)*e.vx*dt;
+  e.y+=e.vy*dt;
+
+  if(e.type==="diver"){
+   e.x+=(player.x-e.x)*.36*dt;
+  }
+
+  e.egg-=dt;
+
+  if(e.egg<=0){
+   eggs.push({
+    x:e.x,y:e.y+15,
+    v:190+wave*5,
+    phase:rand(0,6)
+   });
+   e.egg=rand(1.7,3.4);
+  }
+ });
+
+ for(let i=enemies.length-1;i>=0;i--){
+  let e=enemies[i],dead=false;
+
+  for(let j=shots.length-1;j>=0;j--){
+   let s=shots[j];
+
+   if(Math.abs(s.x-e.x)<e.w*.48&&Math.abs(s.y-e.y)<e.h*.48){
+    shots.splice(j,1);
+    if(hitEnemy(e)){dead=true;break}
+   }
+  }
+
+  if(dead){
+   enemies.splice(i,1);
+   continue;
+  }
+
+  if(e.y>H-35){
+   enemies.splice(i,1);
+   damage();
+  }
+ }
+
+ // Boss movement and shooting
+ if(boss){
+  boss.t+=dt;
+  boss.x+=boss.dir*(105+wave*2)*dt;
+
+  if(boss.x>W-100)boss.dir=-1;
+  if(boss.x<100)boss.dir=1;
+
+  boss.egg-=dt;
+
+  if(boss.egg<=0){
+   for(let k=-2;k<=2;k++){
+    eggs.push({
+     x:boss.x+k*22,
+     y:boss.y+35,
+     v:220+wave*4,
+     phase:k
+    });
+   }
+   boss.egg=.9;
+  }
+
+  for(let j=shots.length-1;j>=0;j--){
+   let s=shots[j];
+
+   if(Math.abs(s.x-boss.x)<boss.w*.48&&Math.abs(s.y-boss.y)<boss.h*.45){
+    shots.splice(j,1);
+    boss.hp-=s.damage;
+    burst(s.x,s.y,"#fff18b",3);
+
+    if(boss.hp<=0){
+     score+=500;
+     burst(boss.x,boss.y,"#ff9c42",70);
+     drop(boss.x,boss.y);
+     boss=null;
+     audio(90,.5,"sawtooth");
+     break;
+    }
+   }
+  }
+ }
+
+ // Collect power-ups
+ drops.forEach(d=>d.y+=d.vy*dt);
+
+ for(let i=drops.length-1;i>=0;i--){
+  let d=drops[i];
+
+  if(Math.abs(d.x-player.x)<30&&Math.abs(d.y-player.y)<30){
+   if(d.type==="drum")weapon=Math.min(5,weapon+1);
+   if(d.type==="heart")lives=Math.min(5,lives+1);
+   if(d.type==="shield")shield=1;
+
+   score+=10;
+   burst(d.x,d.y,"#ffe66d",14);
+   drops.splice(i,1);
+   audio(850,.12);
+   hud();
+  }else if(d.y>H+20){
+   drops.splice(i,1);
+  }
+ }
+
+ // Eggs hitting player
+ for(let i=eggs.length-1;i>=0;i--){
+  let e=eggs[i];
+
+  if(Math.abs(e.x-player.x)<22&&Math.abs(e.y-player.y)<24){
+   eggs.splice(i,1);
+   damage();
+  }
+ }
+
+ // Move to next wave
+ if(!boss&&enemies.length===0&&score>=wave*250){
+  wave++;
+  hud();
+
+  if(wave%5===0){
+   spawnBoss();
+  }
+ }
+
+ particles.forEach(p=>{
+  p.x+=p.vx*dt;
+  p.y+=p.vy*dt;
+  p.vx*=.985;
+  p.vy*=.985;
+  p.life-=dt;
+ });
+ particles=particles.filter(p=>p.life>0);
+
+ if(shake>0)shake=Math.max(0,shake-35*dt);
+ hud();
+}
+
+// Draw a cartoon chicken
+function chicken(x,y,scale=1,armored=false){
+ ctx.save();
+ ctx.translate(x,y);
+ ctx.scale(scale,scale);
+
+ ctx.strokeStyle="#f59e0b";
+ ctx.lineWidth=3;
+ ctx.beginPath();
+ ctx.moveTo(-7,14);ctx.lineTo(-9,22);ctx.lineTo(-15,22);
+ ctx.moveTo(7,14);ctx.lineTo(9,22);ctx.lineTo(15,22);
+ ctx.stroke();
+
+ ctx.fillStyle="#f5f0dc";
+ ctx.beginPath();
+ ctx.ellipse(-19,3,10,5,-.6,0,Math.PI*2);
+ ctx.ellipse(-21,-5,9,4,-.8,0,Math.PI*2);
+ ctx.fill();
+
+ ctx.fillStyle=armored?"#a9c7df":"#fff4d9";
+ ctx.beginPath();
+ ctx.ellipse(0,2,20,16,0,0,Math.PI*2);
+ ctx.fill();
+
+ ctx.fillStyle=armored?"#6685b5":"#e7d8b7";
+ ctx.beginPath();
+ ctx.ellipse(-2,5,11,7,-.4,0,Math.PI*2);
+ ctx.fill();
+
+ ctx.fillStyle=armored?"#c2d9ed":"#fff8e8";
+ ctx.beginPath();
+ ctx.arc(7,-12,11,0,Math.PI*2);
+ ctx.fill();
+
+ ctx.fillStyle="#ef4444";
+ ctx.beginPath();
+ ctx.arc(2,-22,4,0,Math.PI*2);
+ ctx.arc(8,-24,4,0,Math.PI*2);
+ ctx.arc(14,-21,4,0,Math.PI*2);
+ ctx.fill();
+
+ ctx.fillStyle="#f59e0b";
+ ctx.beginPath();
+ ctx.moveTo(16,-12);
+ ctx.lineTo(27,-8);
+ ctx.lineTo(16,-5);
+ ctx.fill();
+
+ ctx.fillStyle="#111827";
+ ctx.beginPath();
+ ctx.arc(10,-15,1.8,0,Math.PI*2);
+ ctx.fill();
+
+ if(armored){
+  ctx.strokeStyle="#60a5fa";
+  ctx.lineWidth=3;
+  ctx.beginPath();
+  ctx.ellipse(0,1,23,19,0,0,Math.PI*2);
+  ctx.stroke();
+ }
+
+ ctx.restore();
+}
+
+function draw(){
+ ctx.save();
+
+ if(shake){
+  ctx.translate(rand(-shake,shake),rand(-shake,shake));
+ }
+
+ let g=ctx.createLinearGradient(0,0,0,H);
+ g.addColorStop(0,"#091638");
+ g.addColorStop(1,"#08091c");
+ ctx.fillStyle=g;
+ ctx.fillRect(0,0,W,H);
+
+ stars.forEach(s=>{
+  ctx.globalAlpha=.35+s.s*.25;
+  ctx.fillStyle=s.s>1.8?"#b8dcff":"#fff";
+  ctx.fillRect(s.x,s.y,s.s,s.s*2);
+ });
+ ctx.globalAlpha=1;
+
+ // Eggs
+ eggs.forEach(e=>{
+  ctx.fillStyle="#ffcf6e";
+  ctx.beginPath();
+  ctx.ellipse(e.x,e.y,7,10,0,0,Math.PI*2);
+  ctx.fill();
+  ctx.strokeStyle="#fff2bd";
+  ctx.lineWidth=2;
+  ctx.stroke();
+ });
+
+ // Enemy chickens
+ enemies.forEach(e=>{
+  chicken(e.x,e.y,e.type==="armored"?1.12:1,e.type==="armored");
+ });
+
+ // Boss
+ if(boss){
+  ctx.save();
+  ctx.translate(boss.x,boss.y);
+  ctx.scale(2.5,2.2);
+  chicken(0,0,1,true);
+  ctx.restore();
+
+  ctx.fillStyle="#30132a";
+  ctx.fillRect(boss.x-75,boss.y-75,150,8);
+  ctx.fillStyle="#fb4b75";
+  ctx.fillRect(boss.x-75,boss.y-75,150*Math.max(0,boss.hp/boss.max),8);
+  ctx.strokeStyle="#fff";
+  ctx.strokeRect(boss.x-75,boss.y-75,150,8);
+
+  ctx.fillStyle="#fff";
+  ctx.font="bold 13px Arial";
+  ctx.textAlign="center";
+  ctx.fillText("MOTHER HEN",boss.x,H-18);
+ }
+
+ // Power-ups
+ drops.forEach(d=>{
+  ctx.save();
+  ctx.translate(d.x,d.y);
+  ctx.shadowBlur=18;
+  ctx.shadowColor="#ffe66d";
+  ctx.fillStyle=d.type==="drum"?"#facc15":d.type==="heart"?"#fb7185":"#38bdf8";
+  ctx.beginPath();
+  ctx.arc(0,0,12,0,Math.PI*2);
+  ctx.fill();
+  ctx.shadowBlur=0;
+  ctx.fillStyle="#172033";
+  ctx.font="bold 14px Arial";
+  ctx.textAlign="center";
+  ctx.textBaseline="middle";
+  ctx.fillText(d.type==="drum"?"★":d.type==="heart"?"♥":"✚",0,1);
+  ctx.restore();
+ });
+
+ // Player
+ if(player){
+  ctx.save();
+  ctx.translate(player.x,player.y);
+
+  if(player.inv>0&&Math.floor(performance.now()/80)%2===0){
+   ctx.globalAlpha=.35;
+  }
+
+  if(shield){
+   ctx.strokeStyle="#5ee7ff";
+   ctx.lineWidth=3;
+   ctx.shadowBlur=15;
+   ctx.shadowColor="#38bdf8";
+   ctx.beginPath();
+   ctx.arc(0,0,34,0,Math.PI*2);
+   ctx.stroke();
+   ctx.shadowBlur=0;
+  }
+
+  ctx.fillStyle="#38bdf8";
+  ctx.beginPath();
+  ctx.moveTo(0,-28);
+  ctx.lineTo(23,22);
+  ctx.lineTo(0,13);
+  ctx.lineTo(-23,22);
+  ctx.closePath();
+  ctx.fill();
+
+  ctx.fillStyle="#c4b5fd";
+  ctx.beginPath();
+  ctx.moveTo(0,-18);
+  ctx.lineTo(8,14);
+  ctx.lineTo(0,9);
+  ctx.lineTo(-8,14);
+  ctx.closePath();
+  ctx.fill();
+
+  ctx.fillStyle="#fbbf24";
+  ctx.beginPath();
+  ctx.moveTo(-7,21);
+  ctx.lineTo(0,34+Math.random()*6);
+  ctx.lineTo(7,21);
+  ctx.fill();
+
+  ctx.fillStyle="#fff";
+  ctx.beginPath();
+  ctx.ellipse(0,-3,5,9,0,0,Math.PI*2);
+  ctx.fill();
+
+  ctx.restore();
+ }
+
+ // Player bullets
+ shots.forEach(s=>{
+  ctx.fillStyle="#a5f3fc";
+  ctx.shadowBlur=12;
+  ctx.shadowColor="#38bdf8";
+  ctx.fillRect(s.x-3,s.y-12,6,18);
+  ctx.shadowBlur=0;
+ });
+
+ // Explosions
+ particles.forEach(p=>{
+  ctx.globalAlpha=Math.max(0,p.life/.7);
+  ctx.fillStyle=p.color;
+  ctx.beginPath();
+  ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+  ctx.fill();
+ });
+ ctx.globalAlpha=1;
+
+ ctx.restore();
+}
+
+function loop(t){
+ let dt=Math.min(.033,(t-last)/1000||0);
+ last=t;
+ update(dt);
+ draw();
+ requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+
+$("startBtn").addEventListener("click",()=>{
+ if(state==="paused"){pause();return}
+ start();
+});
+
+$("pauseBtn").addEventListener("click",pause);
+$("restartBtn").addEventListener("click",start);
+
+$("soundBtn").addEventListener("click",()=>{
+ sound=!sound;
+ $("soundBtn").textContent=sound?"🔊 Sound On":"🔇 Sound Off";
+ if(sound)audio(600);
+});
+
+$("fullBtn").addEventListener("click",()=>{
+ let el=$("stage");
+ if(!document.fullscreenElement){
+  if(el.requestFullscreen)el.requestFullscreen();
+ }else{
+  document.exitFullscreen();
+ }
+});
+
+window.addEventListener("keydown",e=>{
+ keys[e.key]=true;
+
+ if([" ","ArrowLeft","ArrowRight","ArrowUp","ArrowDown"].includes(e.key)){
+  e.preventDefault();
+ }
+
+ if(e.key.toLowerCase()==="p")pause();
+ if(state==="menu"&&e.key==="Enter")start();
+});
+
+window.addEventListener("keyup",e=>{
+ keys[e.key]=false;
+});
+
+function hold(id,down,up){
+ let b=$(id);
+
+ b.addEventListener("pointerdown",e=>{
+  e.preventDefault();
+  down();
+  b.setPointerCapture(e.pointerId);
+ });
+
+ ["pointerup","pointercancel","lostpointercapture"].forEach(ev=>{
+  b.addEventListener(ev,()=>up());
+ });
+}
+
+hold("leftBtn",()=>moveTouch=-1,()=>{
+ if(moveTouch<0)moveTouch=0;
+});
+
+hold("rightBtn",()=>moveTouch=1,()=>{
+ if(moveTouch>0)moveTouch=0;
+});
+
+hold("fireBtn",()=>fireTouch=true,()=>{
+ fireTouch=false;
+});
+
+document.addEventListener("visibilitychange",()=>{
+ if(document.hidden&&state==="playing")pause();
+});
+
+hud();
+})();
+</script>
+</body>
+</html>
