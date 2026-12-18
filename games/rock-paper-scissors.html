@@ -1,0 +1,805 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+
+  <title>Rock Paper Scissors Online – Play Free | PlayZone</title>
+  <meta name="description" content="Play Rock Paper Scissors online for free at PlayZone. Challenge the computer, choose your moves and win best-of-3, best-of-5 or best-of-7 matches.">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="PlayZone">
+  <link rel="canonical" href="https://playzone-6rp.pages.dev/games/rock-paper-scissors.html">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/assets/css/style.css">
+
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8663161313640657" crossorigin="anonymous"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "name": "Rock Paper Scissors",
+    "url": "https://playzone-6rp.pages.dev/games/rock-paper-scissors.html",
+    "description": "A free online Rock Paper Scissors game where players compete against the computer.",
+    "genre": ["Casual", "Strategy", "Classic"],
+    "gamePlatform": "Web browser",
+    "applicationCategory": "Game",
+    "operatingSystem": "Any"
+  }
+  </script>
+
+  <style>
+    :root {
+      --rps-bg: #0b1020;
+      --rps-panel: #121a2e;
+      --rps-panel2: #17223b;
+      --rps-border: rgba(148,163,184,.16);
+      --rps-text: #f4f7ff;
+      --rps-muted: #9aa9c2;
+      --rps-blue: #315eea;
+      --rps-purple: #7659e8;
+      --rps-green: #32d6a0;
+      --rps-red: #ff647c;
+    }
+
+    .rps-page {
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(49,94,234,.15), transparent 42%),
+        var(--rps-bg);
+      color: var(--rps-text);
+      padding: 28px 16px 70px;
+      font-family: "DM Sans", sans-serif;
+    }
+
+    .rps-container {
+      width: min(100%, 1050px);
+      margin: auto;
+    }
+
+    .rps-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      margin-bottom: 35px;
+    }
+
+    .rps-brand {
+      color: white;
+      text-decoration: none;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 23px;
+      font-weight: 800;
+    }
+
+    .rps-brand span { color: #7890ff; }
+
+    .rps-back {
+      color: #c3d0e8;
+      text-decoration: none;
+      border: 1px solid var(--rps-border);
+      border-radius: 12px;
+      padding: 10px 15px;
+      font-size: 13px;
+      transition: .2s;
+    }
+
+    .rps-back:hover {
+      background: var(--rps-panel2);
+      color: white;
+    }
+
+    .rps-heading {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .rps-kicker {
+      display: inline-block;
+      padding: 7px 13px;
+      border: 1px solid rgba(118,89,232,.35);
+      background: rgba(118,89,232,.12);
+      color: #b6a6ff;
+      border-radius: 30px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+    }
+
+    .rps-heading h1 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(30px, 5vw, 48px);
+      line-height: 1.15;
+      margin: 17px 0 12px;
+      letter-spacing: -1.5px;
+    }
+
+    .rps-gradient {
+      background: linear-gradient(100deg, #7295ff, #b18aff);
+      color: transparent;
+      background-clip: text;
+      -webkit-background-clip: text;
+    }
+
+    .rps-heading p {
+      max-width: 620px;
+      margin: auto;
+      color: var(--rps-muted);
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    .rps-game {
+      max-width: 780px;
+      margin: auto;
+      padding: 24px;
+      border: 1px solid var(--rps-border);
+      border-radius: 23px;
+      background: linear-gradient(145deg, rgba(23,34,59,.96), rgba(15,23,42,.98));
+      box-shadow: 0 25px 70px rgba(0,0,0,.25);
+    }
+
+    .rps-settings {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .rps-settings label {
+      color: var(--rps-muted);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .rps-settings select {
+      background: #0b1428;
+      color: white;
+      border: 1px solid var(--rps-border);
+      border-radius: 10px;
+      padding: 11px 13px;
+      font: inherit;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .rps-scoreboard {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 13px;
+      margin-bottom: 22px;
+    }
+
+    .rps-score {
+      text-align: center;
+      background: rgba(11,16,32,.7);
+      border: 1px solid var(--rps-border);
+      border-radius: 16px;
+      padding: 17px 10px;
+    }
+
+    .rps-score small {
+      display: block;
+      color: var(--rps-muted);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .rps-score strong {
+      display: block;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 38px;
+      margin-top: 5px;
+    }
+
+    #playerScore { color: #8ba4ff; }
+    #computerScore { color: #c09aff; }
+
+    .rps-target {
+      text-align: center;
+      color: var(--rps-muted);
+      font-size: 12px;
+      margin-bottom: 19px;
+    }
+
+    .rps-battle {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 21px;
+    }
+
+    .rps-player {
+      text-align: center;
+      background: rgba(11,16,32,.55);
+      border: 1px solid var(--rps-border);
+      border-radius: 16px;
+      padding: 19px 8px;
+      min-width: 0;
+    }
+
+    .rps-player small {
+      display: block;
+      color: var(--rps-muted);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .rps-choice {
+      font-size: clamp(42px, 9vw, 65px);
+      line-height: 1.5;
+      min-height: 92px;
+      display: grid;
+      place-items: center;
+    }
+
+    .rps-player-name {
+      color: #dce6fa;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .rps-vs {
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 800;
+      color: #8e9ab2;
+      font-size: 15px;
+    }
+
+    .rps-result {
+      min-height: 62px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 13px;
+      margin-bottom: 20px;
+      border: 1px solid var(--rps-border);
+      border-radius: 13px;
+      background: rgba(11,16,32,.65);
+      color: #d7e2f5;
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .rps-result.win { color: var(--rps-green); }
+    .rps-result.loss { color: var(--rps-red); }
+    .rps-result.draw { color: #f8d779; }
+
+    .rps-prompt {
+      text-align: center;
+      color: var(--rps-muted);
+      font-size: 13px;
+      margin-bottom: 13px;
+    }
+
+    .rps-choices {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .rps-choice-btn {
+      border: 1px solid rgba(118,89,232,.25);
+      border-radius: 16px;
+      background: rgba(49,94,234,.09);
+      color: white;
+      min-height: 115px;
+      padding: 14px 8px;
+      cursor: pointer;
+      transition: transform .2s, background .2s, border-color .2s;
+      font-family: inherit;
+    }
+
+    .rps-choice-btn:hover:not(:disabled) {
+      transform: translateY(-4px);
+      background: rgba(49,94,234,.2);
+      border-color: #7295ff;
+    }
+
+    .rps-choice-btn:focus-visible,
+    .rps-reset:focus-visible,
+    .rps-settings select:focus-visible {
+      outline: 3px solid #9b8aff;
+      outline-offset: 3px;
+    }
+
+    .rps-choice-btn:disabled {
+      opacity: .4;
+      cursor: not-allowed;
+    }
+
+    .rps-choice-btn .emoji {
+      display: block;
+      font-size: 36px;
+      margin-bottom: 8px;
+    }
+
+    .rps-choice-btn .label {
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .rps-reset {
+      display: block;
+      width: 100%;
+      margin-top: 16px;
+      border: 0;
+      border-radius: 12px;
+      padding: 14px;
+      background: linear-gradient(100deg, var(--rps-blue), var(--rps-purple));
+      color: white;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: filter .2s, transform .2s;
+    }
+
+    .rps-reset:hover {
+      filter: brightness(1.12);
+      transform: translateY(-2px);
+    }
+
+    .rps-info {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .rps-info div {
+      text-align: center;
+      padding: 13px 8px;
+      background: rgba(11,16,32,.45);
+      border: 1px solid var(--rps-border);
+      border-radius: 12px;
+    }
+
+    .rps-info strong {
+      display: block;
+      font-size: 12px;
+      color: #c7d5f0;
+      margin-bottom: 5px;
+    }
+
+    .rps-info span {
+      color: var(--rps-muted);
+      font-size: 11px;
+    }
+
+    .rps-content {
+      max-width: 850px;
+      margin: 55px auto 0;
+    }
+
+    .rps-content section {
+      margin-bottom: 28px;
+      padding: 23px;
+      border: 1px solid var(--rps-border);
+      border-radius: 17px;
+      background: rgba(18,26,46,.72);
+    }
+
+    .rps-content h2 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 21px;
+      margin: 0 0 13px;
+    }
+
+    .rps-content h3 {
+      font-size: 15px;
+      color: #d8e2f5;
+      margin: 19px 0 7px;
+    }
+
+    .rps-content p,
+    .rps-content li {
+      color: var(--rps-muted);
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .rps-content ul {
+      padding-left: 20px;
+    }
+
+    .rps-content a {
+      color: #91a9ff;
+    }
+
+    .rps-footer {
+      text-align: center;
+      padding-top: 25px;
+      color: #8290aa;
+      font-size: 12px;
+    }
+
+    .rps-footer a {
+      color: #a9baff;
+      text-decoration: none;
+    }
+
+    @media (max-width: 560px) {
+      .rps-page { padding: 19px 12px 45px; }
+      .rps-top { margin-bottom: 27px; }
+      .rps-game { padding: 15px; border-radius: 17px; }
+      .rps-score strong { font-size: 32px; }
+      .rps-player { padding: 14px 5px; }
+      .rps-choice { min-height: 75px; }
+      .rps-choice-btn { min-height: 100px; }
+      .rps-choice-btn .emoji { font-size: 31px; }
+      .rps-info { gap: 7px; }
+      .rps-info div { padding: 11px 5px; }
+      .rps-info span { font-size: 10px; }
+      .rps-content section { padding: 17px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .rps-page *,
+      .rps-page *::before,
+      .rps-page *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<main class="rps-page">
+  <div class="rps-container">
+
+    <header class="rps-top">
+      <a class="rps-brand" href="/">play<span>zone</span></a>
+      <a class="rps-back" href="/#games">← All Games</a>
+    </header>
+
+    <section class="rps-heading">
+      <span class="rps-kicker">CLASSIC GAME</span>
+      <h1>Rock Paper <span class="rps-gradient">Scissors</span></h1>
+      <p>
+        Make your move, outsmart the computer and win the match.
+        A quick classic game you can enjoy on any device.
+      </p>
+    </section>
+
+    <section class="rps-game" aria-label="Rock Paper Scissors game">
+
+      <div class="rps-settings">
+        <label for="matchMode">Match mode</label>
+        <select id="matchMode">
+          <option value="2">Best of 3</option>
+          <option value="3" selected>Best of 5</option>
+          <option value="4">Best of 7</option>
+        </select>
+      </div>
+
+      <div class="rps-scoreboard">
+        <div class="rps-score">
+          <small>You</small>
+          <strong id="playerScore">0</strong>
+        </div>
+        <div class="rps-score">
+          <small>Computer</small>
+          <strong id="computerScore">0</strong>
+        </div>
+      </div>
+
+      <div class="rps-target" id="targetText">
+        First to 3 points wins the match
+      </div>
+
+      <div class="rps-battle" aria-live="polite">
+        <div class="rps-player">
+          <small>Your move</small>
+          <div class="rps-choice" id="playerChoice">❔</div>
+          <div class="rps-player-name">Player</div>
+        </div>
+
+        <div class="rps-vs">VS</div>
+
+        <div class="rps-player">
+          <small>Computer move</small>
+          <div class="rps-choice" id="computerChoice">❔</div>
+          <div class="rps-player-name">Computer</div>
+        </div>
+      </div>
+
+      <div class="rps-result" id="result" role="status" aria-live="polite">
+        Choose Rock, Paper or Scissors to start!
+      </div>
+
+      <p class="rps-prompt">Choose your move</p>
+
+      <div class="rps-choices">
+        <button class="rps-choice-btn" type="button" data-move="rock">
+          <span class="emoji">✊</span>
+          <span class="label">Rock</span>
+        </button>
+
+        <button class="rps-choice-btn" type="button" data-move="paper">
+          <span class="emoji">✋</span>
+          <span class="label">Paper</span>
+        </button>
+
+        <button class="rps-choice-btn" type="button" data-move="scissors">
+          <span class="emoji">✌️</span>
+          <span class="label">Scissors</span>
+        </button>
+      </div>
+
+      <button class="rps-reset" id="resetGame" type="button">
+        ↻ Restart Match
+      </button>
+
+      <div class="rps-info">
+        <div>
+          <strong>Rock</strong>
+          <span>Beats Scissors</span>
+        </div>
+        <div>
+          <strong>Paper</strong>
+          <span>Beats Rock</span>
+        </div>
+        <div>
+          <strong>Scissors</strong>
+          <span>Beats Paper</span>
+        </div>
+      </div>
+
+    </section>
+
+    <div class="rps-content">
+
+      <section>
+        <h2>How to Play Rock Paper Scissors</h2>
+        <p>
+          Rock Paper Scissors is a simple hand game played between
+          two opponents. Select one of the three moves to compete
+          against the computer. Each winning round earns one point.
+          The first player to reach the required score wins the match.
+        </p>
+
+        <ul>
+          <li>Choose Rock, Paper or Scissors.</li>
+          <li>The computer automatically selects its move.</li>
+          <li>Compare both moves to determine the round winner.</li>
+          <li>Win enough rounds to complete the match.</li>
+          <li>Use Restart Match to begin again at any time.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Rock Paper Scissors Rules</h2>
+
+        <h3>Rock beats Scissors</h3>
+        <p>Rock wins against Scissors because it breaks the scissors.</p>
+
+        <h3>Scissors beat Paper</h3>
+        <p>Scissors win against Paper because they cut the paper.</p>
+
+        <h3>Paper beats Rock</h3>
+        <p>Paper wins against Rock because it covers the rock.</p>
+
+        <h3>Same moves result in a tie</h3>
+        <p>
+          If both players choose the same move, the round is a draw.
+          Neither player receives a point.
+        </p>
+      </section>
+
+      <section>
+        <h2>Tips to Improve Your Game</h2>
+        <ul>
+          <li>Watch for patterns when playing against human opponents.</li>
+          <li>Avoid choosing the same move repeatedly.</li>
+          <li>Think about your opponent's previous choices.</li>
+          <li>Remember that each move has one weakness and one strength.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Frequently Asked Questions</h2>
+
+        <h3>Can I play Rock Paper Scissors for free?</h3>
+        <p>Yes. PlayZone offers this browser game for free without downloads or registration.</p>
+
+        <h3>Can I play against the computer?</h3>
+        <p>Yes. The computer automatically chooses a move after you make yours.</p>
+
+        <h3>What does Best of 5 mean?</h3>
+        <p>
+          Best of 5 means the first player to win three rounds wins
+          the match. Draws do not count as wins.
+        </p>
+
+        <h3>Does the game work on mobile phones?</h3>
+        <p>
+          Yes. The game uses touch-friendly buttons and works on
+          supported mobile browsers, tablets and desktop computers.
+        </p>
+
+        <h3>Do I need to install anything?</h3>
+        <p>No. The game runs directly in your web browser.</p>
+      </section>
+
+      <section>
+        <h2>Discover More Free Games</h2>
+        <p>
+          Explore more challenges at
+          <a href="/#games">PlayZone Games</a>.
+          Try <a href="/games/snake.html">Snake</a>,
+          <a href="/games/2048.html">2048</a>,
+          <a href="/games/tic-tac-toe.html">Tic Tac Toe</a>,
+          <a href="/games/memory-match.html">Memory Match</a> and
+          <a href="/games/minesweeper.html">Minesweeper</a>.
+        </p>
+      </section>
+
+    </div>
+
+    <footer class="rps-footer">
+      © <span id="year"></span> PlayZone.
+      <a href="/">Home</a> ·
+      <a href="/about.html">About</a> ·
+      <a href="/contact.html">Contact</a> ·
+      <a href="/privacy-policy.html">Privacy Policy</a>
+    </footer>
+
+  </div>
+</main>
+
+<script>
+(() => {
+  "use strict";
+
+  const moves = ["rock", "paper", "scissors"];
+
+  const emojis = {
+    rock: "✊",
+    paper: "✋",
+    scissors: "✌️"
+  };
+
+  const playerScoreElement = document.getElementById("playerScore");
+  const computerScoreElement = document.getElementById("computerScore");
+  const playerChoiceElement = document.getElementById("playerChoice");
+  const computerChoiceElement = document.getElementById("computerChoice");
+  const resultElement = document.getElementById("result");
+  const matchMode = document.getElementById("matchMode");
+  const targetText = document.getElementById("targetText");
+  const resetButton = document.getElementById("resetGame");
+  const choiceButtons = [...document.querySelectorAll(".rps-choice-btn")];
+
+  let playerScore = 0;
+  let computerScore = 0;
+  let matchFinished = false;
+
+  function targetScore() {
+    return Number(matchMode.value);
+  }
+
+  function updateScore() {
+    playerScoreElement.textContent = playerScore;
+    computerScoreElement.textContent = computerScore;
+    targetText.textContent =
+      `First to ${targetScore()} points wins the match`;
+  }
+
+  function computerMove() {
+    return moves[Math.floor(Math.random() * moves.length)];
+  }
+
+  function getWinner(player, computer) {
+    if (player === computer) return "draw";
+
+    if (
+      (player === "rock" && computer === "scissors") ||
+      (player === "paper" && computer === "rock") ||
+      (player === "scissors" && computer === "paper")
+    ) {
+      return "player";
+    }
+
+    return "computer";
+  }
+
+  function finishMatch(winner) {
+    matchFinished = true;
+
+    choiceButtons.forEach(button => {
+      button.disabled = true;
+    });
+
+    if (winner === "player") {
+      resultElement.textContent = "🏆 You won the match! Congratulations!";
+      resultElement.className = "rps-result win";
+    } else {
+      resultElement.textContent = "🤖 Computer won this match. Try again!";
+      resultElement.className = "rps-result loss";
+    }
+  }
+
+  function play(playerMove) {
+    if (matchFinished) return;
+
+    const cpuMove = computerMove();
+    const winner = getWinner(playerMove, cpuMove);
+
+    playerChoiceElement.textContent = emojis[playerMove];
+    computerChoiceElement.textContent = emojis[cpuMove];
+
+    if (winner === "draw") {
+      resultElement.textContent = "🤝 It's a draw! No points awarded.";
+      resultElement.className = "rps-result draw";
+    } else if (winner === "player") {
+      playerScore++;
+      resultElement.textContent = "🎉 You win this round!";
+      resultElement.className = "rps-result win";
+    } else {
+      computerScore++;
+      resultElement.textContent = "Computer wins this round!";
+      resultElement.className = "rps-result loss";
+    }
+
+    updateScore();
+
+    if (playerScore >= targetScore()) {
+      finishMatch("player");
+    } else if (computerScore >= targetScore()) {
+      finishMatch("computer");
+    }
+  }
+
+  function resetGame() {
+    playerScore = 0;
+    computerScore = 0;
+    matchFinished = false;
+
+    playerChoiceElement.textContent = "❔";
+    computerChoiceElement.textContent = "❔";
+
+    resultElement.textContent = "Choose Rock, Paper or Scissors to start!";
+    resultElement.className = "rps-result";
+
+    choiceButtons.forEach(button => {
+      button.disabled = false;
+    });
+
+    updateScore();
+  }
+
+  choiceButtons.forEach(button => {
+    button.addEventListener("click", () => {
+      play(button.dataset.move);
+    });
+  });
+
+  resetButton.addEventListener("click", resetGame);
+  matchMode.addEventListener("change", resetGame);
+
+  document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+  updateScore();
+})();
+</script>
+
+</body>
+</html>
