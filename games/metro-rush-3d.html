@@ -2,323 +2,444 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#080d1b">
 <title>Metro Rush 3D – Free Online Endless Runner | PlayZone</title>
-<meta name="description" content="Play Metro Rush 3D free online. Run through a modern metro station, switch lanes, jump barriers, slide under signs, dodge trains and collect coins.">
+<meta name="description" content="Play Metro Rush 3D free online. Switch lanes, jump barriers, slide under signs, dodge metro trains, collect coins and use power-ups in this 3D endless runner.">
 <link rel="canonical" href="https://playzone-6rp.pages.dev/games/metro-rush-3d.html">
-<meta property="og:type" content="website"><meta property="og:title" content="Metro Rush 3D – Play Free on PlayZone"><meta property="og:description" content="A fast-paced 3D endless runner. Dodge trains, jump, slide and collect coins."><meta property="og:url" content="https://playzone-6rp.pages.dev/games/metro-rush-3d.html"><meta property="og:site_name" content="PlayZone">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Metro Rush 3D – Play Free on PlayZone">
+<meta property="og:description" content="Run through a 3D metro station, dodge trains and obstacles, collect coins and beat your high score.">
+<meta property="og:url" content="https://playzone-6rp.pages.dev/games/metro-rush-3d.html">
+<meta property="og:site_name" content="PlayZone">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Metro Rush 3D","genre":["Endless Runner","Arcade","Action"],"gamePlatform":"Web Browser","applicationCategory":"Game","operatingSystem":"Any","description":"An original 3D endless runner set in a modern metro station. Dodge trains and obstacles, jump barriers, slide and collect coins.","url":"https://playzone-6rp.pages.dev/games/metro-rush-3d.html","author":{"@type":"Organization","name":"PlayZone"},"publisher":{"@type":"Organization","name":"PlayZone"},"playMode":"SinglePlayer","isAccessibleForFree":true}</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"VideoGame","name":"Metro Rush 3D","genre":["Endless Runner","Arcade","Action"],"gamePlatform":"Web Browser","applicationCategory":"Game","operatingSystem":"Any","description":"A free 3D endless runner. Switch lanes, jump, slide, dodge metro trains and collect coins."}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 <style>
-:root{--bg:#080d1b;--panel:#101a31;--panel2:#14213e;--line:#26385d;--blue:#4387ff;--cyan:#53d9f5;--purple:#8a63ff;--muted:#9eacc8;--white:#f4f7ff}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#1a315d 0,#0b1428 42%,#070b16 100%);color:var(--white);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif;min-height:100vh}button,a{-webkit-tap-highlight-color:transparent}button{font:inherit}.topbar{height:66px;padding:0 max(20px,calc((100vw - 1160px)/2));display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12;background:#080d1be8;backdrop-filter:blur(16px);position:sticky;top:0;z-index:10}.brand{font-size:22px;font-weight:950;letter-spacing:-1px;color:white;text-decoration:none}.brand b{color:#6c98ff}.nav{display:flex;gap:23px}.nav a{color:#b7c5e1;text-decoration:none;font-size:13px;font-weight:750}.nav a:hover{color:#fff}
-main{width:min(1160px,100%);margin:auto;padding:27px 18px 60px}.hero{text-align:center;margin:3px auto 22px}.tag{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border:1px solid #5d8cff55;border-radius:30px;background:#23427a45;color:#b4ceff;font-size:10px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase}.tag i{width:6px;height:6px;border-radius:50%;background:#55e1be;box-shadow:0 0 10px #55e1be}.hero h1{font-size:clamp(31px,5vw,47px);letter-spacing:-1.8px;margin:11px 0 6px;line-height:1.08}.hero p{margin:0;color:#aab8d2;font-size:14px}
-.game-card{padding:13px;border:1px solid #ffffff1a;border-radius:20px;background:linear-gradient(145deg,#142344,#0d172d 60%,#11152e);box-shadow:0 24px 70px #0007,0 0 60px #3e77ff0c}.hud{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:11px}.metric{background:#080f20;border:1px solid #ffffff12;border-radius:11px;padding:8px 12px;text-align:center}.metric span{display:block;color:#8799bc;font-size:9px;font-weight:900;letter-spacing:1.2px;text-transform:uppercase}.metric strong{display:block;font-size:19px;line-height:1.4;font-weight:850;font-variant-numeric:tabular-nums;white-space:nowrap}.metric:nth-child(4) strong{font-size:15px;letter-spacing:-2px}
-.stage{height:clamp(430px,58vw,650px);position:relative;overflow:hidden;border-radius:13px;background:linear-gradient(#8ab1c8,#a6bdc6 45%,#273b4a);isolation:isolate;touch-action:none}#game{display:block;width:100%;height:100%;outline:0}.stage:after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 65px #07142644,inset 0 -40px 70px #07142633;border-radius:inherit}
-.overlay{position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;padding:18px;background:linear-gradient(180deg,#06112670,#07101edb)}.overlay.hide{display:none}.modal{width:min(410px,100%);padding:25px 24px 22px;border:1px solid #8aabff55;border-radius:19px;background:linear-gradient(150deg,#172a4df5,#0b142bf7);box-shadow:0 24px 75px #0009;text-align:center;backdrop-filter:blur(16px)}.modal .symbol{font-size:39px;line-height:1.2}.modal h2{font-size:28px;letter-spacing:-.8px;margin:8px 0}.modal p{font-size:13px;line-height:1.65;color:#b8c6df;margin:8px 0 17px}.primary{border:0;border-radius:10px;padding:13px 24px;color:#fff;font-weight:900;letter-spacing:.4px;background:linear-gradient(105deg,#397cff,#7659ed);box-shadow:0 9px 24px #456cff4d;cursor:pointer;transition:transform .18s,filter .18s}.primary:hover{filter:brightness(1.12);transform:translateY(-1px)}.primary:active{transform:translateY(1px)}.modal .keys{font-size:10px;color:#8296bb;margin-top:14px}.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:11px 2px 0}.instructions{font-size:11px;color:#9cacc9;line-height:1.6}.tools{display:flex;gap:7px}.soft{border:1px solid #ffffff20;background:#ffffff09;color:#d8e3fa;padding:9px 12px;border-radius:9px;font-size:11px;font-weight:800;cursor:pointer}.soft:hover{background:#ffffff15}
-.mobile-pad{display:none;grid-template-columns:repeat(3,1fr);gap:8px;width:min(340px,100%);margin:13px auto 1px}.mobile-pad button{height:49px;border:1px solid #7395ed55;border-radius:11px;background:linear-gradient(145deg,#1c3765,#132444);color:#fff;font-size:14px;font-weight:900;touch-action:none;user-select:none}.mobile-pad button.action{background:linear-gradient(145deg,#285ca7,#1a3b72)}.mobile-pad button.slide{background:linear-gradient(145deg,#6348ad,#392b76)}.mobile-pad button:active{filter:brightness(1.25);transform:scale(.97)}
-.content{display:grid;grid-template-columns:1.55fr .85fr;gap:17px;margin-top:24px}.article,.panel{background:linear-gradient(145deg,#111d37,#0e172c);border:1px solid #ffffff12;border-radius:15px;padding:21px}.article h2,.panel h2{font-size:19px;margin:0 0 10px}.article h3{font-size:15px;margin:20px 0 6px;color:#e1eaff}.article p,.article li,.panel p{font-size:13px;line-height:1.8;color:#aebbd4}.article ul{padding-left:19px}.panel{margin-bottom:13px}.panel p{margin:7px 0}.game-links{display:grid;gap:8px}.game-links a{display:block;text-decoration:none;color:#d9e6ff;background:#ffffff08;border:1px solid #ffffff10;border-radius:9px;padding:10px 11px;font-size:12px;font-weight:750}.game-links a:hover{background:#29477755}.faq{border-top:1px solid #ffffff13;padding:12px 0}.faq h3{margin:0 0 4px;font-size:13px}.faq p{margin:0}footer{text-align:center;padding:23px 10px;border-top:1px solid #ffffff12;color:#7484a4;font-size:11px}
-@media(max-width:760px){.topbar{height:58px;padding:0 15px}.nav{gap:12px}.nav a{font-size:11px}main{padding:20px 9px 42px}.game-card{padding:8px;border-radius:15px}.stage{height:min(69vh,620px);min-height:410px}.hud{gap:5px}.metric{padding:7px 2px}.metric span{font-size:8px;letter-spacing:.8px}.metric strong{font-size:15px}.metric:nth-child(4) strong{font-size:12px;letter-spacing:-2px}.mobile-pad{display:grid}.content{grid-template-columns:1fr}.article,.panel{padding:17px}.modal{padding:21px 16px}}@media(max-width:390px){.nav a:nth-child(2){display:none}.stage{min-height:390px}.hero p{font-size:12px}}
+:root{--bg:#080d1b;--panel:#111a2d;--blue:#3978ff;--purple:#8758ff;--text:#f4f7ff;--muted:#aab6d0}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+body{padding:0 12px 34px}
+a{color:#91b7ff;text-decoration:none}
+a:hover{text-decoration:underline}
+.page{max-width:1100px;margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 2px}
+.logo{font-weight:900;font-size:23px;letter-spacing:.2px}.logo span{color:#7e8dff}
+.back{border:1px solid #2a3b60;border-radius:12px;padding:9px 13px;color:#dce7ff;background:#101a2e;font-size:13px}
+h1{font-size:clamp(26px,4vw,42px);margin:15px 0 7px;letter-spacing:-1px}
+.lead{color:var(--muted);margin:0 0 18px;line-height:1.6}
+.game-shell{position:relative;width:100%;height:min(68vh,650px);min-height:430px;overflow:hidden;border:1px solid #2b3b60;border-radius:22px;background:linear-gradient(#0b1930,#172a42);box-shadow:0 24px 70px #0008;touch-action:none}
+#game{display:block;width:100%;height:100%;outline:0}
+.hud{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;gap:8px;pointer-events:none;z-index:3}
+.stat{min-width:70px;padding:8px 11px;border:1px solid #ffffff25;border-radius:12px;background:#08111dcc;backdrop-filter:blur(9px);text-align:center}
+.stat small{display:block;color:#aebcda;font-size:10px;text-transform:uppercase;letter-spacing:.8px}.stat b{font-size:17px}
+.power-status{position:absolute;top:76px;left:50%;transform:translateX(-50%);z-index:4;padding:7px 13px;border-radius:20px;background:#1b2b4ddd;border:1px solid #ffffff2a;font-weight:800;font-size:12px;white-space:nowrap;display:none}
+.overlay{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(180deg,#071020a8,#071020d9)}
+.panel{width:min(440px,100%);padding:25px 22px;text-align:center;border-radius:20px;border:1px solid #ffffff2c;background:linear-gradient(145deg,#172746f2,#10182cf5);box-shadow:0 20px 70px #0009}
+.panel h2{margin:0 0 9px;font-size:29px}.panel p{color:#c0cbe0;line-height:1.55;font-size:14px;margin:8px 0 18px}
+.primary{border:0;border-radius:12px;padding:13px 24px;color:white;font-weight:900;font-size:15px;cursor:pointer;background:linear-gradient(110deg,#347aff,#8758ff);box-shadow:0 8px 24px #4d65ff55}
+.secondary{border:1px solid #ffffff32;border-radius:11px;padding:11px 17px;color:#e8efff;background:#ffffff12;font-weight:700;cursor:pointer}
+.controls-note{font-size:12px!important;color:#9eafd0!important;margin-top:14px!important}
+.mobile-controls{position:absolute;z-index:4;left:0;right:0;bottom:13px;display:flex;justify-content:space-between;align-items:end;padding:0 13px;pointer-events:none}
+.control-group{display:flex;gap:8px;pointer-events:auto}
+.ctrl{width:51px;height:49px;border-radius:14px;border:1px solid #ffffff3a;background:#101d36d9;color:#fff;font-size:21px;font-weight:900;backdrop-filter:blur(8px);touch-action:none}
+.ctrl.action{width:57px;height:53px;font-size:12px}
+.top-actions{display:flex;gap:7px;position:absolute;right:12px;bottom:78px;z-index:4}
+.top-actions button{border:1px solid #ffffff38;border-radius:10px;background:#101d36d9;color:white;padding:8px 11px;font-weight:700}
+.content{margin-top:25px;display:grid;grid-template-columns:1.2fr .8fr;gap:18px}
+.card{background:#101a2d;border:1px solid #233453;border-radius:17px;padding:19px}
+.card h2{font-size:20px;margin:0 0 11px}.card p,.card li{color:#b9c6dd;line-height:1.7;font-size:14px}
+.card ul{padding-left:20px;margin:8px 0}
+footer{color:#8292b2;text-align:center;font-size:12px;margin:28px 0}
+@media(max-width:700px){body{padding:0 8px 25px}.game-shell{height:65vh;min-height:430px;border-radius:15px}.content{grid-template-columns:1fr}.stat{min-width:57px;padding:7px 8px}.stat b{font-size:15px}.stat small{font-size:9px}.hud{left:7px;right:7px;top:8px}.mobile-controls{bottom:9px}.ctrl{width:45px;height:45px}.top-actions{bottom:68px}}
 </style>
 </head>
 <body>
-<header class="topbar"><a class="brand" href="../index.html">PLAY<b>ZONE</b></a><nav class="nav"><a href="../index.html">Home</a><a href="highway-traffic-racer.html">Racing</a><a href="space-shooter.html">Action</a></nav></header>
-<main>
-<section class="hero"><span class="tag"><i></i> 3D endless runner</span><h1>Metro Rush 3D</h1><p>Switch lanes. Beat the trains. Keep the rush alive.</p></section>
-<section class="game-card" aria-label="Metro Rush 3D game">
-<div class="hud"><div class="metric"><span>Distance</span><strong id="distance">0 m</strong></div><div class="metric"><span>Coins</span><strong id="coins">0</strong></div><div class="metric"><span>Score</span><strong id="score">0</strong></div><div class="metric"><span>Lives</span><strong id="lives">❤️❤️❤️</strong></div><div class="metric"><span>Best</span><strong id="best">0</strong></div></div>
-<div class="stage" id="stage"><canvas id="game" aria-label="Metro Rush 3D gameplay"></canvas><div class="overlay" id="overlay"><div class="modal"><div class="symbol" id="modalIcon">🚇</div><h2 id="modalTitle">Metro Rush 3D</h2><p id="modalText">Dash through a busy metro station. Dodge trains, leap over barriers and slide beneath signs. Stay sharp — the rush gets faster.</p><button class="primary" id="mainBtn">START RUN</button><div class="keys">← → CHANGE LANE &nbsp; · &nbsp; ↑ JUMP &nbsp; · &nbsp; ↓ SLIDE</div></div></div></div>
-<div class="bar"><div class="instructions">Keyboard: ← → / A D · Jump: ↑ / W / Space · Slide: ↓ / S · Pause: P</div><div class="tools"><button class="soft" id="soundBtn">♪ Sound: Off</button><button class="soft" id="pauseBtn">Ⅱ Pause</button></div></div>
-<div class="mobile-pad"><button id="leftBtn">← LEFT</button><button class="action" id="jumpBtn">↑ JUMP</button><button id="rightBtn">RIGHT →</button><button class="slide" id="slideBtn" style="grid-column:2">↓ SLIDE</button></div>
+<div class="page">
+<header><a class="logo" href="../index.html">Play<span>Zone</span></a><a class="back" href="../index.html">← All Games</a></header>
+<h1>Metro Rush 3D</h1>
+<p class="lead">Dash through the metro, dodge incoming trains, leap over barriers and collect as many coins as you can. How far can you run?</p>
+
+<section class="game-shell" aria-label="Metro Rush 3D game">
+<canvas id="game"></canvas>
+<div class="hud">
+ <div class="stat"><small>Distance</small><b id="distance">0 m</b></div>
+ <div class="stat"><small>Coins</small><b id="coins">0</b></div>
+ <div class="stat"><small>Score</small><b id="score">0</b></div>
+ <div class="stat"><small>Lives</small><b id="lives">♥ ♥ ♥</b></div>
+ <div class="stat"><small>Best</small><b id="best">0</b></div>
+</div>
+<div class="power-status" id="powerStatus"></div>
+<div class="overlay" id="overlay">
+ <div class="panel">
+  <h2 id="panelTitle">Metro Rush 3D</h2>
+  <p id="panelText">Run, jump, slide and switch lanes to survive the busy metro tracks. Collect coins and grab power-ups.</p>
+  <button class="primary" id="startBtn">START RUN</button>
+  <p class="controls-note">Keyboard: ← → / A D to move · ↑ / W / Space to jump · ↓ / S to slide</p>
+ </div>
+</div>
+<div class="top-actions"><button id="pauseBtn" type="button">Ⅱ Pause</button><button id="soundBtn" type="button">♫ Sound On</button><button id="fullBtn" type="button">⛶ Fullscreen</button></div>
+<div class="mobile-controls">
+ <div class="control-group"><button class="ctrl" data-act="left" aria-label="Move left">◀</button><button class="ctrl" data-act="right" aria-label="Move right">▶</button></div>
+ <div class="control-group"><button class="ctrl action" data-act="slide">SLIDE</button><button class="ctrl action" data-act="jump">JUMP</button></div>
+</div>
 </section>
-<section class="content"><article class="article">
-<h2>Run through the metro in 3D</h2>
-<p>Metro Rush 3D is a browser-based endless runner set in a modern railway station. Dash along three tracks, dodge oncoming trains, jump over low barriers and slide under overhead obstacles. The run becomes faster as your distance grows, so quick decisions and clean movement are the key to a new high score.</p>
-<h3>How to play</h3><ul><li>Use Left and Right or A and D to move between the three lanes.</li><li>Press Up, W or Space to jump over low barriers.</li><li>Press Down or S to slide under overhead signs.</li><li>Switch lanes to avoid trains. Trains cannot be jumped over.</li><li>Collect coins, hoverboards, jetpacks, super sneakers, magnets and shields.</li><li>You start with three lives. Hoverboards can protect you from a crash for a limited time.</li><li>Jetpacks lift you above the tracks, where you can collect special aerial coin trails.</li></ul>
-<h3>Power-ups</h3><p>Collect a magnet to pull nearby coins towards you, a shield for extra protection, a hoverboard to absorb a crash, super sneakers for higher jumps, or a jetpack to fly above the tracks and collect aerial coins. Each power-up lasts for a limited time, so use it wisely.</p>
-<h3>Runner tips</h3><ul><li>Look ahead and move early rather than waiting until an obstacle is close.</li><li>Use a jump for barriers and a slide for overhead signs.</li><li>Keep an escape lane open; collecting every coin is not worth a crash.</li><li>Build a rhythm: scan, switch, jump or slide, then prepare for the next obstacle.</li></ul>
-<h3>Game features</h3><ul><li>Real-time 3D graphics powered by Three.js and WebGL.</li><li>Three lanes with eased lane changes and a following camera.</li><li>3D trains, rails, station platforms, pillars and overhead lights.</li><li>Three lives, hoverboard protection, jetpack flight, super sneakers, magnet and shield power-ups.</li><li>Progressive speed, touch buttons, swipe and keyboard input.</li><li>Best score saved locally in your browser.</li></ul>
-<h3>Frequently asked questions</h3>
-<div class="faq"><h3>Is Metro Rush 3D free to play?</h3><p>Yes. Play it for free in a modern browser on PlayZone.</p></div>
-<div class="faq"><h3>Can I play on a mobile phone?</h3><p>Yes. Use the on-screen buttons or swipe left, right, up and down on the game screen.</p></div>
-<div class="faq"><h3>Why does the game need WebGL?</h3><p>The 3D scene is rendered with WebGL through Three.js. Enable hardware acceleration and use an updated browser for the best experience.</p></div>
-<div class="faq"><h3>Does the game save my best score?</h3><p>Yes. Your best score is stored locally on the device and browser you use to play.</p></div>
-</article><aside><div class="panel"><h2>Controls</h2><p><b>Move:</b> ← → or A / D</p><p><b>Jump:</b> ↑, W or Space</p><p><b>Slide:</b> ↓ or S</p><p><b>Pause:</b> P or Pause button</p><p><b>Mobile:</b> Swipe or tap controls.</p><p><b>Power-ups:</b> Collect the glowing items on the tracks.</p></div><div class="panel"><h2>More PlayZone games</h2><div class="game-links"><a href="highway-traffic-racer.html">🏎️ Highway Traffic Racer</a><a href="neon-drift-racer.html">🚘 Neon Drift Racer</a><a href="mini-racing-championship.html">🏁 Mini Racing Championship</a><a href="space-shooter.html">🚀 Space Shooter</a><a href="chicken-invaders.html">🐔 Chicken Invaders</a><a href="zombie-survival.html">🧟 Zombie Survival</a></div></div></aside></section>
-</main><footer>© 2026 PlayZone · Free online browser games</footer>
-<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+
+<section class="content">
+ <article class="card">
+  <h2>How to Play Metro Rush 3D</h2>
+  <p>Stay alert and keep moving. The metro has three lanes, and obstacles can appear in any lane. Change lanes to avoid trains, jump over low barriers and slide beneath overhead barriers. The run gets faster as your distance increases.</p>
+  <ul>
+   <li><b>Move:</b> use the left and right arrow keys or A and D.</li>
+   <li><b>Jump:</b> press Up, W or Space to clear low obstacles.</li>
+   <li><b>Slide:</b> press Down or S to pass under high barriers.</li>
+   <li><b>Mobile:</b> use the on-screen buttons or swipe on the game.</li>
+   <li><b>Collect:</b> coins increase your score. Power-ups provide temporary abilities.</li>
+  </ul>
+ </article>
+ <aside class="card">
+  <h2>Power-ups</h2>
+  <ul>
+   <li><b>Magnet:</b> pulls nearby coins toward your runner.</li>
+   <li><b>Shield:</b> protects you from one collision.</li>
+   <li><b>Hoverboard:</b> absorbs one crash while active.</li>
+   <li><b>Jetpack:</b> lifts you above the tracks for a short flight.</li>
+   <li><b>Super Sneakers:</b> gives you a higher jump.</li>
+  </ul>
+ </aside>
+ <article class="card">
+  <h2>Tips for a Longer Run</h2>
+  <p>Look ahead and move into a clear lane before an obstacle reaches you. Do not jump when you need to slide beneath a sign. Save your shield and hoverboard for crowded sections, and use the magnet to collect coin lines safely.</p>
+ </article>
+ <aside class="card">
+  <h2>More Games on PlayZone</h2>
+  <ul>
+   <li><a href="neon-drift-racer.html">Neon Drift Racer</a></li>
+   <li><a href="highway-traffic-racer.html">Highway Traffic Racer</a></li>
+   <li><a href="space-shooter.html">Space Shooter</a></li>
+   <li><a href="zombie-survival.html">Zombie Survival</a></li>
+   <li><a href="chicken-invaders.html">Chicken Invaders</a></li>
+  </ul>
+ </aside>
+ <article class="card">
+  <h2>Frequently Asked Questions</h2>
+  <p><b>Is Metro Rush 3D free?</b><br>Yes. You can play it for free in a modern web browser.</p>
+  <p><b>Can I play on a phone?</b><br>Yes. Touch buttons and swipe controls are provided for mobile devices.</p>
+  <p><b>Does the game save my best score?</b><br>Yes. Your best score is saved locally in your browser when local storage is available.</p>
+ </article>
+</section>
+<footer>© PlayZone · Free browser games</footer>
+</div>
 <script>
-(()=>{
+(() => {
 "use strict";
-const $=id=>document.getElementById(id),canvas=$("game"),stage=$("stage");
-if(!window.THREE){$("modalTitle").textContent="3D engine unavailable";$("modalText").textContent="Please check your internet connection and reload the page.";return}
-const T=window.THREE;
-let renderer,scene,camera,clock,runner,world,segments=[],objects=[],running=false,paused=false,ended=false;
-let lane=1,targetLane=1,dist=0,coinCount=0,score=0,best=0,speed=17,spawnTimer=1.1;
-let jumpHeight=0,jumpVelocity=0,slideLeft=0,powerType="",powerLeft=0,shield=false,hoverboard=false,lives=3,invulnerable=0,elapsed=0,shake=0,flightHeight=0,sneakers=false;
-let audioCtx=null;
-try{best=Number(localStorage.getItem("playzoneMetroRushBest")||0)}catch(e){}
-$("best").textContent=best;
-const lanePos=[-2.55,0,2.55],playerZ=5.1;
-const material=(c,r=.72,m=0)=>new T.MeshStandardMaterial({color:c,roughness:r,metalness:m});
-const M={
-track:material(0x303b43,.95),sleeper:material(0x51463a,.95),rail:material(0x9baab4,.28,.85),
-platform:material(0x747f87,.92),edge:material(0xe8b83b,.65),pillar:material(0x53616d,.72,.25),
-blue:material(0x1476a8,.38,.35),dark:material(0x152b3e,.4,.35),glass: new T.MeshStandardMaterial({color:0x8bd8f5,roughness:.18,metalness:.2,transparent:true,opacity:.72}),
-shirt:material(0x2369db,.65),pants:material(0x222c3b,.82),skin:material(0xc88d68,.82),hair:material(0x1b202a,.9),shoe:material(0x111720,.6),gold:material(0xffc52e,.25,.72)
+const canvas=document.getElementById("game");
+const shell=document.querySelector(".game-shell");
+const overlay=document.getElementById("overlay");
+const titleEl=document.getElementById("panelTitle");
+const textEl=document.getElementById("panelText");
+const startBtn=document.getElementById("startBtn");
+const distanceEl=document.getElementById("distance");
+const coinsEl=document.getElementById("coins");
+const scoreEl=document.getElementById("score");
+const livesEl=document.getElementById("lives");
+const bestEl=document.getElementById("best");
+const powerStatus=document.getElementById("powerStatus");
+const pauseBtn=document.getElementById("pauseBtn");
+const soundBtn=document.getElementById("soundBtn");
+let renderer,scene,camera,clock,runner;
+let running=false,paused=false,gameOver=false,soundOn=true;
+let lane=0,laneX=0,jumpY=0,jumpVelocity=0,sliding=0,flight=0;
+let distance=0,coins=0,score=0,lives=3,best=0,speed=18,spawnTimer=0,invulnerable=0;
+let magnet=0,shield=0,board=0,sneakers=0;
+let objects=[],decor=[],lastTime=0,animationId=0;
+const lanePositions=[-3.2,0,3.2];
+const rand=(a,b)=>a+Math.random()*(b-a);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const mat=(color,roughness=.65,metalness=.05)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
+const mats={
+ floor:mat(0x26364a),rail:mat(0x9aa8b9,.3,.8),dark:mat(0x111b2a),yellow:mat(0xffc928),
+ train:mat(0x1d6d9e,.32,.45),trainLight:mat(0x69d9ff,.25,.3),red:mat(0xe94a5c),
+ concrete:mat(0x65758a),white:mat(0xe6edf5),skin:mat(0xd99a72),hair:mat(0x18202c),
+ jacket:mat(0x2864d9),pants:mat(0x202c45),shoe:mat(0xf0f4ff),green:mat(0x37d69a),
+ coin:mat(0xffc52e,.25,.75),purple:mat(0x9b67ff),blue:mat(0x39c6ff)
 };
-function mesh(parent,geo,mat,x=0,y=0,z=0,shadow=true){const o=new T.Mesh(geo,mat);o.position.set(x,y,z);o.castShadow=shadow;o.receiveShadow=true;parent.add(o);return o}
-function cube(parent,w,h,d,mat,x,y,z,shadow=true){return mesh(parent,new T.BoxGeometry(w,h,d),mat,x,y,z,shadow)}
-function makeRunner(){
- const root=new T.Group(),body=new T.Group();root.add(body);scene.add(root);
- const skin=material(0xb97955,.78),skinLight=material(0xd99c78,.75),hoodie=material(0x1769c9,.7),hoodieDark=material(0x103c79,.78),pants=material(0x202b3d,.85),shoe=material(0xf1f3f6,.48),sole=material(0x263241,.7),hair=material(0x171c27,.92);
- // Torso, hood, jacket panels and backpack.
- const chest=cube(body,.72,.88,.39,hoodie,0,1.48,0);
- cube(body,.76,.22,.42,hoodieDark,0,1.13,0);
- cube(body,.18,.66,.025,material(0x8db9f1,.5),0,1.49,.208,false);
- cube(body,.42,.48,.24,material(0x102844,.8),0,1.52,-.3);
- const hood=mesh(body,new T.SphereGeometry(.36,18,12,0,Math.PI*2,0,Math.PI*.5),hoodieDark,0,1.98,-.04);
- // Neck and head with ears, jaw, nose, eyes and hair cap.
- mesh(body,new T.CylinderGeometry(.115,.13,.22,14),skin,0,2.02,0);
- const head=new T.Group();head.position.set(0,2.3,.005);body.add(head);
- mesh(head,new T.SphereGeometry(.285,24,18),skinLight,0,0,0);
- for(const s of [-1,1]){
-  mesh(head,new T.SphereGeometry(.065,12,10),skin,s*.275,-.01,0);
-  const eye=mesh(head,new T.SphereGeometry(.027,10,8),material(0x1a2631,.4),s*.105,.045,.251,false);
-  mesh(head,new T.SphereGeometry(.012,8,6),material(0xffffff),s*.105,.05,.273,false);
-  // eyebrows
-  const brow=cube(head,.105,.025,.025,hair,s*.105,.105,.25,false);brow.rotation.z=s*-.1;
- }
- mesh(head,new T.SphereGeometry(.045,10,8),skin,0,-.055,.27);
- const hairCap=mesh(head,new T.SphereGeometry(.295,20,12,0,Math.PI*2,0,Math.PI*.58),hair,0,.09,-.025);
- // Side swept hair locks.
- for(let s of [-1,1]){const lock=mesh(head,new T.SphereGeometry(.13,12,8),hair,s*.19,.15,.08);lock.scale.set(1,.65,1)}
- // Neckline and jacket collar.
- const collar=mesh(body,new T.TorusGeometry(.16,.045,8,20),hoodieDark,0,1.99,.015);collar.rotation.x=Math.PI/2;
- const arms=[],legs=[],knees=[],feet=[];
- for(const s of [-1,1]){
-  const arm=new T.Group();arm.position.set(s*.43,1.78,0);body.add(arm);
-  const upper=mesh(arm,new T.CapsuleGeometry(.115,.38,5,10),hoodie,s*.02,-.23,0);upper.rotation.z=s*-.13;
-  const elbow=new T.Group();elbow.position.set(s*.02,-.48,.015);arm.add(elbow);
-  const fore=mesh(elbow,new T.CapsuleGeometry(.095,.34,5,10),hoodieDark,0,-.2,0);
-  mesh(elbow,new T.SphereGeometry(.105,12,10),skin,0,-.42,.01);
-  // cuffs
-  mesh(elbow,new T.CylinderGeometry(.102,.102,.09,12),hoodie,0,-.39,0);
+function box(w,h,d,material,x=0,y=0,z=0,parent=scene){
+ const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m;
+}
+function cylinder(rt,rb,h,material,x=0,y=0,z=0,parent=scene,segments=12){
+ const m=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,segments),material);m.position.set(x,y,z);m.castShadow=true;parent.add(m);return m;
+}
+function sphere(r,material,x=0,y=0,z=0,parent=scene){
+ const m=new THREE.Mesh(new THREE.SphereGeometry(r,16,12),material);m.position.set(x,y,z);m.castShadow=true;parent.add(m);return m;
+}
+function createRunner(){
+ const root=new THREE.Group();scene.add(root);
+ const torso=new THREE.Group();root.add(torso);
+ box(.72,.9,.38,mats.jacket,0,1.52,0,torso);
+ box(.48,.25,.42,mats.dark,0,1.92,0,torso);
+ const head=new THREE.Group();head.position.set(0,2.18,0);torso.add(head);
+ sphere(.32,mats.skin,0,0,0,head);
+ sphere(.34,mats.hair,0,.16,-.035,head);
+ box(.4,.12,.35,mats.hair,0,.23,.02,head);
+ // face is oriented toward +Z; runner faces forward along +Z.
+ sphere(.035,mats.dark,-.11,.02,.285,head);sphere(.035,mats.dark,.11,.02,.285,head);
+ box(.2,.045,.025,mats.white,0,-.1,.3,head);
+ const backpack=box(.5,.65,.2,mats.purple,0,1.53,-.29,torso);
+ const arms=[],legs=[];
+ for(const side of [-1,1]){
+  const arm=new THREE.Group();arm.position.set(side*.47,1.82,0);torso.add(arm);
+  cylinder(.13,.115,.55,mats.jacket,0,-.25,0,arm);
+  const elbow=new THREE.Group();elbow.position.set(0,-.5,0);arm.add(elbow);
+  cylinder(.105,.09,.48,mats.skin,0,-.22,.01,elbow);
+  sphere(.11,mats.skin,0,-.47,.01,elbow);
   arms.push({arm,elbow});
-  const leg=new T.Group();leg.position.set(s*.2,1.08,0);body.add(leg);
-  mesh(leg,new T.CapsuleGeometry(.15,.42,5,10),pants,0,-.28,0);
-  const shin=new T.Group();shin.position.set(0,-.52,.015);leg.add(shin);
-  mesh(shin,new T.CapsuleGeometry(.125,.34,5,10),pants,0,-.2,0);
-  const foot=new T.Group();foot.position.set(0,-.44,.09);shin.add(foot);
-  cube(foot,.29,.16,.48,shoe,0,0,.04);cube(foot,.3,.065,.49,sole,0,-.09,.04);
-  cube(foot,.18,.035,.16,hoodieDark,0,.085,.14,false);
+  const leg=new THREE.Group();leg.position.set(side*.2,1.1,0);torso.add(leg);
+  cylinder(.16,.13,.58,mats.pants,0,-.28,0,leg);
+  const shin=new THREE.Group();shin.position.set(0,-.55,0);leg.add(shin);
+  cylinder(.12,.105,.5,mats.pants,0,-.22,0,shin);
+  const foot=box(.23,.14,.42,mats.shoe,0,-.48,.12,shin);
   legs.push({leg,shin,foot});
  }
- // small wrist bands and clothing details
- for(const s of [-1,1])cube(body,.08,.18,.08,material(0xe4eaf2,.45),s*.48,1.28,.02);
- const board=new T.Group();root.add(board);
- const deck=cube(board,.72,.12,2.0,material(0x192c48,.35,.35),0,.22,0);
- cube(board,.67,.035,1.8,material(0x42c5ee,.35,.2),0,.295,0,false);
- for(const x of [-.28,.28])for(const z of [-.68,.68])mesh(board,new T.CylinderGeometry(.13,.13,.1,14),material(0x121820,.65),x,.09,z).rotation.z=Math.PI/2;
- board.visible=false;
- const jet=new T.Group();root.add(jet);
- for(const s of [-1,1]){
-  const pack=cube(jet,.23,.42,.25,material(0x344b67,.45,.35),s*.32,1.45,-.34);
-  const flame=mesh(jet,new T.ConeGeometry(.12,.65,12),new T.MeshBasicMaterial({color:0x55dfff}),s*.32,.98,-.35,false);flame.rotation.x=Math.PI;
-  const glow=mesh(jet,new T.SphereGeometry(.16,12,10),new T.MeshBasicMaterial({color:0x75eaff}),s*.32,.75,-.35,false);
- }
+ const board=box(.9,.12,1.5,mats.purple,0,.12,0,root);board.visible=false;
+ const jet=new THREE.Group();root.add(jet);
+ box(.48,.55,.2,mats.dark,0,1.45,-.38,jet);
+ cylinder(.12,.12,.42,mats.blue,-.18,1.1,-.38,jet);
+ cylinder(.12,.12,.42,mats.blue,.18,1.1,-.38,jet);
  jet.visible=false;
- const aura=mesh(root,new T.TorusGeometry(.8,.035,8,32),new T.MeshBasicMaterial({color:0x5bdcff,transparent:true,opacity:0}),0,1.1,0,false);aura.rotation.x=Math.PI/2;
- return {root,body,arms,legs,aura,board,jet,head};
+ return {root,torso,head,arms,legs,board,jet};
 }
-function makeTrain(color){
- const g=new T.Group(),paint=material(color,.38,.35),front=material(0x10273a,.32,.45);
- cube(g,2.05,2.35,7.6,paint,0,1.35,0);
- cube(g,2.06,.18,7.5,material(0x1d2a36,.5,.4),0,.2,0);
- cube(g,1.95,.85,.1,front,0,2.0,3.82);
- for(let x of [-.62,0,.62])cube(g,.48,.52,.06,M.glass,x,2.08,3.89,false);
- cube(g,2.08,.12,7.5,material(0xc5d0d8,.3,.6),0,2.57,0);
- for(const s of [-1,1]){
-  for(let z=-2.7;z<=2.8;z+=1.8)cube(g,.04,.58,.85,M.glass,s*1.04,1.7,z,false);
-  for(let z=-2.8;z<=2.8;z+=2.5){const wheel=mesh(g,new T.CylinderGeometry(.3,.3,.13,16),material(0x161b22,.75,.3),s*.9,.26,z);wheel.rotation.z=Math.PI/2}
- }
- const lamp=new T.MeshStandardMaterial({color:0xffe5a0,emissive:0xffa82b,emissiveIntensity:2});
- for(const x of [-.7,.7])cube(g,.25,.16,.06,lamp,x,.68,3.9,false);
- return g;
-}
-function makeSegment(z){
- const g=new T.Group();g.position.z=z;world.add(g);
- for(let l=0;l<3;l++){
-  const x=lanePos[l];cube(g,2.35,.16,32,M.track,x,-.18,-12,false);
-  for(const s of [-1,1])cube(g,.12,.16,32,M.rail,x+s*.77,-.05,-12,false);
-  for(let j=0;j<10;j++)cube(g,2.2,.11,.34,M.sleeper,x,-.07,2-j*3.15,false);
-  cube(g,.06,.025,32,M.edge,x-1.12,-.07,-12,false);cube(g,.06,.025,32,M.edge,x+1.12,-.07,-12,false);
- }
- for(const s of [-1,1]){
-  cube(g,4.0,.4,32,M.platform,s*7.1,-.12,-12,false);
-  cube(g,4.0,.08,32,M.edge,s*7.1,.11,-12,false);
-  cube(g,.5,6.4,.5,M.pillar,s*9.1,3.1,-25);
-  cube(g,25,.28,.45,material(0x3c4c5b,.7,.25),0,7.0,-23,false);
-  for(let z=-1;z>-30;z-=10){
-   cube(g,.42,5.9,.42,M.pillar,s*9.1,2.9,z);
-   cube(g,3.3,1.15,.12,material(0x16334a,.4,.25),s*7.1,5.8,z);
-   cube(g,2.4,.07,.05,material(0x58d8ff,.35,.2),s*7.1,5.8,z+.08,false);
-   const lamp=new T.PointLight(0xffd59b,.5,9);lamp.position.set(s*6.9,6.2,z);g.add(lamp);
+function makeTrack(){
+ box(15,.25,150,mats.floor,0,-.25,-48);
+ for(let x of [-4.9,-1.55,1.55,4.9])box(.12,.14,150,mats.rail,x,-.08,-48);
+ for(let z=4;z>-120;z-=4.5)box(10,.13,.22,mats.concrete,0,-.08,z);
+ // platforms, station pillars and lamps
+ for(let z=2;z>-115;z-=13){
+  for(let x of [-7.1,7.1]){
+   box(1.0,5.5,1.0,mats.concrete,x,2.5,z);
+   box(1.35,.22,1.35,mats.white,x,5.35,z);
+   const lamp=sphere(.18,mat(0x77cfff,.2,.1),x,5.05,z);lamp.material.emissive=new THREE.Color(0x2477aa);lamp.material.emissiveIntensity=1.1;
   }
+  box(14,.18,.25,mats.dark,0,5.9,z);
  }
- return g;
+ for(let z=0;z>-130;z-=24){
+  box(14,.16,1.2,mats.dark,0,6.1,z);
+  for(let x=-5;x<=5;x+=2.5){const l=sphere(.12,mat(0x8fdcff),x,5.9,z);l.material.emissive=new THREE.Color(0x55aaff);l.material.emissiveIntensity=1.5;}
+ }
 }
-function addObstacle(kind,l,z){
- const g=new T.Group();g.position.set(lanePos[l],0,z);world.add(g);
+function makeObstacle(kind,laneIndex,z){
+ const g=new THREE.Group();scene.add(g);g.position.set(lanePositions[laneIndex],0,z);
  if(kind==="train"){
-  const tr=makeTrain([0x1677a9,0xb94d45,0x2e806a,0x314b77][Math.floor(Math.random()*4)]);g.add(tr);
+  box(2.55,3.1,8,mats.train,0,1.55,0,g);
+  box(2.25,.85,.08,mats.dark,0,2.15,4.05,g);
+  for(let x of [-.8,.8]){box(.13,.35,.1,mats.trainLight,x,2.15,4.11,g);box(.3,.15,.1,mats.white,x, .65,4.11,g);}
+  for(let x of [-.85,.85])for(let z0 of [-2.6,2.5])cylinder(.35,.35,.18,mats.dark,x,.42,z0,g,16).rotation.z=Math.PI/2;
  }else if(kind==="barrier"){
-  cube(g,1.75,.72,.38,material(0xe56d31,.65),0,.42,0);
-  for(let x of [-.55,0,.55]){const stripe=cube(g,.23,.75,.4,material(0xf0e5cf),x,.42,.01);stripe.rotation.z=-.35}
-  cube(g,1.9,.1,.48,material(0x28323d),0,.05,0);
- }else if(kind==="sign"){
-  cube(g,1.9,.18,.25,material(0xe2ad35,.55),0,1.48,0);
-  for(let x of [-.78,.78])cube(g,.13,1.48,.18,M.pillar,x,.73,0);
- }else if(kind==="coin"){
-  const c=mesh(g,new T.CylinderGeometry(.34,.34,.1,24),M.gold,0,1.15,0);c.rotation.x=Math.PI/2;
-  const ring=mesh(g,new T.TorusGeometry(.2,.035,8,20),material(0xfff1a3,.2,.6),0,1.15,.07);
- }else{
-  const color=kind==="magnet"?0xc85bff:kind==="shield"?0x39d9ff:0xffa13a;
-  const orb=mesh(g,new T.IcosahedronGeometry(.42,1),new T.MeshStandardMaterial({color,emissive:color,emissiveIntensity:.8,metalness:.2,roughness:.25}),0,1.2,0);
-  const ring=mesh(g,new T.TorusGeometry(.6,.04,8,28),new T.MeshBasicMaterial({color}),0,1.2,0,false);ring.rotation.x=Math.PI/2;
+  box(2.5,.85,.35,mats.red,0,.55,0,g);
+  for(let x of [-.8,0,.8])box(.28,.88,.42,mats.yellow,x,.55,.02,g);
+ }else if(kind==="overhead"){
+  box(2.65,.28,.35,mats.yellow,0,2.0,0,g);
+  for(let x of [-1.1,1.1])box(.18,2.1,.22,mats.red,x,1.0,0,g);
+ }else if(kind==="crate"){
+  box(1.65,1.5,1.35,mats.concrete,0,.75,0,g);
+  box(1.7,.14,1.4,mats.yellow,0,1.2,0,g);
  }
- objects.push({kind,lane:l,z,group:g,done:false});
+ objects.push({group:g,kind,lane:laneIndex,dead:false});
+}
+function makeCoin(laneIndex,z){
+ const g=new THREE.Group();scene.add(g);g.position.set(lanePositions[laneIndex],1.25,z);
+ const c=cylinder(.34,.34,.12,mats.coin,0,0,0,g,24);c.rotation.x=Math.PI/2;
+ const inner=cylinder(.19,.19,.13,mat(0xffe98a,.2,.7),0,0,0,g,24);inner.rotation.x=Math.PI/2;
+ objects.push({group:g,kind:"coin",lane:laneIndex,dead:false,phase:rand(0,6)});
+}
+function makePower(kind,laneIndex,z){
+ const g=new THREE.Group();scene.add(g);g.position.set(lanePositions[laneIndex],1.35,z);
+ const colors={magnet:0x36caff,shield:0x54e4b0,hoverboard:0x9b6aff,jetpack:0xff9e3d,sneakers:0xff5b9a};
+ const orb=sphere(.42,mat(colors[kind],.25,.4),0,0,0,g);orb.material.emissive=new THREE.Color(colors[kind]);orb.material.emissiveIntensity=.55;
+ const ring=new THREE.Mesh(new THREE.TorusGeometry(.55,.055,8,24),mat(0xffffff,.3,.2));ring.rotation.x=Math.PI/2;g.add(ring);
+ objects.push({group:g,kind:"power",power:kind,lane:laneIndex,dead:false,orb});
 }
 function spawnPattern(){
- // Keep at least one lane clear in each obstacle set.
- const blocked=new Set(),roll=Math.random();
- if(roll<.48){
-  const l=Math.floor(Math.random()*3);addObstacle(Math.random()<.58?"train":"barrier",l,-65);blocked.add(l);
+ const z=-95-rand(0,18),difficulty=Math.min(1,distance/1800);
+ const laneA=Math.floor(rand(0,3));
+ const roll=Math.random();
+ if(roll<.32){
+  const type=Math.random()<.5?"barrier":"crate";makeObstacle(type,laneA,z);
+  if(Math.random()<.55)for(let i=0;i<5;i++)makeCoin((laneA+1)%3,z-7-i*3);
+ }else if(roll<.58){
+  makeObstacle("train",laneA,z);
+  for(let i=0;i<6;i++)makeCoin((laneA+1)%3,z-5-i*3);
+ }else if(roll<.78){
+  makeObstacle("overhead",laneA,z);
+  for(let i=0;i<5;i++)makeCoin(laneA,z-9-i*3);
  }else{
-  const safe=Math.floor(Math.random()*3);
-  for(let l=0;l<3;l++)if(l!==safe&&Math.random()<.84){const k=Math.random()<.52?"train":"barrier";addObstacle(k,l,-65);blocked.add(l)}
+  const safe=(laneA+1)%3;makeObstacle("barrier",laneA,z);makeObstacle("train",(laneA+2)%3,z-8);
+  for(let i=0;i<7;i++)makeCoin(safe,z-3-i*3);
  }
- const coinLane=blocked.size===2?[0,1,2].find(l=>!blocked.has(l)):Math.floor(Math.random()*3);
- if(Math.random()<.85)for(let i=0;i<6;i++)addObstacle("coin",coinLane,-42-i*2.1);
- if(Math.random()<.22){const kind=["magnet","shield","hoverboard","jetpack","sneakers"][Math.floor(Math.random()*5)];addObstacle(kind,Math.floor(Math.random()*3),-51)}
- if(Math.random()<.22){const airLane=Math.floor(Math.random()*3);for(let i=0;i<7;i++){addObstacle("coin",airLane,-79-i*2.0);objects[objects.length-1].group.userData.air=true}}
+ if(Math.random()<.19){const types=["magnet","shield","hoverboard","jetpack","sneakers"];makePower(types[Math.floor(Math.random()*types.length)],Math.floor(rand(0,3)),z-28);}
 }
-function clearObjects(){for(const o of objects)if(o.group.parent)o.group.parent.remove(o.group);objects=[]}
-function beep(freq=520,dur=.07){if(!soundOn)return;try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.frequency.value=freq;osc.type="sine";gain.gain.setValueAtTime(.035,audioCtx.currentTime);gain.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+dur);osc.connect(gain);gain.connect(audioCtx.destination);osc.start();osc.stop(audioCtx.currentTime+dur)}catch(e){}}
-let soundOn=false;
-function take(o){
- if(o.done)return;o.done=true;
- if(o.kind==="coin"){coinCount++;score+=10;beep(760,.045);remove(o);return}
- if(["magnet","shield","hoverboard","jetpack","sneakers"].includes(o.kind)){powerType=o.kind;powerLeft=o.kind==="jetpack"?7:10;if(o.kind==="shield")shield=true;if(o.kind==="hoverboard")hoverboard=true;if(o.kind==="sneakers")sneakers=true;if(o.kind==="jetpack"){flightHeight=4.2;runner.jet.visible=true;runner.board.visible=false}beep(920,.12);remove(o);return}
- const safe=o.kind==="barrier"?jumpHeight>.82:o.kind==="sign"?slideLeft>0:false;
- if(safe){remove(o);return}
- if(invulnerable>0){remove(o);return}
- if(hoverboard){hoverboard=false;runner.board.visible=false;invulnerable=1.15;remove(o);beep(190,.18);return}
- if(shield){shield=false;invulnerable=1.15;remove(o);beep(190,.18);return}
- lives=Math.max(0,lives-1);$("lives").textContent="❤️".repeat(lives)+"🖤".repeat(3-lives);invulnerable=1.6;shake=.22;remove(o);beep(150,.22);if(lives<=0)finish();
+function clearObjects(){for(const o of objects)scene.remove(o.group);objects=[];}
+function updateHud(){
+ distanceEl.textContent=Math.floor(distance)+" m";coinsEl.textContent=coins;scoreEl.textContent=score;
+ livesEl.textContent="♥ ".repeat(Math.max(0,lives)).trim()||"0";
+ bestEl.textContent=best;
+ let active=[];if(magnet>0)active.push("MAGNET");if(shield>0)active.push("SHIELD");if(board>0)active.push("HOVERBOARD");if(flight>0)active.push("JETPACK");if(sneakers>0)active.push("SUPER SNEAKERS");
+ powerStatus.textContent=active.join(" · ");powerStatus.style.display=active.length?"block":"none";
 }
-function remove(o){if(o.group.parent)o.group.parent.remove(o.group);const i=objects.indexOf(o);if(i>=0)objects.splice(i,1)}
-function finish(){
- if(!running)return;running=false;ended=true;score=Math.floor(dist)+coinCount*10;
- if(score>best){best=score;try{localStorage.setItem("playzoneMetroRushBest",String(best))}catch(e){}}
- $("best").textContent=best;$("modalIcon").textContent="🏁";$("modalTitle").textContent="Run Over";
- $("modalText").innerHTML=`Distance <b>${Math.floor(dist)} m</b> · Coins <b>${coinCount}</b><br>Score <b>${score}</b> · Best <b>${best}</b>`;
- $("mainBtn").textContent="RUN AGAIN";$("overlay").classList.remove("hide");beep(130,.35);
+function setOverlay(title,message,button){
+ titleEl.textContent=title;textEl.textContent=message;startBtn.textContent=button;overlay.style.display="flex";
 }
-function start(){
- clearObjects();running=true;paused=false;ended=false;lane=1;targetLane=1;dist=0;coinCount=0;score=0;speed=17;spawnTimer=.75;jumpHeight=0;jumpVelocity=0;slideLeft=0;powerType="";powerLeft=0;shield=false;hoverboard=false;sneakers=false;lives=3;invulnerable=0;flightHeight=0;elapsed=0;shake=0;runner.board.visible=false;runner.jet.visible=false;
- runner.root.position.set(0,0,playerZ);runner.root.rotation.set(0,0,0);runner.body.scale.set(1,1,1);
- $("distance").textContent="0 m";$("coins").textContent="0";$("score").textContent="0";$("lives").textContent="❤️❤️❤️";$("overlay").classList.add("hide");$("pauseBtn").textContent="Ⅱ Pause";
+function startGame(){
+ clearObjects();lane=0;laneX=0;jumpY=0;jumpVelocity=0;sliding=0;flight=0;
+ distance=0;coins=0;score=0;lives=3;speed=18;spawnTimer=.7;invulnerable=0;
+ magnet=0;shield=0;board=0;sneakers=0;runner.root.position.set(0,0,0);runner.root.rotation.set(0,0,0);
+ runner.torso.scale.set(1,1,1);runner.board.visible=false;runner.jet.visible=false;
+ for(const limb of runner.legs){limb.leg.rotation.set(0,0,0);limb.shin.rotation.set(0,0,0);}
+ for(const limb of runner.arms){limb.arm.rotation.set(0,0,0);limb.elbow.rotation.set(0,0,0);}
+ running=true;paused=false;gameOver=false;overlay.style.display="none";pauseBtn.textContent="Ⅱ Pause";clock.getDelta();updateHud();
 }
-function changeLane(d){if(!running||paused)return;targetLane=Math.max(0,Math.min(2,targetLane+d));lane=targetLane}
-function jump(){if(!running||paused||jumpHeight>.02||slideLeft>0||powerType==="jetpack")return;jumpVelocity=sneakers?12.2:8.5;beep(460,.045)}
-function slide(){if(!running||paused||jumpHeight>.35)return;slideLeft=.72;beep(300,.045)}
-function pause(){if(!running)return;paused=!paused;$("pauseBtn").textContent=paused?"▶ Resume":"Ⅱ Pause";if(paused){$("modalIcon").textContent="Ⅱ";$("modalTitle").textContent="Paused";$("modalText").textContent="Your run is paused. Ready when you are."; $("mainBtn").textContent="RESUME";$("overlay").classList.remove("hide")}else $("overlay").classList.add("hide")}
-function update(dt){
- if(!running||paused)return;const f=Math.min(dt,.035);elapsed+=f;dist+=speed*f*2.05;speed=Math.min(31,17+dist*.0058);
- // Smooth eased lateral motion, no instant snapping.
- const dest=lanePos[targetLane],dx=dest-runner.root.position.x;
- runner.root.position.x+=dx*(1-Math.exp(-13*f));
- runner.root.rotation.z=T.MathUtils.clamp(-dx*.12,-.22,.22);
- // Jump uses a proper velocity/gravity arc; slide scales the whole character.
- if(jumpHeight>0||jumpVelocity>0){jumpHeight+=jumpVelocity*f;jumpVelocity-=23*f;if(jumpHeight<=0){jumpHeight=0;jumpVelocity=0}}
- slideLeft=Math.max(0,slideLeft-f);
- runner.root.position.y=jumpHeight;
- const phase=elapsed*12;
- runner.legs[0].rotation.x=slideLeft>0?-.95:Math.sin(phase)*.72;
- runner.legs[1].rotation.x=slideLeft>0?-.95:-Math.sin(phase)*.72;
- runner.arms[0].rotation.x=slideLeft>0?-.5:-Math.sin(phase)*.65;
- runner.arms[1].rotation.x=slideLeft>0?-.5:Math.sin(phase)*.65;
- runner.body.scale.y=slideLeft>0?.63:1;
- runner.body.rotation.x=slideLeft>0?-.35:0;
- if(powerLeft>0){powerLeft-=f;if(powerLeft<=0){if(powerType==="shield")shield=false;powerType=""}}
- if(powerType==="boost")dist+=speed*f*.7;
- // Move the world toward the runner and recycle full station sections.
- for(const seg of segments){seg.position.z+=speed*f;if(seg.position.z>35)seg.position.z-=96}
- // Objects advance toward the collision line. Check exactly once at the player plane.
- for(const o of [...objects]){
-  o.z+=speed*f;o.group.position.z=o.z;
-  if(o.kind==="coin"||["magnet","shield","hoverboard","jetpack","sneakers"].includes(o.kind)){o.group.rotation.y+=f*2.1;o.group.position.y=(o.kind==="coin"?(o.group.userData.air?4.0:1.15):1.2)+Math.sin(elapsed*4+o.z)*.08}
-  if(powerType==="magnet"&&o.kind==="coin"&&Math.abs(o.lane-targetLane)<=1){o.group.position.x+= (runner.root.position.x-o.group.position.x)*Math.min(1,f*4)}
-  if(o.z>=playerZ-.7&&!o.done){
-   if(o.kind==="coin"||["magnet","shield","hoverboard","jetpack","sneakers"].includes(o.kind)){const airCoin=o.kind==="coin"&&o.group.userData.air;const heightOK=!airCoin||powerType==="jetpack"||jumpHeight>2.1;if(heightOK&&Math.abs(o.group.position.x-runner.root.position.x)<1.15)take(o)}
-   else if(Math.abs(lanePos[o.lane]-runner.root.position.x)<1.05)take(o);else o.done=true;
+function endGame(){
+ running=false;gameOver=true;best=Math.max(best,score);
+ try{localStorage.setItem("pzMetroBest",String(best));}catch(e){}
+ updateHud();setOverlay("Run Over!",`Distance: ${Math.floor(distance)} m · Coins: ${coins} · Score: ${score}. Try again and beat your best run.`,"RUN AGAIN");
+}
+function hit(){
+ if(invulnerable>0)return;
+ if(shield>0){shield=0;invulnerable=1.1;return;}
+ if(board>0){board=0;runner.board.visible=false;invulnerable=1.1;return;}
+ lives--;invulnerable=1.5;
+ if(lives<=0){endGame();}
+}
+function collect(o){
+ if(o.kind==="coin"){coins++;score+=10;}
+ else{
+  const p=o.power;
+  if(p==="magnet")magnet=9;
+  if(p==="shield")shield=9;
+  if(p==="hoverboard"){board=10;runner.board.visible=true;runner.jet.visible=false;flight=0;}
+  if(p==="jetpack"){flight=7;runner.jet.visible=true;runner.board.visible=false;board=0;}
+  if(p==="sneakers")sneakers=10;
+ }
+ o.dead=true;scene.remove(o.group);
+}
+function move(dir){lane=clamp(lane+dir,-1,1);}
+function jump(){if(!running||paused)return;if(jumpY<=.02&&flight<=0){jumpVelocity=sneakers>0?13.8:10.8;sliding=0;}}
+function slide(){if(!running||paused)return;if(jumpY<.3&&flight<=0)sliding=.72;}
+function action(a){if(a==="left")move(-1);if(a==="right")move(1);if(a==="jump")jump();if(a==="slide")slide();}
+function pauseGame(){
+ if(!running)return;paused=!paused;pauseBtn.textContent=paused?"▶ Resume":"Ⅱ Pause";
+ if(paused)setOverlay("Paused","Your run is paused. Take a breath, then continue when you are ready.","RESUME");
+ else overlay.style.display="none";
+}
+function animateRunner(t,dt){
+ laneX+=(lanePositions[lane+1]-laneX)*Math.min(1,dt*11);
+ runner.root.position.x=laneX;
+ runner.root.position.y=flight>0?4.0+jumpY:jumpY;
+ runner.root.rotation.z=clamp((lanePositions[lane+1]-laneX)*-.055,-.18,.18);
+ const run= t*11;
+ const airborne=jumpY>.15||flight>0;
+ runner.torso.position.y=airborne?0:Math.sin(run*2)*.035;
+ runner.torso.scale.y=sliding>0?.62:1;
+ runner.torso.rotation.x=sliding>0?.5:0;
+ runner.head.rotation.x=sliding>0?-.25:0;
+ runner.legs.forEach((l,i)=>{
+  const s=Math.sin(run+(i*Math.PI));
+  l.leg.rotation.x=airborne?-.35:s*.72;
+  l.shin.rotation.x=airborne?.45:Math.max(0,-s)*.8;
+  l.foot.rotation.x=0;
+ });
+ runner.arms.forEach((a,i)=>{
+  const s=Math.sin(run+(i*Math.PI));
+  a.arm.rotation.x=airborne?.65:-s*.72;
+  a.elbow.rotation.x=airborne?-.3:-.25-Math.max(0,s)*.5;
+ });
+ runner.board.visible=board>0;
+ runner.jet.visible=flight>0;
+ if(invulnerable>0)runner.root.visible=Math.floor(t*12)%2===0;else runner.root.visible=true;
+}
+function update(dt,t){
+ if(!running||paused)return;
+ distance+=speed*dt*.75;speed=Math.min(34,18+distance*.0038);
+ score=Math.floor(distance)+coins*10;
+ invulnerable=Math.max(0,invulnerable-dt);
+ magnet=Math.max(0,magnet-dt);shield=Math.max(0,shield-dt);board=Math.max(0,board-dt);flight=Math.max(0,flight-dt);sneakers=Math.max(0,sneakers-dt);
+ if(board<=0)runner.board.visible=false;if(flight<=0)runner.jet.visible=false;
+ if(flight<=0&&jumpY>0){jumpVelocity-=27*dt;jumpY=Math.max(0,jumpY+jumpVelocity*dt);if(jumpY===0)jumpVelocity=0;}
+ if(sliding>0)sliding=Math.max(0,sliding-dt);
+ animateRunner(t,dt);
+ spawnTimer-=dt;if(spawnTimer<=0){spawnPattern();spawnTimer=Math.max(.65,1.25-distance/5500)+rand(.1,.55);}
+ for(const o of objects){
+  if(o.dead)continue;
+  o.group.position.z+=speed*dt;
+  if(o.kind==="coin"||o.kind==="power"){
+   o.group.rotation.y+=dt*2.4;o.group.position.y=(o.kind==="coin"?1.25:1.35)+Math.sin(t*3+(o.phase||0))*.12;
+   if(o.kind==="coin"&&magnet>0&&Math.abs(o.group.position.z)<17){o.group.position.x+=(laneX-o.group.position.x)*Math.min(1,dt*4);o.group.position.z+=dt*speed*.6;}
+   if(Math.abs(o.group.position.z)<1.5&&Math.abs(o.group.position.x-laneX)<1.35&&Math.abs(o.group.position.y-(flight>0?4:jumpY+1.1))<2.2)collect(o);
+  }else if(Math.abs(o.group.position.z)<2.2&&Math.abs(o.group.position.x-laneX)<1.55){
+   let safe=false;
+   if(o.kind==="barrier"||o.kind==="crate")safe=jumpY>1.15||flight>0;
+   if(o.kind==="overhead")safe=sliding>0||flight>0;
+   if(o.kind==="train")safe=false;
+   if(!safe){o.dead=true;scene.remove(o.group);hit();}
   }
-  if(o.z>playerZ+8)remove(o);
+  if(o.group.position.z>12){o.dead=true;scene.remove(o.group);}
  }
- spawnTimer-=f;if(spawnTimer<=0){spawnPattern();spawnTimer=Math.max(.83,1.35-dist/18000)*(0.93+Math.random()*.16)}
- $("distance").textContent=Math.floor(dist)+" m";$("coins").textContent=coinCount;$("score").textContent=Math.floor(dist)+coinCount*10;$("lives").textContent="❤️".repeat(lives)+"🖤".repeat(3-lives);
- if(invulnerable>0){runner.root.visible=Math.floor(elapsed*12)%2===0}else runner.root.visible=true;
+ objects=objects.filter(o=>!o.dead);
+ updateHud();
 }
-function resize(){if(!renderer)return;const r=stage.getBoundingClientRect();renderer.setSize(r.width,r.height,false);camera.aspect=r.width/r.height;camera.updateProjectionMatrix()}
+function resize(){
+ if(!renderer||!camera)return;
+ const w=shell.clientWidth,h=shell.clientHeight;
+ renderer.setSize(w,h,false);renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.7));
+ camera.aspect=w/h;camera.updateProjectionMatrix();
+}
 function init(){
- renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:"high-performance"});
- renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
- scene=new T.Scene();scene.background=new T.Color(0x91b4c8);scene.fog=new T.Fog(0x91b4c8,35,105);
- camera=new T.PerspectiveCamera(61,1,.1,160);camera.position.set(0,5.2,12.8);
- scene.add(new T.HemisphereLight(0xd5ecff,0x46505c,2));
- const sun=new T.DirectionalLight(0xffe2bb,2.5);sun.position.set(-8,17,10);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.left=-16;sun.shadow.camera.right=16;sun.shadow.camera.top=20;sun.shadow.camera.bottom=-18;scene.add(sun);
- const fill=new T.DirectionalLight(0x75bfff,.8);fill.position.set(8,8,-10);scene.add(fill);
- world=new T.Group();scene.add(world);
- // Three overlapping modular station sections ensure a continuous moving environment.
- segments=[makeSegment(-64),makeSegment(-32),makeSegment(0),makeSegment(32)];
- runner=makeRunner();runner.root.position.set(0,0,playerZ);
- const floor=cube(scene,60,.4,180,material(0x3e4c55),0,-.55,-35,false);
- resize();
+ if(!window.THREE)throw new Error("Three.js could not be loaded. Check your internet connection or CDN access.");
+ scene=new THREE.Scene();scene.background=new THREE.Color(0x8ca8c4);scene.fog=new THREE.Fog(0x8ca8c4,35,125);
+ camera=new THREE.PerspectiveCamera(62,1,.1,180);camera.position.set(0,5.1,10.5);camera.lookAt(0,1.15,-8);
+ renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false});renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.7));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+ scene.add(new THREE.HemisphereLight(0xe5f4ff,0x25334a,2.0));
+ const sun=new THREE.DirectionalLight(0xffffff,2.1);sun.position.set(-8,14,8);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);scene.add(sun);
+ makeTrack();runner=createRunner();clock=new THREE.Clock();resize();window.addEventListener("resize",resize);
 }
-function loop(){requestAnimationFrame(loop);const dt=clock.getDelta();update(dt);
- if(runner){
-  const f=Math.min(dt,.04),x=runner.root.position.x;
-  camera.position.x+=((x*.2)-camera.position.x)*(1-Math.exp(-2.8*f));
-  camera.position.y=5.05+Math.sin(elapsed*12)*.025;
-  camera.position.z=12.8;
-  camera.lookAt(x*.12,1.15,-8.5);
-  runner.root.position.z=playerZ;
- }
- renderer.render(scene,camera);
+function loop(){
+ animationId=requestAnimationFrame(loop);
+ const dt=Math.min(clock.getDelta(),.045),t=clock.elapsedTime;
+ if(scene&&runner)update(dt,t);
+ if(renderer&&scene){camera.position.x+=(laneX*.13-camera.position.x)*Math.min(1,dt*2);camera.lookAt(laneX*.12,1.25,-8);renderer.render(scene,camera);}
 }
-$("mainBtn").addEventListener("click",()=>{if(paused){paused=false;$("overlay").classList.add("hide");$("pauseBtn").textContent="Ⅱ Pause"}else start()});
-$("pauseBtn").addEventListener("click",pause);
-$("soundBtn").addEventListener("click",()=>{soundOn=!soundOn;$("soundBtn").textContent=soundOn?"♪ Sound: On":"♪ Sound: Off";if(soundOn)beep()});
-$("leftBtn").addEventListener("pointerdown",e=>{e.preventDefault();changeLane(-1)});
-$("rightBtn").addEventListener("pointerdown",e=>{e.preventDefault();changeLane(1)});
-$("jumpBtn").addEventListener("pointerdown",e=>{e.preventDefault();jump()});
-$("slideBtn").addEventListener("pointerdown",e=>{e.preventDefault();slide()});
-document.addEventListener("keydown",e=>{
+function keydown(e){
  const k=e.key.toLowerCase();
  if(["arrowleft","arrowright","arrowup","arrowdown"," "].includes(k))e.preventDefault();
- if(e.repeat)return;
- if(k==="arrowleft"||k==="a")changeLane(-1);
- if(k==="arrowright"||k==="d")changeLane(1);
- if(k==="arrowup"||k==="w"||e.code==="Space")jump();
+ if(k==="arrowleft"||k==="a")action("left");
+ if(k==="arrowright"||k==="d")action("right");
+ if(k==="arrowup"||k==="w"||k===" ")jump();
  if(k==="arrowdown"||k==="s")slide();
- if(k==="p")pause();
- if(k==="enter"&&!running){if(paused)pause();else start()}
+ if(k==="p"||k==="escape")pauseGame();
+}
+document.addEventListener("keydown",keydown);
+startBtn.addEventListener("click",()=>{if(paused&&!gameOver){paused=false;overlay.style.display="none";pauseBtn.textContent="Ⅱ Pause";}else startGame();});
+pauseBtn.addEventListener("click",pauseGame);
+soundBtn.addEventListener("click",()=>{soundOn=!soundOn;soundBtn.textContent=soundOn?"♫ Sound On":"♫ Sound Off";});
+document.getElementById("fullBtn").addEventListener("click",()=>{if(!document.fullscreenElement){shell.requestFullscreen?.();}else document.exitFullscreen?.();});
+document.querySelectorAll("[data-act]").forEach(b=>{
+ const act=b.dataset.act;
+ b.addEventListener("pointerdown",e=>{e.preventDefault();action(act);});
 });
-let sx=0,sy=0;stage.addEventListener("touchstart",e=>{sx=e.changedTouches[0].clientX;sy=e.changedTouches[0].clientY},{passive:true});
-stage.addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.max(Math.abs(dx),Math.abs(dy))<28)return;if(Math.abs(dx)>Math.abs(dy))changeLane(dx>0?1:-1);else if(dy<0)jump();else slide()},{passive:true});
-window.addEventListener("resize",resize);
-try{init();clock=new T.Clock();loop()}catch(err){console.error(err);$("modalIcon").textContent="⚠️";$("modalTitle").textContent="WebGL unavailable";$("modalText").textContent="This browser could not start the 3D renderer. Update your browser and enable hardware acceleration."}
+let touchX=null,touchY=null;
+canvas.addEventListener("touchstart",e=>{const p=e.changedTouches[0];touchX=p.clientX;touchY=p.clientY;},{passive:true});
+canvas.addEventListener("touchend",e=>{
+ if(touchX===null)return;const p=e.changedTouches[0],dx=p.clientX-touchX,dy=p.clientY-touchY;
+ if(Math.max(Math.abs(dx),Math.abs(dy))>25){if(Math.abs(dx)>Math.abs(dy))action(dx>0?"right":"left");else action(dy<0?"jump":"slide");}
+ touchX=touchY=null;
+},{passive:true});
+try{best=Number(localStorage.getItem("pzMetroBest")||0)||0;}catch(e){best=0;}
+try{init();loop();updateHud();}catch(err){
+ console.error(err);titleEl.textContent="Game could not start";textEl.textContent=err.message+" Please refresh the page and make sure WebGL and the Three.js CDN are available.";startBtn.style.display="none";
+}
 })();
 </script>
-</body></html>
+</body>
+</html>
