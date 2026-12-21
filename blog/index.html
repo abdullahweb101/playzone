@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -7,7 +8,7 @@
 
 <title>PlayZone Blog — Parenting Tips, Educational Games & Gaming Guides</title>
 
-<meta name="description" content="Explore parenting guides about children's screen time, educational games for kids, healthy digital habits and practical gaming strategies on PlayZone.">
+<meta name="description" content="Explore PlayZone articles about educational games for kids, healthy screen time, parenting tips, digital wellbeing and free online gaming guides.">
 <meta name="robots" content="index,follow">
 <meta name="author" content="PlayZone">
 
@@ -16,9 +17,10 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PlayZone">
 <meta property="og:title" content="PlayZone Blog — Parenting Tips, Educational Games & Gaming Guides">
-<meta property="og:description" content="Discover parent-friendly advice about children's screen time, learning games, healthy digital habits and gaming guides.">
+<meta property="og:description" content="Discover helpful articles about children's screen time, educational games, parenting and online gaming.">
 <meta property="og:url" content="https://playzone-6rp.pages.dev/blog/">
 <meta property="og:image" content="https://playzone-6rp.pages.dev/assets/images/playzone-social-preview.png">
+
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="PlayZone Blog — Parenting & Gaming Guides">
 <meta name="twitter:description" content="Helpful articles for parents, children and gaming enthusiasts.">
@@ -108,7 +110,7 @@ a:hover{color:#fff}
 
 /* HERO */
 
-.hero{padding:55px 0 30px}
+.hero{padding:55px 0 35px}
 
 .eyebrow{
   color:#54d9ff;
@@ -148,12 +150,12 @@ a:hover{color:#fff}
 
 /* GENERAL SECTIONS */
 
-.section-heading{margin:0 0 20px}
+.section-heading{margin:0 0 22px}
 
 .section-heading h2{
-  font-size:27px;
+  font-size:29px;
   line-height:1.3;
-  margin:0 0 5px;
+  margin:5px 0;
 }
 
 .section-heading p{
@@ -171,11 +173,29 @@ a:hover{color:#fff}
   font-weight:800;
 }
 
-/* TRENDING PARENT ARTICLES */
+/* CATEGORY LINKS */
+
+.category-links{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:18px;
+}
+
+.category-links a{
+  border:1px solid #314b70;
+  background:#12233e;
+  padding:7px 12px;
+  border-radius:30px;
+  font-size:13px;
+  font-weight:700;
+}
+
+/* FEATURED ARTICLE CARDS */
 
 .trending{
-  margin:18px 0 34px;
-  padding:25px;
+  margin:15px 0 45px;
+  padding:27px;
   border:1px solid #315b94;
   border-radius:19px;
   background:
@@ -189,84 +209,129 @@ a:hover{color:#fff}
   justify-content:space-between;
   gap:15px;
   flex-wrap:wrap;
-  margin-bottom:20px;
+  margin-bottom:12px;
 }
 
 .trending-top h2{
-  font-size:26px;
+  font-size:29px;
   margin:5px 0 0;
   line-height:1.25;
 }
 
 .trending-intro{
   color:#c0cce0;
-  max-width:760px;
-  margin:0 0 20px;
+  max-width:800px;
+  margin:0 0 23px;
   font-size:15px;
 }
 
 .trending-grid{
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:14px;
+  gap:17px;
 }
 
 .trend-card{
   display:flex;
   gap:15px;
   align-items:flex-start;
-  padding:18px;
+  padding:21px;
   border:1px solid #354e78;
-  border-radius:14px;
-  background:#0c1930d9;
-  transition:transform .2s,border-color .2s;
+  border-radius:15px;
+  background:#0c1930e8;
+  transition:transform .2s,border-color .2s,background .2s;
 }
 
 .trend-card:hover{
-  transform:translateY(-3px);
+  transform:translateY(-4px);
   border-color:#50a6ff;
+  background:#122647;
 }
 
 .trend-number{
-  flex:0 0 39px;
-  width:39px;
-  height:39px;
+  flex:0 0 43px;
+  width:43px;
+  height:43px;
   display:grid;
   place-items:center;
-  border-radius:12px;
+  border-radius:13px;
   background:linear-gradient(135deg,#147cff,#765bff);
   color:white;
   font-weight:900;
   font-size:16px;
 }
 
+.trend-content{
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  flex:1;
+}
+
 .trend-card h3{
-  font-size:16px;
-  line-height:1.4;
-  margin:0 0 6px;
+  font-size:17px;
+  line-height:1.45;
+  margin:0 0 9px;
   color:#fff;
 }
 
 .trend-card p{
   color:#aebed8;
   font-size:13px;
-  margin:0;
+  margin:0 0 15px;
 }
 
-.trend-card .small-link{
+.small-link{
   display:inline-block;
-  margin-top:8px;
+  margin-top:auto;
+  padding:8px 14px;
+  border-radius:8px;
+  background:linear-gradient(100deg,#147cff,#765bff);
+  color:#fff;
   font-size:13px;
   font-weight:800;
 }
 
-/* LAYOUT */
+.trend-card:hover .small-link{
+  color:#fff;
+  filter:brightness(1.12);
+}
 
-.layout{
-  display:grid;
-  grid-template-columns:minmax(0,1fr) 280px;
-  gap:24px;
-  padding:24px 0 70px;
+/* PLAYZONE INTRO CONTENT */
+
+.about-blog{
+  margin:45px 0;
+  padding:30px;
+  border:1px solid var(--line);
+  border-radius:18px;
+  background:linear-gradient(145deg,#12213a,#0d172a);
+}
+
+.about-blog h2{
+  font-size:27px;
+  line-height:1.3;
+  margin:7px 0 15px;
+}
+
+.about-blog h3{
+  font-size:19px;
+  margin:24px 0 7px;
+  color:#eaf2ff;
+}
+
+.about-blog p{
+  color:#bdcbe0;
+  font-size:15px;
+  margin:12px 0;
+}
+
+.about-blog strong{color:#fff}
+
+/* LATEST GAMING GUIDES */
+
+.guides-section{
+  margin:55px 0;
 }
 
 .posts{
@@ -275,19 +340,16 @@ a:hover{color:#fff}
   gap:18px;
 }
 
-.card,.sidebox{
+.card{
   background:linear-gradient(145deg,#12213a,#0d172a);
   border:1px solid var(--line);
   border-radius:17px;
   overflow:hidden;
   box-shadow:0 14px 40px #0002;
-}
-
-.card{
   padding:22px;
   display:flex;
   flex-direction:column;
-  min-height:250px;
+  min-height:245px;
   transition:transform .2s,border-color .2s;
 }
 
@@ -297,8 +359,8 @@ a:hover{color:#fff}
 }
 
 .card h3{
-  font-size:20px;
-  line-height:1.3;
+  font-size:19px;
+  line-height:1.4;
   margin:10px 0;
 }
 
@@ -312,78 +374,25 @@ a:hover{color:#fff}
 
 .read{
   margin-top:auto;
+  display:inline-block;
   font-weight:800;
 }
 
-/* ARTICLE CONTENT */
+/* FAQ */
 
-.article-section{
-  margin:42px 0;
-  padding:30px;
+.faq-section{
+  margin:50px 0;
+  padding:28px;
   border:1px solid var(--line);
   border-radius:18px;
   background:linear-gradient(145deg,#101d34,#0c1628);
-  scroll-margin-top:95px;
 }
 
-.article-section h2{
-  font-size:clamp(25px,3vw,34px);
-  line-height:1.25;
-  letter-spacing:-.5px;
-  margin:8px 0 14px;
+.faq-section h2{
+  font-size:27px;
+  line-height:1.3;
+  margin:7px 0 20px;
 }
-
-.article-section h3{
-  font-size:20px;
-  color:#eaf2ff;
-  margin:26px 0 8px;
-}
-
-.article-section p{
-  color:#c0cce0;
-  font-size:15px;
-  margin:12px 0;
-}
-
-.article-section ul,
-.article-section ol{
-  color:#c0cce0;
-  padding-left:24px;
-}
-
-.article-section li{margin:8px 0}
-
-.article-meta{
-  color:#8fa8cc;
-  font-size:12px;
-  margin-bottom:15px;
-}
-
-.article-highlight{
-  margin:20px 0;
-  padding:17px 19px;
-  border-left:3px solid #35cfff;
-  background:#142849;
-  border-radius:0 12px 12px 0;
-  color:#e5efff;
-}
-
-.article-section a{
-  color:#65d9ff;
-  font-weight:700;
-}
-
-.article-section strong{color:#fff}
-
-.article-end{
-  border-top:1px solid #263957;
-  padding-top:17px;
-  margin-top:25px;
-  color:#8fa8cc;
-  font-size:13px;
-}
-
-/* FAQ */
 
 .faq-item{
   border:1px solid #2a4265;
@@ -399,33 +408,30 @@ a:hover{color:#fff}
 }
 
 .faq-item p{
+  color:#c0cce0;
   margin:0;
   font-size:14px;
 }
 
-/* SIDEBAR */
+/* PLAY AND PRACTISE */
 
-.sidebox{
-  padding:20px;
-  height:max-content;
+.play-section{
+  margin:45px 0;
+  padding:26px;
+  border:1px solid #315b94;
+  border-radius:18px;
+  background:linear-gradient(130deg,#142b50,#111a35);
 }
 
-.sidebox h3{margin:0 0 10px}
-
-.sidebox ul{
-  padding-left:19px;
-  margin:0;
-  color:var(--muted);
+.play-section h2{
+  margin:5px 0;
+  font-size:27px;
 }
 
-.sidebox li{margin:8px 0}
-
-.sidebox p{
-  color:var(--muted);
+.play-section p{
+  color:#bdcbe0;
   font-size:14px;
 }
-
-.side-section{margin-top:25px}
 
 .btn{
   display:inline-block;
@@ -434,26 +440,10 @@ a:hover{color:#fff}
   background:linear-gradient(100deg,#147cff,#765bff);
   color:#fff;
   font-weight:800;
-  margin-top:12px;
+  margin-top:16px;
 }
 
 .btn:hover{color:#fff;filter:brightness(1.12)}
-
-.category-links{
-  display:flex;
-  flex-wrap:wrap;
-  gap:10px;
-  margin-top:14px;
-}
-
-.category-links a{
-  border:1px solid #314b70;
-  background:#12233e;
-  padding:7px 12px;
-  border-radius:30px;
-  font-size:13px;
-  font-weight:700;
-}
 
 /* FOOTER */
 
@@ -471,24 +461,18 @@ a:hover{color:#fff}
   flex-wrap:wrap;
 }
 
-.back-top{
-  display:inline-block;
-  margin-top:15px;
-  font-size:13px;
-  font-weight:800;
-}
-
 /* RESPONSIVE */
 
 @media(max-width:800px){
-  .layout{grid-template-columns:1fr}
   .posts{grid-template-columns:1fr}
   .trending-grid{grid-template-columns:1fr}
+
   .nav{
     align-items:flex-start;
     padding:14px 0;
     flex-direction:column;
   }
+
   .navlinks{gap:14px}
   .hero{padding-top:38px}
 }
@@ -496,10 +480,15 @@ a:hover{color:#fff}
 @media(max-width:520px){
   .wrap{width:min(100% - 26px,1120px)}
   .trending{padding:18px}
-  .trend-card{padding:14px}
-  .article-section{padding:20px 17px}
-  .article-section h2{font-size:25px}
+  .trend-card{padding:15px}
+  .trend-number{
+    flex-basis:37px;
+    width:37px;
+    height:37px;
+  }
+  .about-blog,.faq-section,.play-section{padding:20px 17px}
   .hero h1{font-size:36px}
+  .trending-top h2{font-size:25px}
 }
 </style>
 
@@ -509,7 +498,7 @@ a:hover{color:#fff}
   "@type":"Blog",
   "name":"PlayZone Blog",
   "url":"https://playzone-6rp.pages.dev/blog/",
-  "description":"Parenting guides, children's educational gaming articles, screen time advice and browser gaming strategies.",
+  "description":"Parenting guides, educational gaming articles, screen time advice and browser gaming strategies.",
   "publisher":{
     "@type":"Organization",
     "name":"PlayZone",
@@ -518,28 +507,28 @@ a:hover{color:#fff}
   "blogPost":[
     {
       "@type":"BlogPosting",
-      "headline":"How to Reduce Children's Screen Time with Educational Games",
-      "url":"https://playzone-6rp.pages.dev/blog/#reduce-childrens-screen-time"
+      "headline":"How to Reduce Kids' Screen Time with Educational Games",
+      "url":"https://playzone-6rp.pages.dev/blog/screen-time-learning-games-for-kids.html"
     },
     {
       "@type":"BlogPosting",
-      "headline":"Best Educational Games for Kids: Learning While Playing",
-      "url":"https://playzone-6rp.pages.dev/blog/#educational-games-for-kids"
+      "headline":"Best Educational Games for Kids to Learn While Playing",
+      "url":"https://playzone-6rp.pages.dev/blog/best-educational-games-for-kids.html"
     },
     {
       "@type":"BlogPosting",
       "headline":"Educational Games vs Regular Video Games for Children",
-      "url":"https://playzone-6rp.pages.dev/blog/#educational-vs-regular-games"
+      "url":"https://playzone-6rp.pages.dev/blog/educational-games-vs-regular-games.html"
     },
     {
       "@type":"BlogPosting",
       "headline":"Healthy Screen Time Rules for Kids: A Parent's Guide",
-      "url":"https://playzone-6rp.pages.dev/blog/#healthy-screen-time-rules"
+      "url":"https://playzone-6rp.pages.dev/blog/healthy-screen-time-rules-for-kids.html"
     },
     {
       "@type":"BlogPosting",
-      "headline":"How Parents Can Use Learning Games to Support Children's Skills",
-      "url":"https://playzone-6rp.pages.dev/blog/#parents-and-learning-games"
+      "headline":"How Parents Can Use Learning Games to Improve Children's Skills",
+      "url":"https://playzone-6rp.pages.dev/blog/parents-guide-to-learning-games.html"
     }
   ]
 }
@@ -568,6 +557,8 @@ a:hover{color:#fff}
     <a href="/">Home</a> / Blog
   </div>
 
+  <!-- HERO -->
+
   <section class="hero">
     <div class="eyebrow">PLAYZONE KNOWLEDGE HUB</div>
 
@@ -591,823 +582,180 @@ a:hover{color:#fff}
     </div>
   </section>
 
-  <!-- TRENDING PARENT ARTICLES -->
+  <!-- FIVE SEPARATE ARTICLE CARDS -->
 
   <section class="trending" id="trending-parents">
 
     <div class="trending-top">
       <div>
-        <span class="tag">TRENDING • PARENTING & CHILD DEVELOPMENT</span>
-        <h2>Trending Articles for Parents</h2>
+        <span class="tag">PARENTING • EDUCATION • DIGITAL WELLBEING</span>
+        <h2>Articles for Parents & Families</h2>
       </div>
     </div>
 
     <p class="trending-intro">
-      Children use digital devices for entertainment, communication and
-      sometimes learning. Parents can help make that time more meaningful.
-      These guides explore educational games, screen time routines and
-      practical ways to support children's learning through balanced play.
+      Explore our collection of helpful articles about children's screen time,
+      educational games, healthy digital habits and learning through play.
+      Each guide opens on its own dedicated page so you can read the complete
+      article without leaving the blog homepage content behind.
     </p>
 
     <div class="trending-grid">
 
-      <a class="trend-card" href="#reduce-childrens-screen-time">
+      <article class="trend-card">
         <span class="trend-number">01</span>
-        <div>
-          <h3>How to Reduce Children's Screen Time with Educational Games</h3>
-          <p>Practical ideas for replacing some passive screen habits with purposeful, interactive activities.</p>
-          <span class="small-link">Read the guide →</span>
+        <div class="trend-content">
+          <h3>How to Reduce Kids' Screen Time with Educational Games</h3>
+          <p>
+            Discover practical ways to build healthier screen habits,
+            introduce interactive learning activities and balance digital
+            entertainment with offline play.
+          </p>
+          <a class="small-link" href="/blog/screen-time-learning-games-for-kids.html">
+            Read More →
+          </a>
         </div>
-      </a>
+      </article>
 
-      <a class="trend-card" href="#educational-games-for-kids">
+      <article class="trend-card">
         <span class="trend-number">02</span>
-        <div>
-          <h3>Best Educational Games for Kids: Learning While Playing</h3>
-          <p>Explore puzzles, matching activities, memory games and other learning-focused game types.</p>
-          <span class="small-link">Read the guide →</span>
+        <div class="trend-content">
+          <h3>Best Educational Games for Kids to Learn While Playing</h3>
+          <p>
+            Explore memory games, matching activities, number puzzles,
+            word games and other interactive ways children can practise
+            different skills.
+          </p>
+          <a class="small-link" href="/blog/best-educational-games-for-kids.html">
+            Read More →
+          </a>
         </div>
-      </a>
+      </article>
 
-      <a class="trend-card" href="#educational-vs-regular-games">
+      <article class="trend-card">
         <span class="trend-number">03</span>
-        <div>
+        <div class="trend-content">
           <h3>Educational Games vs Regular Video Games for Children</h3>
-          <p>Understand the differences and how parents can make thoughtful choices about digital play.</p>
-          <span class="small-link">Read the guide →</span>
+          <p>
+            Understand the differences between learning-focused activities
+            and entertainment games, and learn what parents should consider
+            before choosing a game.
+          </p>
+          <a class="small-link" href="/blog/educational-games-vs-regular-games.html">
+            Read More →
+          </a>
         </div>
-      </a>
+      </article>
 
-      <a class="trend-card" href="#healthy-screen-time-rules">
+      <article class="trend-card">
         <span class="trend-number">04</span>
-        <div>
+        <div class="trend-content">
           <h3>Healthy Screen Time Rules for Kids: A Parent's Guide</h3>
-          <p>Build a family routine that makes room for sleep, physical activity, schoolwork and play.</p>
-          <span class="small-link">Read the guide →</span>
+          <p>
+            Learn how to create balanced family routines that make room
+            for sleep, schoolwork, physical activity, family time and
+            responsible digital entertainment.
+          </p>
+          <a class="small-link" href="/blog/healthy-screen-time-rules-for-kids.html">
+            Read More →
+          </a>
         </div>
-      </a>
+      </article>
 
-      <a class="trend-card" href="#parents-and-learning-games">
+      <article class="trend-card">
         <span class="trend-number">05</span>
-        <div>
-          <h3>How Parents Can Use Learning Games to Support Children's Skills</h3>
-          <p>Simple ways to play together, ask useful questions and encourage children to think independently.</p>
-          <span class="small-link">Read the guide →</span>
+        <div class="trend-content">
+          <h3>How Parents Can Use Learning Games to Improve Children's Skills</h3>
+          <p>
+            Find simple ways to play together, encourage curiosity,
+            ask meaningful questions and connect digital activities
+            with everyday learning experiences.
+          </p>
+          <a class="small-link" href="/blog/parents-guide-to-learning-games.html">
+            Read More →
+          </a>
         </div>
-      </a>
+      </article>
 
     </div>
   </section>
 
-  <!-- ARTICLE 1 -->
+  <!-- ABOUT PLAYZONE CONTENT -->
 
-  <article class="article-section" id="reduce-childrens-screen-time">
+  <section class="about-blog" id="about-playzone-blog">
 
-    <span class="tag">PARENTING GUIDE • SCREEN TIME</span>
+    <span class="tag">ABOUT PLAYZONE</span>
 
-    <h2>How to Reduce Children's Screen Time with Educational Games</h2>
+    <h2>Explore, Play and Learn with PlayZone</h2>
 
-    <div class="article-meta">A practical guide for parents and families</div>
-
-    <p>
-      Screens have become a normal part of modern childhood. Children may
-      use phones, tablets, computers and televisions for entertainment,
-      communication and school-related activities. Technology itself is
-      not automatically harmful, but the way children use it matters.
-    </p>
-
-    <p>
-      Some children spend long periods watching random videos or switching
-      between games without a clear purpose. Parents who want to improve
-      these habits do not necessarily need to remove every digital activity.
-      A more practical approach is to introduce variety and guide children
-      towards activities that encourage curiosity, problem-solving and
-      active participation.
-    </p>
-
-    <h3>Why does children's screen time need attention?</h3>
-
-    <p>
-      When screen use regularly replaces sleep, outdoor play, reading,
-      family conversations or homework, it can affect a child's daily
-      routine. Long periods of passive entertainment may also leave fewer
-      opportunities for children to practise other important activities.
-    </p>
-
-    <p>
-      The goal should not be to treat every screen as a problem. Instead,
-      parents can look at what their child is watching or playing, how long
-      the activity lasts and what other parts of life may be getting less
-      attention.
-    </p>
-
-    <h3>Replace some passive screen time with active learning</h3>
-
-    <p>
-      One useful idea is to introduce educational games as one option
-      instead of allowing all digital time to become unplanned entertainment.
-      For example, a child who enjoys colourful games may also enjoy
-      matching pictures, arranging objects, solving simple puzzles or
-      identifying patterns.
-    </p>
-
-    <ul>
-      <li><strong>Memory games:</strong> Encourage children to remember pictures, positions and sequences.</li>
-      <li><strong>Matching games:</strong> Give children opportunities to identify similarities and relationships.</li>
-      <li><strong>Number puzzles:</strong> Help children practise number recognition and basic reasoning.</li>
-      <li><strong>Word games:</strong> Introduce spelling, vocabulary and language activities.</li>
-      <li><strong>Logic puzzles:</strong> Encourage children to think through a problem before choosing an answer.</li>
-    </ul>
-
-    <p>
-      These activities can make digital play more interactive. However,
-      a game should not automatically be considered educational just
-      because it uses numbers, letters or colourful graphics. Parents
-      should look at the actual activity and whether it suits the child's
-      age and abilities.
-    </p>
-
-    <h3>Make a simple screen time transition plan</h3>
-
-    <p>
-      Sudden changes can be difficult for children, especially if they are
-      used to having unlimited access to devices. A gradual routine can
-      make the transition easier.
-    </p>
-
-    <ol>
-      <li>Notice when your child usually uses a phone, tablet or computer.</li>
-      <li>Decide which activities are necessary and which are mainly entertainment.</li>
-      <li>Introduce a short learning activity as an alternative during an appropriate part of the day.</li>
-      <li>Set a clear stopping point before the activity begins.</li>
-      <li>Offer non-screen choices such as drawing, outdoor play, reading or building blocks.</li>
-      <li>Review the routine together and make reasonable adjustments.</li>
-    </ol>
-
-    <div class="article-highlight">
-      The purpose is not to replace every ordinary game with a lesson.
-      Children also need free play, imagination, movement, rest and time
-      with other people.
-    </div>
-
-    <h3>Choose games that encourage participation</h3>
-
-    <p>
-      Parents can look for games that ask children to make decisions rather
-      than simply watch animations. A useful activity gives a child a
-      manageable challenge, understandable instructions and an opportunity
-      to try again.
-    </p>
-
-    <p>
-      You can explore simple activities in the
-      <a href="/#games">PlayZone games collection</a>.
-      Depending on the child's age and experience, matching games,
-      number puzzles and memory activities may provide a starting point.
-    </p>
-
-    <h3>Do not forget offline activities</h3>
-
-    <p>
-      Educational games are only one part of a balanced routine. Children
-      also learn through conversation, physical activity, pretend play,
-      books, household activities and spending time with family.
-    </p>
-
-    <p>
-      Parents can connect a digital activity to the real world. After a
-      matching game, for example, ask the child to find similar objects
-      around the home. After a number puzzle, practise counting toys,
-      steps or everyday items together.
-    </p>
-
-    <h3>Final thoughts</h3>
-
-    <p>
-      Reducing excessive screen time is often about building better habits,
-      not simply taking devices away. By combining age-appropriate
-      educational games with offline activities, clear boundaries and
-      family involvement, parents can help children develop a healthier
-      relationship with technology.
-    </p>
-
-    <div class="article-end">
-      <strong>Related:</strong>
-      <a href="#healthy-screen-time-rules">Healthy Screen Time Rules for Kids</a>
-      ·
-      <a href="#educational-games-for-kids">Educational Games for Kids</a>
-    </div>
-
-  </article>
-
-  <!-- ARTICLE 2 -->
-
-  <article class="article-section" id="educational-games-for-kids">
-
-    <span class="tag">EDUCATIONAL GAMES • LEARNING THROUGH PLAY</span>
-
-    <h2>Best Educational Games for Kids: Learning While Playing</h2>
-
-    <div class="article-meta">A parent-friendly guide to different learning game types</div>
-
-    <p>
-      Children naturally enjoy activities that allow them to explore,
-      experiment and discover something new. Games can provide an
-      engaging way to practise certain skills when the activity is
-      appropriate for the child's age and learning level.
-    </p>
-
-    <p>
-      Educational games for kids come in many forms. Some focus on
-      numbers and letters, while others encourage memory, observation,
-      problem-solving and logical thinking. The best choice depends on
-      what a child enjoys and what skill a parent wants to encourage.
-    </p>
-
-    <h3>1. Memory games for attention and recall</h3>
-
-    <p>
-      Memory games often show a group of pictures or objects and ask
-      children to remember where they appeared. Children may need to
-      find matching pairs or recall a sequence.
-    </p>
-
-    <p>
-      These activities provide opportunities to practise observation,
-      visual recall and concentration. Parents can make the activity
-      more interactive by asking children to describe the pictures
-      they remember.
-    </p>
-
-    <h3>2. Matching games for recognition and categorisation</h3>
-
-    <p>
-      Matching games ask children to connect related items. A child
-      might match an animal with its name, a vehicle with its picture
-      or two identical objects.
-    </p>
-
-    <p>
-      This type of activity can introduce recognition, categorisation
-      and vocabulary practice. Start with familiar objects and gradually
-      introduce new ones when the child is ready.
-    </p>
-
-    <h3>3. Number games for basic mathematics</h3>
-
-    <p>
-      Number-based games can give children opportunities to recognise
-      digits, compare quantities, count objects and practise simple
-      calculations.
-    </p>
-
-    <p>
-      Parents should choose challenges that match the child's current
-      ability. A game that is far too difficult may cause frustration,
-      while an activity that is too easy may not hold the child's interest.
-    </p>
-
-    <h3>4. Word games for vocabulary and spelling</h3>
-
-    <p>
-      Word searches, letter matching and simple spelling challenges
-      can encourage children to notice letters and explore words.
-      Parents can support the activity by reading words aloud,
-      discussing their meanings and using them in everyday sentences.
-    </p>
-
-    <h3>5. Logic puzzles for problem-solving</h3>
-
-    <p>
-      Logic games introduce challenges that require children to think
-      about possible solutions. They may need to arrange objects,
-      recognise patterns or work out which move makes sense.
-    </p>
-
-    <p>
-      Encourage children to explain how they reached an answer.
-      The reasoning process is often more useful than simply finishing
-      the game quickly.
-    </p>
-
-    <h3>How to choose an educational game for your child</h3>
-
-    <ul>
-      <li><strong>Age suitability:</strong> Check whether the instructions and challenge level are appropriate.</li>
-      <li><strong>Clear purpose:</strong> Understand what the child is expected to practise.</li>
-      <li><strong>Simple controls:</strong> Avoid games that are unnecessarily difficult to operate.</li>
-      <li><strong>Reasonable difficulty:</strong> Look for activities that offer a manageable challenge.</li>
-      <li><strong>Safe experience:</strong> Check for advertising, external links, chat features and in-app purchases.</li>
-      <li><strong>Healthy stopping points:</strong> Prefer activities that can be completed in a natural session.</li>
-    </ul>
-
-    <div class="article-highlight">
-      A game is not automatically educational because it has a learning
-      label. Parents should check the actual content, the skills being
-      practised and whether the experience is suitable for their child.
-    </div>
-
-    <h3>Make learning games more meaningful</h3>
-
-    <p>
-      Parents can make a simple game more valuable by talking about it.
-      Ask questions such as:
-    </p>
-
-    <ul>
-      <li>What made you choose that answer?</li>
-      <li>Which item was the easiest to remember?</li>
-      <li>Can you find another example of this object?</li>
-      <li>What would you try differently next time?</li>
-    </ul>
-
-    <p>
-      These conversations encourage children to explain their thinking
-      and connect the activity with things they already know.
-    </p>
-
-    <h3>Explore learning activities on PlayZone</h3>
-
-    <p>
-      Parents can explore the
-      <a href="/#games">PlayZone game collection</a>
-      and look for activities that suit their child's interests.
-      Matching activities and puzzles can be a starting point for
-      supervised, purposeful play.
-    </p>
-
-    <h3>Final thoughts</h3>
-
-    <p>
-      Educational games can support practice and curiosity when used
-      thoughtfully. They work best as one part of a wider learning
-      environment that includes reading, conversation, creative play,
-      movement and real-world experiences.
-    </p>
-
-    <div class="article-end">
-      <strong>Related:</strong>
-      <a href="#parents-and-learning-games">Parents and Learning Games</a>
-      ·
-      <a href="#reduce-childrens-screen-time">Reducing Children's Screen Time</a>
-    </div>
-
-  </article>
-
-  <!-- ARTICLE 3 -->
-
-  <article class="article-section" id="educational-vs-regular-games">
-
-    <span class="tag">PARENTING • GAME CHOICES</span>
-
-    <h2>Educational Games vs Regular Video Games for Children</h2>
-
-    <div class="article-meta">Understanding different types of digital play</div>
-
-    <p>
-      Children have access to many types of digital games. Some are
-      designed around learning activities, while others focus mainly
-      on entertainment, competition, adventure or storytelling.
-      Parents may wonder whether educational games are always a better
-      choice than regular video games.
-    </p>
-
-    <p>
-      The answer is not simply that one type is good and the other is bad.
-      Different games offer different experiences. What matters is the
-      content, the child's age, the way the game is used and whether
-      gaming is balanced with other daily activities.
-    </p>
-
-    <h3>What are educational games?</h3>
-
-    <p>
-      Educational games are designed to include learning goals or
-      activities that encourage practice. They may focus on mathematics,
-      language, memory, matching, science, geography or problem-solving.
-    </p>
-
-    <p>
-      For example, a matching game may ask a child to connect an animal
-      picture with its name. A number puzzle may encourage the child to
-      recognise numbers or think about a solution.
-    </p>
-
-    <h3>What are regular video games?</h3>
-
-    <p>
-      Regular video games are generally created primarily for
-      entertainment. They may include racing, sports, adventure,
-      action, simulation, puzzles and many other genres.
-    </p>
-
-    <p>
-      Some entertainment games also involve planning, coordination,
-      creativity or problem-solving. However, those features do not
-      automatically make every game suitable for every child.
-    </p>
-
-    <h3>Key differences parents can consider</h3>
-
-    <ul>
-      <li><strong>Main purpose:</strong> Educational games usually have a defined learning objective, while entertainment games mainly aim to provide an enjoyable experience.</li>
-      <li><strong>Content:</strong> Learning games may focus on school-related or developmental topics. Other games may include fantasy, competition, action or storytelling.</li>
-      <li><strong>Challenge:</strong> Both types can include challenges, levels, rewards and progress systems.</li>
-      <li><strong>Parent involvement:</strong> Both can become opportunities for discussion when parents participate.</li>
-      <li><strong>Suitability:</strong> The child's age, maturity and individual needs should guide the choice.</li>
-    </ul>
-
-    <h3>Can regular games also involve useful skills?</h3>
-
-    <p>
-      Some games involve planning, spatial awareness, coordination,
-      creative thinking or cooperation. For example, certain puzzle
-      games require players to consider different possible moves.
-      Building and simulation games may invite experimentation.
-    </p>
-
-    <p>
-      However, it is important not to assume that every game improves
-      a particular skill. The actual activity matters, and claims about
-      learning benefits should be considered carefully.
-    </p>
-
-    <h3>What should parents check before choosing a game?</h3>
-
-    <ol>
-      <li>Review the game's content and age guidance.</li>
-      <li>Check whether it includes advertising or purchases.</li>
-      <li>Look for online chat, multiplayer communication and external links.</li>
-      <li>Understand whether the game encourages repeated or lengthy sessions.</li>
-      <li>Consider whether the game fits the family's screen time routine.</li>
-      <li>Talk with the child about what they enjoy and what they learn from it.</li>
-    </ol>
-
-    <div class="article-highlight">
-      The best game is not necessarily the one with the most educational
-      labels. It is the one that is suitable for the child, offers an
-      appropriate experience and fits into a healthy daily routine.
-    </div>
-
-    <h3>Finding a healthy balance</h3>
-
-    <p>
-      Children do not need to spend all their digital time on educational
-      activities. Entertainment and imaginative play also have a place
-      in childhood. Parents can set reasonable boundaries while making
-      sure that games do not regularly replace sleep, physical activity,
-      school responsibilities or time with family.
-    </p>
-
-    <p>
-      Explore different activities in the
-      <a href="/#games">PlayZone games collection</a>,
-      and choose only those that are appropriate for your child.
-    </p>
-
-    <h3>Final thoughts</h3>
-
-    <p>
-      Educational and regular video games can serve different purposes.
-      Parents can make informed decisions by reviewing content,
-      considering age suitability and maintaining a balanced routine.
-      A thoughtful approach is more useful than judging every game
-      by its category alone.
-    </p>
-
-    <div class="article-end">
-      <strong>Related:</strong>
-      <a href="#educational-games-for-kids">Educational Games for Kids</a>
-      ·
-      <a href="#healthy-screen-time-rules">Healthy Screen Time Rules</a>
-    </div>
-
-  </article>
-
-  <!-- ARTICLE 4 -->
-
-  <article class="article-section" id="healthy-screen-time-rules">
-
-    <span class="tag">PARENTING GUIDE • DIGITAL WELLBEING</span>
-
-    <h2>Healthy Screen Time Rules for Kids: A Parent's Guide</h2>
-
-    <div class="article-meta">Practical ideas for creating a balanced family routine</div>
-
-    <p>
-      Creating healthy screen habits can be challenging for families.
-      Children may use devices for entertainment, schoolwork, video calls
-      and creative activities. Without a clear routine, it can become
-      difficult to balance digital activities with other important parts
-      of the day.
-    </p>
-
-    <p>
-      Healthy screen time is not only about counting minutes. Parents
-      should also consider what children are doing on a device, whether
-      the content is suitable and what activities are being displaced.
-    </p>
-
-    <h3>1. Create a family screen time routine</h3>
-
-    <p>
-      A predictable routine helps children understand when devices can
-      be used and when it is time to move on to another activity.
-      Parents can establish suitable device periods around school,
-      meals, homework, outdoor play and bedtime.
-    </p>
-
-    <p>
-      The routine should reflect the child's age, family circumstances,
-      school requirements and individual needs. A plan that works for
-      one family may not work for another.
-    </p>
-
-    <h3>2. Protect sleep and bedtime</h3>
-
-    <p>
-      Sleep is an essential part of children's health and development.
-      Families can create a calm bedtime routine and avoid allowing
-      entertainment screens to interfere with sleep.
-    </p>
-
-    <p>
-      Consider keeping devices out of bedrooms at night or establishing
-      a family charging area outside sleeping spaces. Follow age-appropriate
-      sleep guidance and your child's individual needs.
-    </p>
-
-    <h3>3. Make room for physical activity</h3>
-
-    <p>
-      Children need opportunities to move, play and explore away from
-      screens. Outdoor activities, sports, walking, dancing and active
-      indoor games can help make movement part of everyday life.
-    </p>
-
-    <p>
-      Parents can make this easier by offering enjoyable activities
-      instead of relying only on telling children to stop using a device.
-    </p>
-
-    <h3>4. Keep meals and family conversations device-free</h3>
-
-    <p>
-      Family meals and conversations provide opportunities to connect.
-      Setting aside devices during these moments can help everyone
-      focus on one another.
-    </p>
-
-    <h3>5. Choose content carefully</h3>
-
-    <p>
-      Not all screen activities are the same. A video call with family,
-      a school assignment, a creative project and an entertainment game
-      have different purposes.
-    </p>
-
-    <p>
-      Parents should review games and applications before children use
-      them. Check age guidance, privacy settings, advertising, purchases,
-      chat features and external links.
-    </p>
-
-    <h3>6. Use educational activities thoughtfully</h3>
-
-    <p>
-      Educational games can be one option in a balanced digital routine.
-      A short matching activity, number puzzle or memory game may offer
-      a more interactive alternative to some passive entertainment.
-    </p>
-
-    <p>
-      Still, educational activities should not take over a child's
-      schedule. Reading physical books, drawing, building, talking
-      and playing outdoors remain important.
-    </p>
-
-    <h3>7. Set a good example as a parent</h3>
-
-    <p>
-      Children notice how adults use their devices. Parents can support
-      healthy habits by putting phones away during conversations,
-      meals and family activities.
-    </p>
-
-    <p>
-      Explain the reason for household rules and follow them consistently.
-      Shared expectations are often easier for children to understand
-      than rules that apply only to them.
-    </p>
-
-    <h3>8. Make transitions easier</h3>
-
-    <p>
-      Some children find it difficult to stop an enjoyable activity.
-      Giving a reminder before the session ends can help them prepare.
-      You can also agree on a natural stopping point, such as finishing
-      a puzzle or completing a level, when appropriate.
-    </p>
-
-    <div class="article-highlight">
-      A healthy routine should leave enough room for sleep, learning,
-      relationships, physical activity, creativity and relaxation.
-      Screen time is only one part of a child's day.
-    </div>
-
-    <h3>When should parents review the routine?</h3>
-
-    <p>
-      If device use regularly causes arguments, affects sleep, interferes
-      with school responsibilities or replaces activities the child
-      previously enjoyed, it may be time to review the family's approach.
-      Parents can discuss concerns with a qualified healthcare or child
-      development professional when they need individual guidance.
-    </p>
-
-    <h3>Final thoughts</h3>
-
-    <p>
-      Healthy screen habits are built through clear expectations,
-      suitable content and consistent family routines. Rather than
-      focusing only on restrictions, parents can help children discover
-      enjoyable alternatives and learn how to use technology responsibly.
-    </p>
-
-    <div class="article-end">
-      <strong>Related:</strong>
-      <a href="#reduce-childrens-screen-time">Reducing Children's Screen Time</a>
-      ·
-      <a href="#parents-and-learning-games">Parents and Learning Games</a>
-    </div>
-
-  </article>
-
-  <!-- ARTICLE 5 -->
-
-  <article class="article-section" id="parents-and-learning-games">
-
-    <span class="tag">PARENTING • LEARNING TOGETHER</span>
-
-    <h2>How Parents Can Use Learning Games to Support Children's Skills</h2>
-
-    <div class="article-meta">Ideas for making digital activities more interactive</div>
-
-    <p>
-      Children often learn through exploring, asking questions and
-      practising new ideas. Parents play an important role in creating
-      opportunities for these experiences. Learning games can provide
-      one way to make practice more engaging when an activity is
-      appropriate for the child's age and interests.
-    </p>
-
-    <p>
-      A parent does not need to be a teacher or technology expert to
-      participate. Simple conversations, encouragement and shared
-      activities can help children think about what they are doing.
-    </p>
-
-    <h3>Play together instead of simply handing over a device</h3>
-
-    <p>
-      When possible, sit with your child and explore a learning activity
-      together. Let the child make choices, try different answers and
-      explain what they notice.
-    </p>
-
-    <p>
-      Your role is not to provide every answer. Instead, encourage the
-      child to think through the challenge and discover possible
-      solutions.
-    </p>
-
-    <h3>Ask questions that encourage thinking</h3>
-
-    <p>
-      The questions parents ask can turn a simple activity into a
-      conversation. For example:
-    </p>
-
-    <ul>
-      <li>What do you think will happen if you choose this option?</li>
-      <li>How did you recognise the matching picture?</li>
-      <li>Can you explain how you solved that puzzle?</li>
-      <li>What was difficult about this activity?</li>
-      <li>Would you try a different strategy next time?</li>
-    </ul>
-
-    <h3>Encourage effort rather than only scores</h3>
-
-    <p>
-      Children may become focused on points, levels and winning.
-      Parents can also recognise effort, patience and thoughtful
-      problem-solving.
-    </p>
-
     <p>
-      Instead of praising only a high score, notice when a child tries
-      again, reads instructions carefully or explains a solution.
-      This helps make the process of learning part of the experience.
+      PlayZone is an online gaming platform where visitors can explore
+      browser-based games and enjoy different types of interactive
+      entertainment. Our collection includes arcade games, puzzles,
+      racing challenges, action games and other experiences that can
+      be enjoyed directly through a web browser.
     </p>
 
-    <h3>Connect digital games with real-world activities</h3>
-
     <p>
-      One of the simplest ways to extend a learning activity is to
-      connect it with something outside the screen.
+      We believe online gaming should be easy to access and enjoyable
+      across different devices. That is why PlayZone focuses on a
+      straightforward browsing experience, accessible game pages
+      and a growing collection of games for different interests.
     </p>
-
-    <ul>
-      <li>After an animal matching game, read a book about animals or visit a suitable nature area.</li>
-      <li>After a number puzzle, count everyday objects together.</li>
-      <li>After a colour activity, find objects around the home with the same colours.</li>
-      <li>After a word game, ask the child to use a new word in a sentence.</li>
-      <li>After a memory game, play a simple offline remembering game with household objects.</li>
-    </ul>
-
-    <h3>Choose the right level of difficulty</h3>
 
-    <p>
-      An activity should offer a challenge without becoming overwhelming.
-      If a child is struggling, simplify the task or provide a small hint.
-      If the activity is consistently too easy, introduce a slightly
-      more challenging option.
-    </p>
+    <h3>Gaming Guides and Helpful Articles</h3>
 
     <p>
-      Children develop at different rates, so avoid comparing one child's
-      performance with another. Pay attention to the child's own progress
-      and interests.
+      The PlayZone Blog shares guides that help visitors understand
+      different game genres, learn basic strategies and discover
+      activities they may enjoy. Our articles cover topics such as
+      puzzle-solving, racing games, arcade challenges and beginner
+      gaming tips.
     </p>
 
-    <h3>Build a balanced learning routine</h3>
-
     <p>
-      Learning games should complement, not replace, other experiences.
-      A balanced routine can include:
+      We also publish parent-focused content about educational games,
+      children's screen habits and responsible digital play. These
+      articles are intended to provide general information and practical
+      ideas. Every child and family is different, so parents should
+      consider their own circumstances when choosing digital activities.
     </p>
-
-    <ul>
-      <li>Reading and storytelling.</li>
-      <li>Drawing, colouring and creative projects.</li>
-      <li>Outdoor play and physical activity.</li>
-      <li>Family conversations and shared responsibilities.</li>
-      <li>Age-appropriate puzzles and learning games.</li>
-      <li>Enough time for rest and sleep.</li>
-    </ul>
 
-    <h3>Keep digital safety in mind</h3>
+    <h3>Games for Different Interests</h3>
 
     <p>
-      Before a child uses an online game, parents should check the
-      website or application. Look for suitable content, privacy
-      information, advertising, external links and communication
-      features.
+      Whether you enjoy solving puzzles, matching colourful objects,
+      racing through challenging tracks or exploring action games,
+      PlayZone aims to offer a variety of browser gaming experiences.
+      You can visit our
+      <a href="/#games"><strong>online games collection</strong></a>
+      to discover available games and choose an activity that interests you.
     </p>
 
-    <p>
-      Younger children may need an adult nearby while using digital
-      activities. Parents should also explain basic online safety,
-      including not sharing personal information with strangers.
-    </p>
+    <h3>Our Approach to Responsible Gaming</h3>
 
-    <div class="article-highlight">
-      The most useful part of playing together may be the conversation
-      that happens around the game. Ask questions, listen to the child's
-      ideas and connect digital activities with real experiences.
-    </div>
-
-    <h3>Explore suitable games together</h3>
-
     <p>
-      Visit the <a href="/#games">PlayZone games collection</a>
-      with your child and explore activities that match their interests.
-      Parents should always review a game's content and suitability
-      before allowing a child to play.
+      We encourage visitors to enjoy games as part of a balanced
+      lifestyle. For children, parents and guardians should review
+      game content, consider age suitability and maintain reasonable
+      screen time routines. Digital entertainment should leave room
+      for education, physical activity, sleep, creativity and
+      meaningful time with family and friends.
     </p>
-
-    <h3>Final thoughts</h3>
 
     <p>
-      Parents can make learning games more meaningful by participating,
-      encouraging curiosity and connecting digital activities with
-      everyday experiences. A supportive approach helps children enjoy
-      practice while maintaining a healthy balance between online
-      and offline life.
+      Our goal is to make PlayZone a useful destination for browser
+      gaming and helpful gaming information, with content that is
+      straightforward, accessible and easy to explore.
     </p>
 
-    <div class="article-end">
-      <strong>Related:</strong>
-      <a href="#educational-games-for-kids">Best Educational Games for Kids</a>
-      ·
-      <a href="#healthy-screen-time-rules">Healthy Screen Time Rules</a>
-    </div>
+    <a class="btn" href="/#games">Explore PlayZone Games →</a>
 
-  </article>
+  </section>
 
-  <!-- GENERAL GAMING GUIDES -->
+  <!-- LATEST GAMING GUIDES -->
 
-  <section id="gaming-guides">
+  <section class="guides-section" id="gaming-guides">
 
     <div class="section-heading">
       <span class="tag">MORE FROM PLAYZONE</span>
@@ -1488,64 +836,62 @@ a:hover{color:#fff}
 
   <!-- FAQ -->
 
-  <section class="article-section" id="parenting-faq">
+  <section class="faq-section" id="parenting-faq">
 
     <span class="tag">COMMON QUESTIONS</span>
-    <h2>Frequently Asked Questions About Kids' Screen Time and Learning Games</h2>
+    <h2>Frequently Asked Questions About PlayZone and Learning Games</h2>
 
     <div class="faq-item">
-      <h3>Are educational games good for children?</h3>
+      <h3>What is PlayZone?</h3>
       <p>
-        Age-appropriate educational games can provide opportunities
-        to practise skills such as memory, number recognition,
-        vocabulary and problem-solving. Their usefulness depends
-        on the activity, the child and how the game is used.
+        PlayZone is an online gaming platform where visitors can
+        explore browser-based games, including puzzles, arcade games,
+        racing challenges and other gaming experiences.
       </p>
     </div>
 
     <div class="faq-item">
-      <h3>How can I reduce my child's screen time?</h3>
+      <h3>Does PlayZone have educational games for children?</h3>
       <p>
-        Create a predictable family routine, protect sleep time,
-        encourage outdoor activities and offer enjoyable offline
-        alternatives. Gradual changes may be easier to maintain
-        than sudden restrictions.
+        PlayZone includes different types of interactive games and
+        activities. Parents should review each game's content and
+        suitability before allowing children to play.
       </p>
     </div>
 
     <div class="faq-item">
-      <h3>What are some educational games for young children?</h3>
+      <h3>Can educational games help children practise useful skills?</h3>
       <p>
-        Depending on age and ability, parents can explore simple
-        matching games, memory activities, picture recognition,
-        basic number puzzles and age-appropriate word games.
+        Age-appropriate activities may provide opportunities to practise
+        memory, number recognition, vocabulary, matching and problem-solving.
+        Their usefulness depends on the activity and the child.
       </p>
     </div>
 
     <div class="faq-item">
-      <h3>Should children only play educational games?</h3>
+      <h3>How can parents encourage healthy screen time habits?</h3>
       <p>
-        No. Children also need free play, imagination, recreation,
-        physical activity and social interaction. Educational
-        games can be one part of a balanced routine.
+        Families can create predictable routines, protect sleep time,
+        encourage physical activity and offer enjoyable offline
+        alternatives alongside suitable digital activities.
       </p>
     </div>
 
     <div class="faq-item">
-      <h3>Can parents play educational games with their children?</h3>
+      <h3>Are PlayZone games available on mobile devices?</h3>
       <p>
-        Yes. Parents can participate, ask questions, encourage
-        children to explain their thinking and connect game
-        activities with real-world experiences.
+        PlayZone is designed for browser access across different screen
+        sizes. Game compatibility can vary depending on the individual
+        game, browser and device.
       </p>
     </div>
 
     <div class="faq-item">
-      <h3>What should parents check before children play an online game?</h3>
+      <h3>Where can I find more gaming tips and guides?</h3>
       <p>
-        Review age suitability, content, advertising, external
-        links, privacy settings, chat features and in-app purchases.
-        Younger children may need adult supervision.
+        Visit the PlayZone Blog to explore articles about browser games,
+        puzzle strategies, arcade gameplay, parenting and educational
+        gaming topics.
       </p>
     </div>
 
@@ -1553,11 +899,16 @@ a:hover{color:#fff}
 
   <!-- PLAY AND PRACTISE -->
 
-  <section class="side-section">
-    <div class="section-heading">
-      <h2>Play and Practise on PlayZone</h2>
-      <p>Explore games and activities that match your interests.</p>
-    </div>
+  <section class="play-section">
+
+    <span class="tag">EXPLORE THE GAME COLLECTION</span>
+
+    <h2>Play and Practise on PlayZone</h2>
+
+    <p>
+      Discover different games and activities, explore new challenges
+      and find something enjoyable to play.
+    </p>
 
     <div class="category-links">
       <a href="/games/jewels-quest.html">Jewels Quest</a>
@@ -1572,12 +923,14 @@ a:hover{color:#fff}
     </div>
 
     <a class="btn" href="/#games">Browse All Games →</a>
+
   </section>
 
 </main>
 
 <footer class="footer">
   <div class="wrap footerinner">
+
     <span>© <span id="year"></span> PlayZone. All rights reserved.</span>
 
     <span>
@@ -1587,6 +940,7 @@ a:hover{color:#fff}
       <a href="/privacy-policy.html">Privacy</a> ·
       <a href="/contact.html">Contact</a>
     </span>
+
   </div>
 </footer>
 
