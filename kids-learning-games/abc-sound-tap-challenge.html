@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ABC Sound & Tap Challenge | Kids Learning Games | PlayZone</title>
+  <meta name="description" content="Play the free ABC Sound and Tap Challenge for kids. Listen to a letter, find uppercase and lowercase letters, practise phonics and earn stars.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://playzone-6rp.pages.dev/kids-learning-games/abc-sound-tap-challenge.html">
+  <meta name="theme-color" content="#10152b">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #0d1226;
+      --panel: #151d38;
+      --panel2: #1b2545;
+      --text: #f5f7ff;
+      --muted: #aab4d0;
+      --line: rgba(255,255,255,.11);
+      --blue: #5278ff;
+      --purple: #9b70ff;
+      --cyan: #48d7e8;
+      --pink: #ff75b7;
+      --yellow: #ffd166;
+      --green: #62dfa5;
+      --red: #ff8293;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; color: var(--text);
+      background:
+        radial-gradient(circle at 8% 0%, rgba(82,120,255,.18), transparent 30rem),
+        radial-gradient(circle at 95% 15%, rgba(255,117,183,.12), transparent 25rem),
+        var(--bg);
+      font-family: "DM Sans", sans-serif;
+      line-height: 1.55;
+    }
+    button { font: inherit; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1000px,calc(100% - 32px)); margin: auto; }
+
+    .topbar {
+      border-bottom: 1px solid var(--line);
+      background: rgba(13,18,38,.88);
+      backdrop-filter: blur(15px);
+    }
+    .nav { min-height: 66px; display: flex; align-items: center; justify-content: space-between; gap: 15px; }
+    .brand { font: 700 22px "Space Grotesk",sans-serif; display: flex; align-items: center; gap: 10px; }
+    .brand-icon {
+      width: 36px; height: 36px; display: grid; place-items: center;
+      border-radius: 11px; background: linear-gradient(135deg,var(--blue),var(--purple));
+    }
+    .back-link { color: #b9c7ff; font-size: 13px; font-weight: 700; }
+    .back-link:hover { color: white; }
+
+    .page-heading { text-align: center; padding: 38px 0 20px; }
+    .eyebrow {
+      display: inline-block; color: #8cecf5; background: rgba(72,215,232,.08);
+      border: 1px solid rgba(72,215,232,.22); border-radius: 50px;
+      padding: 6px 12px; font-size: 11px; font-weight: 800; letter-spacing: 1px;
+    }
+    h1,h2,h3 { font-family: "Space Grotesk",sans-serif; line-height: 1.15; }
+    h1 { font-size: clamp(30px,5vw,47px); letter-spacing: -1.8px; margin: 15px 0 9px; }
+    .gradient { background: linear-gradient(100deg,#72dff0,#9b8cff,#ff8cc6); color: transparent; background-clip: text; -webkit-background-clip: text; }
+    .page-heading p { color: var(--muted); max-width: 620px; margin: auto; font-size: 14px; }
+
+    .game-shell {
+      border: 1px solid var(--line); border-radius: 25px; overflow: hidden;
+      background: rgba(21,29,56,.91);
+      box-shadow: 0 25px 80px rgba(0,0,0,.22);
+      margin: 14px auto 35px;
+    }
+    .game-top {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--line);
+      background: rgba(255,255,255,.025);
+    }
+    .game-label { font-weight: 800; font-size: 14px; }
+    .level-label { color: var(--muted); font-size: 12px; }
+    .stats { display: flex; gap: 9px; }
+    .stat {
+      padding: 7px 11px; border: 1px solid var(--line);
+      border-radius: 11px; background: rgba(255,255,255,.04);
+      font-size: 12px; color: var(--muted); white-space: nowrap;
+    }
+    .stat strong { color: white; margin-left: 4px; }
+
+    .progress-wrap { padding: 13px 20px 0; }
+    .progress-info { display: flex; justify-content: space-between; color: var(--muted); font-size: 11px; margin-bottom: 7px; }
+    .progress-track { height: 8px; border-radius: 20px; background: rgba(255,255,255,.08); overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; border-radius: inherit; background: linear-gradient(90deg,var(--cyan),var(--purple)); transition: width .3s; }
+
+    .game-content { padding: 25px clamp(15px,4vw,36px) 30px; text-align: center; }
+    .instruction-card {
+      max-width: 650px; margin: 0 auto 20px; padding: 20px;
+      border-radius: 20px; border: 1px solid rgba(155,112,255,.25);
+      background: linear-gradient(120deg,rgba(82,120,255,.12),rgba(155,112,255,.10));
+    }
+    .instruction-small { font-size: 11px; color: var(--cyan); font-weight: 800; letter-spacing: 1.3px; }
+    .instruction-title { margin: 8px 0 5px; font: 700 clamp(21px,4vw,29px) "Space Grotesk",sans-serif; }
+    .instruction-sub { color: var(--muted); font-size: 13px; margin: 0; }
+    .target-letter {
+      display: inline-grid; place-items: center;
+      min-width: 78px; height: 78px; padding: 0 13px;
+      margin-top: 13px; border-radius: 23px;
+      color: white; font: 700 48px "Space Grotesk",sans-serif;
+      background: linear-gradient(135deg,var(--blue),var(--purple));
+      box-shadow: 0 10px 30px rgba(82,120,255,.3);
+    }
+    .sound-row { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 15px; }
+    .control-btn {
+      border: 1px solid var(--line); border-radius: 12px;
+      padding: 10px 15px; color: white; font-weight: 800;
+      background: rgba(255,255,255,.07); cursor: pointer;
+      transition: transform .15s,background .15s;
+    }
+    .control-btn:hover { transform: translateY(-2px); background: rgba(255,255,255,.12); }
+    .control-btn.primary { background: linear-gradient(120deg,var(--blue),var(--purple)); border: 0; }
+    .control-btn:focus-visible,.letter-button:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+
+    .choose-label { color: var(--muted); font-size: 13px; margin: 23px 0 13px; font-weight: 700; }
+    .letters-grid {
+      display: grid; grid-template-columns: repeat(6,minmax(0,1fr));
+      gap: 11px; max-width: 690px; margin: auto;
+    }
+    .letter-button {
+      min-height: 76px; border: 1px solid var(--line); border-radius: 17px;
+      color: white; background: rgba(255,255,255,.055);
+      font: 700 clamp(25px,4vw,34px) "Space Grotesk",sans-serif;
+      cursor: pointer; position: relative; overflow: hidden;
+      transition: transform .15s,border-color .15s,background .15s;
+      touch-action: manipulation;
+    }
+    .letter-button:hover:not(:disabled) { transform: translateY(-3px); background: rgba(82,120,255,.18); border-color: rgba(130,155,255,.65); }
+    .letter-button:disabled { cursor: default; opacity: .72; }
+    .letter-button.correct {
+      background: rgba(98,223,165,.18); border-color: var(--green);
+      color: #a6ffd2; animation: pop .35s ease;
+    }
+    .letter-button.wrong {
+      background: rgba(255,130,147,.15); border-color: var(--red);
+      color: #ffb1bd; animation: shake .3s ease;
+    }
+    @keyframes pop { 50% { transform: scale(1.1); } }
+    @keyframes shake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+
+    .feedback {
+      min-height: 53px; margin: 17px auto 0; max-width: 650px;
+      display: flex; justify-content: center; align-items: center;
+      padding: 10px 14px; border-radius: 13px;
+      color: var(--muted); font-weight: 700; font-size: 14px;
+    }
+    .feedback.good { color: #9dffd0; background: rgba(98,223,165,.09); }
+    .feedback.try { color: #ffc0c8; background: rgba(255,130,147,.08); }
+    .feedback.neutral { color: #c4d0f4; background: rgba(255,255,255,.04); }
+
+    .next-row { margin-top: 17px; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+    .settings {
+      display: flex; align-items: center; justify-content: center; flex-wrap: wrap;
+      gap: 12px; margin-top: 22px; color: var(--muted); font-size: 12px;
+    }
+    .settings label { display: inline-flex; align-items: center; gap: 7px; cursor: pointer; }
+    .settings input { accent-color: var(--blue); width: 16px; height: 16px; }
+    .mode-select {
+      background: var(--panel2); color: white; border: 1px solid var(--line);
+      border-radius: 9px; padding: 7px 10px;
+    }
+
+    .how-panel {
+      margin: 0 auto 50px; padding: 24px;
+      border: 1px solid var(--line); border-radius: 20px;
+      background: rgba(255,255,255,.025);
+    }
+    .how-panel h2 { font-size: 23px; margin: 0 0 12px; }
+    .how-panel p,.how-panel li { color: var(--muted); font-size: 14px; }
+    .how-panel ul { padding-left: 20px; margin-bottom: 0; }
+    footer { border-top: 1px solid var(--line); padding: 22px 0; color: var(--muted); font-size: 12px; }
+    .footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    footer a { color: #c4ceeb; }
+
+    .modal {
+      position: fixed; inset: 0; z-index: 50; display: none;
+      align-items: center; justify-content: center; padding: 18px;
+      background: rgba(5,8,20,.78); backdrop-filter: blur(8px);
+    }
+    .modal.show { display: flex; }
+    .modal-card {
+      width: min(430px,100%); padding: 30px; text-align: center;
+      border-radius: 24px; border: 1px solid var(--line);
+      background: #192342; box-shadow: 0 20px 70px rgba(0,0,0,.4);
+    }
+    .modal-star { font-size: 55px; }
+    .modal-card h2 { margin: 9px 0; font-size: 28px; }
+    .modal-card p { color: var(--muted); }
+    .modal-actions { display: flex; justify-content: center; gap: 9px; flex-wrap: wrap; }
+
+    @media(max-width:650px) {
+      .container { width: min(100% - 22px,1000px); }
+      .nav { min-height: 59px; }
+      .brand { font-size: 19px; }
+      .page-heading { padding-top: 28px; }
+      .game-top { padding: 13px; align-items: flex-start; flex-direction: column; }
+      .stats { width: 100%; }
+      .stat { flex: 1; text-align: center; }
+      .game-content { padding: 18px 12px 22px; }
+      .instruction-card { padding: 16px 10px; }
+      .letters-grid { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 8px; }
+      .letter-button { min-height: 66px; border-radius: 14px; }
+      .target-letter { min-width: 67px; height: 67px; font-size: 41px; }
+      .how-panel { padding: 19px; }
+    }
+    @media(prefers-reduced-motion:reduce) {
+      *,*::before,*::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"VideoGame",
+    "name":"ABC Sound & Tap Challenge",
+    "description":"A free educational alphabet and phonics game for young children. Listen to a letter and tap the matching letter.",
+    "genre":["Educational","Kids"],
+    "gamePlatform":["Web Browser","Mobile Browser"],
+    "url":"https://playzone-6rp.pages.dev/kids-learning-games/abc-sound-tap-challenge.html",
+    "isAccessibleForFree":true,
+    "publisher":{"@type":"Organization","name":"PlayZone"}
+  }
+  </script>
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <a class="brand" href="/"><span class="brand-icon">P</span> PlayZone</a>
+      <a class="back-link" href="/kids-learning-games/">← All Kids Learning Games</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-heading">
+      <span class="eyebrow">🌟 KIDS LEARNING GAME</span>
+      <h1>ABC Sound & <span class="gradient">Tap Challenge</span></h1>
+      <p>Listen carefully, find the right letter and collect stars. Let's learn the alphabet together!</p>
+    </section>
+
+    <section class="game-shell" aria-label="ABC Sound and Tap game">
+      <div class="game-top">
+        <div>
+          <div class="game-label">🔤 Alphabet Adventure</div>
+          <div class="level-label" id="levelLabel">Round 1 · Find the letter</div>
+        </div>
+        <div class="stats">
+          <div class="stat">⭐ Stars <strong id="stars">0</strong></div>
+          <div class="stat">✓ Score <strong id="score">0</strong></div>
+          <div class="stat">🔥 Streak <strong id="streak">0</strong></div>
+        </div>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-info">
+          <span>Alphabet progress</span>
+          <span id="progressText">0 / 26</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+
+      <div class="game-content">
+        <div class="instruction-card">
+          <div class="instruction-small">LISTEN AND FIND</div>
+          <div class="instruction-title" id="instructionTitle">Can you find the letter A?</div>
+          <p class="instruction-sub" id="instructionSub">Listen to the voice, then tap the matching letter below.</p>
+          <div class="target-letter" id="targetLetter" aria-label="Target letter">A</div>
+          <div class="sound-row">
+            <button class="control-btn primary" id="hearButton" type="button">🔊 Hear again</button>
+            <button class="control-btn" id="caseButton" type="button">Change letter style</button>
+          </div>
+        </div>
+
+        <div class="choose-label" id="chooseLabel">Tap the letter you hear</div>
+        <div class="letters-grid" id="lettersGrid" aria-label="Choose the correct letter"></div>
+
+        <div class="feedback neutral" id="feedback" role="status" aria-live="polite">
+          Ready? Listen and find your first letter!
+        </div>
+
+        <div class="next-row">
+          <button class="control-btn primary" id="nextButton" type="button" hidden>Next letter →</button>
+          <button class="control-btn" id="restartButton" type="button">↻ Restart game</button>
+        </div>
+
+        <div class="settings">
+          <label><input type="checkbox" id="voiceToggle" checked> Voice instructions</label>
+          <label><input type="checkbox" id="phonicsToggle" checked> Say phonics</label>
+          <label>
+            Letter style
+            <select class="mode-select" id="letterMode">
+              <option value="mixed">Mixed case</option>
+              <option value="upper">Uppercase</option>
+              <option value="lower">Lowercase</option>
+            </select>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <section class="how-panel">
+      <h2>How to play</h2>
+      <ul>
+        <li>Press the speaker button and listen to the letter.</li>
+        <li>Tap or click the matching letter from the choices.</li>
+        <li>Get a friendly message when you find the correct answer.</li>
+        <li>Hear a simple example such as “A is for Apple”.</li>
+        <li>Complete all 26 letters and collect your stars!</li>
+      </ul>
+      <p>
+        This game uses the speech voices available in your browser or device.
+        Voice availability and pronunciation can vary between devices. If voice is unavailable,
+        children can still play by reading the on-screen letter.
+      </p>
+    </section>
+  </main>
+
+  <div class="modal" id="finishModal" role="dialog" aria-modal="true" aria-labelledby="finishTitle">
+    <div class="modal-card">
+      <div class="modal-star">🏆</div>
+      <h2 id="finishTitle">Amazing work!</h2>
+      <p id="finishMessage">You completed the alphabet challenge!</p>
+      <div class="modal-actions">
+        <button class="control-btn primary" id="playAgainButton" type="button">Play again</button>
+        <a class="control-btn" href="/kids-learning-games/">More kids games</a>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> PlayZone</span>
+      <span><a href="/kids-learning-games/">Kids Learning Games</a> · <a href="/">PlayZone Home</a></span>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const alphabet = [
+        { letter: "A", word: "Apple", phonics: "ah" },
+        { letter: "B", word: "Ball", phonics: "buh" },
+        { letter: "C", word: "Cat", phonics: "kuh" },
+        { letter: "D", word: "Dog", phonics: "duh" },
+        { letter: "E", word: "Egg", phonics: "eh" },
+        { letter: "F", word: "Fish", phonics: "fff" },
+        { letter: "G", word: "Goat", phonics: "guh" },
+        { letter: "H", word: "Hat", phonics: "huh" },
+        { letter: "I", word: "Igloo", phonics: "ih" },
+        { letter: "J", word: "Juice", phonics: "juh" },
+        { letter: "K", word: "Kite", phonics: "kuh" },
+        { letter: "L", word: "Lion", phonics: "lll" },
+        { letter: "M", word: "Moon", phonics: "mmm" },
+        { letter: "N", word: "Nest", phonics: "nnn" },
+        { letter: "O", word: "Orange", phonics: "oh" },
+        { letter: "P", word: "Pencil", phonics: "puh" },
+        { letter: "Q", word: "Queen", phonics: "kwuh" },
+        { letter: "R", word: "Rabbit", phonics: "rrr" },
+        { letter: "S", word: "Sun", phonics: "sss" },
+        { letter: "T", word: "Tiger", phonics: "tuh" },
+        { letter: "U", word: "Umbrella", phonics: "uh" },
+        { letter: "V", word: "Van", phonics: "vvv" },
+        { letter: "W", word: "Whale", phonics: "wuh" },
+        { letter: "X", word: "Xylophone", phonics: "ks" },
+        { letter: "Y", word: "Yo-yo", phonics: "yuh" },
+        { letter: "Z", word: "Zebra", phonics: "zzz" }
+      ];
+
+      const praise = [
+        "Wonderful! You found it!",
+        "Amazing! Great job!",
+        "Super! You are learning!",
+        "Brilliant! That's correct!",
+        "Fantastic! Keep going!"
+      ];
+
+      const $ = (id) => document.getElementById(id);
+
+      const elements = {
+        grid: $("lettersGrid"),
+        target: $("targetLetter"),
+        title: $("instructionTitle"),
+        sub: $("instructionSub"),
+        feedback: $("feedback"),
+        next: $("nextButton"),
+        score: $("score"),
+        stars: $("stars"),
+        streak: $("streak"),
+        progress: $("progressText"),
+        fill: $("progressFill"),
+        level: $("levelLabel"),
+        hear: $("hearButton"),
+        case: $("caseButton"),
+        voice: $("voiceToggle"),
+        phonics: $("phonicsToggle"),
+        mode: $("letterMode"),
+        choose: $("chooseLabel"),
+        modal: $("finishModal"),
+        finishMessage: $("finishMessage")
+      };
+
+      let sequence = [];
+      let roundIndex = 0;
+      let current = null;
+      let score = 0;
+      let stars = 0;
+      let streak = 0;
+      let answered = false;
+      let lowerCase = false;
+      let voices = [];
+      let speechReady = false;
+
+      function shuffle(array) {
+        const copy = [...array];
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+
+      function loadVoices() {
+        if (!("speechSynthesis" in window)) return;
+        voices = window.speechSynthesis.getVoices() || [];
+        speechReady = true;
+      }
+
+      if ("speechSynthesis" in window) {
+        loadVoices();
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+      }
+
+      function speak(text, options = {}) {
+        if (!elements.voice.checked || !("speechSynthesis" in window)) return;
+
+        try {
+          window.speechSynthesis.cancel();
+          const utterance = new SpeechSynthesisUtterance(text);
+          utterance.lang = "en-US";
+          utterance.rate = options.rate || 0.82;
+          utterance.pitch = options.pitch || 1.05;
+          utterance.volume = 1;
+
+          if (!speechReady) loadVoices();
+          const englishVoice = voices.find(v => /^en(-|_)/i.test(v.lang));
+          if (englishVoice) utterance.voice = englishVoice;
+
+          window.speechSynthesis.speak(utterance);
+        } catch (error) {
+          // The game remains playable even if device speech is unavailable.
+        }
+      }
+
+      function letterDisplay(letter) {
+        const mode = elements.mode.value;
+        if (mode === "upper") return letter.toUpperCase();
+        if (mode === "lower") return letter.toLowerCase();
+        return lowerCase ? letter.toLowerCase() : letter.toUpperCase();
+      }
+
+      function updateStats() {
+        elements.score.textContent = score;
+        elements.stars.textContent = stars;
+        elements.streak.textContent = streak;
+        elements.progress.textContent = `${roundIndex} / 26`;
+        elements.fill.style.width = `${(roundIndex / 26) * 100}%`;
+        elements.level.textContent = `Round ${Math.min(roundIndex + 1, 26)} · Find the letter`;
+      }
+
+      function setFeedback(message, type = "neutral") {
+        elements.feedback.textContent = message;
+        elements.feedback.className = `feedback ${type}`;
+      }
+
+      function createChoices() {
+        const otherLetters = alphabet.filter(item => item.letter !== current.letter);
+        const wrongChoices = shuffle(otherLetters).slice(0, 5);
+        const choices = shuffle([current, ...wrongChoices]);
+
+        elements.grid.innerHTML = "";
+
+        choices.forEach(item => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "letter-button";
+          button.textContent = letterDisplay(item.letter);
+          button.setAttribute("aria-label", `Letter ${item.letter}`);
+          button.addEventListener("click", () => chooseLetter(item, button));
+          elements.grid.appendChild(button);
+        });
+      }
+
+      function announceQuestion() {
+        if (!current) return;
+        const display = letterDisplay(current.letter);
+        elements.title.textContent = `Can you find the letter ${display}?`;
+        elements.target.textContent = display;
+        elements.target.setAttribute("aria-label", `Find ${display}`);
+        elements.sub.textContent = "Listen to the voice, then tap the matching letter below.";
+        elements.choose.textContent = "Tap the letter you hear";
+        setFeedback("Listen carefully. You can do it!", "neutral");
+
+        const phonicsLine = elements.phonics.checked
+          ? `${current.letter}. ${current.letter} is for ${current.word}.`
+          : `Find the letter ${current.letter}.`;
+
+        window.setTimeout(() => speak(phonicsLine), 250);
+      }
+
+      function startRound() {
+        if (roundIndex >= alphabet.length) {
+          finishGame();
+          return;
+        }
+
+        current = sequence[roundIndex];
+        answered = false;
+        elements.next.hidden = true;
+        elements.grid.querySelectorAll("button").forEach(button => button.disabled = false);
+        createChoices();
+        announceQuestion();
+        updateStats();
+      }
+
+      function chooseLetter(item, button) {
+        if (answered) return;
+
+        if (item.letter === current.letter) {
+          answered = true;
+          button.classList.add("correct");
+          elements.grid.querySelectorAll("button").forEach(btn => btn.disabled = true);
+
+          score += 10;
+          stars += 1;
+          streak += 1;
+          roundIndex += 1;
+          updateStats();
+
+          const message = praise[Math.floor(Math.random() * praise.length)];
+          setFeedback(`${message} ${current.letter} is for ${current.word}!`, "good");
+
+          const speechText = elements.phonics.checked
+            ? `${message} ${current.letter} is for ${current.word}.`
+            : message;
+
+          speak(speechText, { rate: 0.88, pitch: 1.15 });
+          elements.next.hidden = false;
+          elements.next.textContent = roundIndex >= 26 ? "See my results 🏆" : "Next letter →";
+        } else {
+          button.classList.add("wrong");
+          streak = 0;
+          updateStats();
+          setFeedback("Good try! Listen again and find the right letter.", "try");
+          speak("Good try! Listen again and try once more.", { rate: 0.85 });
+          window.setTimeout(() => button.classList.remove("wrong"), 550);
+        }
+      }
+
+      function finishGame() {
+        elements.modal.classList.add("show");
+        elements.finishMessage.textContent =
+          `You found all 26 letters and earned ${stars} stars with a score of ${score}. Amazing work!`;
+        speak("Hooray! You completed the alphabet. You are a superstar!", { rate: 0.85, pitch: 1.2 });
+      }
+
+      function restartGame() {
+        if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+        sequence = shuffle(alphabet);
+        roundIndex = 0;
+        score = 0;
+        stars = 0;
+        streak = 0;
+        answered = false;
+        lowerCase = false;
+        elements.modal.classList.remove("show");
+        updateStats();
+        startRound();
+      }
+
+      elements.hear.addEventListener("click", () => {
+        if (!current) return;
+        const line = elements.phonics.checked
+          ? `Find ${current.letter}. ${current.letter} is for ${current.word}.`
+          : `Find the letter ${current.letter}.`;
+        speak(line);
+      });
+
+      elements.case.addEventListener("click", () => {
+        lowerCase = !lowerCase;
+        if (current) {
+          elements.target.textContent = letterDisplay(current.letter);
+          elements.title.textContent = `Can you find the letter ${letterDisplay(current.letter)}?`;
+          createChoices();
+          if (answered) {
+            elements.grid.querySelectorAll("button").forEach(btn => btn.disabled = true);
+            const correct = [...elements.grid.querySelectorAll("button")].find(
+              btn => btn.getAttribute("aria-label") === `Letter ${current.letter}`
+            );
+            if (correct) correct.classList.add("correct");
+          }
+        }
+      });
+
+      elements.mode.addEventListener("change", () => {
+        if (current) {
+          elements.target.textContent = letterDisplay(current.letter);
+          elements.title.textContent = `Can you find the letter ${letterDisplay(current.letter)}?`;
+          createChoices();
+          if (answered) {
+            elements.grid.querySelectorAll("button").forEach(btn => btn.disabled = true);
+            const correct = [...elements.grid.querySelectorAll("button")].find(
+              btn => btn.getAttribute("aria-label") === `Letter ${current.letter}`
+            );
+            if (correct) correct.classList.add("correct");
+          }
+        }
+      });
+
+      elements.next.addEventListener("click", startRound);
+      $("restartButton").addEventListener("click", restartGame);
+      $("playAgainButton").addEventListener("click", restartGame);
+
+      elements.voice.addEventListener("change", () => {
+        if (!elements.voice.checked && "speechSynthesis" in window) {
+          window.speechSynthesis.cancel();
+        } else if (elements.voice.checked && current) {
+          speak(`Let's find the letter ${current.letter}.`);
+        }
+      });
+
+      $("year").textContent = new Date().getFullYear();
+
+      // Start after the page has loaded; speech starts after the first user interaction
+      // on browsers that restrict automatic audio.
+      restartGame();
+    })();
+  </script>
+</body>
+</html>
