@@ -1,0 +1,1674 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Everyday Things Matching Game for Kids - Match Objects with Pictures | PlayZone</title>
+
+  <meta name="description" content="Play a free everyday objects matching game for kids. Match household items, school supplies and daily-use things with pictures while learning English vocabulary through interactive activities.">
+
+  <meta name="keywords" content="everyday things matching game, daily use objects for kids, household items names with pictures, school objects matching game, English vocabulary game for kids, everyday objects learning game, match objects with pictures, preschool learning games">
+
+  <meta name="author" content="PlayZone">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#315eea">
+
+  <link rel="canonical" href="https://playzone-6rp.pages.dev/kids-learning-games/match-everyday-things.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Everyday Things Matching Game for Kids | PlayZone">
+  <meta property="og:description" content="Learn the names of everyday objects by matching words with pictures in this free educational game.">
+  <meta property="og:url" content="https://playzone-6rp.pages.dev/kids-learning-games/match-everyday-things.html">
+  <meta property="og:site_name" content="PlayZone">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Everyday Things Matching Game for Kids">
+  <meta name="twitter:description" content="Match everyday object names with pictures and practise English vocabulary with PlayZone.">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "name": "Everyday Things Matching Game for Kids",
+    "description": "An educational browser game that helps children identify everyday objects and match their English names with pictures.",
+    "genre": ["Educational", "Puzzle", "Kids"],
+    "gamePlatform": ["Web Browser", "Mobile Browser", "Desktop Browser"],
+    "applicationCategory": "EducationalGame",
+    "operatingSystem": "Any",
+    "isAccessibleForFree": true,
+    "inLanguage": "en",
+    "author": {
+      "@type": "Organization",
+      "name": "PlayZone"
+    },
+    "url": "https://playzone-6rp.pages.dev/kids-learning-games/match-everyday-things.html"
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "PlayZone",
+        "item": "https://playzone-6rp.pages.dev/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Kids Learning Games",
+        "item": "https://playzone-6rp.pages.dev/kids-learning-games/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Everyday Things Matching Game",
+        "item": "https://playzone-6rp.pages.dev/kids-learning-games/match-everyday-things.html"
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --primary: #315eea;
+      --primary-dark: #2045bd;
+      --orange: #ff9b42;
+      --green: #159d70;
+      --red: #df5969;
+      --text: #26324a;
+      --muted: #728098;
+      --background: #f4f7ff;
+      --surface: #fff;
+      --border: #e4e9f4;
+      --shadow: 0 12px 35px rgba(36,63,130,.09);
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.65;
+    }
+
+    button,
+    select {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      width: min(1160px, 92%);
+      min-height: 68px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      color: var(--primary);
+      font-size: 25px;
+      font-weight: 900;
+      letter-spacing: -1px;
+    }
+
+    .brand span {
+      color: var(--orange);
+    }
+
+    .header-links {
+      display: flex;
+      gap: 20px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .header-links a {
+      color: #4d5a73;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 52px 20px 38px;
+      background:
+        radial-gradient(circle at 15% 15%, #e3eaff 0, transparent 30%),
+        radial-gradient(circle at 85% 20%, #fff0db 0, transparent 28%),
+        linear-gradient(135deg, #f7f9ff, #edf3ff);
+    }
+
+    .hero-label {
+      display: inline-block;
+      background: #e5ecff;
+      color: var(--primary-dark);
+      border-radius: 30px;
+      padding: 7px 15px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .5px;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      font-size: clamp(29px, 5vw, 46px);
+      line-height: 1.18;
+      max-width: 900px;
+      margin: 17px auto 12px;
+      letter-spacing: -1.4px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 750px;
+      margin: auto;
+      font-size: 16px;
+    }
+
+    .main-container {
+      width: min(1120px, 94%);
+      margin: 30px auto 70px;
+    }
+
+    .game-shell {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 25px;
+      box-shadow: var(--shadow);
+      padding: 25px;
+      overflow: hidden;
+    }
+
+    .game-heading {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .game-heading h2 {
+      font-size: 26px;
+      margin: 0 0 5px;
+    }
+
+    .game-heading p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 22px 0;
+    }
+
+    .stat-card {
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 13px 10px;
+      text-align: center;
+      background: #fbfcff;
+    }
+
+    .stat-card span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .stat-card strong {
+      display: block;
+      font-size: 23px;
+      margin-top: 3px;
+      color: var(--primary-dark);
+    }
+
+    .progress-area {
+      margin: 20px 0 25px;
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .progress-track {
+      background: #e9edf7;
+      height: 10px;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    #game-progress {
+      background: linear-gradient(90deg, #315eea, #79a3ff);
+      width: 0%;
+      height: 100%;
+      border-radius: inherit;
+      transition: width .3s ease;
+    }
+
+    .level-bar {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 20px 0;
+    }
+
+    .level-pill {
+      background: #edf2ff;
+      color: var(--primary-dark);
+      border: 1px solid #dce5ff;
+      border-radius: 25px;
+      padding: 7px 15px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .board-instructions {
+      text-align: center;
+      font-size: 14px;
+      color: var(--muted);
+      margin: 20px 0 15px;
+    }
+
+    #matching-board {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      padding: 20px 5px;
+      min-height: 300px;
+    }
+
+    .match-column {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .column-heading {
+      text-align: center;
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+    }
+
+    .match-word-card,
+    .match-picture-card {
+      position: relative;
+      width: 100%;
+      min-height: 66px;
+      border: 2px solid var(--border);
+      border-radius: 15px;
+      background: white;
+      color: var(--text);
+      padding: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 800;
+      transition:
+        border-color .2s,
+        background .2s,
+        transform .2s,
+        opacity .2s;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .match-word-card {
+      touch-action: none;
+      cursor: grab;
+    }
+
+    .match-word-card:active {
+      cursor: grabbing;
+    }
+
+    .match-word-card:hover,
+    .match-picture-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .match-word-card.is-selected {
+      background: #edf2ff;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(49,94,234,.12);
+    }
+
+    .match-word-card.is-dragging {
+      border-color: var(--orange);
+      background: #fff7ec;
+      transform: scale(1.03);
+      z-index: 5;
+    }
+
+    .match-word-card.is-matched,
+    .match-picture-card.is-matched {
+      border-color: #77d4ae;
+      background: #edfff6;
+      color: #128357;
+      opacity: .85;
+      cursor: default;
+      transform: none;
+    }
+
+    .match-picture-card {
+      flex-direction: column;
+      gap: 3px;
+      touch-action: manipulation;
+    }
+
+    .match-picture-emoji {
+      font-size: 34px;
+      line-height: 1.25;
+    }
+
+    .match-picture-caption {
+      color: #8a91a4;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .hint-highlight {
+      border-color: var(--orange) !important;
+      background: #fff6e8 !important;
+      animation: hintPulse .6s ease-in-out 2;
+    }
+
+    @keyframes hintPulse {
+      50% {
+        transform: scale(1.04);
+      }
+    }
+
+    #connection-lines {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .connection-line {
+      stroke: #159d70;
+      stroke-width: 4;
+      stroke-linecap: round;
+      opacity: .9;
+    }
+
+    .connection-line.is-temporary {
+      stroke: var(--primary);
+      stroke-dasharray: 7 6;
+      opacity: .7;
+    }
+
+    .feedback-box {
+      min-height: 52px;
+      padding: 12px 15px;
+      margin: 20px 0;
+      background: #edf2ff;
+      color: var(--primary-dark);
+      border-radius: 13px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .feedback-box[data-type="success"] {
+      color: #087b50;
+      background: #eafff4;
+    }
+
+    .feedback-box[data-type="warning"] {
+      color: #a55a00;
+      background: #fff5e7;
+    }
+
+    .feedback-box[data-type="error"] {
+      color: #a32d3b;
+      background: #fff0f1;
+    }
+
+    .game-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .game-button {
+      border: 0;
+      border-radius: 12px;
+      padding: 12px 19px;
+      background: var(--primary);
+      color: white;
+      font-size: 14px;
+      font-weight: 800;
+      box-shadow: 0 5px 12px rgba(49,94,234,.17);
+      transition: transform .2s, background .2s;
+    }
+
+    .game-button:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+
+    .game-button.secondary {
+      background: #fff0df;
+      color: #a95b0d;
+      box-shadow: none;
+    }
+
+    .game-button.secondary:hover {
+      background: #ffe3c4;
+    }
+
+    .game-button.green {
+      background: var(--green);
+    }
+
+    .game-button.green:hover {
+      background: #0e9062;
+    }
+
+    .game-button:disabled {
+      opacity: .5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    #next-round-button {
+      display: block;
+      margin: 15px auto 0;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    .voice-panel {
+      margin-top: 27px;
+      border: 1px solid var(--border);
+      border-radius: 17px;
+      background: #fbfcff;
+      padding: 18px;
+    }
+
+    .voice-panel h3 {
+      margin: 0 0 12px;
+      font-size: 17px;
+    }
+
+    .voice-settings {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 13px;
+    }
+
+    .voice-field label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 800;
+      margin-bottom: 5px;
+    }
+
+    .voice-field select {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: white;
+      border-radius: 10px;
+      padding: 11px;
+      color: var(--text);
+      min-width: 0;
+    }
+
+    .voice-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-top: 13px;
+    }
+
+    #voice-status {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .completion-panel {
+      margin-top: 20px;
+      padding: 20px;
+      text-align: center;
+      border-radius: 16px;
+      background: linear-gradient(135deg,#edfff5,#edf2ff);
+      border: 1px solid #d9f5e6;
+    }
+
+    .completion-panel h3 {
+      margin: 0 0 7px;
+      font-size: 22px;
+    }
+
+    .completion-panel p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .content-section {
+      margin-top: 35px;
+      padding: 27px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: white;
+      box-shadow: var(--shadow);
+    }
+
+    .content-section h2 {
+      font-size: 25px;
+      line-height: 1.3;
+      margin: 0 0 14px;
+    }
+
+    .content-section h3 {
+      font-size: 19px;
+      margin: 23px 0 8px;
+    }
+
+    .content-section p {
+      color: #58647a;
+      margin: 10px 0;
+    }
+
+    .content-section ul,
+    .content-section ol {
+      color: #58647a;
+      padding-left: 23px;
+    }
+
+    .content-section li {
+      margin: 8px 0;
+    }
+
+    .object-learning-grid {
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      gap: 12px;
+      margin: 18px 0;
+    }
+
+    .object-learning-card {
+      text-align: center;
+      padding: 16px 8px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: #fbfcff;
+    }
+
+    .object-learning-card span {
+      display: block;
+      font-size: 34px;
+      margin-bottom: 5px;
+    }
+
+    .object-learning-card strong {
+      font-size: 13px;
+    }
+
+    .tip-box {
+      padding: 16px;
+      border-radius: 12px;
+      background: #fff7eb;
+      border-left: 4px solid var(--orange);
+      margin: 18px 0;
+    }
+
+    .tip-box strong {
+      color: #99520d;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+      padding: 15px 0;
+    }
+
+    .faq-item:last-child {
+      border-bottom: 0;
+    }
+
+    .faq-item h3 {
+      font-size: 16px;
+      margin: 0 0 6px;
+    }
+
+    .faq-item p {
+      margin: 0;
+    }
+
+    .related-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 15px;
+    }
+
+    .related-links a {
+      display: inline-block;
+      border: 1px solid #dce5ff;
+      background: #f1f5ff;
+      padding: 10px 13px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .site-footer {
+      background: #202d4c;
+      color: #d8dfef;
+      text-align: center;
+      padding: 25px 15px;
+      font-size: 13px;
+    }
+
+    .site-footer a {
+      color: white;
+      margin: 0 7px;
+    }
+
+    button:focus-visible,
+    select:focus-visible,
+    a:focus-visible {
+      outline: 3px solid #ffad54;
+      outline-offset: 3px;
+    }
+
+    @media (max-width:700px) {
+      .header-inner {
+        min-height: 60px;
+      }
+
+      .header-links {
+        gap: 10px;
+        font-size: 12px;
+      }
+
+      .hero {
+        padding-top: 37px;
+      }
+
+      .game-shell {
+        padding: 15px;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2,1fr);
+      }
+
+      #matching-board {
+        gap: 15px;
+        padding: 15px 0;
+      }
+
+      .match-word-card,
+      .match-picture-card {
+        min-height: 61px;
+        padding: 8px 5px;
+        font-size: 13px;
+      }
+
+      .match-picture-emoji {
+        font-size: 29px;
+      }
+
+      .content-section {
+        padding: 19px;
+      }
+
+      .object-learning-grid {
+        grid-template-columns: repeat(2,1fr);
+      }
+    }
+
+    @media (max-width:420px) {
+      .header-links a:nth-child(2) {
+        display: none;
+      }
+
+      .voice-settings {
+        grid-template-columns: 1fr;
+      }
+
+      .game-button {
+        flex: 1 1 42%;
+      }
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+
+      <a class="brand" href="/" aria-label="PlayZone Home">
+        Play<span>Zone</span>
+      </a>
+
+      <nav class="header-links" aria-label="Main navigation">
+        <a href="/">Home</a>
+        <a href="/kids-learning-games/">Kids Games</a>
+        <a href="#how-to-play">How to Play</a>
+      </nav>
+
+    </div>
+  </header>
+
+  <section class="hero">
+
+    <span class="hero-label">Free Everyday Vocabulary Game</span>
+
+    <h1>Everyday Things Matching Game for Kids</h1>
+
+    <p>
+      Learn the English names of common household objects,
+      school supplies and everyday items by matching words
+      with colourful pictures.
+    </p>
+
+  </section>
+
+  <main class="main-container">
+
+    <section class="game-shell" aria-labelledby="game-title">
+
+      <div class="game-heading">
+        <h2 id="game-title">🏠 Match Everyday Things</h2>
+        <p>Find the correct object for each English word!</p>
+      </div>
+
+      <div class="stats-grid">
+
+        <div class="stat-card">
+          <span>YOUR SCORE</span>
+          <strong id="game-score">0</strong>
+        </div>
+
+        <div class="stat-card">
+          <span>ROUND</span>
+          <strong id="game-round">1 / 3</strong>
+        </div>
+
+        <div class="stat-card">
+          <span>LEVEL</span>
+          <strong id="game-level">Easy</strong>
+        </div>
+
+        <div class="stat-card">
+          <span>STREAK</span>
+          <strong id="game-streak">0</strong>
+        </div>
+
+      </div>
+
+      <div class="progress-area">
+
+        <div class="progress-top">
+          <span>Matching Progress</span>
+          <span id="progress-text">0 of 4 pairs matched</span>
+        </div>
+
+        <div
+          class="progress-track"
+          role="progressbar"
+          aria-label="Matching progress"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0"
+        >
+          <div id="game-progress"></div>
+        </div>
+
+      </div>
+
+      <div class="level-bar">
+        <span class="level-pill">★ Easy: 4 pairs</span>
+        <span class="level-pill">★★ Medium: 6 pairs</span>
+        <span class="level-pill">★★★ Hard: 8 pairs</span>
+      </div>
+
+      <p class="board-instructions">
+        Drag a word to its picture, or tap the word and then tap its picture.
+      </p>
+
+      <div id="matching-board">
+
+        <svg
+          id="connection-lines"
+          aria-hidden="true"
+          preserveAspectRatio="none"
+        ></svg>
+
+        <div class="match-column" id="word-column">
+          <div class="column-heading">OBJECT NAMES</div>
+        </div>
+
+        <div class="match-column" id="picture-column">
+          <div class="column-heading">OBJECT PICTURES</div>
+        </div>
+
+      </div>
+
+      <div
+        class="feedback-box"
+        id="game-feedback"
+        role="status"
+        aria-live="polite"
+      >
+        Welcome! Match each object name with its picture.
+      </div>
+
+      <div class="game-controls">
+
+        <button class="game-button secondary" id="hint-button" type="button">
+          💡 Get a Hint
+        </button>
+
+        <button class="game-button" id="shuffle-button" type="button">
+          🔀 Shuffle Cards
+        </button>
+
+        <button class="game-button secondary" id="restart-button" type="button">
+          ↻ Restart Game
+        </button>
+
+      </div>
+
+      <button
+        class="game-button green"
+        id="next-round-button"
+        type="button"
+        hidden
+      >
+        Start Next Round
+      </button>
+
+      <div class="completion-panel" id="completion-panel" hidden>
+
+        <h3>🎉 Fantastic Work!</h3>
+
+        <p>
+          You have completed all the matching rounds.
+          Keep learning new words and exploring everyday objects!
+        </p>
+
+      </div>
+
+      <section class="voice-panel" aria-labelledby="voice-heading">
+
+        <h3 id="voice-heading">🔊 English Voice Settings</h3>
+
+        <div class="voice-settings">
+
+          <div class="voice-field">
+            <label for="accent-select">Choose English Accent</label>
+
+            <select id="accent-select">
+              <option value="en-US">American English</option>
+              <option value="en-GB">British English</option>
+            </select>
+          </div>
+
+          <div class="voice-field">
+            <label for="voice-select">Available Voice</label>
+
+            <select id="voice-select">
+              <option value="">Loading voices...</option>
+            </select>
+          </div>
+
+        </div>
+
+        <div class="voice-actions">
+
+          <button class="game-button secondary" id="test-voice-button" type="button">
+            🔊 Test Voice
+          </button>
+
+          <span id="voice-status" aria-live="polite">
+            Loading available English voices...
+          </span>
+
+        </div>
+
+        <p style="font-size:12px;color:#718096;margin-bottom:0">
+          Voice quality depends on the English voices installed on
+          your browser and device. Try another available voice if
+          the pronunciation is not clear enough.
+        </p>
+
+      </section>
+
+    </section>
+
+    <section class="content-section" id="how-to-play">
+
+      <h2>How to Play the Everyday Things Matching Game</h2>
+
+      <p>
+        Everyday objects are things children see and use in their
+        daily routines. This educational matching game helps
+        children recognise common objects and connect their
+        English names with pictures.
+      </p>
+
+      <h3>Step-by-Step Instructions</h3>
+
+      <ol>
+        <li>Look at the object names in the left column.</li>
+        <li>Look carefully at the pictures in the right column.</li>
+        <li>Choose a word such as Book, Chair, Clock or Pencil.</li>
+        <li>Drag the word towards its correct picture.</li>
+        <li>Alternatively, tap the word and then tap the picture.</li>
+        <li>Listen to the spoken phrase after a correct match.</li>
+        <li>Continue until every object has been matched.</li>
+        <li>Complete all three rounds of your current level.</li>
+      </ol>
+
+      <div class="tip-box">
+        <strong>Learning tip:</strong>
+        Ask children to find the real object around the house
+        after matching its picture. This helps connect the
+        written English word with an object they can see.
+      </div>
+
+      <h3>Choose Your Difficulty Level</h3>
+
+      <ul>
+        <li><strong>Easy:</strong> Four object pairs in each round.</li>
+        <li><strong>Medium:</strong> Six object pairs in each round.</li>
+        <li><strong>Hard:</strong> Eight object pairs in each round.</li>
+      </ul>
+
+      <p>
+        The game contains three rounds for each difficulty level.
+        Children can practise at their own pace and repeat the
+        activity to improve their recognition of everyday words.
+      </p>
+
+    </section>
+
+    <section class="content-section">
+
+      <h2>Learn Everyday Objects Names in English with Pictures</h2>
+
+      <p>
+        Learning the names of everyday objects is an important
+        part of building practical English vocabulary. Children
+        encounter these objects at home, in classrooms, during
+        shopping trips and in their daily routines.
+      </p>
+
+      <div class="object-learning-grid">
+
+        <div class="object-learning-card">
+          <span>🪑</span>
+          <strong>Chair</strong>
+        </div>
+
+        <div class="object-learning-card">
+          <span>🛏️</span>
+          <strong>Bed</strong>
+        </div>
+
+        <div class="object-learning-card">
+          <span>📚</span>
+          <strong>Book</strong>
+        </div>
+
+        <div class="object-learning-card">
+          <span>✏️</span>
+          <strong>Pencil</strong>
+        </div>
+
+        <div class="object-learning-card">
+          <span>🕒</span>
+          <strong>Clock</strong>
+        </div>
+
+        <div class="object-learning-card">
+          <span>📱</span>
+          <strong>Phone</strong>
+        </div>
+
+        <div class="object-learning-card">
+          <span>☕</span>
+          <strong>Cup</strong>
+        </div>
+
+        <div class="object-learning-card">
+          <span>🎒</span>
+          <strong>Bag</strong>
+        </div>
+
+        <div class="object-learning-card">
+          <span>🪞</span>
+          <strong>Mirror</strong>
+        </div>
+
+        <div class="object-learning-card">
+          <span>💡</span>
+          <strong>Lamp</strong>
+        </div>
+
+        <div class="object-learning-card">
+          <span>🔑</span>
+          <strong>Key</strong>
+        </div>
+
+        <div class="object-learning-card">
+          <span>🧸</span>
+          <strong>Teddy Bear</strong>
+        </div>
+
+        <div class="object-learning-card">
+          <span>✂️</span>
+          <strong>Scissors</strong>
+        </div>
+
+        <div class="object-learning-card">
+          <span>📏</span>
+          <strong>Ruler</strong>
+        </div>
+
+        <div class="object-learning-card">
+          <span>🧴</span>
+          <strong>Bottle</strong>
+        </div>
+
+        <div class="object-learning-card">
+          <span>🧹</span>
+          <strong>Broom</strong>
+        </div>
+
+      </div>
+
+      <h3>Household Items</h3>
+
+      <p>
+        Household items are objects commonly found inside a home.
+        Chairs, tables, beds, lamps, clocks, mirrors and cups are
+        examples. Children can learn their names by observing
+        familiar rooms and identifying the objects around them.
+      </p>
+
+      <h3>School Supplies</h3>
+
+      <p>
+        School supplies are used for learning, writing, drawing
+        and classroom activities. Books, pencils, pens, rulers,
+        erasers, school bags and notebooks are common examples.
+      </p>
+
+      <h3>Kitchen Items</h3>
+
+      <p>
+        Kitchens contain different objects used for preparing
+        and serving food. Cups, plates, spoons, bowls and bottles
+        are familiar examples. Children can learn these names
+        through supervised everyday activities.
+      </p>
+
+      <h3>Personal and Daily-Use Items</h3>
+
+      <p>
+        Many objects are used for personal routines. A toothbrush,
+        towel, comb, mirror and bottle are examples. Recognising
+        these items helps children talk about familiar daily
+        activities in English.
+      </p>
+
+      <h3>Technology and Communication Items</h3>
+
+      <p>
+        Phones, computers, keyboards and televisions are objects
+        children may see at home or in educational environments.
+        Learning their names can help children describe familiar
+        technology and communication tools.
+      </p>
+
+    </section>
+
+    <section class="content-section">
+
+      <h2>Benefits of Learning Everyday Objects Vocabulary</h2>
+
+      <p>
+        Everyday vocabulary is useful because children can
+        connect new words with real objects in their surroundings.
+        A familiar object provides a meaningful example that
+        can make learning easier to understand.
+      </p>
+
+      <h3>1. Builds Practical English Vocabulary</h3>
+
+      <p>
+        Children practise words they can use in simple daily
+        conversations. They learn to identify objects and
+        describe what they see around them.
+      </p>
+
+      <h3>2. Connects Words with Real Objects</h3>
+
+      <p>
+        Matching a picture with a written name encourages
+        children to recognise that an English word represents
+        a particular object.
+      </p>
+
+      <h3>3. Supports Early Reading</h3>
+
+      <p>
+        Recognising common object names can provide useful
+        practice with English word recognition and beginner
+        reading activities.
+      </p>
+
+      <h3>4. Encourages Observation</h3>
+
+      <p>
+        Children can compare objects by their shapes, uses
+        and appearances. They learn to notice the differences
+        between a cup, a bowl and a bottle, for example.
+      </p>
+
+      <h3>5. Practises Listening and Speaking</h3>
+
+      <p>
+        The voice feature provides an opportunity to listen
+        to English vocabulary. Children can repeat the words
+        and practise saying them clearly.
+      </p>
+
+      <h3>6. Develops Memory and Concentration</h3>
+
+      <p>
+        Finding a matching picture requires children to
+        remember the word and compare it with the available
+        pictures. This creates a simple opportunity to
+        practise attention and recall.
+      </p>
+
+      <h3>7. Encourages Independent Learning</h3>
+
+      <p>
+        Children can explore the game, use hints when needed
+        and repeat rounds to become more familiar with
+        everyday vocabulary.
+      </p>
+
+    </section>
+
+    <section class="content-section">
+
+      <h2>Everyday Objects Around the House</h2>
+
+      <p>
+        A home provides many opportunities to practise English
+        vocabulary. Parents can introduce object names during
+        ordinary routines instead of treating vocabulary
+        learning as a separate activity.
+      </p>
+
+      <h3>Objects in the Living Room</h3>
+
+      <p>
+        Children may see a sofa, chair, table, television,
+        lamp, clock and remote control in a living room.
+        Parents can point to these objects and ask children
+        to say their English names.
+      </p>
+
+      <h3>Objects in the Bedroom</h3>
+
+      <p>
+        A bedroom may contain a bed, pillow, blanket, wardrobe,
+        mirror and bedside lamp. These objects can help children
+        learn words connected with sleeping and personal spaces.
+      </p>
+
+      <h3>Objects in the Kitchen</h3>
+
+      <p>
+        Cups, plates, spoons, bowls, bottles and containers
+        are examples of everyday kitchen vocabulary. Young
+        children should only handle kitchen items that are
+        safe and suitable for their age.
+      </p>
+
+      <h3>Objects in the Bathroom</h3>
+
+      <p>
+        A toothbrush, towel, soap, comb and mirror are
+        common bathroom-related words. These can be introduced
+        during supervised personal-care routines.
+      </p>
+
+      <h3>Objects in the Classroom</h3>
+
+      <p>
+        Students often use pencils, pens, notebooks, books,
+        rulers, erasers, desks and school bags. These familiar
+        items make excellent examples for beginner English
+        vocabulary practice.
+      </p>
+
+      <div class="tip-box">
+        <strong>Try this at home:</strong>
+        Pick five safe objects from one room. Ask your child
+        to name each object in English, then find the same
+        words in the matching game.
+      </div>
+
+    </section>
+
+    <section class="content-section">
+
+      <h2>Activities for Parents and Teachers</h2>
+
+      <p>
+        This everyday objects matching game can support
+        preschool, kindergarten and beginner English learning.
+        Adults can extend the activity with simple conversations
+        and real-world object recognition.
+      </p>
+
+      <h3>Activities for Parents</h3>
+
+      <ul>
+        <li>Ask children to name objects they use every day.</li>
+        <li>Let them find a real object after matching its picture.</li>
+        <li>Encourage them to repeat the English pronunciation.</li>
+        <li>Ask what each object is used for.</li>
+        <li>Sort safe objects into household and school categories.</li>
+        <li>Play a short object-finding game around the house.</li>
+        <li>Use picture books to introduce additional vocabulary.</li>
+      </ul>
+
+      <h3>Activities for Teachers</h3>
+
+      <ul>
+        <li>Use the game as an English vocabulary warm-up.</li>
+        <li>Ask students to identify classroom objects.</li>
+        <li>Encourage children to describe what an object does.</li>
+        <li>Group words into household and school categories.</li>
+        <li>Practise pronunciation as a classroom activity.</li>
+        <li>Ask students to draw and label familiar objects.</li>
+      </ul>
+
+      <h3>Make Learning Safe</h3>
+
+      <p>
+        Some everyday objects can be dangerous for young children.
+        Sharp tools, electrical equipment, cleaning products,
+        medicines and hot kitchen items should only be handled
+        by adults or under appropriate supervision. Use safe,
+        child-friendly examples for hands-on learning.
+      </p>
+
+    </section>
+
+    <section class="content-section">
+
+      <h2>Frequently Asked Questions About Everyday Objects Games</h2>
+
+      <div class="faq-item">
+        <h3>What is an everyday things matching game?</h3>
+        <p>
+          It is an educational activity where children connect
+          the names of common objects with their corresponding
+          pictures to practise English vocabulary.
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <h3>Is this matching game free to play?</h3>
+        <p>
+          Yes. This is a free browser-based educational game
+          designed for children and beginner English learners.
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <h3>Which objects are included in the game?</h3>
+        <p>
+          The game includes common items such as chairs, tables,
+          books, pencils, clocks, phones, cups, bags, mirrors,
+          lamps, keys and other familiar objects.
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <h3>Can preschool children play this game?</h3>
+        <p>
+          Yes. It can be used as a supplementary vocabulary
+          activity for preschool and kindergarten children.
+          Younger learners may benefit from adult guidance.
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <h3>Can children play on mobile phones?</h3>
+        <p>
+          Yes. The page is designed for desktop, tablet and
+          mobile browsers. Children can tap a word and then
+          tap the corresponding picture.
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <h3>Does the game include voice pronunciation?</h3>
+        <p>
+          Yes. It uses browser speech synthesis to read
+          matching phrases aloud, provided the browser and
+          device support the feature.
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <h3>Can I select American or British English?</h3>
+        <p>
+          Yes. You can choose an American English or British
+          English voice preference. The voices available
+          depend on your browser and operating system.
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <h3>How many difficulty levels are available?</h3>
+        <p>
+          There are three levels: Easy with four pairs,
+          Medium with six pairs and Hard with eight pairs.
+          Each level has three rounds.
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <h3>Can this game improve English vocabulary?</h3>
+        <p>
+          It provides practice in recognising common object
+          names, connecting words with pictures and listening
+          to spoken English.
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <h3>Can teachers use this game in classrooms?</h3>
+        <p>
+          Yes. Teachers can use it as a supplementary
+          vocabulary activity for classroom demonstrations
+          and beginner English practice.
+        </p>
+      </div>
+
+    </section>
+
+    <section class="content-section">
+
+      <h2>Explore More Free Kids Learning Games</h2>
+
+      <p>
+        Continue learning with more interactive activities
+        on PlayZone. Practise animal names, fruit vocabulary,
+        vehicle names, numbers, letters, colours and shapes.
+      </p>
+
+      <div class="related-links">
+
+        <a href="/kids-learning-games/">All Kids Learning Games</a>
+
+        <a href="/kids-learning-games/match-fruits-names.html">
+          Fruit Matching Game
+        </a>
+
+        <a href="/kids-learning-games/match-vehicles-names.html">
+          Vehicle Matching Game
+        </a>
+
+        <a href="/kids-learning-games/match-animals-names.html">
+          Animal Matching Game
+        </a>
+
+        <a href="/kids-learning-games/letter-sound-matching.html">
+          Letter Sound Matching
+        </a>
+
+        <a href="/kids-learning-games/learn-numbers.html">
+          Learn Numbers
+        </a>
+
+        <a href="/kids-learning-games/colour-recognition.html">
+          Colour Recognition
+        </a>
+
+        <a href="/kids-learning-games/shape-recognition.html">
+          Shape Recognition
+        </a>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+
+    <p>
+      © <span id="current-year"></span> PlayZone.
+      Free games and learning activities.
+    </p>
+
+    <p>
+      <a href="/">Home</a>
+      <a href="/kids-learning-games/">Kids Learning Games</a>
+    </p>
+
+  </footer>
+
+  <script>
+    window.MATCH_GAME_CONFIG = {
+
+      title: "Everyday Things Matching Game",
+
+      defaultAccent: "en-US",
+
+      voiceTestText:
+        "Hello! Welcome to the everyday things matching game. Let's learn the names of useful objects together!",
+
+      items: [
+
+        {
+          id: "chair",
+          name: "Chair",
+          emoji: "🪑",
+          speech: "C for Chair"
+        },
+
+        {
+          id: "table",
+          name: "Table",
+          emoji: "🪵",
+          speech: "T for Table"
+        },
+
+        {
+          id: "book",
+          name: "Book",
+          emoji: "📚",
+          speech: "B for Book"
+        },
+
+        {
+          id: "pencil",
+          name: "Pencil",
+          emoji: "✏️",
+          speech: "P for Pencil"
+        },
+
+        {
+          id: "clock",
+          name: "Clock",
+          emoji: "🕒",
+          speech: "C for Clock"
+        },
+
+        {
+          id: "phone",
+          name: "Phone",
+          emoji: "📱",
+          speech: "P for Phone"
+        },
+
+        {
+          id: "cup",
+          name: "Cup",
+          emoji: "☕",
+          speech: "C for Cup"
+        },
+
+        {
+          id: "bag",
+          name: "Bag",
+          emoji: "🎒",
+          speech: "B for Bag"
+        },
+
+        {
+          id: "mirror",
+          name: "Mirror",
+          emoji: "🪞",
+          speech: "M for Mirror"
+        },
+
+        {
+          id: "lamp",
+          name: "Lamp",
+          emoji: "💡",
+          speech: "L for Lamp"
+        },
+
+        {
+          id: "key",
+          name: "Key",
+          emoji: "🔑",
+          speech: "K for Key"
+        },
+
+        {
+          id: "teddy",
+          name: "Teddy Bear",
+          emoji: "🧸",
+          speech: "T for Teddy Bear"
+        },
+
+        {
+          id: "scissors",
+          name: "Scissors",
+          emoji: "✂️",
+          speech: "S for Scissors"
+        },
+
+        {
+          id: "ruler",
+          name: "Ruler",
+          emoji: "📏",
+          speech: "R for Ruler"
+        },
+
+        {
+          id: "bottle",
+          name: "Bottle",
+          emoji: "🧴",
+          speech: "B for Bottle"
+        },
+
+        {
+          id: "broom",
+          name: "Broom",
+          emoji: "🧹",
+          speech: "B for Broom"
+        }
+
+      ]
+
+    };
+  </script>
+
+  <script src="/kids-learning-games/match-connect-engine.js" defer></script>
+
+  <script>
+    document.getElementById("current-year").textContent =
+      new Date().getFullYear();
+  </script>
+
+</body>
+</html>
