@@ -3,570 +3,1050 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jungle Escape 3D - Free Online Endless Runner | PlayZone</title>
-<meta name="description" content="Play Jungle Escape 3D, a free jungle endless runner. Dodge rocks, jump over logs, slide under barriers and collect coins as you escape through the jungle.">
-<meta name="keywords" content="Jungle Escape 3D, jungle runner game, endless runner, 3D running game, free online runner">
-<meta name="robots" content="index,follow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d1c">
+
+<title>Jungle Escape 3D – Free Online Running Game | PlayZone</title>
+<meta name="description" content="Play Jungle Escape 3D, a free online endless running game. Run through a dangerous jungle, dodge obstacles, jump over logs, slide under branches and collect coins.">
+<meta name="keywords" content="Jungle Escape 3D, jungle runner game, endless runner, 3D running game, free online games, PlayZone">
 <link rel="canonical" href="https://playzone-6rp.pages.dev/games/jungle-escape-3d.html">
-<meta property="og:title" content="Jungle Escape 3D | PlayZone">
-<meta property="og:description" content="Run through a dangerous jungle, avoid obstacles and collect treasure in this free 3D runner.">
+
 <meta property="og:type" content="website">
+<meta property="og:title" content="Jungle Escape 3D – Play Free on PlayZone">
+<meta property="og:description" content="Run, jump, slide and collect coins in this exciting 3D jungle adventure.">
 <meta property="og:url" content="https://playzone-6rp.pages.dev/games/jungle-escape-3d.html">
-<meta name="theme-color" content="#101d18">
+<meta property="og:site_name" content="PlayZone">
+
 <script type="application/ld+json">
 {
- "@context":"https://schema.org",
- "@type":"VideoGame",
- "name":"Jungle Escape 3D",
- "gamePlatform":"Web browser",
- "applicationCategory":"Game",
- "operatingSystem":"Any",
- "genre":["Action","Adventure","Endless Runner"],
- "description":"A free 3D endless runner where players escape through a jungle, avoid obstacles and collect coins.",
- "url":"https://playzone-6rp.pages.dev/games/jungle-escape-3d.html",
- "author":{"@type":"Organization","name":"PlayZone"}
+  "@context":"https://schema.org",
+  "@type":"VideoGame",
+  "name":"Jungle Escape 3D",
+  "description":"A free 3D endless runner game. Dodge jungle obstacles, jump over logs, slide under branches and collect coins.",
+  "genre":["Endless Runner","Adventure","Arcade"],
+  "gamePlatform":["Web Browser","Mobile Browser","Desktop"],
+  "applicationCategory":"Game",
+  "operatingSystem":"Any",
+  "url":"https://playzone-6rp.pages.dev/games/jungle-escape-3d.html",
+  "author":{"@type":"Organization","name":"PlayZone"}
 }
 </script>
+
 <style>
-:root{--bg:#091510;--panel:#14251c;--green:#6be59b;--gold:#ffda73;--muted:#b4c8b9}
+:root{
+  --bg:#080d1c;
+  --panel:#101a32;
+  --panel2:#141f3c;
+  --blue:#315eea;
+  --purple:#7659e8;
+  --cyan:#51c8ff;
+  --text:#f4f7ff;
+  --muted:#9ba9c7;
+  --border:rgba(130,155,220,.18);
+  --green:#39d98a;
+  --danger:#ff5575;
+}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at top,#1d3a2a,#091510 65%);color:#f0fff3;font-family:Arial,Helvetica,sans-serif}
-a{color:#9beab2;text-decoration:none}
-header{height:64px;padding:0 5%;display:flex;align-items:center;justify-content:space-between;background:#09150fe8;border-bottom:1px solid #ffffff17}
-.logo{font-size:23px;font-weight:900;letter-spacing:.5px}.logo span{color:#75e5a0}
-nav{display:flex;gap:20px;font-size:14px}
-main{max-width:1150px;margin:auto;padding:22px 15px 55px}
-.heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
-.heading h1{font-size:clamp(25px,4vw,36px);margin:0 0 7px}
-.heading p{margin:0;color:var(--muted);font-size:14px;line-height:1.5}
-.tag{font-size:11px;letter-spacing:1px;padding:9px 13px;border-radius:30px;background:#244632;border:1px solid #4b825b;white-space:nowrap}
-.game-shell{position:relative;overflow:hidden;border-radius:17px;border:1px solid #42674d;background:#101c17;box-shadow:0 18px 55px #0008}
-#game{width:100%;height:min(70vw,680px);min-height:430px;display:block;outline:none}
-.hud{position:absolute;inset:0;pointer-events:none}
-.top-hud{position:absolute;top:13px;left:13px;right:13px;display:flex;justify-content:space-between;gap:8px}
-.hud-card{padding:9px 13px;min-width:95px;border-radius:10px;background:#07130edb;border:1px solid #ffffff26;backdrop-filter:blur(7px)}
-.hud-label{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:#b3cbb8}
-.hud-value{font-size:21px;font-weight:900;margin-top:3px}
-.center-message{position:absolute;top:43%;left:50%;transform:translate(-50%,-50%);font-weight:900;font-size:clamp(18px,4vw,32px);text-align:center;text-shadow:0 3px 9px #000;white-space:nowrap}
-.bottom-hint{position:absolute;bottom:13px;left:0;right:0;text-align:center;font-size:12px;color:#e6f3e8;text-shadow:0 2px 5px #000}
-.overlay{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:18px;background:#07150fe9}
-.overlay-card{width:min(440px,100%);padding:28px 23px;text-align:center;border-radius:17px;border:1px solid #56845f;background:linear-gradient(145deg,#1c3828,#102218);box-shadow:0 20px 60px #0009}
-.overlay-card h2{font-size:29px;margin:0 0 10px}
-.overlay-card p{font-size:14px;line-height:1.7;color:#c1d6c6}
-.primary,.secondary{border:0;border-radius:9px;padding:13px 20px;font-weight:900;cursor:pointer;color:white}
-.primary{background:linear-gradient(110deg,#319f63,#75c957)}
-.secondary{background:#2a4935;border:1px solid #62836b}
-.actions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:17px}
-.control-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 3px}
-.control-row p{font-size:12px;color:var(--muted);margin:0}
-.control-row button{margin-left:5px}
-.mobile-controls{display:none;position:absolute;inset:0;pointer-events:none}
-.mobile-controls button{position:absolute;pointer-events:auto;touch-action:none;border:2px solid #ffffff85;background:#102c20c9;color:white;font-weight:900;border-radius:13px}
-.mobile-left{left:14px;bottom:22px;width:57px;height:57px}
-.mobile-right{left:79px;bottom:22px;width:57px;height:57px}
-.mobile-jump{right:15px;bottom:22px;width:66px;height:66px;background:#247b48d9!important}
-.mobile-slide{right:89px;bottom:22px;width:57px;height:57px}
-.content{margin-top:26px;padding:22px;border:1px solid #294a35;border-radius:14px;background:#102017}
-.content h2{font-size:22px;margin:0 0 12px}
-.content h3{font-size:17px;margin:20px 0 7px}
-.content p,.content li{font-size:14px;line-height:1.8;color:#bdcfbf}
-.content ul{padding-left:20px}
-.links{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
-.links a{padding:10px 13px;border-radius:8px;background:#1b3826;border:1px solid #365a40;font-size:13px}
-@media(max-width:700px){
- header{height:57px;padding:0 4%}nav{gap:11px;font-size:12px}
- main{padding:15px 9px 40px}
- #game{height:72vh;min-height:450px;max-height:650px}
- .tag{display:none}.hud-card{min-width:76px;padding:8px}
- .hud-value{font-size:17px}.mobile-controls{display:block}
- .bottom-hint{display:none}.content{padding:17px}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:
+    radial-gradient(circle at 15% 0%,rgba(49,94,234,.13),transparent 32%),
+    radial-gradient(circle at 90% 20%,rgba(118,89,232,.12),transparent 30%),
+    var(--bg);
+  color:var(--text);
+  font-family:Arial,Helvetica,sans-serif;
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(8,13,28,.94);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border);
+}
+.nav{
+  max-width:1200px;margin:auto;padding:15px 22px;
+  display:flex;align-items:center;justify-content:space-between;gap:18px;
+}
+.brand{font-size:25px;font-weight:900;letter-spacing:-1px}
+.brand span{color:var(--cyan)}
+.nav-links{display:flex;gap:22px;color:#c2cce2;font-size:14px}
+.nav-links a:hover{color:white}
+.container{max-width:1200px;margin:auto;padding:25px 20px 70px}
+.breadcrumb{font-size:13px;color:var(--muted);margin:4px 0 20px}
+.breadcrumb a{color:var(--cyan)}
+.game-heading{
+  display:flex;justify-content:space-between;align-items:flex-end;
+  gap:20px;flex-wrap:wrap;margin-bottom:18px;
+}
+.game-heading h1{font-size:clamp(27px,4vw,42px);margin:0 0 8px}
+.game-heading p{margin:0;color:var(--muted);line-height:1.6}
+.game-tag{
+  display:inline-block;padding:7px 12px;border-radius:30px;
+  color:#cbd8ff;background:rgba(49,94,234,.15);
+  border:1px solid rgba(80,120,255,.3);font-size:12px;
+}
+.game-shell{
+  background:linear-gradient(145deg,#111c38,#0b1329);
+  border:1px solid rgba(103,132,220,.25);
+  border-radius:20px;padding:14px;
+  box-shadow:0 22px 65px rgba(0,0,0,.38);
+}
+.game-toolbar{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:12px;flex-wrap:wrap;margin-bottom:12px;
+}
+.toolbar-left,.toolbar-right{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.status-pill{
+  background:#172544;border:1px solid var(--border);
+  border-radius:10px;padding:8px 12px;font-size:12px;color:#cbd6ef;
+}
+.status-dot{
+  display:inline-block;width:7px;height:7px;border-radius:50%;
+  background:var(--green);margin-right:6px;
+}
+.tool-btn{
+  border:1px solid var(--border);background:#172544;color:#eaf0ff;
+  padding:9px 13px;border-radius:10px;cursor:pointer;
+  transition:.2s;font-weight:700;font-size:12px;
+}
+.tool-btn:hover{background:#23365f;border-color:#5879e9}
+.game-stage{
+  position:relative;width:100%;height:clamp(390px,61vw,650px);
+  min-height:390px;overflow:hidden;border-radius:14px;
+  background:#102b25;isolation:isolate;
+}
+#gameCanvas{display:block;width:100%;height:100%;touch-action:none}
+.hud{
+  position:absolute;top:13px;left:13px;right:13px;
+  display:flex;justify-content:space-between;gap:8px;
+  pointer-events:none;z-index:5;
+}
+.hud-group{display:flex;gap:8px;flex-wrap:wrap}
+.hud-box{
+  min-width:82px;padding:9px 12px;border-radius:11px;
+  background:rgba(7,13,30,.78);
+  border:1px solid rgba(145,170,255,.25);
+  backdrop-filter:blur(8px);text-align:center;
+}
+.hud-label{font-size:9px;color:#aebbd9;text-transform:uppercase;letter-spacing:1px}
+.hud-value{font-size:18px;font-weight:900;margin-top:3px;color:#fff}
+.hud-box.coins .hud-value{color:#ffd66b}
+.hud-box.distance .hud-value{color:#62d2ff}
+.overlay{
+  position:absolute;inset:0;z-index:10;
+  display:flex;align-items:center;justify-content:center;
+  padding:20px;background:rgba(5,10,24,.65);
+  backdrop-filter:blur(5px);
+}
+.overlay.hidden{display:none}
+.overlay-card{
+  width:min(440px,100%);padding:30px 25px;text-align:center;
+  border-radius:20px;background:linear-gradient(145deg,#17264a,#10182f);
+  border:1px solid rgba(130,155,255,.32);
+  box-shadow:0 20px 65px rgba(0,0,0,.45);
+}
+.overlay-card h2{font-size:clamp(26px,5vw,38px);margin:0 0 10px}
+.overlay-card p{color:#b6c4df;line-height:1.65;font-size:14px}
+.overlay-icon{font-size:48px;margin-bottom:10px}
+.primary-btn{
+  border:0;border-radius:12px;padding:13px 25px;
+  background:linear-gradient(110deg,var(--blue),var(--purple));
+  color:white;font-weight:900;cursor:pointer;
+  box-shadow:0 8px 25px rgba(69,91,225,.32);
+  transition:transform .2s,filter .2s;
+}
+.primary-btn:hover{transform:translateY(-2px);filter:brightness(1.12)}
+.secondary-btn{
+  border:1px solid rgba(150,170,240,.3);border-radius:12px;
+  padding:12px 20px;background:#1b2a4d;color:white;
+  font-weight:800;cursor:pointer;margin-left:7px;
+}
+.overlay-stats{
+  display:flex;justify-content:center;gap:25px;margin:18px 0;
+}
+.overlay-stats strong{display:block;font-size:23px;color:#fff}
+.overlay-stats span{font-size:11px;color:#9eafd0}
+.mobile-controls{
+  position:absolute;left:0;right:0;bottom:14px;
+  display:none;justify-content:space-between;align-items:flex-end;
+  padding:0 15px;z-index:7;pointer-events:none;
+}
+.control-cluster{display:flex;gap:8px;pointer-events:auto}
+.mobile-btn{
+  width:53px;height:53px;border-radius:15px;
+  border:1px solid rgba(180,200,255,.35);
+  background:rgba(10,19,42,.78);color:white;
+  font-size:21px;font-weight:900;touch-action:none;
+  backdrop-filter:blur(8px);user-select:none;
+}
+.mobile-btn.action{width:62px;height:62px;background:rgba(49,94,234,.78)}
+.mobile-btn:active{background:var(--purple);transform:scale(.95)}
+.game-tip{
+  margin-top:12px;padding:11px 14px;border-radius:10px;
+  background:rgba(49,94,234,.09);border:1px solid rgba(80,120,255,.17);
+  color:#b9c8e8;font-size:12px;line-height:1.6;
+}
+.content-grid{
+  display:grid;grid-template-columns:1.5fr 1fr;gap:18px;margin-top:25px;
+}
+.content-card{
+  padding:23px;border:1px solid var(--border);border-radius:16px;
+  background:linear-gradient(145deg,rgba(19,31,59,.9),rgba(12,20,40,.9));
+}
+.content-card h2{font-size:21px;margin:0 0 14px}
+.content-card h3{font-size:16px;margin:20px 0 8px}
+.content-card p,.content-card li{
+  color:#b2bfd9;line-height:1.8;font-size:14px;
+}
+.content-card ul{padding-left:20px}
+.control-list{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.control-item{
+  background:#172544;border:1px solid var(--border);
+  border-radius:10px;padding:12px;font-size:13px;color:#dce6ff;
+}
+.control-item strong{display:block;color:var(--cyan);margin-bottom:5px}
+.faq-item{border-bottom:1px solid var(--border);padding:14px 0}
+.faq-item:last-child{border:0}
+.faq-item h3{margin:0 0 7px;font-size:15px}
+.faq-item p{margin:0}
+.related-games{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.related-games a{
+  padding:11px 14px;border-radius:10px;
+  background:#172544;border:1px solid var(--border);
+  color:#dbe5ff;font-size:13px;
+}
+.related-games a:hover{border-color:var(--blue);background:#20345f}
+footer{
+  border-top:1px solid var(--border);padding:24px 15px;
+  text-align:center;color:#8190af;font-size:12px;
+}
+@media(max-width:760px){
+  .nav{padding:13px 15px}
+  .nav-links{gap:12px;font-size:12px}
+  .container{padding:18px 12px 50px}
+  .game-shell{padding:8px;border-radius:15px}
+  .game-stage{height:66vh;min-height:420px;max-height:620px}
+  .content-grid{grid-template-columns:1fr}
+  .mobile-controls{display:flex}
+  .hud{top:8px;left:8px;right:8px}
+  .hud-box{min-width:65px;padding:7px 8px}
+  .hud-value{font-size:15px}
+  .hud-label{font-size:8px}
+  .game-toolbar{margin-bottom:8px}
+  .overlay-card{padding:25px 17px}
+}
+@media(max-width:420px){
+  .brand{font-size:21px}
+  .nav-links{gap:9px}
+  .nav-links a{font-size:11px}
+  .status-pill{font-size:10px;padding:7px 9px}
+  .tool-btn{font-size:11px;padding:8px 10px}
+  .control-list{grid-template-columns:1fr 1fr}
+  .game-stage{min-height:400px}
 }
 </style>
 </head>
+
 <body>
-<header>
- <a class="logo" href="../index.html">PLAY<span>ZONE</span></a>
- <nav><a href="../index.html">Home</a><a href="../index.html#games">All Games</a></nav>
+<header class="site-header">
+  <nav class="nav">
+    <a class="brand" href="../index.html">PLAY<span>ZONE</span></a>
+    <div class="nav-links">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#games">Games</a>
+      <a href="../index.html#categories">Categories</a>
+    </div>
+  </nav>
 </header>
 
-<main>
- <div class="heading">
-  <div>
-   <h1>🌴 Jungle Escape 3D</h1>
-   <p>Run through the wild jungle, avoid deadly obstacles and collect hidden treasure.</p>
-  </div>
-  <div class="tag">3D ENDLESS RUNNER</div>
- </div>
-
- <div class="game-shell">
-  <canvas id="game"></canvas>
-
-  <div class="hud">
-   <div class="top-hud">
-    <div class="hud-card"><div class="hud-label">Distance</div><div class="hud-value" id="distance">0 m</div></div>
-    <div class="hud-card"><div class="hud-label">Coins</div><div class="hud-value" id="coins">0</div></div>
-    <div class="hud-card"><div class="hud-label">Best Run</div><div class="hud-value" id="best">0 m</div></div>
-   </div>
-   <div class="center-message" id="centerMessage"></div>
-   <div class="bottom-hint">A / D or ← / → Move · W / ↑ / SPACE Jump · S / ↓ Slide</div>
+<main class="container">
+  <div class="breadcrumb">
+    <a href="../index.html">Home</a> / Games / Jungle Escape 3D
   </div>
 
-  <div class="mobile-controls">
-   <button class="mobile-left" id="leftBtn">◀</button>
-   <button class="mobile-right" id="rightBtn">▶</button>
-   <button class="mobile-slide" id="slideBtn">SLIDE</button>
-   <button class="mobile-jump" id="jumpBtn">JUMP</button>
-  </div>
-
-  <div class="overlay" id="startOverlay">
-   <div class="overlay-card">
-    <div style="font-size:45px">🌴 🏃 💎</div>
-    <h2>JUNGLE ESCAPE</h2>
-    <p>You are lost deep inside a dangerous jungle. Run as far as possible, dodge fallen trees and rocks, slide under barriers and collect precious coins.</p>
-    <p><strong>How long can you survive?</strong></p>
-    <div class="actions"><button class="primary" id="startBtn">START RUN</button></div>
-    <p style="font-size:11px">Desktop keyboard and mobile touch controls supported.</p>
-   </div>
-  </div>
-
-  <div class="overlay" id="endOverlay" style="display:none">
-   <div class="overlay-card">
-    <div style="font-size:42px">🏆</div>
-    <h2>RUN OVER!</h2>
-    <p id="endStats">You escaped a long way into the jungle!</p>
-    <div class="actions">
-     <button class="primary" id="againBtn">RUN AGAIN</button>
+  <div class="game-heading">
+    <div>
+      <h1>Jungle Escape 3D</h1>
+      <p>Run through the wild jungle, dodge deadly obstacles and collect coins!</p>
     </div>
-   </div>
+    <span class="game-tag">3D ENDLESS RUNNER</span>
   </div>
 
-  <div class="overlay" id="pauseOverlay" style="display:none">
-   <div class="overlay-card">
-    <h2>PAUSED</h2>
-    <p>Take a breath. The jungle is waiting.</p>
-    <div class="actions">
-     <button class="primary" id="resumeBtn">RESUME</button>
-     <button class="secondary" id="restartBtn">RESTART</button>
+  <section class="game-shell">
+    <div class="game-toolbar">
+      <div class="toolbar-left">
+        <span class="status-pill"><span class="status-dot"></span>Game Ready</span>
+        <span class="status-pill">3D Adventure</span>
+      </div>
+      <div class="toolbar-right">
+        <button class="tool-btn" id="soundBtn">Sound: ON</button>
+        <button class="tool-btn" id="fullscreenBtn">⛶ Fullscreen</button>
+      </div>
     </div>
-   </div>
-  </div>
- </div>
 
- <div class="control-row">
-  <p>Tip: Look ahead and change lanes early. Your speed increases as you progress.</p>
-  <div>
-   <button class="secondary" id="soundBtn">Sound: ON</button>
-   <button class="secondary" id="fullscreenBtn">Fullscreen</button>
-  </div>
- </div>
+    <div class="game-stage" id="gameStage">
+      <canvas id="gameCanvas"></canvas>
 
- <section class="content">
-  <h2>How to Play Jungle Escape 3D</h2>
-  <p>Jungle Escape 3D is a free endless runner adventure. Your character automatically runs forward through a jungle trail. Your job is to avoid obstacles, collect coins and survive for as long as possible. The longer you run, the faster the jungle becomes.</p>
-  <h3>Desktop Controls</h3>
-  <ul>
-   <li><strong>A / Left Arrow:</strong> Move one lane to the left.</li>
-   <li><strong>D / Right Arrow:</strong> Move one lane to the right.</li>
-   <li><strong>W / Up Arrow / Space:</strong> Jump over obstacles.</li>
-   <li><strong>S / Down Arrow:</strong> Slide under overhead barriers.</li>
-   <li><strong>Escape:</strong> Pause the game.</li>
-  </ul>
-  <h3>Mobile Controls</h3>
-  <p>Use the left and right arrow buttons to change lanes. Tap JUMP to leap over rocks and logs. Tap SLIDE to duck under low barriers.</p>
-  <h3>Obstacles and Collectibles</h3>
-  <ul>
-   <li><strong>Fallen logs:</strong> Jump over them.</li>
-   <li><strong>Large rocks:</strong> Change lanes to avoid them.</li>
-   <li><strong>Low branches:</strong> Slide underneath.</li>
-   <li><strong>Coins:</strong> Collect them to increase your treasure total.</li>
-  </ul>
-  <h3>Tips for a Longer Run</h3>
-  <ul>
-   <li>Keep watching all three lanes for upcoming obstacles.</li>
-   <li>Do not wait until the last moment to change lanes.</li>
-   <li>Use jumps and slides at the correct time.</li>
-   <li>Collect coins when the route is safe.</li>
-   <li>Practise timing as the running speed gradually increases.</li>
-  </ul>
-  <h3>Frequently Asked Questions</h3>
-  <p><strong>Is Jungle Escape 3D free?</strong><br>Yes. It is free to play on PlayZone.</p>
-  <p><strong>Can I play on mobile?</strong><br>Yes. The game includes touch buttons for lane changes, jumping and sliding.</p>
-  <p><strong>Does the game have an ending?</strong><br>It is an endless runner. Try to beat your previous distance record.</p>
-  <p><strong>Do I need to install anything?</strong><br>No. It runs in a modern web browser with an internet connection.</p>
-  <h3>Explore More PlayZone Games</h3>
-  <div class="links">
-   <a href="metro-rush-3d.html">Metro Rush 3D</a>
-   <a href="candy-blast-mania.html">Candy Blast Mania</a>
-   <a href="jewels-quest.html">Jewels Quest</a>
-   <a href="zombie-apocalypse-3d.html">Zombie Apocalypse 3D</a>
-   <a href="../index.html">All Games</a>
-  </div>
- </section>
+      <div class="hud">
+        <div class="hud-group">
+          <div class="hud-box distance">
+            <div class="hud-label">Distance</div>
+            <div class="hud-value" id="distance">0 m</div>
+          </div>
+          <div class="hud-box">
+            <div class="hud-label">Score</div>
+            <div class="hud-value" id="score">0</div>
+          </div>
+        </div>
+        <div class="hud-group">
+          <div class="hud-box coins">
+            <div class="hud-label">Coins</div>
+            <div class="hud-value" id="coins">0</div>
+          </div>
+          <div class="hud-box">
+            <div class="hud-label">Best</div>
+            <div class="hud-value" id="best">0</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="overlay" id="startOverlay">
+        <div class="overlay-card">
+          <div class="overlay-icon">🌴</div>
+          <h2>Jungle Escape</h2>
+          <p>Get ready for an exciting jungle adventure! Dodge obstacles, jump over logs, slide under branches and collect as many coins as possible.</p>
+          <div class="overlay-stats">
+            <div><strong>3</strong><span>RUNNING LANES</span></div>
+            <div><strong>∞</strong><span>ENDLESS RUN</span></div>
+            <div><strong>3D</strong><span>ADVENTURE</span></div>
+          </div>
+          <button class="primary-btn" id="startBtn">START RUNNING</button>
+        </div>
+      </div>
+
+      <div class="overlay hidden" id="pauseOverlay">
+        <div class="overlay-card">
+          <div class="overlay-icon">⏸️</div>
+          <h2>Game Paused</h2>
+          <p>Take a breath. Your jungle adventure is waiting.</p>
+          <button class="primary-btn" id="resumeBtn">RESUME GAME</button>
+          <button class="secondary-btn" id="restartPauseBtn">Restart</button>
+        </div>
+      </div>
+
+      <div class="overlay hidden" id="gameOverOverlay">
+        <div class="overlay-card">
+          <div class="overlay-icon">💥</div>
+          <h2>Run Over!</h2>
+          <p>You hit an obstacle. Ready to try again and beat your record?</p>
+          <div class="overlay-stats">
+            <div><strong id="finalScore">0</strong><span>SCORE</span></div>
+            <div><strong id="finalDistance">0 m</strong><span>DISTANCE</span></div>
+            <div><strong id="finalCoins">0</strong><span>COINS</span></div>
+          </div>
+          <button class="primary-btn" id="restartBtn">PLAY AGAIN</button>
+        </div>
+      </div>
+
+      <div class="mobile-controls" id="mobileControls">
+        <div class="control-cluster">
+          <button class="mobile-btn" data-action="left" aria-label="Move left">◀</button>
+          <button class="mobile-btn" data-action="right" aria-label="Move right">▶</button>
+        </div>
+        <div class="control-cluster">
+          <button class="mobile-btn action" data-action="slide" aria-label="Slide">▼</button>
+          <button class="mobile-btn action" data-action="jump" aria-label="Jump">▲</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="game-tip">
+      <strong>Tip:</strong> Watch the path ahead. Rocks and logs require jumping or lane changes, while low branches require sliding.
+    </div>
+  </section>
+
+  <section class="content-grid">
+    <article class="content-card">
+      <h2>About Jungle Escape 3D</h2>
+      <p>Jungle Escape 3D is an exciting endless running game where your mission is to survive as long as possible in a dangerous jungle. The path is filled with rocks, fallen trees and low branches. You must react quickly, change lanes and use your jumping and sliding skills to keep moving.</p>
+
+      <p>As you run farther, the game gradually becomes faster and more challenging. Collect coins along the way, improve your score and try to beat your personal best. Every run is a new opportunity to travel farther into the jungle.</p>
+
+      <h3>How to Play</h3>
+      <ul>
+        <li>Start the game using the Start Running button.</li>
+        <li>Move between three lanes to avoid obstacles.</li>
+        <li>Jump over rocks and fallen logs.</li>
+        <li>Slide underneath low hanging branches.</li>
+        <li>Collect golden coins to increase your score.</li>
+        <li>Survive for as long as possible and beat your best distance.</li>
+      </ul>
+
+      <h3>Game Features</h3>
+      <ul>
+        <li>Three-lane endless runner gameplay.</li>
+        <li>Real-time 3D jungle environment.</li>
+        <li>Jumping, sliding and lane-changing mechanics.</li>
+        <li>Different obstacles and coin collection.</li>
+        <li>Increasing difficulty and running speed.</li>
+        <li>Keyboard and mobile touch controls.</li>
+        <li>Personal best score saved on your device.</li>
+      </ul>
+    </article>
+
+    <aside class="content-card">
+      <h2>Game Controls</h2>
+      <div class="control-list">
+        <div class="control-item"><strong>← / A</strong>Move left</div>
+        <div class="control-item"><strong>→ / D</strong>Move right</div>
+        <div class="control-item"><strong>↑ / W / Space</strong>Jump</div>
+        <div class="control-item"><strong>↓ / S</strong>Slide</div>
+        <div class="control-item"><strong>Esc</strong>Pause game</div>
+        <div class="control-item"><strong>Mobile buttons</strong>Touch controls</div>
+      </div>
+
+      <h3>Survival Tips</h3>
+      <ul>
+        <li>Look ahead and plan your next lane.</li>
+        <li>Do not jump when a simple lane change is safer.</li>
+        <li>Slide when a branch blocks your running path.</li>
+        <li>Collect coins only when the route is safe.</li>
+        <li>React early as your speed increases.</li>
+      </ul>
+    </aside>
+  </section>
+
+  <section class="content-card" style="margin-top:18px">
+    <h2>Frequently Asked Questions</h2>
+
+    <div class="faq-item">
+      <h3>Is Jungle Escape 3D free to play?</h3>
+      <p>Yes. You can play Jungle Escape 3D for free directly in your browser on PlayZone.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Can I play on my mobile phone?</h3>
+      <p>Yes. The game supports mobile browsers and includes touch buttons for movement, jumping and sliding.</p>
+    </div>
+    <div class="faq-item">
+      <h3>How do I jump over obstacles?</h3>
+      <p>Press the Up Arrow, W or Space key on your keyboard, or use the jump button on mobile.</p>
+    </div>
+    <div class="faq-item">
+      <h3>How do I slide under branches?</h3>
+      <p>Press the Down Arrow or S key, or tap the slide button on your mobile screen.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Does the game save my best score?</h3>
+      <p>Yes. Your best score is saved locally in your browser using local storage.</p>
+    </div>
+  </section>
+
+  <section class="content-card" style="margin-top:18px">
+    <h2>Explore More Games</h2>
+    <p>Enjoy more free browser games on PlayZone. Discover racing, action, puzzle and arcade challenges.</p>
+    <div class="related-games">
+      <a href="./metro-rush-3d.html">Metro Rush 3D</a>
+      <a href="./zombie-apocalypse-3d.html">Zombie Apocalypse 3D</a>
+      <a href="./candy-blast-mania.html">Candy Blast Mania</a>
+      <a href="./neon-drift-racer.html">Neon Drift Racer</a>
+      <a href="./space-shooter.html">Space Shooter</a>
+      <a href="../index.html">More Games</a>
+    </div>
+  </section>
 </main>
 
+<footer>
+  © 2026 PlayZone. Play free online games and enjoy your adventure.
+</footer>
+
 <script type="importmap">
-{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+  }
+}
 </script>
 
 <script type="module">
 import * as THREE from "three";
 
-const canvas=document.getElementById("game");
-const scene=new THREE.Scene();
-scene.background=new THREE.Color(0x9ac4a0);
-scene.fog=new THREE.Fog(0x9ac4a0,25,100);
+const canvas = document.getElementById("gameCanvas");
+const stage = document.getElementById("gameStage");
 
-const camera=new THREE.PerspectiveCamera(65,1,.1,150);
-camera.position.set(0,5.2,10.5);
-camera.lookAt(0,1,-5);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x8db8a0);
+scene.fog = new THREE.Fog(0x8db8a0, 28, 125);
 
-const renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:"high-performance"});
-renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));
-renderer.shadowMap.enabled=true;
-renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-renderer.outputColorSpace=THREE.SRGBColorSpace;
-renderer.toneMapping=THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure=1.12;
+const camera = new THREE.PerspectiveCamera(65, 1, 0.1, 220);
+camera.position.set(0, 5.2, 10.5);
+camera.lookAt(0, 1.3, -8);
 
-function resize(){
- const w=canvas.clientWidth,h=canvas.clientHeight;
- renderer.setSize(w,h,false);
- camera.aspect=w/h;
- camera.updateProjectionMatrix();
-}
-new ResizeObserver(resize).observe(canvas);
-resize();
+const renderer = new THREE.WebGLRenderer({
+  canvas,
+  antialias: true,
+  powerPreference: "high-performance"
+});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.6));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.15;
 
-scene.add(new THREE.HemisphereLight(0xd8ffdf,0x384a32,2.1));
-const sun=new THREE.DirectionalLight(0xffedc4,2.1);
-sun.position.set(-12,24,10);
-sun.castShadow=true;
-sun.shadow.mapSize.set(1024,1024);
-scene.add(sun);
+scene.add(new THREE.HemisphereLight(0xdaf3ff, 0x29452a, 2.0));
 
-const materials={
- ground:new THREE.MeshStandardMaterial({color:0x655b3c,roughness:1}),
- grass:new THREE.MeshStandardMaterial({color:0x315b36,roughness:1}),
- trunk:new THREE.MeshStandardMaterial({color:0x63452c,roughness:1}),
- leaf:new THREE.MeshStandardMaterial({color:0x28663a,roughness:1}),
- leaf2:new THREE.MeshStandardMaterial({color:0x3b8246,roughness:1}),
- rock:new THREE.MeshStandardMaterial({color:0x747c78,roughness:1}),
- log:new THREE.MeshStandardMaterial({color:0x795334,roughness:1}),
- gold:new THREE.MeshStandardMaterial({color:0xffca36,metalness:.65,roughness:.25,emissive:0x694000}),
- obstacle:new THREE.MeshStandardMaterial({color:0x9b5831,roughness:.9})
+const sunlight = new THREE.DirectionalLight(0xffe4bd, 2.4);
+sunlight.position.set(-12, 22, 10);
+sunlight.castShadow = true;
+sunlight.shadow.mapSize.set(1024, 1024);
+sunlight.shadow.camera.left = -22;
+sunlight.shadow.camera.right = 22;
+sunlight.shadow.camera.top = 25;
+sunlight.shadow.camera.bottom = -25;
+scene.add(sunlight);
+
+const ambient = new THREE.AmbientLight(0xffffff, 0.25);
+scene.add(ambient);
+
+const materials = {
+  ground: new THREE.MeshStandardMaterial({color:0x304b35, roughness:1}),
+  path: new THREE.MeshStandardMaterial({color:0x76654a, roughness:1}),
+  pathEdge: new THREE.MeshStandardMaterial({color:0x514b35, roughness:1}),
+  wood: new THREE.MeshStandardMaterial({color:0x70452b, roughness:0.95}),
+  woodLight: new THREE.MeshStandardMaterial({color:0x98633a, roughness:0.9}),
+  rock: new THREE.MeshStandardMaterial({color:0x747b78, roughness:1}),
+  leaf: new THREE.MeshStandardMaterial({color:0x245b36, roughness:1}),
+  leafLight: new THREE.MeshStandardMaterial({color:0x3e8145, roughness:1}),
+  trunk: new THREE.MeshStandardMaterial({color:0x60402b, roughness:1}),
+  gold: new THREE.MeshStandardMaterial({
+    color:0xffc83d, metalness:0.72, roughness:0.24,
+    emissive:0x684000, emissiveIntensity:0.35
+  }),
+  player: new THREE.MeshStandardMaterial({color:0x315eea, roughness:0.55}),
+  playerDark: new THREE.MeshStandardMaterial({color:0x182647, roughness:0.8}),
+  skin: new THREE.MeshStandardMaterial({color:0xc98e65, roughness:0.8}),
+  white: new THREE.MeshStandardMaterial({color:0xe9f1ff, roughness:0.7})
 };
 
-function mesh(geometry,material,x,y,z,group=scene){
- const m=new THREE.Mesh(geometry,material);
- m.position.set(x,y,z);
- m.castShadow=true;m.receiveShadow=true;
- group.add(m);return m;
+function mesh(geometry, material, parent=scene, x=0, y=0, z=0) {
+  const object = new THREE.Mesh(geometry, material);
+  object.position.set(x,y,z);
+  object.castShadow = true;
+  object.receiveShadow = true;
+  parent.add(object);
+  return object;
 }
 
-// Jungle floor and three running lanes
-const floor=mesh(new THREE.PlaneGeometry(100,150),materials.grass,0,-.12,-35);
-floor.rotation.x=-Math.PI/2;
-const track=mesh(new THREE.PlaneGeometry(9,150),materials.ground,0,-.04,-35);
-track.rotation.x=-Math.PI/2;
-for(let x of [-1.5,1.5]){
- const line=mesh(new THREE.BoxGeometry(.055,.025,150),new THREE.MeshBasicMaterial({color:0xb5a77c}),x,.015,-35);
-}
-const laneX=[-3,0,3];
+const ground = mesh(
+  new THREE.PlaneGeometry(180,230),
+  materials.ground, scene, 0,-0.16,-75
+);
+ground.rotation.x = -Math.PI/2;
 
-function tree(x,z,scale=1){
- const g=new THREE.Group();scene.add(g);g.position.set(x,0,z);g.scale.setScalar(scale);
- mesh(new THREE.CylinderGeometry(.28,.42,4,8),materials.trunk,0,2,0,g);
- const crown=mesh(new THREE.SphereGeometry(1.65,9,7),materials.leaf,0,4.4,0,g);
- crown.scale.set(1.1,1.1,.95);
- const crown2=mesh(new THREE.SphereGeometry(1.2,8,7),materials.leaf2,.75,5.1,.1,g);
- crown2.scale.set(1.1,.8,1);
- return g;
-}
-const scenery=[];
-for(let i=0;i<48;i++){
- const z=-i*4-8;
- for(const side of [-1,1]){
-  const x=side*(7+Math.random()*8);
-  const t=tree(x,z,.8+Math.random()*.6);
-  scenery.push(t);
- }
-}
-// Bushes and distant jungle vegetation
-for(let i=0;i<35;i++){
- const x=(Math.random()-.5)*45;
- const z=-Math.random()*130;
- if(Math.abs(x)<6)continue;
- const bush=mesh(new THREE.SphereGeometry(.8+Math.random()*.7,7,6),materials.leaf2,x,.4,z);
- bush.scale.y=.65;
- scenery.push(bush);
+const road = mesh(
+  new THREE.PlaneGeometry(8.8,220),
+  materials.path, scene, 0,-0.10,-80
+);
+road.rotation.x = -Math.PI/2;
+
+const laneMarkers = [];
+for(let z=-185;z<15;z+=9){
+  const marker = mesh(
+    new THREE.BoxGeometry(0.055,0.025,3.5),
+    new THREE.MeshStandardMaterial({color:0xc8b78b,roughness:1}),
+    scene,0,-0.045,z
+  );
+  laneMarkers.push(marker);
 }
 
-// Player character
-const player=new THREE.Group();scene.add(player);
-const skin=new THREE.MeshStandardMaterial({color:0xb9835d,roughness:.85});
-const shirt=new THREE.MeshStandardMaterial({color:0x355c42,roughness:.9});
-const pants=new THREE.MeshStandardMaterial({color:0x343d34,roughness:.95});
-const boots=new THREE.MeshStandardMaterial({color:0x30291f});
-const backpackMat=new THREE.MeshStandardMaterial({color:0x554c32});
-const torso=mesh(new THREE.BoxGeometry(.67,.83,.36),shirt,0,1.2,0,player);
-const head=mesh(new THREE.SphereGeometry(.23,12,10),skin,0,1.82,0,player);
-const hair=mesh(new THREE.SphereGeometry(.235,10,7,0,Math.PI*2,0,Math.PI*.5),new THREE.MeshStandardMaterial({color:0x29251d}),0,1.92,0,player);
-const backpack=mesh(new THREE.BoxGeometry(.48,.58,.2),backpackMat,0,1.25,.27,player);
-const legs=[];
-for(const side of [-1,1]){
- const leg=new THREE.Group();player.add(leg);leg.position.set(side*.2,.78,0);
- mesh(new THREE.BoxGeometry(.24,.7,.27),pants,0,-.28,0,leg);
- mesh(new THREE.BoxGeometry(.25,.15,.4),boots,0,-.63,-.04,leg);
- legs.push(leg);
-}
-const arms=[];
-for(const side of [-1,1]){
- const arm=new THREE.Group();player.add(arm);arm.position.set(side*.42,1.48,0);
- mesh(new THREE.BoxGeometry(.17,.55,.2),shirt,0,-.24,0,arm);
- arms.push(arm);
-}
-player.position.set(0,0,3);
+const laneX = [-2.55,0,2.55];
+let running = false;
+let paused = false;
+let gameOver = false;
+let soundOn = true;
+let score = 0;
+let coins = 0;
+let distance = 0;
+let speed = 18;
+let elapsed = 0;
+let spawnTimer = 0;
+let lane = 1;
+let jumpVelocity = 0;
+let jumpY = 0;
+let sliding = false;
+let slideTimer = 0;
+let hitCooldown = 0;
+let best = Number(localStorage.getItem("jungleEscapeBest") || 0);
 
-// Obstacles and coins
-let objects=[];
-function makeObstacle(lane,type,z){
- const g=new THREE.Group();scene.add(g);
- g.position.set(laneX[lane],0,z);
- if(type==="rock"){
-  const rock=mesh(new THREE.DodecahedronGeometry(.72,1),materials.rock,0,.62,0,g);
-  rock.scale.set(1.15,.9,1);
- }else if(type==="log"){
-  const log=mesh(new THREE.CylinderGeometry(.34,.38,2.2,10),materials.log,0,.48,0,g);
-  log.rotation.z=Math.PI/2;
-  for(let x of [-.82,.82]){
-   const end=mesh(new THREE.CylinderGeometry(.36,.36,.08,10),materials.trunk,x,.48,0,g);
-   end.rotation.z=Math.PI/2;
+document.getElementById("best").textContent = best;
+
+const objects = [];
+const scenery = [];
+const player = new THREE.Group();
+scene.add(player);
+
+const body = mesh(new THREE.CapsuleGeometry(0.38,0.72,5,9),materials.player,player,0,1.25,0);
+body.rotation.x = 0.05;
+
+const head = mesh(new THREE.SphereGeometry(0.28,16,12),materials.skin,player,0,2.0,0);
+const hair = mesh(new THREE.SphereGeometry(0.29,12,8),materials.playerDark,player,0,2.15,0);
+hair.scale.set(1.03,0.5,1.03);
+
+const face = mesh(new THREE.BoxGeometry(0.24,0.09,0.035),materials.white,player,0,1.99,-0.255);
+
+const leftArm = mesh(new THREE.CapsuleGeometry(0.11,0.45,4,7),materials.player,player,-0.48,1.38,0);
+const rightArm = mesh(new THREE.CapsuleGeometry(0.11,0.45,4,7),materials.player,player,0.48,1.38,0);
+const leftLeg = mesh(new THREE.CapsuleGeometry(0.13,0.48,4,7),materials.playerDark,player,-0.2,0.55,0);
+const rightLeg = mesh(new THREE.CapsuleGeometry(0.13,0.48,4,7),materials.playerDark,player,0.2,0.55,0);
+
+function createTree(x,z,scale=1){
+  const group = new THREE.Group();
+  group.position.set(x,0,z);
+  group.scale.setScalar(scale);
+  scene.add(group);
+
+  mesh(new THREE.CylinderGeometry(.24,.42,4.5,7),materials.trunk,group,0,2.1,0);
+
+  const crown1 = mesh(new THREE.ConeGeometry(2.1,3.4,7),materials.leaf,group,0,4.5,0);
+  const crown2 = mesh(new THREE.ConeGeometry(1.65,2.8,7),materials.leafLight,group,0,5.8,0);
+  crown1.rotation.y=.3;
+  crown2.rotation.y=.8;
+
+  scenery.push({group,resetZ:z});
+}
+
+for(let i=0;i<34;i++){
+  const z=-i*7-8;
+  createTree(-7.5-Math.random()*5,z,0.8+Math.random()*.65);
+  createTree(7.5+Math.random()*5,z-3,0.8+Math.random()*.65);
+}
+
+function createBush(x,z){
+  const group=new THREE.Group();
+  group.position.set(x,0,z);
+  scene.add(group);
+  for(let i=0;i<5;i++){
+    const bush=mesh(
+      new THREE.SphereGeometry(.6+Math.random()*.35,8,7),
+      materials.leaf,group,
+      (Math.random()-.5)*1.1,.35+Math.random()*.2,(Math.random()-.5)*.8
+    );
+    bush.scale.y=.65;
   }
- }else if(type==="branch"){
-  const bar=mesh(new THREE.BoxGeometry(2.5,.3,.3),materials.obstacle,0,1.35,0,g);
-  for(let x of [-1.15,1.15])mesh(new THREE.CylinderGeometry(.1,.13,1.5,7),materials.trunk,x,.68,0,g);
- }
- objects.push({group:g,type,lane,z,kind:"obstacle",hit:false});
+  scenery.push({group,resetZ:z});
 }
-function makeCoin(lane,z,y=1.15){
- const g=new THREE.Group();scene.add(g);
- g.position.set(laneX[lane],y,z);
- const coin=mesh(new THREE.TorusGeometry(.28,.09,8,16),materials.gold,0,0,0,g);
- coin.rotation.y=Math.PI/2;
- const core=mesh(new THREE.CylinderGeometry(.17,.17,.06,12),materials.gold,0,0,0,g);
- core.rotation.x=Math.PI/2;
- objects.push({group:g,type:"coin",lane,z,kind:"coin",hit:false});
-}
-function spawnPattern(){
- const difficulty=Math.min(1,(distance/1500));
- const lanes=[0,1,2];
- const safe=randomInt(3);
- const available=lanes.filter(l=>l!==safe);
- const obstacleCount=Math.random()<.35?1:2;
- for(let i=0;i<obstacleCount;i++){
-  const lane=available[i];
-  const roll=Math.random();
-  const type=roll<.36?"rock":roll<.69?"log":"branch";
-  makeObstacle(lane,type,-78);
- }
- // Coin trail in the open lane
- for(let i=0;i<5;i++)makeCoin(safe,-74-i*2.1,1.15);
- if(Math.random()<.3){
-  const extra=available[randomInt(available.length)];
-  for(let i=0;i<3;i++)makeCoin(extra,-86-i*2,1.15);
- }
+for(let i=0;i<30;i++){
+  const z=-i*8-4;
+  createBush(-5.5,z);
+  createBush(5.5,z-4);
 }
 
-// Game state
-let running=false,paused=false,gameOver=false;
-let lane=1,targetLane=1;
-let distance=0,coins=0,best=Number(localStorage.getItem("jungleEscapeBest")||0);
-let speed=17,spawnClock=0,jumpY=0,jumpVelocity=0;
-let sliding=false,slideTimer=0,slideCooldown=0;
-let lastTime=0,scoreTimer=0,soundOn=true,audio=null;
-const $=id=>document.getElementById(id);
-function randomInt(n){return Math.floor(Math.random()*n)}
-function tone(freq=440,duration=.06){
- if(!soundOn)return;
- try{
-  audio=audio||new AudioContext();
-  const o=audio.createOscillator(),g=audio.createGain();
-  o.type="sine";o.frequency.value=freq;g.gain.value=.04;
-  o.connect(g);g.connect(audio.destination);o.start();
-  g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+duration);
-  o.stop(audio.currentTime+duration);
- }catch(e){}
+function addObject(group,type,laneIndex,z){
+  group.position.set(laneX[laneIndex],0,z);
+  scene.add(group);
+  objects.push({group,type,lane:laneIndex,active:true,baseY:0});
 }
-function updateHUD(){
- $("distance").textContent=Math.floor(distance)+" m";
- $("coins").textContent=coins;
- $("best").textContent=Math.floor(best)+" m";
+
+function createRock(laneIndex,z){
+  const group=new THREE.Group();
+  const rock=mesh(new THREE.DodecahedronGeometry(.72,1),materials.rock,group,0,.55,0);
+  rock.scale.set(1.1,.85,.9);
+  const small=mesh(new THREE.DodecahedronGeometry(.34,0),materials.rock,group,.48,.28,.3);
+  addObject(group,"rock",laneIndex,z);
 }
+
+function createLog(laneIndex,z){
+  const group=new THREE.Group();
+  const log=mesh(new THREE.CylinderGeometry(.34,.38,2.5,10),materials.wood,group,0,.42,0);
+  log.rotation.z=Math.PI/2;
+  const end1=mesh(new THREE.CircleGeometry(.34,10),materials.woodLight,group,-1.26,.42,0);
+  const end2=mesh(new THREE.CircleGeometry(.34,10),materials.woodLight,group,1.26,.42,0);
+  end1.rotation.y=-Math.PI/2;
+  end2.rotation.y=Math.PI/2;
+  addObject(group,"log",laneIndex,z);
+}
+
+function createBranch(laneIndex,z){
+  const group=new THREE.Group();
+  const branch=mesh(new THREE.CylinderGeometry(.22,.3,2.8,8),materials.wood,group,0,2.35,0);
+  branch.rotation.z=Math.PI/2;
+  const leaves=mesh(new THREE.ConeGeometry(.7,1.4,7),materials.leaf,group,0,2.95,0);
+  addObject(group,"branch",laneIndex,z);
+}
+
+function createCoin(laneIndex,z,y=1.2){
+  const group=new THREE.Group();
+  const coin=mesh(new THREE.TorusGeometry(.32,.105,8,16),materials.gold,group,0,y,0);
+  coin.rotation.y=Math.PI/2;
+  const inner=mesh(new THREE.CylinderGeometry(.12,.12,.07,12),materials.gold,group,0,y,0);
+  inner.rotation.x=Math.PI/2;
+  addObject(group,"coin",laneIndex,z);
+  objects[objects.length-1].baseY=y;
+}
+
+function randomLane(){return Math.floor(Math.random()*3)}
+
+function spawnPattern(){
+  const z=-95-Math.random()*8;
+  const pattern=Math.random();
+
+  if(pattern<.24){
+    const blocked=randomLane();
+    createRock(blocked,z);
+    createCoin((blocked+1)%3,z-3,1.15);
+    createCoin((blocked+2)%3,z-3,1.15);
+  }else if(pattern<.47){
+    const blocked=randomLane();
+    createLog(blocked,z);
+    createCoin(blocked,z-5,1.1);
+  }else if(pattern<.68){
+    const blocked=randomLane();
+    createBranch(blocked,z);
+    createCoin(blocked,z-5,1.1);
+  }else if(pattern<.84){
+    const safe=randomLane();
+    for(let i=0;i<3;i++){
+      if(i!==safe)createRock(i,z);
+    }
+    for(let j=0;j<4;j++)createCoin(safe,z-j*2.1,1.2);
+  }else{
+    const blocked=randomLane();
+    createRock(blocked,z);
+    createBranch((blocked+1)%3,z-3);
+    createCoin((blocked+2)%3,z-2,1.2);
+  }
+}
+
 function clearObjects(){
- objects.forEach(o=>scene.remove(o.group));objects=[];
+  for(const obj of objects)scene.remove(obj.group);
+  objects.length=0;
 }
-function startGame(){
- clearObjects();
- distance=0;coins=0;speed=17;spawnClock=0;
- lane=1;targetLane=1;jumpY=0;jumpVelocity=0;
- sliding=false;slideTimer=0;slideCooldown=0;
- player.position.set(0,0,3);
- player.scale.set(1,1,1);
- running=true;paused=false;gameOver=false;
- $("startOverlay").style.display="none";
- $("endOverlay").style.display="none";
- $("pauseOverlay").style.display="none";
- $("centerMessage").textContent="";
- updateHUD();
- for(let i=0;i<4;i++)spawnPattern();
+
+function updateHUD(){
+  document.getElementById("score").textContent=Math.floor(score);
+  document.getElementById("coins").textContent=coins;
+  document.getElementById("distance").textContent=Math.floor(distance)+" m";
+  document.getElementById("best").textContent=best;
 }
-function endGame(){
- if(!running)return;
- running=false;gameOver=true;
- best=Math.max(best,Math.floor(distance));
- localStorage.setItem("jungleEscapeBest",best);
- updateHUD();
- $("endStats").textContent=`Distance: ${Math.floor(distance)} metres · Coins: ${coins} · Best run: ${best} metres.`;
- $("endOverlay").style.display="flex";
- tone(130,.35);
+
+let audioContext=null;
+function playSound(freq=440,duration=.08,type="sine",volume=.035){
+  if(!soundOn)return;
+  try{
+    audioContext ||= new (window.AudioContext||window.webkitAudioContext)();
+    if(audioContext.state==="suspended")audioContext.resume();
+    const oscillator=audioContext.createOscillator();
+    const gain=audioContext.createGain();
+    oscillator.type=type;
+    oscillator.frequency.setValueAtTime(freq,audioContext.currentTime);
+    gain.gain.setValueAtTime(volume,audioContext.currentTime);
+    gain.gain.exponentialRampToValueAtTime(.001,audioContext.currentTime+duration);
+    oscillator.connect(gain);
+    gain.connect(audioContext.destination);
+    oscillator.start();
+    oscillator.stop(audioContext.currentTime+duration);
+  }catch(e){}
 }
-function changeLane(dir){
- if(!running||paused)return;
- targetLane=Math.max(0,Math.min(2,targetLane+dir));
+
+function moveLeft(){
+  if(!running||paused||gameOver)return;
+  lane=Math.max(0,lane-1);
+  playSound(280,.045,"sine",.018);
+}
+function moveRight(){
+  if(!running||paused||gameOver)return;
+  lane=Math.min(2,lane+1);
+  playSound(320,.045,"sine",.018);
 }
 function jump(){
- if(!running||paused||jumpY>0||sliding)return;
- jumpVelocity=9.4;tone(520,.05);
+  if(!running||paused||gameOver||jumpY>0.05||sliding)return;
+  jumpVelocity=9.3;
+  playSound(420,.12,"triangle",.025);
 }
 function slide(){
- if(!running||paused||jumpY>0||slideCooldown>0)return;
- sliding=true;slideTimer=.72;slideCooldown=.9;
- player.scale.y=.55;
- player.position.y=.05;
-}
-function pause(){
- if(!running&&!paused)return;
- paused=!paused;
- $("pauseOverlay").style.display=paused?"flex":"none";
+  if(!running||paused||gameOver||sliding)return;
+  sliding=true;
+  slideTimer=.75;
+  playSound(190,.08,"triangle",.02);
 }
 
-// Keyboard
-document.addEventListener("keydown",e=>{
- if(["ArrowLeft","ArrowRight","ArrowUp","ArrowDown","Space"].includes(e.code))e.preventDefault();
- if(e.repeat)return;
- if(e.code==="ArrowLeft"||e.code==="KeyA")changeLane(-1);
- if(e.code==="ArrowRight"||e.code==="KeyD")changeLane(1);
- if(e.code==="ArrowUp"||e.code==="KeyW"||e.code==="Space")jump();
- if(e.code==="ArrowDown"||e.code==="KeyS")slide();
- if(e.code==="Escape"&&running)pause();
-});
-$("leftBtn").addEventListener("pointerdown",e=>{e.preventDefault();changeLane(-1)});
-$("rightBtn").addEventListener("pointerdown",e=>{e.preventDefault();changeLane(1)});
-$("jumpBtn").addEventListener("pointerdown",e=>{e.preventDefault();jump()});
-$("slideBtn").addEventListener("pointerdown",e=>{e.preventDefault();slide()});
+function startGame(){
+  clearObjects();
+  running=true;paused=false;gameOver=false;
+  score=0;coins=0;distance=0;speed=18;elapsed=0;
+  spawnTimer=0;lane=1;jumpY=0;jumpVelocity=0;
+  sliding=false;slideTimer=0;hitCooldown=0;
+  player.position.set(0,0,0);
+  player.scale.set(1,1,1);
 
-$("startBtn").onclick=startGame;
-$("againBtn").onclick=startGame;
-$("restartBtn").onclick=startGame;
-$("resumeBtn").onclick=pause;
-$("soundBtn").onclick=()=>{
- soundOn=!soundOn;
- $("soundBtn").textContent="Sound: "+(soundOn?"ON":"OFF");
-};
-$("fullscreenBtn").onclick=()=>{
- const el=document.querySelector(".game-shell");
- if(!document.fullscreenElement)el.requestFullscreen?.();
- else document.exitFullscreen?.();
-};
+  // Stagger the first obstacle patterns so the starting path is clear.
+  createCoin(0,-43,1.15);
+  createCoin(1,-48,1.15);
+  createCoin(2,-53,1.15);
+  createRock(0,-78);
+  createBranch(2,-78);
+  createLog(1,-105);
 
-// Object collision
-function collisionCheck(o){
- if(o.hit)return;
- const sameLane=Math.abs(player.position.x-o.group.position.x)<1.05;
- const close=Math.abs(o.group.position.z-player.position.z)<.9;
- if(!sameLane||!close)return;
- if(o.kind==="coin"){
-  o.hit=true;coins++;scoreTimer++;
-  scene.remove(o.group);tone(760,.045);updateHUD();return;
- }
- let safe=false;
- if(o.type==="log")safe=jumpY>.75;
- if(o.type==="branch")safe=sliding;
- if(o.type==="rock")safe=false;
- if(!safe){
-  o.hit=true;
-  endGame();
- }
-}
-function updatePlayer(dt){
- player.position.x=THREE.MathUtils.lerp(player.position.x,laneX[targetLane],Math.min(1,dt*12));
- if(jumpY>0||jumpVelocity>0){
-  jumpY+=jumpVelocity*dt;
-  jumpVelocity-=23*dt;
-  if(jumpY<=0){jumpY=0;jumpVelocity=0}
- }
- if(sliding){
-  slideTimer-=dt;
-  if(slideTimer<=0){
-   sliding=false;player.scale.y=1;player.position.y=0;
-  }
- }
- if(slideCooldown>0)slideCooldown-=dt;
- player.position.y=jumpY;
- const run=performance.now()/1000;
- legs[0].rotation.x=Math.sin(run*12)*.65;
- legs[1].rotation.x=-Math.sin(run*12)*.65;
- arms[0].rotation.x=-Math.sin(run*12)*.4;
- arms[1].rotation.x=Math.sin(run*12)*.4;
- if(jumpY>0){legs[0].rotation.x=-.8;legs[1].rotation.x=.8}
- if(sliding){legs.forEach(l=>l.rotation.x=1.1);arms.forEach(a=>a.rotation.x=-1)}
-}
-function updateWorld(dt){
- speed=Math.min(30,17+distance*.0035);
- distance+=speed*dt;
- spawnClock+=dt;
- const spawnInterval=Math.max(.95,1.65-distance*.00012);
- if(spawnClock>spawnInterval){
-  spawnClock=0;spawnPattern();
- }
- for(let i=objects.length-1;i>=0;i--){
-  const o=objects[i];
-  o.z+=speed*dt;
-  o.group.position.z=o.z;
-  if(o.kind==="coin"){
-   o.group.rotation.z+=dt*3;
-   o.group.position.y+=Math.sin(performance.now()*.004+o.z)*dt*.3;
-  }
-  if(o.kind==="obstacle")o.group.rotation.y=Math.sin(performance.now()*.001+o.z)*.025;
-  collisionCheck(o);
-  if(o.z>12){
-   scene.remove(o.group);objects.splice(i,1);
-  }
-  if(!running)return;
- }
- // Move jungle scenery towards the player and recycle it.
- scenery.forEach(s=>{
-  s.position.z+=speed*dt;
-  if(s.position.z>13)s.position.z-=190;
- });
- // Camera follows player lane with gentle motion.
- camera.position.x=THREE.MathUtils.lerp(camera.position.x,player.position.x*.22,dt*3);
- camera.position.y=5.2+jumpY*.12;
- camera.lookAt(player.position.x*.18,1.0,-5);
-}
-function animate(time){
- requestAnimationFrame(animate);
- const dt=Math.min((time-lastTime)/1000||0,.035);
- lastTime=time;
- if(running&&!paused){
-  updatePlayer(dt);
-  updateWorld(dt);
+  document.getElementById("startOverlay").classList.add("hidden");
+  document.getElementById("pauseOverlay").classList.add("hidden");
+  document.getElementById("gameOverOverlay").classList.add("hidden");
   updateHUD();
- }
- renderer.render(scene,camera);
 }
-requestAnimationFrame(animate);
+
+function pauseGame(){
+  if(!running||gameOver)return;
+  paused=true;
+  document.getElementById("pauseOverlay").classList.remove("hidden");
+}
+function resumeGame(){
+  if(!running||gameOver)return;
+  paused=false;
+  document.getElementById("pauseOverlay").classList.add("hidden");
+}
+
+function endGame(){
+  if(gameOver)return;
+  running=false;
+  gameOver=true;
+  best=Math.max(best,Math.floor(score));
+  localStorage.setItem("jungleEscapeBest",String(best));
+
+  document.getElementById("finalScore").textContent=Math.floor(score);
+  document.getElementById("finalDistance").textContent=Math.floor(distance)+" m";
+  document.getElementById("finalCoins").textContent=coins;
+  document.getElementById("best").textContent=best;
+  document.getElementById("gameOverOverlay").classList.remove("hidden");
+  playSound(100,.35,"sawtooth",.04);
+}
+
+function playerHit(){
+  if(hitCooldown>0)return;
+  hitCooldown=1;
+  endGame();
+}
+
+function checkCollisions(){
+  for(const obj of objects){
+    if(!obj.active)continue;
+    const dz=Math.abs(obj.group.position.z-player.position.z);
+    if(dz>.95)continue;
+
+    const dx=Math.abs(obj.group.position.x-player.position.x);
+    if(dx>1.05)continue;
+
+    if(obj.type==="coin"){
+      obj.active=false;
+      scene.remove(obj.group);
+      coins++;
+      score+=100;
+      playSound(760,.09,"sine",.04);
+      continue;
+    }
+
+    if(obj.type==="rock"||obj.type==="log"){
+      if(jumpY<1.05){
+        playerHit();
+        return;
+      }
+    }
+
+    if(obj.type==="branch"){
+      if(!sliding){
+        playerHit();
+        return;
+      }
+    }
+  }
+}
+
+function animatePlayer(time,dt){
+  const targetX=laneX[lane];
+  player.position.x=THREE.MathUtils.damp(player.position.x,targetX,12,dt);
+  player.position.y=jumpY;
+
+  if(sliding){
+    player.scale.y=.56;
+    body.position.y=.75;
+    head.position.y=1.25;
+    hair.position.y=1.38;
+    leftArm.position.y=.85;
+    rightArm.position.y=.85;
+    leftLeg.position.y=.35;
+    rightLeg.position.y=.35;
+  }else{
+    player.scale.y=1;
+    body.position.y=1.25;
+    head.position.y=2.0;
+    hair.position.y=2.15;
+    leftArm.position.y=1.38;
+    rightArm.position.y=1.38;
+    leftLeg.position.y=.55;
+    rightLeg.position.y=.55;
+
+    const run=Math.sin(time*speed*.45);
+    leftArm.rotation.x=run*.65;
+    rightArm.rotation.x=-run*.65;
+    leftLeg.rotation.x=-run*.6;
+    rightLeg.rotation.x=run*.6;
+    body.rotation.x=.05+Math.abs(run)*.025;
+  }
+
+  if(jumpY>0||jumpVelocity>0){
+    jumpVelocity-=22*dt;
+    jumpY+=jumpVelocity*dt;
+    if(jumpY<=0){
+      jumpY=0;
+      jumpVelocity=0;
+    }
+  }
+
+  if(sliding){
+    slideTimer-=dt;
+    if(slideTimer<=0)sliding=false;
+  }
+
+  if(hitCooldown>0)hitCooldown-=dt;
+}
+
+function updateWorld(dt,time){
+  for(const marker of laneMarkers){
+    marker.position.z+=speed*dt;
+    if(marker.position.z>12)marker.position.z-=198;
+  }
+
+  for(const item of scenery){
+    item.group.position.z+=speed*dt*.82;
+    if(item.group.position.z>18){
+      item.group.position.z=-205-Math.random()*20;
+      item.group.position.x += item.group.position.x<0 ? (Math.random()-.5)*2 : (Math.random()-.5)*2;
+    }
+  }
+
+  for(let i=objects.length-1;i>=0;i--){
+    const obj=objects[i];
+    obj.group.position.z+=speed*dt;
+
+    if(obj.type==="coin"){
+      obj.group.rotation.y+=dt*2.7;
+      obj.group.position.y=obj.baseY+Math.sin(time*4+i)*.12;
+    }
+
+    if(obj.group.position.z>13){
+      scene.remove(obj.group);
+      objects.splice(i,1);
+    }
+  }
+}
+
+function updateGame(dt,time){
+  if(!running||paused||gameOver)return;
+
+  elapsed+=dt;
+  distance+=speed*dt*.72;
+  score+=speed*dt*.65;
+  speed=Math.min(34,18+distance*.018);
+
+  spawnTimer+=dt;
+  const spawnInterval=Math.max(.85,1.55-distance*.0008);
+  if(spawnTimer>spawnInterval){
+    spawnTimer=0;
+    spawnPattern();
+  }
+
+  animatePlayer(time,dt);
+  updateWorld(dt,time);
+  checkCollisions();
+  updateHUD();
+}
+
+function resize(){
+  const width=stage.clientWidth;
+  const height=stage.clientHeight;
+  if(!width||!height)return;
+  camera.aspect=width/height;
+  camera.updateProjectionMatrix();
+  renderer.setSize(width,height,false);
+}
+window.addEventListener("resize",resize);
+resize();
+
+let previousTime=0;
+function loop(now){
+  requestAnimationFrame(loop);
+  const time=now*.001;
+  const dt=Math.min((now-previousTime)*.001,.035);
+  previousTime=now;
+
+  if(running&&!paused&&!gameOver){
+    updateGame(dt,time);
+  }else{
+    animatePlayer(time,0);
+  }
+
+  // Gentle camera movement makes the running scene feel alive.
+  camera.position.x=THREE.MathUtils.damp(camera.position.x,player.position.x*.16,2,.016);
+  camera.lookAt(player.position.x*.12,1.15,-8);
+
+  renderer.render(scene,camera);
+}
+requestAnimationFrame(loop);
+
+document.getElementById("startBtn").addEventListener("click",startGame);
+document.getElementById("restartBtn").addEventListener("click",startGame);
+document.getElementById("restartPauseBtn").addEventListener("click",startGame);
+document.getElementById("resumeBtn").addEventListener("click",resumeGame);
+
+document.getElementById("soundBtn").addEventListener("click",()=>{
+  soundOn=!soundOn;
+  document.getElementById("soundBtn").textContent="Sound: "+(soundOn?"ON":"OFF");
+  if(soundOn)playSound(550,.08);
+});
+
+document.getElementById("fullscreenBtn").addEventListener("click",async()=>{
+  try{
+    if(!document.fullscreenElement){
+      await stage.requestFullscreen();
+    }else{
+      await document.exitFullscreen();
+    }
+  }catch(e){}
+});
+
+document.addEventListener("fullscreenchange",resize);
+
+document.addEventListener("keydown",e=>{
+  if(["ArrowLeft","ArrowRight","ArrowUp","ArrowDown","Space"].includes(e.code))e.preventDefault();
+
+  if(e.code==="ArrowLeft"||e.code==="KeyA")moveLeft();
+  else if(e.code==="ArrowRight"||e.code==="KeyD")moveRight();
+  else if(e.code==="ArrowUp"||e.code==="KeyW"||e.code==="Space")jump();
+  else if(e.code==="ArrowDown"||e.code==="KeyS")slide();
+  else if(e.code==="Escape"){
+    if(paused)resumeGame();
+    else pauseGame();
+  }
+});
+
+document.querySelectorAll(".mobile-btn").forEach(btn=>{
+  const action=btn.dataset.action;
+  const trigger=e=>{
+    e.preventDefault();
+    if(action==="left")moveLeft();
+    if(action==="right")moveRight();
+    if(action==="jump")jump();
+    if(action==="slide")slide();
+  };
+  btn.addEventListener("pointerdown",trigger);
+});
+
+stage.addEventListener("contextmenu",e=>e.preventDefault());
+
+window.addEventListener("blur",()=>{
+  if(running&&!paused&&!gameOver)pauseGame();
+});
+
 updateHUD();
 </script>
 </body>
