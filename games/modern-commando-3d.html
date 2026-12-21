@@ -1,0 +1,751 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modern Commando 3D - Free Online Military Shooting Game | PlayZone</title>
+<meta name="description" content="Play Modern Commando 3D, a free browser-based military shooting game. Fight enemy soldiers, survive combat waves, switch weapons and complete missions.">
+<meta name="keywords" content="Modern Commando 3D, online shooting game, 3D military game, commando game, free FPS game">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://playzone-6rp.pages.dev/games/modern-commando-3d.html">
+<meta property="og:title" content="Modern Commando 3D | PlayZone">
+<meta property="og:description" content="Enter the battlefield, eliminate enemy soldiers and survive every wave in Modern Commando 3D.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://playzone-6rp.pages.dev/games/modern-commando-3d.html">
+<meta name="theme-color" content="#080e1c">
+<script type="application/ld+json">
+{
+ "@context":"https://schema.org",
+ "@type":"VideoGame",
+ "name":"Modern Commando 3D",
+ "gamePlatform":"Web browser",
+ "applicationCategory":"Game",
+ "operatingSystem":"Any",
+ "genre":["Action","Shooter","Military"],
+ "description":"A free 3D military shooter where players fight enemy soldiers, survive combat waves and upgrade their battlefield performance.",
+ "url":"https://playzone-6rp.pages.dev/games/modern-commando-3d.html",
+ "author":{"@type":"Organization","name":"PlayZone"}
+}
+</script>
+<style>
+:root{--bg:#080e1c;--panel:#101b30;--blue:#397cff;--purple:#8058ff;--text:#edf3ff;--muted:#9aabc7;--green:#38d996;--red:#ff5368}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif}
+a{color:#8db5ff;text-decoration:none}
+.site-header{height:66px;padding:0 5%;display:flex;align-items:center;justify-content:space-between;background:#0c1528;border-bottom:1px solid #1c2a45}
+.logo{font-size:23px;font-weight:900;letter-spacing:.5px}.logo span{color:#6295ff}
+.site-header nav{display:flex;gap:22px;font-size:14px;color:#c3d0e7}
+main{max-width:1200px;margin:auto;padding:22px 16px 60px}
+.game-heading{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:16px}
+.game-heading h1{font-size:clamp(24px,4vw,36px);margin:0 0 7px}
+.game-heading p{margin:0;color:var(--muted);font-size:14px}
+.tag{background:#17294a;border:1px solid #2a4777;padding:8px 12px;border-radius:20px;font-size:12px;color:#a9c7ff}
+.game-shell{position:relative;background:#050a12;border:1px solid #263957;border-radius:16px;overflow:hidden;box-shadow:0 18px 55px #0008}
+#game{width:100%;height:min(68vw,680px);min-height:420px;display:block;outline:none}
+.hud{position:absolute;inset:0;pointer-events:none}
+.top-hud{position:absolute;top:14px;left:14px;right:14px;display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.hud-box{background:#07101dcc;border:1px solid #ffffff24;border-radius:10px;padding:10px 13px;backdrop-filter:blur(8px);min-width:110px}
+.hud-label{font-size:10px;color:#9eb2d2;text-transform:uppercase;letter-spacing:1px}
+.hud-value{font-weight:900;font-size:20px;margin-top:3px}
+.health-track{width:130px;height:7px;background:#29374b;border-radius:10px;margin-top:7px;overflow:hidden}
+#healthBar{height:100%;width:100%;background:var(--green);transition:width .2s}
+.center-hud{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:28px;color:#fff;text-shadow:0 0 8px #000;opacity:.9}
+#hitMarker{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:32px;color:#ffdf75;opacity:0}
+.bottom-hud{position:absolute;bottom:14px;left:14px;right:14px;display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.weapon-panel{background:#07101ddd;border:1px solid #ffffff24;border-radius:10px;padding:10px 14px}
+.weapon-name{font-weight:900;font-size:15px}.ammo{font-size:24px;font-weight:900;margin-top:4px}.ammo small{font-size:13px;color:#9eb2d2}
+.hint{font-size:11px;color:#bdcbe1;line-height:1.6;text-align:right;text-shadow:0 2px 4px #000}
+.overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#07101beF,#101b30dd);z-index:5;padding:20px}
+.overlay-card{width:min(440px,100%);text-align:center;background:#101d33;border:1px solid #34517b;border-radius:18px;padding:28px;box-shadow:0 20px 60px #0009}
+.overlay-card h2{font-size:30px;margin:0 0 10px}
+.overlay-card p{color:#b1c0d8;line-height:1.6;font-size:14px}
+.primary-btn,.secondary-btn{border:0;border-radius:9px;padding:13px 22px;font-weight:900;cursor:pointer;font-size:14px}
+.primary-btn{background:linear-gradient(110deg,var(--blue),var(--purple));color:white}
+.secondary-btn{background:#233651;color:white;border:1px solid #405b7e}
+.overlay-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:18px}
+.control-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:13px 4px}
+.control-bar p{margin:0;color:var(--muted);font-size:12px}
+.control-bar button{margin-left:6px}
+.mobile-controls{display:none;position:absolute;inset:0;pointer-events:none}
+.joystick{position:absolute;bottom:24px;left:22px;width:116px;height:116px;border-radius:50%;background:#b7d0ff20;border:2px solid #c5d8ff66;pointer-events:auto;touch-action:none}
+.stick-knob{position:absolute;left:35px;top:35px;width:42px;height:42px;border-radius:50%;background:#a8c8ff9c;border:2px solid #e1edff}
+.mobile-fire{position:absolute;right:24px;bottom:36px;width:72px;height:72px;border-radius:50%;background:#e84d5bce;border:2px solid #ffd2d6;color:#fff;font-weight:900;pointer-events:auto;touch-action:none}
+.mobile-reload,.mobile-switch{position:absolute;right:30px;width:54px;height:42px;border-radius:9px;background:#132746d9;border:1px solid #8ba9d6;color:white;font-weight:bold;pointer-events:auto;touch-action:none}
+.mobile-reload{bottom:120px}.mobile-switch{bottom:170px}
+.crosshair-dot{display:inline-block;width:5px;height:5px;background:white;border-radius:50%}
+.content-section{margin-top:28px;background:#0e192c;border:1px solid #1e304c;border-radius:14px;padding:22px}
+.content-section h2{font-size:23px;margin:0 0 12px}
+.content-section h3{font-size:17px;margin:20px 0 8px}
+.content-section p,.content-section li{color:#b2c1d8;line-height:1.75;font-size:14px}
+.content-section ul{padding-left:20px}
+.game-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.game-links a{background:#172844;border:1px solid #2b4266;border-radius:8px;padding:10px 13px;font-size:13px}
+@media(max-width:700px){
+ .site-header{height:58px}.site-header nav{gap:10px;font-size:12px}
+ main{padding:15px 9px 40px}
+ #game{height:72vh;min-height:430px;max-height:650px}
+ .game-heading{align-items:flex-start}.tag{display:none}
+ .top-hud{top:8px;left:8px;right:8px}
+ .hud-box{padding:7px 9px;min-width:85px}.hud-value{font-size:16px}
+ .health-track{width:90px}
+ .bottom-hud{bottom:8px;left:8px;right:8px}
+ .hint{display:none}
+ .mobile-controls{display:block}
+ .content-section{padding:17px}
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+ <a class="logo" href="../index.html">PLAY<span>ZONE</span></a>
+ <nav><a href="../index.html">Home</a><a href="../index.html#games">All Games</a></nav>
+</header>
+
+<main>
+ <div class="game-heading">
+  <div>
+   <h1>Modern Commando 3D</h1>
+   <p>Enter the battlefield. Survive the enemy waves. Become the ultimate commando.</p>
+  </div>
+  <div class="tag">3D ACTION SHOOTER</div>
+ </div>
+
+ <div class="game-shell">
+  <canvas id="game"></canvas>
+
+  <div class="hud">
+   <div class="top-hud">
+    <div class="hud-box">
+     <div class="hud-label">Health</div>
+     <div class="hud-value" id="healthText">100</div>
+     <div class="health-track"><div id="healthBar"></div></div>
+    </div>
+    <div class="hud-box">
+     <div class="hud-label">Mission / Wave</div>
+     <div class="hud-value" id="waveText">01</div>
+    </div>
+    <div class="hud-box">
+     <div class="hud-label">Eliminations</div>
+     <div class="hud-value" id="killsText">0</div>
+    </div>
+   </div>
+   <div class="center-hud" id="crosshair"><span class="crosshair-dot"></span></div>
+   <div id="hitMarker">×</div>
+   <div class="bottom-hud">
+    <div class="weapon-panel">
+     <div class="hud-label">Equipped weapon</div>
+     <div class="weapon-name" id="weaponName">ASSAULT RIFLE</div>
+     <div class="ammo" id="ammoText">30 <small>/ 120</small></div>
+    </div>
+    <div class="hint">
+     WASD Move · Mouse Aim · Click Fire<br>
+     ENTER Reload · SHIFT Switch Weapon<br>
+     ESC Pause · SPACE Sprint
+    </div>
+   </div>
+  </div>
+
+  <div class="mobile-controls" id="mobileControls">
+   <div class="joystick" id="joystick"><div class="stick-knob" id="stickKnob"></div></div>
+   <button class="mobile-fire" id="mobileFire">FIRE</button>
+   <button class="mobile-reload" id="mobileReload">RELOAD</button>
+   <button class="mobile-switch" id="mobileSwitch">SWAP</button>
+  </div>
+
+  <div class="overlay" id="startOverlay">
+   <div class="overlay-card">
+    <h2>MODERN COMMANDO</h2>
+    <p>Your squad has been deployed into a hostile combat zone. Enemy forces are approaching. Clear the area and survive every wave.</p>
+    <p><strong>Mission:</strong> Eliminate all enemy soldiers and stay alive.</p>
+    <div class="overlay-actions">
+     <button class="primary-btn" id="startBtn">START MISSION</button>
+    </div>
+    <p style="font-size:11px;margin-top:15px">Desktop: Click to lock mouse. Mobile: Use the joystick and fire button.</p>
+   </div>
+  </div>
+
+  <div class="overlay" id="pauseOverlay" style="display:none">
+   <div class="overlay-card">
+    <h2>MISSION PAUSED</h2>
+    <p>The battlefield is waiting for your next move.</p>
+    <div class="overlay-actions">
+     <button class="primary-btn" id="resumeBtn">RESUME</button>
+     <button class="secondary-btn" id="restartBtn">RESTART</button>
+    </div>
+   </div>
+  </div>
+
+  <div class="overlay" id="endOverlay" style="display:none">
+   <div class="overlay-card">
+    <h2 id="endTitle">MISSION COMPLETE</h2>
+    <p id="endMessage">You cleared the battlefield.</p>
+    <div class="overlay-actions">
+     <button class="primary-btn" id="nextBtn">CONTINUE</button>
+     <button class="secondary-btn" id="againBtn">PLAY AGAIN</button>
+    </div>
+   </div>
+  </div>
+ </div>
+
+ <div class="control-bar">
+  <p>Tip: Keep moving, use cover and watch your ammunition.</p>
+  <div>
+   <button class="secondary-btn" id="soundBtn">Sound: ON</button>
+   <button class="secondary-btn" id="fullscreenBtn">Fullscreen</button>
+  </div>
+ </div>
+
+ <section class="content-section">
+  <h2>How to Play Modern Commando 3D</h2>
+  <p>Modern Commando 3D is a browser-based military action shooter. Fight enemy soldiers in a combat arena, manage your ammunition and survive increasingly difficult enemy waves. Your mission is to eliminate every hostile soldier while protecting your health.</p>
+  <h3>Desktop Controls</h3>
+  <ul>
+   <li><strong>W, A, S, D:</strong> Move around the battlefield.</li>
+   <li><strong>Mouse:</strong> Aim your weapon.</li>
+   <li><strong>Left mouse button:</strong> Fire your weapon.</li>
+   <li><strong>Enter:</strong> Reload your current weapon.</li>
+   <li><strong>Shift:</strong> Switch between available weapons.</li>
+   <li><strong>Space:</strong> Sprint.</li>
+   <li><strong>Escape:</strong> Pause the mission or release the mouse.</li>
+  </ul>
+  <h3>Mobile Controls</h3>
+  <p>Move using the left joystick. Drag on the battlefield to adjust your aim. Press FIRE to shoot, RELOAD to refill your magazine and SWAP to change weapons.</p>
+  <h3>Combat Tips</h3>
+  <ul>
+   <li>Do not stand still while enemy soldiers are attacking.</li>
+   <li>Use buildings and obstacles to break enemy lines of sight.</li>
+   <li>Reload before entering a dangerous fight.</li>
+   <li>Switch weapons when your current magazine is empty.</li>
+   <li>Prioritize nearby enemies to reduce incoming damage.</li>
+  </ul>
+  <h3>Frequently Asked Questions</h3>
+  <p><strong>Is Modern Commando 3D free?</strong><br>Yes. You can play this browser game for free on PlayZone.</p>
+  <p><strong>Can I play on mobile?</strong><br>Yes. The game includes touch controls for movement, aiming, firing, reloading and weapon switching.</p>
+  <p><strong>Do I need to install anything?</strong><br>No installation is required. The game runs in a supported modern browser with an internet connection.</p>
+  <p><strong>How do I reload?</strong><br>Press Enter on desktop or use the RELOAD button on mobile.</p>
+  <h3>Explore More Games</h3>
+  <div class="game-links">
+   <a href="zombie-apocalypse-3d.html">Zombie Apocalypse 3D</a>
+   <a href="fps-target-shooter.html">FPS Target Shooter</a>
+   <a href="commando-mission.html">Commando Mission</a>
+   <a href="chicken-invaders.html">Chicken Invaders</a>
+   <a href="../index.html">More PlayZone Games</a>
+  </div>
+ </section>
+</main>
+
+<script type="importmap">
+{
+ "imports":{
+  "three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+ }
+}
+</script>
+
+<script type="module">
+import * as THREE from "three";
+
+const canvas=document.getElementById("game");
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x8796a0);
+scene.fog=new THREE.Fog(0x8796a0,32,105);
+
+const camera=new THREE.PerspectiveCamera(72,1,.1,180);
+camera.position.set(0,1.7,8);
+
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:"high-performance"});
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));
+renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.15;
+
+function resize(){
+ const w=canvas.clientWidth,h=canvas.clientHeight;
+ renderer.setSize(w,h,false);
+ camera.aspect=w/h;
+ camera.updateProjectionMatrix();
+}
+new ResizeObserver(resize).observe(canvas);
+resize();
+
+scene.add(new THREE.HemisphereLight(0xdce9ff,0x444b3d,2));
+const sun=new THREE.DirectionalLight(0xffe5c4,2.5);
+sun.position.set(-18,30,14);
+sun.castShadow=true;
+sun.shadow.mapSize.set(1024,1024);
+sun.shadow.camera.left=-45;sun.shadow.camera.right=45;
+sun.shadow.camera.top=45;sun.shadow.camera.bottom=-45;
+scene.add(sun);
+
+const mat=(color,roughness=.85,metalness=0)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
+const groundMat=mat(0x51574f);
+const concrete=mat(0x777a72);
+const darkConcrete=mat(0x444a49);
+const metal=mat(0x343e45,.45,.65);
+const sandbagMat=mat(0x82745c);
+const buildingMat=mat(0x777b78);
+const windowMat=new THREE.MeshStandardMaterial({color:0x243746,roughness:.3,metalness:.3});
+const enemyMat=mat(0x7a342d);
+const enemyDark=mat(0x343d39);
+const playerMat=mat(0x334a42);
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(130,130),groundMat);
+floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
+
+function box(x,y,z,sx,sy,sz,material,shadow=true){
+ const m=new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz),material);
+ m.position.set(x,y,z);m.castShadow=shadow;m.receiveShadow=true;scene.add(m);return m;
+}
+function cylinder(x,y,z,r1,r2,h,material){
+ const m=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,12),material);
+ m.position.set(x,y,z);m.castShadow=true;scene.add(m);return m;
+}
+
+// Battlefield perimeter
+for(let i=-1;i<=1;i+=2){
+ box(i*31,3,0,1,6,65,buildingMat);
+ box(0,3,i*31,65,6,1,buildingMat);
+}
+// Buildings around the combat arena
+const buildings=[
+ [-19,0,-17,10,9,10],[-5,0,-22,8,7,8],[17,0,-18,12,10,9],
+ [24,0,5,9,8,12],[-23,0,15,11,9,10],[2,0,24,12,7,8]
+];
+buildings.forEach(([x,y,z,w,h,d])=>{
+ box(x,h/2,z,w,h,d,buildingMat);
+ for(let a=-1;a<=1;a++){
+  box(x+a*w*.25,h*.65,z+d/2+.02,w*.12,.9,.08,windowMat,false);
+  box(x+a*w*.25,h*.3,z+d/2+.02,w*.12,.9,.08,windowMat,false);
+ }
+});
+
+// Cover objects, barriers and containers
+for(let i=0;i<13;i++){
+ const x=(Math.random()-.5)*43,z=(Math.random()-.5)*43;
+ if(Math.abs(x)<5&&Math.abs(z)<7)continue;
+ if(i%3===0){
+  box(x,.7,z,4,1.4,1.2,sandbagMat);
+  box(x,.7,z+1.1,4,1.4,.3,sandbagMat);
+ }else if(i%3===1){
+  box(x,1.1,z,2.7,2.2,2.2,metal);
+  box(x,2.25,z,2.8,.12,2.3,mat(0x59636a));
+ }else{
+  box(x,.65,z,3.8,1.3,.8,darkConcrete);
+  for(let j=-1;j<=1;j++)box(x+j*1.1,.67,z+.42,.08,.9,.04,metal,false);
+ }
+}
+// Road markings
+for(let z=-28;z<29;z+=7)box(0,.015,z,.18,.02,3.2,mat(0xd2c9a5),false);
+
+// Player state
+const player={x:0,y:1.7,z:8,yaw:0,pitch:0,health:100,speed:6.4};
+let started=false,paused=false,gameOver=false,locked=false;
+let wave=1,kills=0,score=0;
+let enemies=[],bullets=[],effects=[];
+let keys={};
+let lastTime=0,spawnTimer=0,damageFlash=0;
+let firing=false,soundOn=true;
+let audioCtx=null;
+
+const weapons=[
+ {name:"ASSAULT RIFLE",mag:30,reserve:120,capacity:30,damage:34,rate:.115,spread:.018,reload:1.45},
+ {name:"COMBAT PISTOL",mag:12,reserve:72,capacity:12,damage:48,rate:.28,spread:.012,reload:1.15}
+];
+let weaponIndex=0,reloading=false,reloadTimer=0,fireTimer=0;
+
+function currentWeapon(){return weapons[weaponIndex]}
+function updateHUD(){
+ document.getElementById("healthText").textContent=Math.max(0,Math.ceil(player.health));
+ document.getElementById("healthBar").style.width=Math.max(0,player.health)+"%";
+ document.getElementById("waveText").textContent=String(wave).padStart(2,"0");
+ document.getElementById("killsText").textContent=kills;
+ document.getElementById("weaponName").textContent=currentWeapon().name;
+ document.getElementById("ammoText").innerHTML=currentWeapon().mag+' <small>/ '+currentWeapon().reserve+'</small>';
+}
+function beep(freq=160,duration=.05,type="square",volume=.025){
+ if(!soundOn)return;
+ try{
+  audioCtx=audioCtx||new AudioContext();
+  const o=audioCtx.createOscillator(),g=audioCtx.createGain();
+  o.type=type;o.frequency.value=freq;g.gain.value=volume;
+  o.connect(g);g.connect(audioCtx.destination);o.start();
+  g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+duration);
+  o.stop(audioCtx.currentTime+duration);
+ }catch(e){}
+}
+
+// Simple first-person weapon model
+const gunGroup=new THREE.Group();
+camera.add(gunGroup);scene.add(camera);
+const gunBody=new THREE.Mesh(new THREE.BoxGeometry(.22,.2,.62),mat(0x252d31,.45,.7));
+gunBody.position.set(.36,-.27,-.62);gunGroup.add(gunBody);
+const gunBarrel=new THREE.Mesh(new THREE.CylinderGeometry(.045,.055,.5,10),metal);
+gunBarrel.rotation.x=Math.PI/2;gunBarrel.position.set(.36,-.23,-1.04);gunGroup.add(gunBarrel);
+const gunGrip=new THREE.Mesh(new THREE.BoxGeometry(.12,.25,.15),mat(0x151a1d));
+gunGrip.position.set(.36,-.43,-.48);gunGroup.add(gunGrip);
+const gunSight=new THREE.Mesh(new THREE.BoxGeometry(.08,.07,.12),mat(0x111619));
+gunSight.position.set(.36,-.12,-.72);gunGroup.add(gunSight);
+const muzzleLight=new THREE.PointLight(0xffb54d,0,5);
+muzzleLight.position.set(.36,-.23,-1.32);gunGroup.add(muzzleLight);
+const flashMat=new THREE.MeshBasicMaterial({color:0xffd477,transparent:true,opacity:0});
+const muzzleFlash=new THREE.Mesh(new THREE.SphereGeometry(.12,8,8),flashMat);
+muzzleFlash.position.copy(muzzleLight.position);gunGroup.add(muzzleFlash);
+let flashTime=0;
+function updateWeaponModel(){
+ gunGroup.scale.setScalar(weaponIndex===0?1:0.76);
+ gunBody.material.color.setHex(weaponIndex===0?0x252d31:0x3b3330);
+ gunBarrel.scale.set(weaponIndex===0?1:.8,weaponIndex===0?1:.8,weaponIndex===0?1:.8);
+}
+
+// Enemy soldiers
+function createEnemy(x,z){
+ const group=new THREE.Group();
+ const body=new THREE.Mesh(new THREE.BoxGeometry(.62,.85,.38),enemyMat);
+ body.position.y=1.05;body.castShadow=true;group.add(body);
+ const vest=new THREE.Mesh(new THREE.BoxGeometry(.66,.5,.42),enemyDark);
+ vest.position.set(0,1.1,-.015);group.add(vest);
+ const head=new THREE.Mesh(new THREE.SphereGeometry(.22,12,10),mat(0x9b7960));
+ head.position.y=1.68;head.castShadow=true;group.add(head);
+ const helmet=new THREE.Mesh(new THREE.SphereGeometry(.245,12,8,0,Math.PI*2,0,Math.PI*.52),mat(0x303a34));
+ helmet.position.y=1.78;group.add(helmet);
+ for(const side of [-1,1]){
+  const leg=new THREE.Mesh(new THREE.BoxGeometry(.2,.65,.23),mat(0x353d39));
+  leg.position.set(side*.17,.38,0);group.add(leg);
+  const arm=new THREE.Mesh(new THREE.BoxGeometry(.18,.58,.2),enemyMat);
+  arm.position.set(side*.4,1.1,-.08);group.add(arm);
+ }
+ const gun=new THREE.Mesh(new THREE.BoxGeometry(.12,.12,.75),metal);
+ gun.position.set(.35,1.08,-.3);group.add(gun);
+ group.position.set(x,0,z);scene.add(group);
+ const enemy={group,hp:100,x,z,attack:0,walk:Math.random()*6,alive:true,hit:0};
+ enemies.push(enemy);
+ return enemy;
+}
+function spawnWave(){
+ const count=Math.min(3+wave*2,18);
+ for(let i=0;i<count;i++){
+  let x,z,tries=0;
+  do{
+   const angle=Math.random()*Math.PI*2;
+   const radius=17+Math.random()*10;
+   x=Math.cos(angle)*radius;z=Math.sin(angle)*radius;
+   tries++;
+  }while(Math.hypot(x-player.x,z-player.z)<12&&tries<20);
+  createEnemy(x,z);
+ }
+ spawnTimer=0;
+}
+function clearEnemies(){
+ enemies.forEach(e=>scene.remove(e.group));enemies=[];
+}
+function hitEnemy(enemy,damage){
+ if(!enemy.alive)return;
+ enemy.hp-=damage;enemy.hit=.12;
+ enemy.group.traverse(o=>{
+  if(o.isMesh&&o.material&&o.material.emissive){
+   o.material.emissive.setHex(0x662222);
+  }
+ });
+ showHit();
+ if(enemy.hp<=0){
+  enemy.alive=false;scene.remove(enemy.group);
+  kills++;score+=100;
+  updateHUD();
+  if(enemies.every(e=>!e.alive)){
+   setTimeout(()=>{if(started&&!gameOver&&!paused)completeWave()},900);
+  }
+ }
+}
+function showHit(){
+ const h=document.getElementById("hitMarker");
+ h.style.opacity="1";
+ clearTimeout(showHit.timer);
+ showHit.timer=setTimeout(()=>h.style.opacity="0",110);
+}
+
+// Tracer and impact effects
+function addTracer(start,end){
+ const geometry=new THREE.BufferGeometry().setFromPoints([start,end]);
+ const line=new THREE.Line(geometry,new THREE.LineBasicMaterial({color:0xffd17a,transparent:true,opacity:.85}));
+ scene.add(line);effects.push({object:line,time:.075});
+}
+function addImpact(point){
+ const mesh=new THREE.Mesh(new THREE.SphereGeometry(.09,6,6),new THREE.MeshBasicMaterial({color:0xffb34f}));
+ mesh.position.copy(point);scene.add(mesh);effects.push({object:mesh,time:.15});
+}
+function shoot(){
+ if(!started||paused||gameOver||reloading||fireTimer>0)return;
+ const w=currentWeapon();
+ if(w.mag<=0){beep(90,.08);return}
+ w.mag--;fireTimer=w.rate;
+ flashTime=.065;muzzleLight.intensity=4.5;flashMat.opacity=1;
+ gunGroup.position.z=.045;
+ beep(weaponIndex===0?105:145,.055,"sawtooth",.035);
+
+ const direction=new THREE.Vector3();
+ camera.getWorldDirection(direction);
+ direction.x+=(Math.random()-.5)*w.spread;
+ direction.y+=(Math.random()-.5)*w.spread;
+ direction.z+=(Math.random()-.5)*w.spread;
+ direction.normalize();
+ const origin=camera.position.clone();
+ const ray=new THREE.Raycaster(origin,direction,0,90);
+ const targets=[];
+ enemies.filter(e=>e.alive).forEach(e=>e.group.traverse(o=>{if(o.isMesh)targets.push(o)}));
+ const hits=ray.intersectObjects(targets,false);
+ const end=hits.length?hits[0].point:origin.clone().add(direction.multiplyScalar(75));
+ addTracer(origin,end);
+ if(hits.length){
+  const target=hits[0].object;
+  const enemy=enemies.find(e=>e.alive&&e.group===target.parent);
+  const owner=enemies.find(e=>e.alive&&e.group.getObjectById(target.id));
+  const actual=enemy||owner||enemies.find(e=>e.alive&&e.group.children.includes(target));
+  if(actual)hitEnemy(actual,w.damage);
+  addImpact(end);
+ }
+ updateHUD();
+}
+function reload(){
+ const w=currentWeapon();
+ if(reloading||w.mag===w.capacity||w.reserve<=0||!started||paused)return;
+ reloading=true;reloadTimer=w.reload;
+ beep(360,.08,"triangle");
+}
+function finishReload(){
+ const w=currentWeapon();
+ const amount=Math.min(w.capacity-w.mag,w.reserve);
+ w.mag+=amount;w.reserve-=amount;
+ reloading=false;updateHUD();
+ beep(520,.08,"triangle");
+}
+function switchWeapon(){
+ if(!started||paused||reloading)return;
+ weaponIndex=(weaponIndex+1)%weapons.length;
+ updateWeaponModel();updateHUD();beep(260,.06);
+}
+
+// Input handling
+const keysDown=new Set();
+document.addEventListener("keydown",e=>{
+ if(["Space","ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(e.code))e.preventDefault();
+ keysDown.add(e.code);
+ if(e.code==="Enter")reload();
+ if(e.code==="ShiftLeft"||e.code==="ShiftRight")switchWeapon();
+ if(e.code==="Escape"&&started&&!gameOver)togglePause();
+});
+document.addEventListener("keyup",e=>keysDown.delete(e.code));
+canvas.addEventListener("click",()=>{
+ if(!started||paused||gameOver)return;
+ if(matchMedia("(pointer:fine)").matches&&!locked)canvas.requestPointerLock?.();
+});
+document.addEventListener("pointerlockchange",()=>{
+ locked=document.pointerLockElement===canvas;
+});
+document.addEventListener("mousemove",e=>{
+ if(!started||paused||!locked)return;
+ player.yaw-=e.movementX*.0022;
+ player.pitch-=e.movementY*.002;
+ player.pitch=THREE.MathUtils.clamp(player.pitch,-1.05,1.05);
+});
+document.addEventListener("mousedown",e=>{
+ if(e.button===0&&started&&!paused&&!gameOver){
+  firing=true;
+  if(!locked&&matchMedia("(pointer:fine)").matches)canvas.requestPointerLock?.();
+ }
+});
+document.addEventListener("mouseup",e=>{if(e.button===0)firing=false});
+canvas.addEventListener("contextmenu",e=>e.preventDefault());
+
+// Mobile joystick
+let joyActive=false,joyId=null,joyX=0,joyY=0;
+const joystick=document.getElementById("joystick");
+const knob=document.getElementById("stickKnob");
+joystick.addEventListener("pointerdown",e=>{
+ joyActive=true;joyId=e.pointerId;joystick.setPointerCapture(e.pointerId);moveJoy(e);
+});
+joystick.addEventListener("pointermove",e=>{if(joyActive&&e.pointerId===joyId)moveJoy(e)});
+function moveJoy(e){
+ const r=joystick.getBoundingClientRect();
+ let x=e.clientX-(r.left+r.width/2),y=e.clientY-(r.top+r.height/2);
+ const len=Math.hypot(x,y),max=39;
+ if(len>max){x=x/len*max;y=y/len*max}
+ joyX=x/max;joyY=y/max;
+ knob.style.transform=`translate(${x}px,${y}px)`;
+}
+function resetJoy(){
+ joyActive=false;joyX=0;joyY=0;knob.style.transform="translate(0,0)";
+}
+joystick.addEventListener("pointerup",resetJoy);
+joystick.addEventListener("pointercancel",resetJoy);
+let lookPointer=null,lastLookX=0,lastLookY=0;
+canvas.addEventListener("pointerdown",e=>{
+ if(e.pointerType==="touch"&&started&&!paused){
+  lookPointer=e.pointerId;lastLookX=e.clientX;lastLookY=e.clientY;
+  canvas.setPointerCapture(e.pointerId);
+ }
+});
+canvas.addEventListener("pointermove",e=>{
+ if(e.pointerType==="touch"&&lookPointer===e.pointerId&&started&&!paused){
+  const dx=e.clientX-lastLookX,dy=e.clientY-lastLookY;
+  player.yaw-=dx*.006;player.pitch-=dy*.005;
+  player.pitch=THREE.MathUtils.clamp(player.pitch,-1.05,1.05);
+  lastLookX=e.clientX;lastLookY=e.clientY;
+ }
+});
+canvas.addEventListener("pointerup",e=>{if(e.pointerId===lookPointer)lookPointer=null});
+canvas.addEventListener("pointercancel",()=>lookPointer=null);
+
+document.getElementById("mobileFire").addEventListener("pointerdown",e=>{e.preventDefault();firing=true});
+["pointerup","pointercancel","pointerleave"].forEach(ev=>document.getElementById("mobileFire").addEventListener(ev,()=>firing=false));
+document.getElementById("mobileReload").addEventListener("click",reload);
+document.getElementById("mobileSwitch").addEventListener("click",switchWeapon);
+
+// Game flow
+function startGame(){
+ document.getElementById("startOverlay").style.display="none";
+ document.getElementById("endOverlay").style.display="none";
+ document.getElementById("pauseOverlay").style.display="none";
+ started=true;paused=false;gameOver=false;
+ player.x=0;player.z=8;player.yaw=0;player.pitch=0;player.health=100;
+ wave=1;kills=0;score=0;weaponIndex=0;
+ weapons[0].mag=30;weapons[0].reserve=120;
+ weapons[1].mag=12;weapons[1].reserve=72;
+ reloading=false;firing=false;
+ camera.position.set(0,1.7,8);
+ clearEnemies();spawnWave();updateWeaponModel();updateHUD();
+ if(matchMedia("(pointer:fine)").matches)canvas.requestPointerLock?.();
+}
+function completeWave(){
+ if(!started||paused||gameOver)return;
+ started=false;gameOver=true;
+ document.exitPointerLock?.();
+ document.getElementById("endTitle").textContent="WAVE "+wave+" CLEARED";
+ document.getElementById("endMessage").textContent=`Excellent work, Commando. You eliminated the enemy force. Total eliminations: ${kills}.`;
+ document.getElementById("nextBtn").textContent="NEXT WAVE";
+ document.getElementById("nextBtn").onclick=()=>{
+  wave++;started=true;gameOver=false;
+  document.getElementById("endOverlay").style.display="none";
+  spawnWave();updateHUD();
+ };
+ document.getElementById("endOverlay").style.display="flex";
+}
+function endGame(){
+ started=false;gameOver=true;firing=false;
+ document.exitPointerLock?.();
+ document.getElementById("endTitle").textContent="MISSION FAILED";
+ document.getElementById("endMessage").textContent=`You were eliminated in wave ${wave}. You took down ${kills} enemy soldiers. Regroup and try again.`;
+ document.getElementById("nextBtn").textContent="RETRY MISSION";
+ document.getElementById("nextBtn").onclick=startGame;
+ document.getElementById("endOverlay").style.display="flex";
+}
+function togglePause(){
+ if(!started&&!paused)return;
+ paused=!paused;
+ if(paused){document.getElementById("pauseOverlay").style.display="flex";firing=false;document.exitPointerLock?.()}
+ else{document.getElementById("pauseOverlay").style.display="none";if(matchMedia("(pointer:fine)").matches)canvas.requestPointerLock?.()}
+}
+document.getElementById("startBtn").onclick=startGame;
+document.getElementById("resumeBtn").onclick=togglePause;
+document.getElementById("restartBtn").onclick=startGame;
+document.getElementById("againBtn").onclick=startGame;
+document.getElementById("nextBtn").onclick=startGame;
+
+// Enemy AI and player movement
+const forward=new THREE.Vector3(),right=new THREE.Vector3(),moveVec=new THREE.Vector3();
+function updatePlayer(dt){
+ let forwardInput=0,sideInput=0;
+ if(keysDown.has("KeyW"))forwardInput++;
+ if(keysDown.has("KeyS"))forwardInput--;
+ if(keysDown.has("KeyD"))sideInput++;
+ if(keysDown.has("KeyA"))sideInput--;
+ forwardInput+=-joyY;sideInput+=joyX;
+ const sprint=keysDown.has("Space")?1.45:1;
+ forward.set(-Math.sin(player.yaw),0,-Math.cos(player.yaw));
+ right.set(Math.cos(player.yaw),0,-Math.sin(player.yaw));
+ moveVec.set(0,0,0);
+ moveVec.addScaledVector(forward,forwardInput);
+ moveVec.addScaledVector(right,sideInput);
+ if(moveVec.lengthSq()>1)moveVec.normalize();
+ const speed=player.speed*sprint;
+ const nx=player.x+moveVec.x*speed*dt,nz=player.z+moveVec.z*speed*dt;
+ // Basic collision against the arena boundary
+ player.x=THREE.MathUtils.clamp(nx,-29,29);
+ player.z=THREE.MathUtils.clamp(nz,-29,29);
+ camera.position.set(player.x,player.y,player.z);
+ camera.rotation.order="YXZ";
+ camera.rotation.y=player.yaw;
+ camera.rotation.x=player.pitch;
+}
+function updateEnemies(dt){
+ enemies.forEach(e=>{
+  if(!e.alive)return;
+  const dx=player.x-e.x,dz=player.z-e.z;
+  const dist=Math.hypot(dx,dz);
+  e.walk+=dt*7;
+  e.group.position.y=Math.abs(Math.sin(e.walk))*.045;
+  if(dist>2.5){
+   const speed=Math.min(2.15+wave*.12,3.5);
+   e.x+=(dx/dist)*speed*dt;
+   e.z+=(dz/dist)*speed*dt;
+   e.group.position.x=e.x;e.group.position.z=e.z;
+  }
+  e.group.rotation.y=Math.atan2(-dx,-dz);
+  e.attack-=dt;
+  if(dist<18&&e.attack<=0){
+   e.attack=1.05+Math.random()*.6;
+   const chance=dist<5?.32:.17;
+   if(Math.random()<chance){
+    player.health-=Math.max(3,5+wave*.4);
+    damageFlash=.2;updateHUD();beep(75,.08,"sawtooth",.04);
+    if(player.health<=0){player.health=0;updateHUD();endGame()}
+   }
+  }
+ });
+}
+function updateEffects(dt){
+ for(let i=effects.length-1;i>=0;i--){
+  const e=effects[i];e.time-=dt;
+  if(e.time<=0){scene.remove(e.object);e.object.geometry?.dispose();e.object.material?.dispose();effects.splice(i,1)}
+ }
+ if(flashTime>0){
+  flashTime-=dt;
+  muzzleLight.intensity=flashTime>0?4.5:0;
+  flashMat.opacity=flashTime>0?1:0;
+ }
+ gunGroup.position.z=THREE.MathUtils.lerp(gunGroup.position.z,0,Math.min(1,dt*18));
+ if(fireTimer>0)fireTimer-=dt;
+ if(reloading){
+  reloadTimer-=dt;
+  if(reloadTimer<=0)finishReload();
+ }
+ if(damageFlash>0)damageFlash-=dt;
+}
+function animate(time){
+ requestAnimationFrame(animate);
+ const dt=Math.min((time-lastTime)/1000||0,.035);lastTime=time;
+ if(started&&!paused&&!gameOver){
+  updatePlayer(dt);
+  updateEnemies(dt);
+  if(firing&&fireTimer<=0)shoot();
+  updateEffects(dt);
+ }
+ else updateEffects(dt);
+ renderer.render(scene,camera);
+}
+requestAnimationFrame(animate);
+
+document.getElementById("soundBtn").onclick=()=>{
+ soundOn=!soundOn;
+ document.getElementById("soundBtn").textContent="Sound: "+(soundOn?"ON":"OFF");
+};
+document.getElementById("fullscreenBtn").onclick=()=>{
+ const shell=document.querySelector(".game-shell");
+ if(!document.fullscreenElement)shell.requestFullscreen?.();
+ else document.exitFullscreen?.();
+};
+updateHUD();
+</script>
+</body>
+</html>
