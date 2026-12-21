@@ -2,52 +2,1554 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Match Vehicles with Names - Vehicle Matching Game for Kids | PlayZone</title>
-<meta name="description" content="Learn vehicle names with this fun drag and connect game. Match cars, buses, bikes, trains and airplanes with their pictures.">
-<meta name="robots" content="index,follow">
-<link rel="canonical" href="https://playzone-6rp.pages.dev/kids-learning-games/match-vehicles-names.html">
-<meta name="theme-color" content="#10152b">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"VideoGame","name":"Match Vehicles with Names","description":"An interactive vehicle vocabulary matching game for children.","genre":["Educational","Kids","Matching"],"gamePlatform":"Web Browser","isAccessibleForFree":true,"url":"https://playzone-6rp.pages.dev/kids-learning-games/match-vehicles-names.html"}
-</script>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#0d1226;color:#f5f7ff;font-family:Arial,sans-serif;line-height:1.5}.wrap{width:min(950px,calc(100% - 24px));margin:auto}.nav{height:65px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff1c}.nav a{color:#b9c7ff;text-decoration:none;font-weight:bold;font-size:13px}.logo{font-size:20px;font-weight:900;color:white!important}.hero{text-align:center;padding:32px 0 22px}.hero h1{font-size:clamp(28px,5vw,42px);margin:10px 0}.hero p{color:#aab5d1;font-size:14px}.tag{color:#8deaf3;font-size:11px;font-weight:900;letter-spacing:1.4px}.game{position:relative;overflow:hidden;background:#151d38;border:1px solid #ffffff20;border-radius:22px;box-shadow:0 20px 60px #0003}footer{padding:25px 0;color:#aab5d1;text-align:center;font-size:12px}footer a{color:#c3d1ff;text-decoration:none}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Vehicle Matching Game for Kids - Match Vehicle Names with Pictures | PlayZone</title>
+
+  <meta name="description" content="Play a free vehicle matching game for kids. Match cars, buses, bikes, trucks, trains and other vehicle names with pictures. Learn transport vocabulary with fun interactive activities and voice pronunciation.">
+
+  <meta name="keywords" content="vehicle matching game, transportation game for kids, vehicles names with pictures, transport vocabulary game, car matching game for kids, vehicle names for children, road vehicles game, preschool transportation activity, kindergarten vehicle game, free educational games">
+
+  <meta name="author" content="PlayZone">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#315eea">
+
+  <link rel="canonical" href="https://playzone-6rp.pages.dev/kids-learning-games/match-vehicles-names.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Vehicle Matching Game for Kids | PlayZone">
+  <meta property="og:description" content="Match vehicle names with pictures and learn about cars, buses, trains, bikes and more in this free educational game.">
+  <meta property="og:url" content="https://playzone-6rp.pages.dev/kids-learning-games/match-vehicles-names.html">
+  <meta property="og:site_name" content="PlayZone">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Vehicle Matching Game for Kids">
+  <meta name="twitter:description" content="Learn vehicle names and transportation vocabulary through a fun matching game.">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "name": "Vehicle Matching Game for Kids",
+    "description": "A free educational matching game that helps children identify vehicles and learn their English names by connecting words with pictures.",
+    "genre": ["Educational", "Puzzle", "Kids"],
+    "gamePlatform": ["Web Browser", "Mobile Browser", "Desktop Browser"],
+    "applicationCategory": "EducationalGame",
+    "operatingSystem": "Any",
+    "isAccessibleForFree": true,
+    "inLanguage": "en",
+    "author": {
+      "@type": "Organization",
+      "name": "PlayZone"
+    },
+    "url": "https://playzone-6rp.pages.dev/kids-learning-games/match-vehicles-names.html"
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "PlayZone",
+        "item": "https://playzone-6rp.pages.dev/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Kids Learning Games",
+        "item": "https://playzone-6rp.pages.dev/kids-learning-games/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Vehicle Matching Game",
+        "item": "https://playzone-6rp.pages.dev/kids-learning-games/match-vehicles-names.html"
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --primary: #315eea;
+      --primary-dark: #2045bd;
+      --secondary: #ff9b42;
+      --green: #159d70;
+      --red: #df5969;
+      --text: #26324a;
+      --muted: #728098;
+      --background: #f4f7ff;
+      --surface: #ffffff;
+      --border: #e4e9f4;
+      --shadow: 0 12px 35px rgba(36, 63, 130, .09);
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.65;
+    }
+
+    button,
+    select {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .site-header {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .header-inner {
+      width: min(1160px, 92%);
+      min-height: 68px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      color: var(--primary);
+      font-size: 25px;
+      font-weight: 900;
+      letter-spacing: -1px;
+    }
+
+    .brand span {
+      color: var(--secondary);
+    }
+
+    .header-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .header-links a {
+      color: #4d5a73;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 52px 20px 38px;
+      background:
+        radial-gradient(circle at 15% 15%, #e3eaff 0, transparent 30%),
+        radial-gradient(circle at 85% 20%, #fff0db 0, transparent 28%),
+        linear-gradient(135deg, #f7f9ff, #edf3ff);
+    }
+
+    .hero-label {
+      display: inline-block;
+      background: #e5ecff;
+      color: var(--primary-dark);
+      border-radius: 30px;
+      padding: 7px 15px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .5px;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      font-size: clamp(29px, 5vw, 46px);
+      line-height: 1.18;
+      max-width: 900px;
+      margin: 17px auto 12px;
+      letter-spacing: -1.4px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 750px;
+      margin: auto;
+      font-size: 16px;
+    }
+
+    .main-container {
+      width: min(1120px, 94%);
+      margin: 30px auto 70px;
+    }
+
+    .game-shell {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 25px;
+      box-shadow: var(--shadow);
+      padding: 25px;
+      overflow: hidden;
+    }
+
+    .game-heading {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .game-heading h2 {
+      font-size: 26px;
+      margin: 0 0 5px;
+    }
+
+    .game-heading p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 22px 0;
+    }
+
+    .stat-card {
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 13px 10px;
+      text-align: center;
+      background: #fbfcff;
+    }
+
+    .stat-card span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .stat-card strong {
+      display: block;
+      font-size: 23px;
+      margin-top: 3px;
+      color: var(--primary-dark);
+    }
+
+    .progress-area {
+      margin: 20px 0 25px;
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .progress-track {
+      background: #e9edf7;
+      height: 10px;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    #game-progress {
+      background: linear-gradient(90deg, #315eea, #79a3ff);
+      width: 0%;
+      height: 100%;
+      border-radius: inherit;
+      transition: width .3s ease;
+    }
+
+    .level-bar {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 20px 0;
+    }
+
+    .level-pill {
+      background: #edf2ff;
+      color: var(--primary-dark);
+      border: 1px solid #dce5ff;
+      border-radius: 25px;
+      padding: 7px 15px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .board-instructions {
+      text-align: center;
+      font-size: 14px;
+      color: var(--muted);
+      margin: 20px 0 15px;
+    }
+
+    #matching-board {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      padding: 20px 5px;
+      min-height: 300px;
+    }
+
+    .match-column {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .column-heading {
+      text-align: center;
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+    }
+
+    .match-word-card,
+    .match-picture-card {
+      position: relative;
+      width: 100%;
+      min-height: 66px;
+      border: 2px solid var(--border);
+      border-radius: 15px;
+      background: white;
+      color: var(--text);
+      padding: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 800;
+      transition:
+        border-color .2s,
+        background .2s,
+        transform .2s,
+        opacity .2s;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .match-word-card {
+      touch-action: none;
+      cursor: grab;
+    }
+
+    .match-word-card:active {
+      cursor: grabbing;
+    }
+
+    .match-word-card:hover,
+    .match-picture-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .match-word-card.is-selected {
+      background: #edf2ff;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(49, 94, 234, .12);
+    }
+
+    .match-word-card.is-dragging {
+      border-color: var(--secondary);
+      background: #fff7ec;
+      transform: scale(1.03);
+      z-index: 5;
+    }
+
+    .match-word-card.is-matched,
+    .match-picture-card.is-matched {
+      border-color: #77d4ae;
+      background: #edfff6;
+      color: #128357;
+      opacity: .85;
+      cursor: default;
+      transform: none;
+    }
+
+    .match-picture-card {
+      flex-direction: column;
+      gap: 3px;
+      touch-action: manipulation;
+    }
+
+    .match-picture-emoji {
+      font-size: 34px;
+      line-height: 1.25;
+    }
+
+    .match-picture-caption {
+      color: #8a91a4;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .hint-highlight {
+      border-color: var(--secondary) !important;
+      background: #fff6e8 !important;
+      animation: hintPulse .6s ease-in-out 2;
+    }
+
+    @keyframes hintPulse {
+      50% {
+        transform: scale(1.04);
+      }
+    }
+
+    #connection-lines {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .connection-line {
+      stroke: #159d70;
+      stroke-width: 4;
+      stroke-linecap: round;
+      opacity: .9;
+    }
+
+    .connection-line.is-temporary {
+      stroke: var(--primary);
+      stroke-dasharray: 7 6;
+      opacity: .7;
+    }
+
+    .feedback-box {
+      min-height: 52px;
+      padding: 12px 15px;
+      margin: 20px 0;
+      background: #edf2ff;
+      color: var(--primary-dark);
+      border-radius: 13px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .feedback-box[data-type="success"] {
+      color: #087b50;
+      background: #eafff4;
+    }
+
+    .feedback-box[data-type="warning"] {
+      color: #a55a00;
+      background: #fff5e7;
+    }
+
+    .feedback-box[data-type="error"] {
+      color: #a32d3b;
+      background: #fff0f1;
+    }
+
+    .game-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .game-button {
+      border: 0;
+      border-radius: 12px;
+      padding: 12px 19px;
+      background: var(--primary);
+      color: white;
+      font-size: 14px;
+      font-weight: 800;
+      box-shadow: 0 5px 12px rgba(49, 94, 234, .17);
+      transition: transform .2s, background .2s;
+    }
+
+    .game-button:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+
+    .game-button.secondary {
+      background: #fff0df;
+      color: #a95b0d;
+      box-shadow: none;
+    }
+
+    .game-button.secondary:hover {
+      background: #ffe3c4;
+    }
+
+    .game-button.green {
+      background: var(--green);
+    }
+
+    .game-button.green:hover {
+      background: #0e9062;
+    }
+
+    .game-button:disabled {
+      opacity: .5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    #next-round-button {
+      display: block;
+      margin: 15px auto 0;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    .voice-panel {
+      margin-top: 27px;
+      border: 1px solid var(--border);
+      border-radius: 17px;
+      background: #fbfcff;
+      padding: 18px;
+    }
+
+    .voice-panel h3 {
+      margin: 0 0 12px;
+      font-size: 17px;
+    }
+
+    .voice-settings {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 13px;
+    }
+
+    .voice-field label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 800;
+      margin-bottom: 5px;
+    }
+
+    .voice-field select {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: white;
+      border-radius: 10px;
+      padding: 11px;
+      color: var(--text);
+      min-width: 0;
+    }
+
+    .voice-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-top: 13px;
+    }
+
+    #voice-status {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .completion-panel {
+      margin-top: 20px;
+      padding: 20px;
+      text-align: center;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #edfff5, #edf2ff);
+      border: 1px solid #d9f5e6;
+    }
+
+    .completion-panel h3 {
+      margin: 0 0 7px;
+      font-size: 22px;
+    }
+
+    .completion-panel p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .content-section {
+      margin-top: 35px;
+      padding: 27px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: white;
+      box-shadow: var(--shadow);
+    }
+
+    .content-section h2 {
+      font-size: 25px;
+      line-height: 1.3;
+      margin: 0 0 14px;
+    }
+
+    .content-section h3 {
+      font-size: 19px;
+      margin: 23px 0 8px;
+    }
+
+    .content-section p {
+      color: #58647a;
+      margin: 10px 0;
+    }
+
+    .content-section ul,
+    .content-section ol {
+      color: #58647a;
+      padding-left: 23px;
+    }
+
+    .content-section li {
+      margin: 8px 0;
+    }
+
+    .vehicle-learning-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 18px 0;
+    }
+
+    .vehicle-learning-card {
+      text-align: center;
+      padding: 16px 8px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: #fbfcff;
+    }
+
+    .vehicle-learning-card span {
+      display: block;
+      font-size: 32px;
+      margin-bottom: 5px;
+    }
+
+    .vehicle-learning-card strong {
+      font-size: 13px;
+    }
+
+    .tip-box {
+      padding: 16px;
+      border-radius: 12px;
+      background: #fff7eb;
+      border-left: 4px solid var(--secondary);
+      margin: 18px 0;
+    }
+
+    .tip-box strong {
+      color: #99520d;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+      padding: 15px 0;
+    }
+
+    .faq-item:last-child {
+      border-bottom: 0;
+    }
+
+    .faq-item h3 {
+      font-size: 16px;
+      margin: 0 0 6px;
+    }
+
+    .faq-item p {
+      margin: 0;
+    }
+
+    .related-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 15px;
+    }
+
+    .related-links a {
+      display: inline-block;
+      border: 1px solid #dce5ff;
+      background: #f1f5ff;
+      padding: 10px 13px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .site-footer {
+      background: #202d4c;
+      color: #d8dfef;
+      text-align: center;
+      padding: 25px 15px;
+      font-size: 13px;
+    }
+
+    .site-footer a {
+      color: white;
+      margin: 0 7px;
+    }
+
+    button:focus-visible,
+    select:focus-visible,
+    a:focus-visible {
+      outline: 3px solid #ffad54;
+      outline-offset: 3px;
+    }
+
+    @media (max-width: 700px) {
+      .header-inner {
+        min-height: 60px;
+      }
+
+      .header-links {
+        gap: 10px;
+        font-size: 12px;
+      }
+
+      .hero {
+        padding-top: 37px;
+      }
+
+      .game-shell {
+        padding: 15px;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      #matching-board {
+        gap: 15px;
+        padding: 15px 0;
+      }
+
+      .match-word-card,
+      .match-picture-card {
+        min-height: 61px;
+        padding: 8px 5px;
+        font-size: 13px;
+      }
+
+      .match-picture-emoji {
+        font-size: 29px;
+      }
+
+      .content-section {
+        padding: 19px;
+      }
+
+      .vehicle-learning-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 420px) {
+      .header-links a:nth-child(2) {
+        display: none;
+      }
+
+      .voice-settings {
+        grid-template-columns: 1fr;
+      }
+
+      .game-button {
+        flex: 1 1 42%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
 </head>
+
 <body>
-<div class="wrap">
-<header class="nav">
-<a class="logo" href="/">🎮 PlayZone</a>
-<a href="/kids-learning-games/">← All Kids Games</a>
-</header>
-<section class="hero">
-<div class="tag">🚗 VEHICLE VOCABULARY CHALLENGE</div>
-<h1>Match <span style="color:#62dfa5">Vehicles with Names</span></h1>
-<p>Connect the name of each vehicle to the correct picture and learn!</p>
-</section>
-<main class="game"><div id="matchingGame"></div></main>
-<footer>© <span id="year"></span> PlayZone · <a href="/kids-learning-games/">More Kids Learning Games</a></footer>
-</div>
-<script>
-document.getElementById("year").textContent=new Date().getFullYear();
-window.MATCH_GAME_CONFIG={
- title:"Vehicle Matching",
- subtitle:"Connect each vehicle name to its picture.",
- items:[
-  {id:"car",name:"Car",emoji:"🚗"},
-  {id:"bus",name:"Bus",emoji:"🚌"},
-  {id:"motorcycle",name:"Motorcycle",emoji:"🏍️"},
-  {id:"bicycle",name:"Bicycle",emoji:"🚲"},
-  {id:"train",name:"Train",emoji:"🚆"},
-  {id:"airplane",name:"Airplane",emoji:"✈️"},
-  {id:"helicopter",name:"Helicopter",emoji:"🚁"},
-  {id:"boat",name:"Boat",emoji:"🚤"}
- ],
- speech:item=>`${item.name[0].toUpperCase()} for ${item.name}!`
-};
-</script>
-<script src="/kids-learning-games/match-connect-engine.js"></script>
+
+  <header class="site-header">
+    <div class="header-inner">
+
+      <a class="brand" href="/" aria-label="PlayZone Home">
+        Play<span>Zone</span>
+      </a>
+
+      <nav class="header-links" aria-label="Main navigation">
+        <a href="/">Home</a>
+        <a href="/kids-learning-games/">Kids Games</a>
+        <a href="#how-to-play">How to Play</a>
+      </nav>
+
+    </div>
+  </header>
+
+  <section class="hero">
+
+    <span class="hero-label">Free Transportation Learning Game</span>
+
+    <h1>Vehicle Matching Game for Kids</h1>
+
+    <p>
+      Discover different types of vehicles, recognise transportation
+      pictures and learn English vehicle names through an enjoyable
+      interactive matching activity.
+    </p>
+
+  </section>
+
+  <main class="main-container">
+
+    <section class="game-shell" aria-labelledby="game-title">
+
+      <div class="game-heading">
+        <h2 id="game-title">🚗 Match the Vehicle Names</h2>
+        <p>Connect each vehicle name to its correct picture!</p>
+      </div>
+
+      <div class="stats-grid">
+
+        <div class="stat-card">
+          <span>YOUR SCORE</span>
+          <strong id="game-score">0</strong>
+        </div>
+
+        <div class="stat-card">
+          <span>ROUND</span>
+          <strong id="game-round">1 / 3</strong>
+        </div>
+
+        <div class="stat-card">
+          <span>LEVEL</span>
+          <strong id="game-level">Easy</strong>
+        </div>
+
+        <div class="stat-card">
+          <span>STREAK</span>
+          <strong id="game-streak">0</strong>
+        </div>
+
+      </div>
+
+      <div class="progress-area">
+
+        <div class="progress-top">
+          <span>Matching Progress</span>
+          <span id="progress-text">0 of 4 pairs matched</span>
+        </div>
+
+        <div
+          class="progress-track"
+          role="progressbar"
+          aria-label="Matching progress"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0"
+        >
+          <div id="game-progress"></div>
+        </div>
+
+      </div>
+
+      <div class="level-bar">
+        <span class="level-pill">★ Easy: 4 pairs</span>
+        <span class="level-pill">★★ Medium: 6 pairs</span>
+        <span class="level-pill">★★★ Hard: 8 pairs</span>
+      </div>
+
+      <p class="board-instructions">
+        Drag a vehicle name to its picture, or tap a name and then tap its picture.
+      </p>
+
+      <div id="matching-board">
+
+        <svg
+          id="connection-lines"
+          aria-hidden="true"
+          preserveAspectRatio="none"
+        ></svg>
+
+        <div class="match-column" id="word-column">
+          <div class="column-heading">VEHICLE NAMES</div>
+        </div>
+
+        <div class="match-column" id="picture-column">
+          <div class="column-heading">VEHICLE PICTURES</div>
+        </div>
+
+      </div>
+
+      <div
+        class="feedback-box"
+        id="game-feedback"
+        role="status"
+        aria-live="polite"
+      >
+        Welcome! Match each vehicle name with its picture.
+      </div>
+
+      <div class="game-controls">
+
+        <button class="game-button secondary" id="hint-button" type="button">
+          💡 Get a Hint
+        </button>
+
+        <button class="game-button" id="shuffle-button" type="button">
+          🔀 Shuffle Cards
+        </button>
+
+        <button class="game-button secondary" id="restart-button" type="button">
+          ↻ Restart Game
+        </button>
+
+      </div>
+
+      <button
+        class="game-button green"
+        id="next-round-button"
+        type="button"
+        hidden
+      >
+        Start Next Round
+      </button>
+
+      <div class="completion-panel" id="completion-panel" hidden>
+
+        <h3>🎉 Fantastic Driving and Matching Skills!</h3>
+
+        <p>
+          You matched all the vehicles correctly. Keep learning about
+          transportation and exploring the world around you!
+        </p>
+
+      </div>
+
+      <section class="voice-panel" aria-labelledby="voice-heading">
+
+        <h3 id="voice-heading">🔊 English Voice Settings</h3>
+
+        <div class="voice-settings">
+
+          <div class="voice-field">
+            <label for="accent-select">Choose English Accent</label>
+
+            <select id="accent-select">
+              <option value="en-US">American English</option>
+              <option value="en-GB">British English</option>
+            </select>
+          </div>
+
+          <div class="voice-field">
+            <label for="voice-select">Available Voice</label>
+
+            <select id="voice-select">
+              <option value="">Loading voices...</option>
+            </select>
+          </div>
+
+        </div>
+
+        <div class="voice-actions">
+
+          <button class="game-button secondary" id="test-voice-button" type="button">
+            🔊 Test Voice
+          </button>
+
+          <span id="voice-status" aria-live="polite">
+            Loading available English voices...
+          </span>
+
+        </div>
+
+        <p style="font-size:12px;color:#718096;margin-bottom:0">
+          Speech quality depends on the voices available in your browser
+          and operating system. Choose another English voice if needed.
+        </p>
+
+      </section>
+
+    </section>
+
+    <section class="content-section" id="how-to-play">
+
+      <h2>How to Play the Vehicle Matching Game</h2>
+
+      <p>
+        The vehicle matching game is a simple educational activity that
+        introduces children to different types of transportation.
+        It displays vehicle names in one column and vehicle pictures
+        in another. Children must find the correct pair by connecting
+        each word to its matching picture.
+      </p>
+
+      <h3>Instructions for Playing</h3>
+
+      <ol>
+        <li>Look at the vehicle names in the left column.</li>
+        <li>Observe all the vehicle pictures in the right column.</li>
+        <li>Choose a word such as Car, Bus, Train or Bicycle.</li>
+        <li>Drag the word towards its matching picture.</li>
+        <li>Alternatively, tap the word and then tap the correct picture.</li>
+        <li>Listen to the English pronunciation after a correct match.</li>
+        <li>Continue until every vehicle name has been matched.</li>
+        <li>Complete all three rounds to progress through the levels.</li>
+      </ol>
+
+      <div class="tip-box">
+        <strong>Helpful learning tip:</strong>
+        Ask children to say the vehicle name aloud before matching it.
+        You can also ask where they have seen that vehicle and what
+        it is used for.
+      </div>
+
+      <h3>Understanding the Three Difficulty Levels</h3>
+
+      <ul>
+        <li><strong>Easy:</strong> Four vehicle names and four pictures.</li>
+        <li><strong>Medium:</strong> Six vehicle names and six pictures.</li>
+        <li><strong>Hard:</strong> Eight vehicle names and eight pictures.</li>
+      </ul>
+
+      <p>
+        Each difficulty level includes three rounds. The game introduces
+        a new selection of vehicles as children progress, helping them
+        practise identifying different transportation types.
+      </p>
+
+    </section>
+
+    <section class="content-section">
+
+      <h2>Learn Different Vehicle Names in English</h2>
+
+      <p>
+        Vehicles help people travel, transport goods and move from one
+        place to another. Children see different vehicles on roads,
+        railway tracks, in the sky and on water. Learning their names
+        is a useful way to build everyday English vocabulary.
+      </p>
+
+      <div class="vehicle-learning-grid">
+
+        <div class="vehicle-learning-card">
+          <span aria-hidden="true">🚗</span>
+          <strong>Car</strong>
+        </div>
+
+        <div class="vehicle-learning-card">
+          <span aria-hidden="true">🚌</span>
+          <strong>Bus</strong>
+        </div>
+
+        <div class="vehicle-learning-card">
+          <span aria-hidden="true">🏍️</span>
+          <strong>Motorcycle</strong>
+        </div>
+
+        <div class="vehicle-learning-card">
+          <span aria-hidden="true">🚲</span>
+          <strong>Bicycle</strong>
+        </div>
+
+        <div class="vehicle-learning-card">
+          <span aria-hidden="true">🚕</span>
+          <strong>Taxi</strong>
+        </div>
+
+        <div class="vehicle-learning-card">
+          <span aria-hidden="true">🚚</span>
+          <strong>Truck</strong>
+        </div>
+
+        <div class="vehicle-learning-card">
+          <span aria-hidden="true">🚑</span>
+          <strong>Ambulance</strong>
+        </div>
+
+        <div class="vehicle-learning-card">
+          <span aria-hidden="true">🚒</span>
+          <strong>Fire Engine</strong>
+        </div>
+
+        <div class="vehicle-learning-card">
+          <span aria-hidden="true">🚆</span>
+          <strong>Train</strong>
+        </div>
+
+        <div class="vehicle-learning-card">
+          <span aria-hidden="true">✈️</span>
+          <strong>Airplane</strong>
+        </div>
+
+        <div class="vehicle-learning-card">
+          <span aria-hidden="true">🚁</span>
+          <strong>Helicopter</strong>
+        </div>
+
+        <div class="vehicle-learning-card">
+          <span aria-hidden="true">🚜</span>
+          <strong>Tractor</strong>
+        </div>
+
+      </div>
+
+      <h3>What Are Land, Air and Water Vehicles?</h3>
+
+      <p>
+        Transportation can be grouped according to where a vehicle
+        travels. This gives children another useful way to understand
+        the different vehicles they see around them.
+      </p>
+
+      <h3>Land Vehicles</h3>
+
+      <p>
+        Land vehicles travel on roads, streets, tracks or other land
+        surfaces. Cars, buses, bicycles, motorcycles, trucks and trains
+        are common examples. Some carry passengers, while others are
+        designed to move goods or perform special work.
+      </p>
+
+      <h3>Air Vehicles</h3>
+
+      <p>
+        Air vehicles travel through the sky. Aeroplanes are commonly
+        used for long-distance passenger and cargo journeys.
+        Helicopters can take off and land vertically and are used
+        in several transport and emergency situations.
+      </p>
+
+      <h3>Water Vehicles</h3>
+
+      <p>
+        Water vehicles travel on rivers, lakes and seas. Boats and ships
+        are familiar examples. They can carry people, supplies and
+        different types of cargo across water.
+      </p>
+
+    </section>
+
+    <section class="content-section">
+
+      <h2>Educational Benefits of Transportation Matching Games</h2>
+
+      <p>
+        Matching activities can turn everyday vocabulary practice into
+        an interactive learning experience. Children are encouraged to
+        look carefully at pictures, recognise written words and make
+        connections between objects and their names.
+      </p>
+
+      <h3>1. Building Transportation Vocabulary</h3>
+
+      <p>
+        Children become familiar with the names of different vehicles.
+        They can learn words for everyday transport, emergency vehicles,
+        working vehicles and aircraft.
+      </p>
+
+      <h3>2. Improving Picture Recognition</h3>
+
+      <p>
+        Identifying a car, bicycle, train or helicopter encourages
+        children to notice visual differences between objects.
+        This can support visual observation and recognition practice.
+      </p>
+
+      <h3>3. Developing Early Reading Skills</h3>
+
+      <p>
+        Matching a written vehicle name with its picture provides
+        practice in recognising printed English words. It can be
+        used alongside reading lessons and vocabulary worksheets.
+      </p>
+
+      <h3>4. Listening and Pronunciation Practice</h3>
+
+      <p>
+        The game uses browser speech synthesis to read a phrase after
+        a successful match. Children can listen to the word and repeat
+        it to practise pronunciation.
+      </p>
+
+      <h3>5. Understanding the World Around Them</h3>
+
+      <p>
+        Learning about transportation helps children describe vehicles
+        they see during daily activities. Parents and teachers can
+        connect the game to real-world observations.
+      </p>
+
+      <h3>6. Practising Focus and Decision Making</h3>
+
+      <p>
+        Children compare several pictures before selecting a match.
+        This gives them practice in observing, thinking and making
+        choices during a structured activity.
+      </p>
+
+      <h3>7. Learning Through Repetition</h3>
+
+      <p>
+        Multiple rounds give children opportunities to see familiar
+        words again. Repeated practice can help reinforce recognition
+        and recall over time.
+      </p>
+
+    </section>
+
+    <section class="content-section">
+
+      <h2>Transportation Safety: A Useful Learning Topic</h2>
+
+      <p>
+        While teaching vehicle names, parents and teachers can also
+        introduce simple road and transportation safety ideas.
+        Children should understand that vehicles are useful but
+        need to be treated carefully.
+      </p>
+
+      <ul>
+        <li>Always cross roads with a responsible adult.</li>
+        <li>Use pedestrian crossings where available.</li>
+        <li>Wear an appropriate helmet when riding a bicycle.</li>
+        <li>Use a seat belt when travelling in a car.</li>
+        <li>Never play on roads or near moving vehicles.</li>
+        <li>Follow instructions from parents, teachers and responsible adults.</li>
+      </ul>
+
+      <div class="tip-box">
+        <strong>Parent activity:</strong>
+        During a walk or car journey, ask your child to identify
+        different vehicles and describe where each one travels.
+        Keep children at a safe distance from roads and traffic.
+      </div>
+
+    </section>
+
+    <section class="content-section">
+
+      <h2>Tips for Parents and Teachers</h2>
+
+      <p>
+        This vehicle matching game can be used at home, in preschool
+        activities or as an additional classroom vocabulary exercise.
+        Children may enjoy the activity more when the words are linked
+        to familiar vehicles and real-life experiences.
+      </p>
+
+      <h3>Ideas for Home Learning</h3>
+
+      <ul>
+        <li>Ask your child to name vehicles they see outside.</li>
+        <li>Compare a car with a bus and discuss how they are different.</li>
+        <li>Ask which vehicles travel on roads, railway tracks or in the sky.</li>
+        <li>Encourage children to repeat the pronunciation after each match.</li>
+        <li>Ask children to draw their favourite vehicle after playing.</li>
+        <li>Use the Easy level first for children who are new to vehicle vocabulary.</li>
+        <li>Allow children to practise without rushing or competing.</li>
+      </ul>
+
+      <h3>Ideas for Classroom Activities</h3>
+
+      <p>
+        Teachers can display the game on a classroom screen and invite
+        children to identify a vehicle. After a correct answer, the
+        class can repeat its name together. Children can also sort
+        vehicle names into land, air and water categories as an
+        additional activity.
+      </p>
+
+    </section>
+
+    <section class="content-section">
+
+      <h2>Frequently Asked Questions</h2>
+
+      <div class="faq-item">
+        <h3>What is a vehicle matching game?</h3>
+        <p>
+          It is an educational activity in which children connect
+          vehicle names with matching pictures to learn transportation
+          vocabulary and practise word recognition.
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <h3>Is this transportation game free?</h3>
+        <p>
+          Yes. The game is designed to be free to play in a compatible
+          web browser without a paid subscription or account.
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <h3>Which vehicles can children learn?</h3>
+        <p>
+          Children can practise common names such as car, bus,
+          motorcycle, bicycle, taxi, truck, ambulance, fire engine,
+          train, airplane, helicopter and tractor.
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <h3>Can children play on a mobile phone or tablet?</h3>
+        <p>
+          Yes. The page is responsive and supports touch-based
+          interaction. Children can tap a vehicle name and then
+          tap the matching picture.
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <h3>Does the game have voice pronunciation?</h3>
+        <p>
+          Yes. After a correct match, the game can speak a phrase
+          containing the vehicle name using the browser's built-in
+          speech synthesis feature.
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <h3>Can I change the English accent?</h3>
+        <p>
+          The voice settings include American and British English
+          preferences. The actual accent and voice quality depend
+          on the installed voices available on the device.
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <h3>How many difficulty levels are available?</h3>
+        <p>
+          There are three difficulty levels: Easy with four pairs,
+          Medium with six pairs and Hard with eight pairs.
+          Each level includes three rounds.
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <h3>What can children learn from transportation games?</h3>
+        <p>
+          They can practise vehicle vocabulary, picture recognition,
+          early reading, listening and understanding of different
+          forms of transportation.
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <h3>Can teachers use this game in school?</h3>
+        <p>
+          Yes. It can be used as a supplementary learning activity
+          on a computer, tablet or classroom display.
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <h3>Does the game teach road safety?</h3>
+        <p>
+          The game focuses on vehicle vocabulary. The educational
+          guide on this page also includes simple transportation
+          safety topics that parents and teachers can discuss.
+        </p>
+      </div>
+
+    </section>
+
+    <section class="content-section">
+
+      <h2>Explore More Free Kids Learning Games</h2>
+
+      <p>
+        Keep learning with more interactive educational activities
+        on PlayZone. Children can practise letters, numbers, shapes,
+        colours and animal vocabulary through other games.
+      </p>
+
+      <div class="related-links">
+        <a href="/kids-learning-games/">All Kids Learning Games</a>
+        <a href="/kids-learning-games/match-fruits-names.html">Fruit Matching Game</a>
+        <a href="/kids-learning-games/letter-sound-matching.html">Letter Sound Matching</a>
+        <a href="/kids-learning-games/learn-numbers.html">Learn Numbers</a>
+        <a href="/kids-learning-games/colour-recognition.html">Colour Recognition</a>
+        <a href="/kids-learning-games/animal-sounds-names.html">Animal Sounds and Names</a>
+        <a href="/kids-learning-games/shape-recognition.html">Shape Recognition</a>
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+
+    <p>
+      © <span id="current-year"></span> PlayZone.
+      Free games and learning activities.
+    </p>
+
+    <p>
+      <a href="/">Home</a>
+      <a href="/kids-learning-games/">Kids Learning Games</a>
+    </p>
+
+  </footer>
+
+  <script>
+    window.MATCH_GAME_CONFIG = {
+      title: "Vehicle Matching Game",
+
+      defaultAccent: "en-US",
+
+      voiceTestText:
+        "Hello! Welcome to the vehicle matching game. Let's learn the names of different vehicles together!",
+
+      items: [
+        {
+          id: "car",
+          name: "Car",
+          emoji: "🚗",
+          speech: "C for Car"
+        },
+        {
+          id: "bus",
+          name: "Bus",
+          emoji: "🚌",
+          speech: "B for Bus"
+        },
+        {
+          id: "motorcycle",
+          name: "Motorcycle",
+          emoji: "🏍️",
+          speech: "M for Motorcycle"
+        },
+        {
+          id: "bicycle",
+          name: "Bicycle",
+          emoji: "🚲",
+          speech: "B for Bicycle"
+        },
+        {
+          id: "taxi",
+          name: "Taxi",
+          emoji: "🚕",
+          speech: "T for Taxi"
+        },
+        {
+          id: "truck",
+          name: "Truck",
+          emoji: "🚚",
+          speech: "T for Truck"
+        },
+        {
+          id: "ambulance",
+          name: "Ambulance",
+          emoji: "🚑",
+          speech: "A for Ambulance"
+        },
+        {
+          id: "fire-engine",
+          name: "Fire Engine",
+          emoji: "🚒",
+          speech: "F for Fire Engine"
+        },
+        {
+          id: "train",
+          name: "Train",
+          emoji: "🚆",
+          speech: "T for Train"
+        },
+        {
+          id: "airplane",
+          name: "Airplane",
+          emoji: "✈️",
+          speech: "A for Airplane"
+        },
+        {
+          id: "helicopter",
+          name: "Helicopter",
+          emoji: "🚁",
+          speech: "H for Helicopter"
+        },
+        {
+          id: "tractor",
+          name: "Tractor",
+          emoji: "🚜",
+          speech: "T for Tractor"
+        },
+        {
+          id: "ship",
+          name: "Ship",
+          emoji: "🚢",
+          speech: "S for Ship"
+        },
+        {
+          id: "boat",
+          name: "Boat",
+          emoji: "⛵",
+          speech: "B for Boat"
+        },
+        {
+          id: "scooter",
+          name: "Scooter",
+          emoji: "🛵",
+          speech: "S for Scooter"
+        },
+        {
+          id: "rocket",
+          name: "Rocket",
+          emoji: "🚀",
+          speech: "R for Rocket"
+        }
+      ]
+    };
+  </script>
+
+  <script src="/kids-learning-games/match-connect-engine.js" defer></script>
+
+  <script>
+    document.getElementById("current-year").textContent =
+      new Date().getFullYear();
+  </script>
+
 </body>
 </html>
