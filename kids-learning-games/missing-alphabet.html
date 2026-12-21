@@ -1,0 +1,683 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Missing Alphabet Game for Kids | PlayZone</title>
+<meta name="description" content="Play Missing Alphabet, a free educational game for kids. Complete letter sequences, find missing letters and learn the English alphabet with fun levels.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://playzone-6rp.pages.dev/kids-learning-games/missing-alphabet.html">
+<meta name="theme-color" content="#10152b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"VideoGame",
+  "name":"Missing Alphabet",
+  "description":"A free alphabet sequence and missing letter learning game for children.",
+  "genre":["Educational","Kids","Puzzle"],
+  "gamePlatform":["Web Browser","Mobile Browser"],
+  "url":"https://playzone-6rp.pages.dev/kids-learning-games/missing-alphabet.html",
+  "isAccessibleForFree":true,
+  "publisher":{"@type":"Organization","name":"PlayZone"}
+}
+</script>
+
+<style>
+:root{
+--bg:#0d1226;--panel:#151d38;--panel2:#202b4d;
+--text:#f5f7ff;--muted:#aab4d0;--line:rgba(255,255,255,.11);
+--blue:#5278ff;--purple:#9b70ff;--cyan:#48d7e8;
+--green:#62dfa5;--red:#ff8293;--yellow:#ffd166;
+}
+*{box-sizing:border-box}
+body{
+margin:0;min-height:100vh;color:var(--text);
+background:radial-gradient(circle at 8% 0%,rgba(82,120,255,.17),transparent 30rem),
+radial-gradient(circle at 95% 15%,rgba(255,117,183,.1),transparent 25rem),var(--bg);
+font-family:"DM Sans",sans-serif;line-height:1.55
+}
+button,select{font:inherit}
+button{touch-action:manipulation}
+a{color:inherit;text-decoration:none}
+.container{width:min(1000px,calc(100% - 30px));margin:auto}
+.topbar{background:rgba(13,18,38,.9);border-bottom:1px solid var(--line);backdrop-filter:blur(15px)}
+.nav{min-height:66px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font:700 22px "Space Grotesk",sans-serif}
+.brand-icon{width:37px;height:37px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(135deg,var(--blue),var(--purple))}
+.back-link{color:#b9c7ff;font-size:13px;font-weight:700}
+.heading{text-align:center;padding:38px 0 22px}
+.eyebrow{display:inline-block;padding:6px 13px;color:#8cecf5;background:rgba(72,215,232,.08);border:1px solid rgba(72,215,232,.23);border-radius:30px;font-size:11px;font-weight:800;letter-spacing:1px}
+h1,h2,h3{font-family:"Space Grotesk",sans-serif;line-height:1.15}
+h1{margin:15px 0 9px;font-size:clamp(31px,5vw,47px);letter-spacing:-1.8px}
+.gradient{background:linear-gradient(100deg,#72dff0,#9b8cff,#ff8cc6);color:transparent;background-clip:text;-webkit-background-clip:text}
+.heading p{max-width:650px;margin:auto;color:var(--muted);font-size:14px}
+.game-shell{overflow:hidden;margin:12px auto 30px;border:1px solid var(--line);border-radius:24px;background:rgba(21,29,56,.94);box-shadow:0 25px 80px rgba(0,0,0,.22)}
+.game-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.025)}
+.game-name{font-size:14px;font-weight:800}
+.round-name{font-size:12px;color:var(--muted)}
+.stats{display:flex;gap:8px}
+.stat{padding:7px 11px;border:1px solid var(--line);border-radius:11px;background:rgba(255,255,255,.04);color:var(--muted);font-size:12px}
+.stat strong{color:white;margin-left:4px}
+.level-row{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;padding:17px 14px 0}
+.level-btn{padding:9px 17px;border:1px solid var(--line);border-radius:12px;color:var(--muted);background:rgba(255,255,255,.04);font-size:13px;font-weight:800;cursor:pointer}
+.level-btn.active{color:white;background:linear-gradient(120deg,var(--blue),var(--purple));border-color:transparent}
+.progress-wrap{padding:15px 20px 0}
+.progress-info{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-bottom:7px}
+.progress-track{height:8px;overflow:hidden;border-radius:20px;background:rgba(255,255,255,.08)}
+.progress-fill{height:100%;width:0;border-radius:20px;background:linear-gradient(90deg,var(--cyan),var(--purple));transition:width .3s}
+.game-content{padding:25px clamp(14px,4vw,36px) 30px;text-align:center}
+.question-box{max-width:740px;margin:0 auto 20px;padding:22px 16px;border:1px solid rgba(155,112,255,.25);border-radius:20px;background:linear-gradient(120deg,rgba(82,120,255,.12),rgba(155,112,255,.1))}
+.question-label{color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:1.3px}
+.question-title{margin:9px 0;font:700 clamp(21px,4vw,29px) "Space Grotesk",sans-serif}
+.question-help{margin:0;color:var(--muted);font-size:13px}
+.sequence{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:9px;margin:25px auto 20px}
+.letter-tile{width:clamp(43px,8vw,68px);height:clamp(55px,10vw,78px);display:grid;place-items:center;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.07);font:700 clamp(23px,5vw,36px) "Space Grotesk",sans-serif}
+.letter-tile.missing{color:var(--yellow);border:2px dashed var(--yellow);background:rgba(255,209,102,.08);animation:pulse 1.5s infinite}
+.letter-tile.revealed{color:var(--green);border:2px solid var(--green);background:rgba(98,223,165,.12)}
+.letter-tile.small{font-size:clamp(19px,4vw,28px)}
+@keyframes pulse{50%{box-shadow:0 0 0 5px rgba(255,209,102,.08)}}
+.question-mark{font-size:12px;color:var(--yellow);font-weight:800;margin-top:5px}
+.choose-title{margin:20px 0 14px;color:var(--muted);font-size:14px;font-weight:800}
+.answer-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:600px;margin:auto}
+.answer-btn{min-height:83px;border:1px solid var(--line);border-radius:16px;color:white;background:rgba(255,255,255,.045);font:700 30px "Space Grotesk",sans-serif;cursor:pointer;transition:transform .18s,border-color .18s,background .18s}
+.answer-btn:hover:not(:disabled){transform:translateY(-4px);border-color:rgba(130,155,255,.75);background:rgba(82,120,255,.13)}
+.answer-btn.correct{border-color:var(--green);background:rgba(98,223,165,.15);color:#9dffd0}
+.answer-btn.wrong{border-color:var(--red);background:rgba(255,130,147,.12);animation:shake .3s}
+.answer-btn:disabled{cursor:default}
+.answer-btn:focus-visible,.control-btn:focus-visible,.level-btn:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.feedback{min-height:52px;max-width:680px;display:flex;align-items:center;justify-content:center;margin:18px auto 0;padding:10px 14px;border-radius:13px;color:var(--muted);font-size:14px;font-weight:700}
+.feedback.good{color:#9dffd0;background:rgba(98,223,165,.09)}
+.feedback.try{color:#ffc0c8;background:rgba(255,130,147,.08)}
+.feedback.neutral{color:#c4d0f4;background:rgba(255,255,255,.04)}
+.sound-controls,.next-row{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:17px}
+.control-btn{padding:10px 15px;border:1px solid var(--line);border-radius:12px;color:white;background:rgba(255,255,255,.07);font-weight:800;cursor:pointer;transition:transform .15s,background .15s}
+.control-btn:hover{transform:translateY(-2px);background:rgba(255,255,255,.13)}
+.control-btn.primary{border:0;background:linear-gradient(120deg,var(--blue),var(--purple))}
+.control-btn:disabled{opacity:.5;cursor:not-allowed}
+.hint-box{max-width:650px;margin:15px auto 0;padding:12px 15px;border:1px solid rgba(255,209,102,.2);border-radius:12px;background:rgba(255,209,102,.06);color:#f6d98e;font-size:13px;text-align:left}
+.voice-panel{margin-top:24px;padding:17px;border:1px solid var(--line);border-radius:17px;background:rgba(255,255,255,.025);text-align:left}
+.voice-panel h3{margin:0 0 5px;font-size:16px}
+.voice-panel p{margin:0 0 13px;color:var(--muted);font-size:12px}
+.voice-controls{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end}
+.field label{display:block;margin-bottom:5px;color:var(--muted);font-size:11px;font-weight:700}
+.field select{width:100%;min-height:41px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;color:white;background:var(--panel2)}
+.voice-status{margin-top:10px;color:var(--muted);font-size:11px}
+.how-panel{margin:0 auto 45px;padding:24px;border:1px solid var(--line);border-radius:20px;background:rgba(255,255,255,.025)}
+.how-panel h2{margin:0 0 12px;font-size:23px}
+.how-panel p,.how-panel li{color:var(--muted);font-size:14px}
+.how-panel ul{padding-left:20px;margin-bottom:0}
+footer{padding:22px 0;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+.footer-inner{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+footer a{color:#c4ceeb}
+.modal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(5,8,20,.8);backdrop-filter:blur(8px)}
+.modal.show{display:flex}
+.modal-card{width:min(430px,100%);padding:30px;border:1px solid var(--line);border-radius:24px;background:#192342;text-align:center;box-shadow:0 20px 70px rgba(0,0,0,.4)}
+.modal-star{font-size:55px}
+.modal-card h2{margin:9px 0;font-size:28px}
+.modal-card p{color:var(--muted)}
+.modal-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:9px}
+@media(max-width:650px){
+.container{width:calc(100% - 22px)}
+.nav{min-height:59px}.brand{font-size:19px}
+.heading{padding-top:27px}
+.game-top{padding:13px}.stats{width:100%}
+.stat{flex:1;text-align:center}
+.game-content{padding:17px 11px 22px}
+.question-box{padding:17px 10px}
+.sequence{gap:6px}
+.letter-tile{border-radius:10px}
+.answer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.answer-btn{min-height:70px}
+.voice-controls{grid-template-columns:1fr}
+.how-panel{padding:19px}
+}
+@media(prefers-reduced-motion:reduce){
+*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+
+<body>
+<header class="topbar">
+<div class="container nav">
+<a class="brand" href="/"><span class="brand-icon">P</span> PlayZone</a>
+<a class="back-link" href="/kids-learning-games/">← All Kids Games</a>
+</div>
+</header>
+
+<main class="container">
+<section class="heading">
+<span class="eyebrow">🔤 KIDS LEARNING GAME</span>
+<h1>Missing <span class="gradient">Alphabet</span></h1>
+<p>Look at the letter sequence, find the missing letter and become an alphabet superstar!</p>
+</section>
+
+<section class="game-shell">
+<div class="game-top">
+<div>
+<div class="game-name">🔤 Alphabet Challenge</div>
+<div class="round-name" id="roundLabel">Easy Level · Round 1</div>
+</div>
+<div class="stats">
+<div class="stat">⭐ Stars <strong id="stars">0</strong></div>
+<div class="stat">✓ Score <strong id="score">0</strong></div>
+<div class="stat">🔥 Streak <strong id="streak">0</strong></div>
+</div>
+</div>
+
+<div class="level-row" aria-label="Difficulty level">
+<button class="level-btn active" data-level="easy" type="button">🌱 Easy</button>
+<button class="level-btn" data-level="medium" type="button">🚀 Medium</button>
+<button class="level-btn" data-level="hard" type="button">🏆 Hard</button>
+</div>
+
+<div class="progress-wrap">
+<div class="progress-info">
+<span>Level progress</span>
+<span id="progressText">0 / 10</span>
+</div>
+<div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+</div>
+
+<div class="game-content">
+<div class="question-box">
+<div class="question-label" id="questionLabel">FIND THE MISSING LETTER</div>
+<div class="question-title" id="questionTitle">Which letter is missing?</div>
+<p class="question-help" id="questionHelp">Look at the alphabet sequence and choose the missing letter.</p>
+
+<div class="sequence" id="sequence" aria-label="Alphabet sequence"></div>
+<div class="question-mark">❓ Find the missing letter!</div>
+
+<div class="sound-controls">
+<button class="control-btn primary" id="listenButton" type="button">🔊 Read sequence</button>
+<button class="control-btn" id="repeatButton" type="button">🔁 Repeat question</button>
+</div>
+</div>
+
+<div class="choose-title">Choose the correct missing letter</div>
+<div class="answer-grid" id="answerGrid"></div>
+
+<div class="hint-box" id="hintBox" hidden></div>
+
+<div class="feedback neutral" id="feedback" role="status" aria-live="polite">
+Ready? Let's complete the alphabet!
+</div>
+
+<div class="next-row">
+<button class="control-btn" id="hintButton" type="button">💡 Get a hint</button>
+<button class="control-btn primary" id="nextButton" type="button" hidden>Next question →</button>
+<button class="control-btn" id="restartButton" type="button">↻ Restart level</button>
+</div>
+
+<div class="voice-panel">
+<h3>🔊 Voice & Accent Settings</h3>
+<p>Choose an English accent and voice to hear the letters clearly.</p>
+<div class="voice-controls">
+<div class="field">
+<label for="accentSelect">Accent preference</label>
+<select id="accentSelect">
+<option value="en-US">American English</option>
+<option value="en-GB">British English</option>
+</select>
+</div>
+<div class="field">
+<label for="voiceSelect">Available voice</label>
+<select id="voiceSelect"><option value="auto">Automatic best match</option></select>
+</div>
+<button class="control-btn primary" id="testVoiceButton" type="button">Test Voice</button>
+</div>
+<div class="voice-status" id="voiceStatus" aria-live="polite">Loading available voices...</div>
+</div>
+</div>
+</section>
+
+<section class="how-panel">
+<h2>How to play Missing Alphabet</h2>
+<ul>
+<li>Look carefully at the letters displayed on the screen.</li>
+<li>One letter is missing from the sequence.</li>
+<li>Choose the correct letter from the four options.</li>
+<li>Use the hint button if you need a little help.</li>
+<li>Complete 10 questions to finish your selected level.</li>
+<li>Try Medium and Hard levels when you are ready for a bigger challenge.</li>
+</ul>
+<p>Easy uses shorter letter sequences. Medium and Hard introduce longer sequences and more challenging gaps.</p>
+</section>
+</main>
+
+<div class="modal" id="finishModal" role="dialog" aria-modal="true" aria-labelledby="finishTitle">
+<div class="modal-card">
+<div class="modal-star">🏆</div>
+<h2 id="finishTitle">Alphabet Superstar!</h2>
+<p id="finishMessage"></p>
+<div class="modal-actions">
+<button class="control-btn primary" id="playAgainButton" type="button">Play Again</button>
+<button class="control-btn" id="nextLevelButton" type="button">Try Next Level</button>
+</div>
+</div>
+</div>
+
+<footer>
+<div class="container footer-inner">
+<span>© <span id="year"></span> PlayZone</span>
+<span><a href="/kids-learning-games/">Kids Learning Games</a> · <a href="/">PlayZone Home</a></span>
+</div>
+</footer>
+
+<script>
+(() => {
+"use strict";
+
+const alphabet="ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+
+const levels={
+easy:{name:"Easy",rounds:10,minLength:3,maxLength:4,optionCount:4,points:10},
+medium:{name:"Medium",rounds:10,minLength:4,maxLength:6,optionCount:4,points:15},
+hard:{name:"Hard",rounds:10,minLength:5,maxLength:8,optionCount:6,points:20}
+};
+
+const praise=[
+"Wonderful! You found the missing letter!",
+"Super job! Your alphabet skills are growing!",
+"Brilliant! That's exactly right!",
+"Amazing! Keep up the great work!",
+"Fantastic! You're an alphabet superstar!"
+];
+
+const $=id=>document.getElementById(id);
+
+const ui={
+sequence:$("sequence"),
+grid:$("answerGrid"),
+feedback:$("feedback"),
+next:$("nextButton"),
+hint:$("hintButton"),
+hintBox:$("hintBox"),
+score:$("score"),
+stars:$("stars"),
+streak:$("streak"),
+progress:$("progressText"),
+fill:$("progressFill"),
+round:$("roundLabel"),
+accent:$("accentSelect"),
+voice:$("voiceSelect"),
+voiceStatus:$("voiceStatus"),
+modal:$("finishModal")
+};
+
+const hasSpeech="speechSynthesis" in window &&
+"SpeechSynthesisUtterance" in window;
+
+let voices=[];
+let level="easy";
+let questions=[];
+let current=null;
+let roundIndex=0;
+let score=0;
+let stars=0;
+let streak=0;
+let answered=false;
+let hintUsed=false;
+
+function shuffle(items){
+const copy=[...items];
+for(let i=copy.length-1;i>0;i--){
+const j=Math.floor(Math.random()*(i+1));
+[copy[i],copy[j]]=[copy[j],copy[i]];
+}
+return copy;
+}
+
+function randomInt(min,max){
+return Math.floor(Math.random()*(max-min+1))+min;
+}
+
+function langCode(value){
+return (value||"").replaceAll("_","-").toLowerCase();
+}
+
+function quality(voice){
+const name=voice.name.toLowerCase();
+let points=0;
+if(/natural|neural|enhanced|premium/.test(name))points+=100;
+if(/google/.test(name))points+=35;
+if(/microsoft/.test(name))points+=30;
+if(/samantha|ava|alex|daniel/.test(name))points+=20;
+if(voice.localService===false)points+=5;
+return points;
+}
+
+function preferredVoices(){
+return voices.filter(v=>langCode(v.lang).startsWith(ui.accent.value.toLowerCase()));
+}
+
+function bestVoice(){
+const preferred=preferredVoices();
+const available=preferred.length?preferred:voices.filter(v=>langCode(v.lang).startsWith("en"));
+return [...available].sort((a,b)=>quality(b)-quality(a))[0]||null;
+}
+
+function refreshVoices(){
+if(!hasSpeech){
+ui.voiceStatus.textContent="Speech is not supported by this browser. You can still play the alphabet game.";
+ui.voice.disabled=true;
+$("testVoiceButton").disabled=true;
+return;
+}
+
+voices=window.speechSynthesis.getVoices();
+const previous=ui.voice.value;
+ui.voice.innerHTML="";
+
+const auto=document.createElement("option");
+auto.value="auto";
+auto.textContent="Automatic best match";
+ui.voice.appendChild(auto);
+
+const english=voices.filter(v=>langCode(v.lang).startsWith("en"));
+const sorted=[...english].sort((a,b)=>{
+const aMatch=langCode(a.lang).startsWith(ui.accent.value.toLowerCase());
+const bMatch=langCode(b.lang).startsWith(ui.accent.value.toLowerCase());
+if(aMatch!==bMatch)return aMatch?-1:1;
+return quality(b)-quality(a);
+});
+
+sorted.forEach(v=>{
+const option=document.createElement("option");
+option.value=String(voices.indexOf(v));
+option.textContent=`${v.name} (${v.lang})`;
+ui.voice.appendChild(option);
+});
+
+if([...ui.voice.options].some(o=>o.value===previous)){
+ui.voice.value=previous;
+}else{
+ui.voice.value="auto";
+}
+
+const recommended=bestVoice();
+ui.voiceStatus.textContent=english.length
+?`${english.length} English voice(s) available. Recommended: ${recommended?recommended.name:"Automatic voice"}.`
+:"No English voice found. Check your device's speech settings.";
+}
+
+function selectedVoice(){
+if(!hasSpeech)return null;
+if(ui.voice.value!=="auto")return voices[Number(ui.voice.value)]||null;
+return bestVoice();
+}
+
+function speak(text,rate=.8){
+if(!hasSpeech)return;
+try{
+window.speechSynthesis.cancel();
+const utterance=new SpeechSynthesisUtterance(text);
+const voice=selectedVoice();
+utterance.voice=voice;
+utterance.lang=voice?voice.lang:ui.accent.value;
+utterance.rate=rate;
+utterance.pitch=1.05;
+utterance.volume=1;
+utterance.onerror=()=>{
+ui.voiceStatus.textContent="Voice playback failed. Try another available voice.";
+};
+window.speechSynthesis.speak(utterance);
+}catch(error){
+ui.voiceStatus.textContent="Voice is unavailable. You can continue playing.";
+}
+}
+
+function createQuestion(){
+const config=levels[level];
+const length=randomInt(config.minLength,config.maxLength);
+const start=randomInt(0,alphabet.length-length);
+const sequence=alphabet.slice(start,start+length);
+const missingIndex=randomInt(0,length-1);
+const answer=sequence[missingIndex];
+const visible=[...sequence];
+visible[missingIndex]="?";
+
+const nearby=alphabet.filter(letter=>
+letter!==answer &&
+Math.abs(alphabet.indexOf(letter)-alphabet.indexOf(answer))<=5
+);
+const other=shuffle(nearby).slice(0,config.optionCount-1);
+
+while(other.length<config.optionCount-1){
+const extra=shuffle(alphabet.filter(letter=>letter!==answer&&!other.includes(letter)))[0];
+other.push(extra);
+}
+
+return{
+sequence:visible,
+answer,
+missingIndex,
+options:shuffle([answer,...other]),
+original:sequence
+};
+}
+
+function createQuestions(){
+const generated=[];
+let previous=null;
+
+for(let i=0;i<levels[level].rounds;i++){
+let question=createQuestion();
+let attempts=0;
+while(previous===question.answer&&attempts<10){
+question=createQuestion();
+attempts++;
+}
+previous=question.answer;
+generated.push(question);
+}
+return generated;
+}
+
+function updateStats(){
+ui.score.textContent=score;
+ui.stars.textContent=stars;
+ui.streak.textContent=streak;
+ui.progress.textContent=`${roundIndex} / ${levels[level].rounds}`;
+ui.fill.style.width=`${roundIndex/levels[level].rounds*100}%`;
+ui.round.textContent=`${levels[level].name} Level · Round ${Math.min(roundIndex+1,levels[level].rounds)}`;
+}
+
+function showFeedback(message,type="neutral"){
+ui.feedback.textContent=message;
+ui.feedback.className=`feedback ${type}`;
+}
+
+function showSequence(){
+ui.sequence.innerHTML="";
+current.sequence.forEach((letter,index)=>{
+const tile=document.createElement("div");
+tile.className="letter-tile"+(letter==="?"?" missing":"");
+tile.textContent=letter==="?"?"?":letter;
+tile.setAttribute("aria-label",letter==="?"?"Missing letter":`Letter ${letter}`);
+ui.sequence.appendChild(tile);
+});
+}
+
+function showOptions(){
+ui.grid.innerHTML="";
+current.options.forEach(letter=>{
+const button=document.createElement("button");
+button.type="button";
+button.className="answer-btn";
+button.textContent=letter;
+button.setAttribute("aria-label",`Choose letter ${letter}`);
+button.addEventListener("click",()=>chooseAnswer(letter,button));
+ui.grid.appendChild(button);
+});
+}
+
+function speakQuestion(){
+if(!current)return;
+const spoken=current.sequence.map(letter=>letter==="?"?"missing letter":letter).join(", ");
+speak(`Look at the alphabet sequence. ${spoken}. Which letter is missing?`,.75);
+}
+
+function startRound(){
+if(roundIndex>=levels[level].rounds){
+finishGame();
+return;
+}
+
+current=questions[roundIndex];
+answered=false;
+hintUsed=false;
+
+ui.next.hidden=true;
+ui.hint.disabled=false;
+ui.hintBox.hidden=true;
+ui.hintBox.textContent="";
+
+showSequence();
+showOptions();
+showFeedback("Look carefully at the sequence. Find the missing letter!");
+updateStats();
+speakQuestion();
+}
+
+function chooseAnswer(letter,button){
+if(answered)return;
+
+if(letter===current.answer){
+answered=true;
+button.classList.add("correct");
+ui.grid.querySelectorAll("button").forEach(b=>b.disabled=true);
+
+const points=hintUsed?Math.ceil(levels[level].points/2):levels[level].points;
+score+=points;
+stars++;
+streak++;
+roundIndex++;
+
+const message=praise[Math.floor(Math.random()*praise.length)];
+showFeedback(`${message} The missing letter is ${current.answer}.`,"good");
+
+const missingTile=ui.sequence.children[current.missingIndex];
+missingTile.textContent=current.answer;
+missingTile.classList.remove("missing");
+missingTile.classList.add("revealed");
+
+updateStats();
+speak(`${message} The missing letter is ${current.answer}.`,.84);
+
+ui.next.hidden=false;
+ui.next.textContent=roundIndex>=levels[level].rounds?"See my results 🏆":"Next question →";
+ui.hint.disabled=true;
+}else{
+button.classList.add("wrong");
+streak=0;
+updateStats();
+showFeedback("Good try! Look at the letters again and try once more.","try");
+speak("Good try. Think about the alphabet sequence and try again.",.8);
+setTimeout(()=>button.classList.remove("wrong"),550);
+}
+}
+
+function showHint(){
+if(answered||hintUsed||!current)return;
+hintUsed=true;
+ui.hint.disabled=true;
+
+const index=alphabet.indexOf(current.answer);
+const previous=alphabet[index-1]||"No letter";
+const next=alphabet[index+1]||"No letter";
+
+ui.hintBox.hidden=false;
+ui.hintBox.textContent=`💡 Hint: ${current.answer} comes after ${previous} and before ${next}.`;
+speak(`Here's a hint. The missing letter comes after ${previous} and before ${next}.`,.78);
+}
+
+function finishGame(){
+ui.modal.classList.add("show");
+$("finishMessage").textContent=
+`You completed the ${levels[level].name} level with ${stars} stars and a score of ${score}. Fantastic alphabet skills!`;
+
+const nextButton=$("nextLevelButton");
+const order=["easy","medium","hard"];
+const nextIndex=order.indexOf(level)+1;
+
+if(nextIndex<order.length){
+nextButton.hidden=false;
+nextButton.textContent=`Try ${levels[order[nextIndex]].name} Level`;
+}else{
+nextButton.hidden=true;
+}
+speak("Hooray! You completed the alphabet challenge. You are an alphabet superstar!",.82);
+}
+
+function startGame(){
+if(hasSpeech)window.speechSynthesis.cancel();
+questions=createQuestions();
+roundIndex=0;
+score=0;
+stars=0;
+streak=0;
+answered=false;
+ui.modal.classList.remove("show");
+updateStats();
+startRound();
+}
+
+function setLevel(newLevel){
+if(!levels[newLevel])return;
+level=newLevel;
+
+document.querySelectorAll(".level-btn").forEach(button=>{
+button.classList.toggle("active",button.dataset.level===level);
+});
+
+startGame();
+}
+
+$("listenButton").addEventListener("click",speakQuestion);
+$("repeatButton").addEventListener("click",speakQuestion);
+$("hintButton").addEventListener("click",showHint);
+$("nextButton").addEventListener("click",startRound);
+$("restartButton").addEventListener("click",startGame);
+$("playAgainButton").addEventListener("click",startGame);
+
+document.querySelectorAll(".level-btn").forEach(button=>{
+button.addEventListener("click",()=>setLevel(button.dataset.level));
+});
+
+$("nextLevelButton").addEventListener("click",()=>{
+const order=["easy","medium","hard"];
+const next=order[order.indexOf(level)+1];
+if(next)setLevel(next);
+});
+
+$("testVoiceButton").addEventListener("click",()=>{
+speak("Hello little learner! Let's learn the alphabet. A, B, C, D, E. Great job!",.82);
+});
+
+ui.accent.addEventListener("change",refreshVoices);
+ui.voice.addEventListener("change",()=>{
+const voice=selectedVoice();
+if(voice)ui.voiceStatus.textContent=`Selected voice: ${voice.name} (${voice.lang}). Press Test Voice to listen.`;
+});
+
+$("year").textContent=new Date().getFullYear();
+
+if(hasSpeech){
+refreshVoices();
+window.speechSynthesis.addEventListener("voiceschanged",refreshVoices);
+}else{
+refreshVoices();
+}
+
+startGame();
+})();
+</script>
+</body>
+</html>
