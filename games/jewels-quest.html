@@ -1,0 +1,802 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jewels Quest - Free Online Jewel Match Puzzle Game | PlayZone</title>
+<meta name="description" content="Play Jewels Quest, a free jewel matching puzzle game. Match sparkling gems, break ice, collect treasures, use boosters and complete challenging levels.">
+<meta name="keywords" content="Jewels Quest, jewel matching game, match 3 puzzle, gem puzzle game, free online puzzle game">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://playzone-6rp.pages.dev/games/jewels-quest.html">
+<meta property="og:title" content="Jewels Quest | PlayZone">
+<meta property="og:description" content="Match colourful jewels, break frozen gems and complete exciting treasure missions.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://playzone-6rp.pages.dev/games/jewels-quest.html">
+<meta name="theme-color" content="#10102a">
+<script type="application/ld+json">
+{
+ "@context":"https://schema.org",
+ "@type":"VideoGame",
+ "name":"Jewels Quest",
+ "gamePlatform":"Web browser",
+ "applicationCategory":"Game",
+ "operatingSystem":"Any",
+ "genre":["Puzzle","Match 3","Casual"],
+ "description":"A free match-three jewel puzzle game featuring treasure missions, frozen gems, special jewels, boosters and increasingly challenging levels.",
+ "url":"https://playzone-6rp.pages.dev/games/jewels-quest.html",
+ "author":{"@type":"Organization","name":"PlayZone"}
+}
+</script>
+<style>
+:root{
+ --bg:#090d20;--panel:#131b38;--panel2:#1b2850;
+ --blue:#568cff;--purple:#9b63ff;--gold:#ffd66b;
+ --text:#f5f5ff;--muted:#aeb8d8;--green:#53e2b0;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:
+ radial-gradient(ellipse at 50% 0%,#25215a 0%,transparent 50%),
+ linear-gradient(145deg,#090d20,#10112b 55%,#0b1025);
+ color:var(--text);font-family:Arial,Helvetica,sans-serif;min-height:100vh
+}
+button{font:inherit}
+a{color:#a9c4ff;text-decoration:none}
+header{
+ min-height:66px;padding:0 5%;display:flex;align-items:center;
+ justify-content:space-between;background:#0b1026d9;
+ border-bottom:1px solid #ffffff13
+}
+.logo{font-size:23px;font-weight:900;letter-spacing:.5px}
+.logo span{color:#8b83ff}
+nav{display:flex;gap:22px;font-size:14px;color:#c8d2ed}
+main{max-width:1120px;margin:auto;padding:25px 15px 55px}
+.heading{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:18px}
+.heading h1{font-size:clamp(25px,4vw,37px);margin:0 0 7px}
+.heading p{margin:0;color:var(--muted);font-size:14px;line-height:1.5}
+.tag{white-space:nowrap;padding:9px 13px;border-radius:20px;background:#312b68;border:1px solid #6659b3;color:#ddd4ff;font-size:11px;font-weight:bold;letter-spacing:1px}
+.game-layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:17px;align-items:start}
+.game-main{
+ border:1px solid #554b8c;border-radius:18px;padding:16px;
+ background:linear-gradient(145deg,#1c2148,#151a37);
+ box-shadow:0 20px 55px #0007
+}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+.stat{padding:10px 7px;text-align:center;background:#0d1530;border:1px solid #ffffff12;border-radius:10px}
+.stat-label{font-size:10px;color:#aab5d7;text-transform:uppercase;letter-spacing:.8px}
+.stat-value{font-size:21px;font-weight:900;margin-top:5px}
+.progress-wrap{height:8px;background:#090e22;border-radius:20px;overflow:hidden;margin-bottom:14px}
+#progress{height:100%;width:0;background:linear-gradient(90deg,#5d8eff,#c17cff);transition:width .3s}
+.board-wrap{position:relative;max-width:590px;margin:auto}
+#board{
+ display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;
+ width:100%;aspect-ratio:1/1;padding:7px;border-radius:14px;
+ background:linear-gradient(145deg,#0b1430,#1a2350);
+ border:1px solid #4a4f89;touch-action:none;user-select:none;
+}
+.cell{
+ position:relative;min-width:0;min-height:0;border-radius:9px;
+ background:linear-gradient(145deg,#27345c,#192443);
+ border:1px solid #ffffff0b;display:flex;align-items:center;
+ justify-content:center;overflow:hidden;cursor:pointer;
+ transition:background .12s,transform .12s;
+}
+.cell.selected{outline:3px solid #ffe48a;outline-offset:-3px;background:#554a79}
+.cell.drag-origin{filter:brightness(1.35)}
+.gem{
+ width:77%;height:77%;display:flex;align-items:center;justify-content:center;
+ font-size:clamp(19px,4vw,37px);line-height:1;
+ filter:drop-shadow(0 4px 4px #0009);
+ transform:scale(1);transition:transform .12s;
+}
+.cell:active .gem{transform:scale(.9)}
+.gem.red{color:#ff557b}
+.gem.blue{color:#55c5ff}
+.gem.green{color:#62e4a5}
+.gem.yellow{color:#ffdb62}
+.gem.purple{color:#bd87ff}
+.gem.orange{color:#ff9c55}
+.gem.special{filter:drop-shadow(0 0 7px #fff8)}
+.cell.ice::after{
+ content:"❄";position:absolute;inset:0;display:flex;align-items:center;
+ justify-content:center;font-size:clamp(22px,4vw,39px);
+ background:#b9eaff55;text-shadow:0 0 7px #fff;
+ pointer-events:none;z-index:2
+}
+.cell.locked::before{
+ content:"🔒";position:absolute;z-index:3;bottom:2px;right:3px;font-size:12px
+}
+.cell.hint{animation:hintPulse .7s infinite alternate}
+@keyframes hintPulse{to{box-shadow:inset 0 0 0 3px #ffe58c}}
+.cell.clearing .gem{animation:pop .2s forwards}
+@keyframes pop{to{transform:scale(.1);opacity:0}}
+.side-panel{display:flex;flex-direction:column;gap:13px}
+.side-card{background:linear-gradient(145deg,#171f42,#111831);border:1px solid #303d6a;border-radius:14px;padding:16px}
+.side-card h2{font-size:16px;margin:0 0 12px}
+.target-list{display:flex;flex-direction:column;gap:10px}
+.target-row{display:flex;justify-content:space-between;align-items:center;padding:9px 10px;border-radius:9px;background:#0c142d;color:#dce4ff;font-size:13px}
+.target-left{display:flex;align-items:center;gap:8px}
+.target-icon{font-size:21px}
+.target-count{font-weight:900;color:#fff}
+.target-count.done{color:var(--green)}
+.booster-list{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.booster{
+ border:1px solid #465484;background:#202c54;color:white;
+ padding:11px 7px;border-radius:10px;cursor:pointer;font-size:12px;font-weight:bold
+}
+.booster strong{display:block;font-size:22px;margin-bottom:5px}
+.booster.active{border-color:#ffdf78;background:#51456d;box-shadow:0 0 12px #ffe08b44}
+.booster:disabled{opacity:.4;cursor:not-allowed}
+.action-buttons{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.action-btn{
+ border:1px solid #465484;background:#1b2850;color:#fff;
+ padding:11px 8px;border-radius:9px;cursor:pointer;font-weight:bold;font-size:12px
+}
+.action-btn:hover,.booster:hover{filter:brightness(1.2)}
+.action-btn.primary{background:linear-gradient(110deg,#507fff,#865bff);border:0}
+.message{
+ min-height:24px;text-align:center;color:#ffdf83;font-size:13px;
+ font-weight:bold;margin:10px 0 0
+}
+.instructions{color:#aab8d7;font-size:12px;line-height:1.6;margin:11px 0 0;text-align:center}
+.overlay{
+ position:absolute;inset:0;z-index:5;border-radius:14px;
+ background:#080d20eF;display:flex;align-items:center;justify-content:center;padding:15px
+}
+.overlay-card{
+ max-width:390px;width:100%;text-align:center;padding:26px 21px;
+ border:1px solid #665ca8;border-radius:17px;
+ background:linear-gradient(145deg,#22254e,#111a35);
+ box-shadow:0 20px 60px #0009
+}
+.overlay-card h2{font-size:28px;margin:0 0 10px}
+.overlay-card p{color:#b8c5e3;font-size:14px;line-height:1.65}
+.overlay-card .big-gem{font-size:45px;margin:5px}
+.primary-btn,.secondary-btn{
+ border:0;border-radius:9px;padding:12px 19px;font-weight:900;
+ cursor:pointer;color:white;font-size:13px
+}
+.primary-btn{background:linear-gradient(110deg,#568cff,#985dff)}
+.secondary-btn{background:#29375e;border:1px solid #53638d}
+.overlay-actions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:17px}
+.content{
+ margin-top:25px;padding:23px;border:1px solid #29385d;
+ border-radius:14px;background:#111a32
+}
+.content h2{font-size:22px;margin:0 0 12px}
+.content h3{font-size:17px;margin:21px 0 7px}
+.content p,.content li{font-size:14px;line-height:1.8;color:#b3c0dc}
+.content ul{padding-left:20px}
+.links{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+.links a{padding:10px 13px;background:#1c2a4d;border:1px solid #364a75;border-radius:8px;font-size:13px}
+footer{text-align:center;color:#8491b4;font-size:12px;padding:20px}
+@media(max-width:850px){.game-layout{grid-template-columns:1fr}.side-panel{display:grid;grid-template-columns:1fr 1fr}.side-card:last-child{grid-column:1/-1}}
+@media(max-width:560px){
+ header{min-height:57px;padding:0 4%}nav{gap:12px;font-size:12px}
+ main{padding:17px 9px 35px}
+ .heading{align-items:flex-start}.tag{display:none}
+ .game-main{padding:9px;border-radius:13px}
+ .stats{gap:5px}.stat{padding:8px 3px}.stat-value{font-size:18px}
+ #board{gap:3px;padding:5px;border-radius:10px}
+ .cell{border-radius:6px}
+ .side-panel{grid-template-columns:1fr 1fr;gap:8px}
+ .side-card{padding:12px}
+ .side-card h2{font-size:14px}
+ .content{padding:17px}
+}
+</style>
+</head>
+<body>
+<header>
+ <a class="logo" href="../index.html">PLAY<span>ZONE</span></a>
+ <nav><a href="../index.html">Home</a><a href="../index.html#games">All Games</a></nav>
+</header>
+
+<main>
+ <div class="heading">
+  <div>
+   <h1>💎 Jewels Quest</h1>
+   <p>Match precious gems, unlock frozen treasures and conquer every puzzle.</p>
+  </div>
+  <div class="tag">TREASURE MATCH PUZZLE</div>
+ </div>
+
+ <div class="game-layout">
+  <section class="game-main">
+   <div class="stats">
+    <div class="stat"><div class="stat-label">Level</div><div class="stat-value" id="level">1</div></div>
+    <div class="stat"><div class="stat-label">Moves</div><div class="stat-value" id="moves">25</div></div>
+    <div class="stat"><div class="stat-label">Score</div><div class="stat-value" id="score">0</div></div>
+    <div class="stat"><div class="stat-label">Best</div><div class="stat-value" id="best">0</div></div>
+   </div>
+   <div class="progress-wrap"><div id="progress"></div></div>
+
+   <div class="board-wrap">
+    <div id="board" aria-label="Jewels Quest game board"></div>
+
+    <div class="overlay" id="startOverlay">
+     <div class="overlay-card">
+      <div class="big-gem">💎 ✨ 💎</div>
+      <h2>JEWELS QUEST</h2>
+      <p>Welcome, treasure hunter! Match three or more jewels, break frozen gems and complete each level's collection mission before your moves run out.</p>
+      <div class="overlay-actions"><button class="primary-btn" id="startBtn">START ADVENTURE</button></div>
+      <p style="font-size:11px">Drag jewels with your finger or mouse to swap neighbouring gems.</p>
+     </div>
+    </div>
+
+    <div class="overlay" id="resultOverlay" style="display:none">
+     <div class="overlay-card">
+      <div class="big-gem" id="resultIcon">🏆</div>
+      <h2 id="resultTitle">LEVEL COMPLETE!</h2>
+      <p id="resultText">Amazing work!</p>
+      <div class="overlay-actions">
+       <button class="primary-btn" id="continueBtn">NEXT LEVEL</button>
+       <button class="secondary-btn" id="retryBtn">RETRY</button>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div class="message" id="message">Match 3 or more jewels to begin.</div>
+   <p class="instructions">Drag to swap · Match 3+ · Create special gems · Break the ice · Complete the target</p>
+  </section>
+
+  <aside class="side-panel">
+   <div class="side-card">
+    <h2>🎯 Level Mission</h2>
+    <div class="target-list" id="targets"></div>
+   </div>
+   <div class="side-card">
+    <h2>⚡ Treasure Boosters</h2>
+    <div class="booster-list">
+     <button class="booster" id="hammerBtn"><strong>🔨</strong>Hammer <span id="hammerCount">3</span></button>
+     <button class="booster" id="shuffleBtn"><strong>🔀</strong>Shuffle <span id="shuffleCount">2</span></button>
+    </div>
+    <p style="font-size:11px;color:#aab8d7;line-height:1.5;margin-bottom:0">Hammer: remove one jewel. Shuffle: rearrange the board.</p>
+   </div>
+   <div class="side-card">
+    <h2>🎮 Game Options</h2>
+    <div class="action-buttons">
+     <button class="action-btn" id="hintBtn">💡 Hint</button>
+     <button class="action-btn" id="pauseBtn">Ⅱ Pause</button>
+     <button class="action-btn" id="restartBtn">↻ Restart</button>
+     <button class="action-btn" id="soundBtn">🔊 Sound ON</button>
+    </div>
+   </div>
+  </aside>
+ </div>
+
+ <section class="content">
+  <h2>How to Play Jewels Quest</h2>
+  <p>Jewels Quest is a free match-three puzzle game. Your goal is to swap neighbouring gems and create groups of three or more matching jewels. Every level has a specific treasure collection target and a limited number of moves. Plan your swaps carefully to complete the mission.</p>
+
+  <h3>Game Controls</h3>
+  <ul>
+   <li><strong>Mouse:</strong> Click and drag a jewel to an adjacent cell.</li>
+   <li><strong>Touchscreen:</strong> Swipe a jewel up, down, left or right.</li>
+   <li><strong>Hammer:</strong> Select the hammer booster, then select a jewel to remove it.</li>
+   <li><strong>Shuffle:</strong> Rearrange the board if you need a fresh opportunity.</li>
+   <li><strong>Hint:</strong> Highlight a possible matching move.</li>
+  </ul>
+
+  <h3>Special Jewels</h3>
+  <ul>
+   <li><strong>Striped Jewel:</strong> Matching four gems creates a special jewel that clears its entire row or column when activated.</li>
+   <li><strong>Star Jewel:</strong> Matching five gems creates a powerful jewel that clears all gems of one colour when swapped with another gem.</li>
+   <li><strong>Ice Blocks:</strong> Match gems next to frozen tiles to crack the ice and release the trapped treasure.</li>
+  </ul>
+
+  <h3>Tips for Completing Levels</h3>
+  <ul>
+   <li>Look for matches near frozen jewels to break obstacles efficiently.</li>
+   <li>Try to create four- and five-jewel combinations.</li>
+   <li>Use the hammer when one remaining target is difficult to reach.</li>
+   <li>Save your shuffle booster for a board with no useful moves.</li>
+   <li>Plan your moves around the level's collection targets.</li>
+  </ul>
+
+  <h3>Frequently Asked Questions</h3>
+  <p><strong>Is Jewels Quest free to play?</strong><br>Yes. It is a free browser puzzle game on PlayZone.</p>
+  <p><strong>Can I play Jewels Quest on a phone?</strong><br>Yes. The game supports touchscreen swipe controls and adapts to mobile screens.</p>
+  <p><strong>What happens when I run out of moves?</strong><br>The level ends if you have not completed its collection target. You can retry the level.</p>
+  <p><strong>Do I need to download the game?</strong><br>No download is required. Open the game in a modern browser and start playing.</p>
+
+  <h3>Explore More PlayZone Games</h3>
+  <div class="links">
+   <a href="candy-blast-mania.html">Candy Blast Mania</a>
+   <a href="2048.html">2048</a>
+   <a href="memory-match.html">Memory Match</a>
+   <a href="minesweeper.html">Minesweeper</a>
+   <a href="../index.html">All Games</a>
+  </div>
+ </section>
+</main>
+<footer>© PlayZone - Free Online Browser Games</footer>
+
+<script>
+(()=>{
+"use strict";
+const SIZE=8;
+const TYPES=["red","blue","green","yellow","purple","orange"];
+const ICONS={red:"◆",blue:"◆",green:"◆",yellow:"◆",purple:"◆",orange:"◆"};
+const EMOJI={red:"🔴",blue:"🔷",green:"🟢",yellow:"🟡",purple:"🟣",orange:"🟠"};
+const $=id=>document.getElementById(id);
+const boardEl=$("board");
+let board=[],level=1,moves=25,score=0,best=Number(localStorage.getItem("jewelsQuestBest")||0);
+let targets={},collected={},busy=false,started=false,paused=false,ended=false;
+let selected=null,dragStart=null,pointerId=null,booster=null,hintTimer=null;
+let hammerCount=3,shuffleCount=2,soundOn=true,audio=null;
+let icePositions=[],moveCount=0;
+
+function randType(){return TYPES[Math.floor(Math.random()*TYPES.length)]}
+function randomInt(n){return Math.floor(Math.random()*n)}
+function makeGem(type, special=""){
+ return {type,special,ice:0,locked:false,id:Math.random().toString(36).slice(2)};
+}
+function playTone(freq=420,duration=.07){
+ if(!soundOn)return;
+ try{
+  audio=audio||new AudioContext();
+  const osc=audio.createOscillator(),gain=audio.createGain();
+  osc.type="sine";osc.frequency.value=freq;gain.gain.value=.045;
+  osc.connect(gain);gain.connect(audio.destination);osc.start();
+  gain.gain.exponentialRampToValueAtTime(.001,audio.currentTime+duration);
+  osc.stop(audio.currentTime+duration);
+ }catch(e){}
+}
+function levelSettings(){
+ const targetCount=Math.min(16+Math.floor((level-1)*2.5),45);
+ moves=Math.max(16,26-Math.floor((level-1)*.7));
+ const a=TYPES[(level-1)%TYPES.length];
+ const b=TYPES[(level+2)%TYPES.length];
+ targets={[a]:Math.ceil(targetCount*.55),[b]:Math.floor(targetCount*.45)};
+ collected={};
+ Object.keys(targets).forEach(k=>collected[k]=0);
+}
+function randomBoard(){
+ board=Array.from({length:SIZE},()=>Array(SIZE).fill(null));
+ for(let r=0;r<SIZE;r++){
+  for(let c=0;c<SIZE;c++){
+   let type,tries=0;
+   do{
+    type=randType();tries++;
+   }while(tries<30&&(
+    (c>=2&&board[r][c-1]?.type===type&&board[r][c-2]?.type===type)||
+    (r>=2&&board[r-1][c]?.type===type&&board[r-2][c]?.type===type)
+   ));
+   board[r][c]=makeGem(type);
+  }
+ }
+}
+function addIce(){
+ const count=Math.min(2+Math.floor(level/2),12);
+ let placed=0,tries=0;
+ while(placed<count&&tries<150){
+  tries++;
+  const r=1+randomInt(SIZE-2),c=1+randomInt(SIZE-2);
+  if(board[r][c]&&!board[r][c].ice&&!(r===3&&c===3)){
+   board[r][c].ice=1;placed++;
+  }
+ }
+}
+function countMatches(){
+ const set=new Set(),runs=[];
+ // Horizontal runs
+ for(let r=0;r<SIZE;r++){
+  let c=0;
+  while(c<SIZE){
+   const gem=board[r][c];
+   if(!gem){c++;continue}
+   let end=c+1;
+   while(end<SIZE&&board[r][end]?.type===gem.type)end++;
+   if(end-c>=3){
+    const cells=[];for(let x=c;x<end;x++){set.add(`${r},${x}`);cells.push([r,x])}
+    runs.push({cells,length:end-c,orientation:"h"});
+   }
+   c=end;
+  }
+ }
+ // Vertical runs
+ for(let c=0;c<SIZE;c++){
+  let r=0;
+  while(r<SIZE){
+   const gem=board[r][c];
+   if(!gem){r++;continue}
+   let end=r+1;
+   while(end<SIZE&&board[end][c]?.type===gem.type)end++;
+   if(end-r>=3){
+    const cells=[];for(let y=r;y<end;y++){set.add(`${y},${c}`);cells.push([y,c])}
+    runs.push({cells,length:end-r,orientation:"v"});
+   }
+   r=end;
+  }
+ }
+ return {set,runs};
+}
+function hasPossibleMove(){
+ for(let r=0;r<SIZE;r++){
+  for(let c=0;c<SIZE;c++){
+   for(const [dr,dc] of [[0,1],[1,0]]){
+    const nr=r+dr,nc=c+dc;if(nr>=SIZE||nc>=SIZE)continue;
+    [board[r][c],board[nr][nc]]=[board[nr][nc],board[r][c]];
+    const match=countMatches().set.size>0;
+    [board[r][c],board[nr][nc]]=[board[nr][nc],board[r][c]];
+    if(match)return true;
+   }
+  }
+ }
+ return false;
+}
+function render(){
+ boardEl.innerHTML="";
+ for(let r=0;r<SIZE;r++){
+  for(let c=0;c<SIZE;c++){
+   const gem=board[r][c];
+   const cell=document.createElement("div");
+   cell.className="cell";
+   cell.dataset.r=r;cell.dataset.c=c;
+   if(selected&&selected.r===r&&selected.c===c)cell.classList.add("selected");
+   if(gem){
+    if(gem.ice)cell.classList.add("ice");
+    if(gem.locked)cell.classList.add("locked");
+    const item=document.createElement("div");
+    item.className="gem "+gem.type+(gem.special?" special":"");
+    item.textContent=gem.special==="star"?"🌟":gem.special==="row"?"⚡":gem.special==="column"?"💠":ICONS[gem.type];
+    if(!gem.special)item.style.color={red:"#ff557b",blue:"#55c5ff",green:"#62e4a5",yellow:"#ffdb62",purple:"#bd87ff",orange:"#ff9c55"}[gem.type];
+    if(gem.special)item.style.fontSize="clamp(22px,4.5vw,40px)";
+    cell.appendChild(item);
+   }
+   boardEl.appendChild(cell);
+  }
+ }
+ updateHUD();
+}
+function updateHUD(){
+ $("level").textContent=level;
+ $("moves").textContent=moves;
+ $("score").textContent=score.toLocaleString();
+ $("best").textContent=best.toLocaleString();
+ $("hammerCount").textContent=hammerCount;
+ $("shuffleCount").textContent=shuffleCount;
+ $("progress").style.width=Math.min(100,score/(level*targetsTotal())*100)+"%";
+ $("targets").innerHTML="";
+ Object.entries(targets).forEach(([type,total])=>{
+  const row=document.createElement("div");row.className="target-row";
+  const left=document.createElement("div");left.className="target-left";
+  const icon=document.createElement("span");icon.className="target-icon";icon.textContent=EMOJI[type];
+  const name=document.createElement("span");name.textContent=type[0].toUpperCase()+type.slice(1);
+  const count=document.createElement("span");count.className="target-count"+(collected[type]>=total?" done":"");
+  count.textContent=Math.min(collected[type]||0,total)+" / "+total;
+  left.append(icon,name);row.append(left,count);$("targets").appendChild(row);
+ });
+ $("hammerBtn").disabled=hammerCount<=0||busy;
+ $("shuffleBtn").disabled=shuffleCount<=0||busy;
+ $("hammerBtn").classList.toggle("active",booster==="hammer");
+}
+function targetsTotal(){return Object.values(targets).reduce((a,b)=>a+b,0)}
+function objectivesComplete(){
+ return Object.entries(targets).every(([type,n])=>(collected[type]||0)>=n);
+}
+function showMessage(text){$("message").textContent=text}
+function updateBest(){
+ if(score>best){best=score;localStorage.setItem("jewelsQuestBest",best)}
+}
+function newGame(){
+ level=1;score=0;hammerCount=3;shuffleCount=2;startLevel();
+}
+function startLevel(){
+ levelSettings();randomBoard();addIce();
+ let safety=0;
+ while((countMatches().set.size||!hasPossibleMove())&&safety++<100)randomBoard();
+ moves=Math.max(16,26-Math.floor((level-1)*.7));
+ busy=false;paused=false;ended=false;started=true;selected=null;booster=null;
+ $("startOverlay").style.display="none";$("resultOverlay").style.display="none";
+ $("pauseBtn").textContent="Ⅱ Pause";
+ render();showMessage("Collect the required jewels before your moves run out!");
+}
+function cellFromPoint(e){
+ const el=document.elementFromPoint(e.clientX,e.clientY)?.closest(".cell");
+ if(!el||!boardEl.contains(el))return null;
+ return {r:Number(el.dataset.r),c:Number(el.dataset.c)};
+}
+function adjacent(a,b){return Math.abs(a.r-b.r)+Math.abs(a.c-b.c)===1}
+function swap(a,b){
+ const temp=board[a.r][a.c];board[a.r][a.c]=board[b.r][b.c];board[b.r][b.c]=temp;
+}
+function specialCells(r,c,gem){
+ const cells=new Set([`${r},${c}`]);
+ if(gem.special==="row"){
+  for(let x=0;x<SIZE;x++)cells.add(`${r},${x}`);
+ }
+ if(gem.special==="column"){
+  for(let y=0;y<SIZE;y++)cells.add(`${y},${c}`);
+ }
+ if(gem.special==="star"){
+  for(let y=0;y<SIZE;y++)for(let x=0;x<SIZE;x++){
+   if(board[y][x]?.type===gem.type)cells.add(`${y},${x}`);
+  }
+ }
+ return cells;
+}
+function expandSpecials(set){
+ let changed=true;
+ while(changed){
+  changed=false;
+  for(const key of [...set]){
+   const [r,c]=key.split(",").map(Number);
+   const gem=board[r][c];
+   if(gem?.special){
+    for(const k of specialCells(r,c,gem)){
+     if(!set.has(k)){set.add(k);changed=true}
+    }
+   }
+  }
+ }
+ return set;
+}
+function createSpecial(runs){
+ const chosen=runs.slice().sort((a,b)=>b.length-a.length)[0];
+ if(!chosen||chosen.length<4)return;
+ const middle=chosen.cells[Math.floor(chosen.cells.length/2)];
+ const gem=board[middle[0]][middle[1]];
+ if(!gem)return;
+ if(chosen.length>=5)gem.special="star";
+ else gem.special=chosen.orientation==="h"?"row":"column";
+ return `${middle[0]},${middle[1]}`;
+}
+async function resolveBoard(initialSet=null,runs=[]){
+ let combo=0;
+ let pending=initialSet;
+ while(true){
+  if(!pending){
+   const found=countMatches();
+   if(!found.set.size)break;
+   pending=found.set;runs=found.runs;
+  }
+  combo++;
+  const protectedKey=createSpecial(runs);
+  expandSpecials(pending);
+  if(protectedKey)pending.delete(protectedKey);
+  const keys=[...pending];
+  let cleared=0;
+  for(const key of keys){
+   const [r,c]=key.split(",").map(Number);
+   const gem=board[r][c];
+   if(!gem)continue;
+   if(gem.ice){
+    gem.ice=0;
+    continue;
+   }
+   if(gem.locked){
+    gem.locked=false;
+    continue;
+   }
+   if(targets[gem.type]!==undefined){
+    collected[gem.type]=(collected[gem.type]||0)+1;
+   }
+   board[r][c]=null;cleared++;
+  }
+  score+=cleared*60*combo;
+  playTone(380+combo*90,.09);
+  render();
+  await wait(170);
+  // Gravity
+  for(let c=0;c<SIZE;c++){
+   let write=SIZE-1;
+   for(let r=SIZE-1;r>=0;r--){
+    if(board[r][c]){
+     board[write][c]=board[r][c];
+     if(write!==r)board[r][c]=null;
+     write--;
+    }
+   }
+   for(let r=write;r>=0;r--)board[r][c]=makeGem(randType());
+  }
+  render();
+  await wait(180);
+  const next=countMatches();
+  if(!next.set.size)break;
+  pending=next.set;runs=next.runs;
+  if(combo>12)break;
+ }
+ updateBest();render();
+}
+function wait(ms){return new Promise(resolve=>setTimeout(resolve,ms))}
+async function attemptSwap(a,b){
+ if(busy||paused||!started||ended||!adjacent(a,b))return;
+ if(booster==="hammer")return;
+ busy=true;selected=null;
+ swap(a,b);render();
+ await wait(100);
+ let found=countMatches();
+ const first=board[a.r][a.c],second=board[b.r][b.c];
+ let specialSet=null;
+ // Star jewel can be swapped with another gem to remove its colour.
+ if(first?.special==="star"||second?.special==="star"){
+  const star=first?.special==="star"?first:second;
+  const other=first?.special==="star"?second:first;
+  specialSet=new Set();
+  for(let r=0;r<SIZE;r++)for(let c=0;c<SIZE;c++){
+   if(board[r][c]?.type===other.type)specialSet.add(`${r},${c}`);
+  }
+  const starPos=first?.special==="star"?a:b;
+  specialSet.add(`${starPos.r},${starPos.c}`);
+  found={set:specialSet,runs:[]};
+ }else if(first?.special||second?.special){
+  specialSet=new Set();
+  if(first?.special)for(const k of specialCells(a.r,a.c,first))specialSet.add(k);
+  if(second?.special)for(const k of specialCells(b.r,b.c,second))specialSet.add(k);
+  found={set:specialSet,runs:[]};
+ }
+ if(!found.set.size){
+  swap(a,b);render();busy=false;showMessage("That swap does not create a match. Try another move.");return;
+ }
+ moves--;moveCount++;
+ await resolveBoard(found.set,found.runs);
+ busy=false;checkEnd();
+}
+function checkEnd(){
+ if(!started||ended)return;
+ if(objectivesComplete()){
+  ended=true;started=false;updateBest();
+  $("resultIcon").textContent="🏆";
+  $("resultTitle").textContent="LEVEL COMPLETE!";
+  $("resultText").textContent=`Amazing! You collected all the required jewels and scored ${score.toLocaleString()} points.`;
+  $("continueBtn").textContent="NEXT LEVEL";
+  $("resultOverlay").style.display="flex";
+  playTone(700,.2);
+  return;
+ }
+ if(moves<=0){
+  ended=true;started=false;
+  $("resultIcon").textContent="💔";
+  $("resultTitle").textContent="OUT OF MOVES!";
+  $("resultText").textContent="The treasure mission is not complete yet. Give it another try!";
+  $("continueBtn").textContent="TRY AGAIN";
+  $("resultOverlay").style.display="flex";
+  return;
+ }
+ if(!hasPossibleMove()){
+  shuffleBoard(true);
+ }
+}
+function startHammer(){
+ if(busy||!started||paused||hammerCount<=0)return;
+ booster=booster==="hammer"?null:"hammer";
+ selected=null;render();
+ showMessage(booster?"Hammer selected. Choose a jewel to remove it.":"Hammer cancelled.");
+}
+async function useHammer(r,c){
+ if(booster!=="hammer"||busy||!started)return;
+ if(!board[r][c])return;
+ busy=true;booster=null;hammerCount--;
+ const gem=board[r][c];
+ if(gem.ice)gem.ice=0;
+ else if(targets[gem.type]!==undefined)collected[gem.type]=(collected[gem.type]||0)+1;
+ board[r][c]=null;
+ moves--;
+ score+=100;
+ playTone(600,.1);
+ await resolveBoard(new Set());
+ busy=false;render();checkEnd();
+}
+function shuffleBoard(free=false){
+ if(busy||!started||paused)return;
+ if(!free&&shuffleCount<=0)return;
+ if(!free){shuffleCount--;moves--}
+ const gems=board.flat().map(g=>makeGem(g.type));
+ for(let i=gems.length-1;i>0;i--){
+  const j=randomInt(i+1);[gems[i],gems[j]]=[gems[j],gems[i]];
+ }
+ let index=0;
+ board=Array.from({length:SIZE},()=>Array(SIZE).fill(null));
+ for(let r=0;r<SIZE;r++)for(let c=0;c<SIZE;c++){
+  const previous=gems[index++];
+  board[r][c]=makeGem(previous.type);
+ }
+ let safety=0;
+ while((countMatches().set.size||!hasPossibleMove())&&safety++<100){
+  const flat=board.flat();
+  for(let i=flat.length-1;i>0;i--){const j=randomInt(i+1);[flat[i],flat[j]]=[flat[j],flat[i]]}
+  let k=0;for(let r=0;r<SIZE;r++)for(let c=0;c<SIZE;c++)board[r][c]=flat[k++];
+ }
+ render();showMessage("The jewels have been rearranged!");
+ if(!free)checkEnd();
+}
+function findHint(){
+ if(busy||!started||paused)return;
+ clearHint();
+ for(let r=0;r<SIZE;r++)for(let c=0;c<SIZE;c++){
+  for(const [dr,dc] of [[0,1],[1,0]]){
+   const nr=r+dr,nc=c+dc;if(nr>=SIZE||nc>=SIZE)continue;
+   swap({r,c},{r:nr,c:nc});
+   const valid=countMatches().set.size>0;
+   swap({r,c},{r:nr,c:nc});
+   if(valid){
+    const cells=[...boardEl.children];
+    cells[r*SIZE+c].classList.add("hint");
+    cells[nr*SIZE+nc].classList.add("hint");
+    hintTimer=setTimeout(clearHint,1400);
+    showMessage("Try swapping the two glowing jewels.");
+    return;
+   }
+  }
+ }
+ showMessage("No easy match found. Try shuffling the board.");
+}
+function clearHint(){
+ clearTimeout(hintTimer);
+ boardEl.querySelectorAll(".hint").forEach(el=>el.classList.remove("hint"));
+}
+
+// Pointer controls: real drag and swipe, not tap-to-swap.
+boardEl.addEventListener("pointerdown",e=>{
+ const cell=e.target.closest(".cell");
+ if(!cell||busy||paused||!started)return;
+ const pos={r:Number(cell.dataset.r),c:Number(cell.dataset.c)};
+ if(booster==="hammer"){useHammer(pos.r,pos.c);return}
+ pointerId=e.pointerId;dragStart=pos;
+ cell.classList.add("drag-origin");
+ boardEl.setPointerCapture(e.pointerId);
+});
+boardEl.addEventListener("pointerup",e=>{
+ if(pointerId!==e.pointerId||!dragStart)return;
+ const end=cellFromPoint(e);
+ const start=dragStart;
+ pointerId=null;dragStart=null;
+ boardEl.querySelectorAll(".drag-origin").forEach(el=>el.classList.remove("drag-origin"));
+ if(end&&adjacent(start,end))attemptSwap(start,end);
+ else if(end&&start.r===end.r&&start.c===end.c){
+  selected=start;render();
+ }else{selected=null;render()}
+});
+boardEl.addEventListener("pointercancel",()=>{
+ pointerId=null;dragStart=null;boardEl.querySelectorAll(".drag-origin").forEach(el=>el.classList.remove("drag-origin"));
+});
+boardEl.addEventListener("lostpointercapture",()=>{
+ pointerId=null;dragStart=null;boardEl.querySelectorAll(".drag-origin").forEach(el=>el.classList.remove("drag-origin"));
+});
+
+$("startBtn").onclick=newGame;
+$("continueBtn").onclick=()=>{
+ if(level===1&&moves<=0){startLevel();return}
+ if(ended&&objectivesComplete()){level++;startLevel()}
+ else startLevel();
+};
+$("retryBtn").onclick=startLevel;
+$("hammerBtn").onclick=startHammer;
+$("shuffleBtn").onclick=()=>shuffleBoard(false);
+$("hintBtn").onclick=findHint;
+$("restartBtn").onclick=()=>{
+ if(confirm("Restart this level? Your current level progress will be reset."))startLevel();
+};
+$("pauseBtn").onclick=()=>{
+ if(!started&&!paused)return;
+ paused=!paused;
+ $("pauseBtn").textContent=paused?"▶ Resume":"Ⅱ Pause";
+ if(paused){
+  $("resultOverlay").style.display="flex";
+  $("resultIcon").textContent="⏸️";
+  $("resultTitle").textContent="GAME PAUSED";
+  $("resultText").textContent="Take a break. Your treasure mission is waiting.";
+  $("continueBtn").textContent="RESUME";
+  $("continueBtn").onclick=()=>{
+   paused=false;$("resultOverlay").style.display="none";$("pauseBtn").textContent="Ⅱ Pause";
+   $("continueBtn").onclick=defaultContinue;
+  };
+ }else{
+  $("resultOverlay").style.display="none";
+ }
+};
+function defaultContinue(){
+ if(ended&&objectivesComplete()){level++;startLevel()}
+ else startLevel();
+}
+$("soundBtn").onclick=()=>{
+ soundOn=!soundOn;$("soundBtn").textContent=soundOn?"🔊 Sound ON":"🔇 Sound OFF";
+};
+render();
+})();
+</script>
+</body>
+</html>
