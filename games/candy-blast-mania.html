@@ -1,0 +1,912 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Candy Blast Mania - Free Online Match 3 Puzzle Game | PlayZone</title>
+<meta name="description" content="Play Candy Blast Mania, a free match 3 puzzle game. Match colorful candies, create powerful special candy combos, beat level targets and earn stars.">
+<meta name="keywords" content="Candy Blast Mania, match 3 game, candy puzzle game, free online puzzle, candy matching game">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://playzone-6rp.pages.dev/games/candy-blast-mania.html">
+<meta property="og:title" content="Candy Blast Mania - PlayZone">
+<meta property="og:description" content="Match colorful candies, trigger special blasts and complete challenging puzzle levels.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://playzone-6rp.pages.dev/games/candy-blast-mania.html">
+<meta name="theme-color" content="#11152c">
+
+<style>
+:root{
+ --bg:#0b1022;--panel:#151d39;--panel2:#1b2750;
+ --blue:#4778ff;--purple:#985bff;--pink:#ff65b7;
+ --text:#f7f8ff;--muted:#b5c0df;--gold:#ffd76a;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:
+ radial-gradient(circle at 12% 8%,#28366a 0,transparent 34%),
+ radial-gradient(circle at 88% 20%,#48275f 0,transparent 32%),
+ linear-gradient(145deg,#090e1e,#10142c 55%,#0b1022);
+ color:var(--text);font-family:Arial,Helvetica,sans-serif;min-height:100vh;
+}
+button{font:inherit}
+.page{max-width:1160px;margin:auto;padding:22px 16px 60px}
+.topnav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+.logo{font-size:22px;font-weight:900;letter-spacing:.5px}
+.logo span{color:#8b9fff}
+.navlink{color:#cbd6ff;text-decoration:none;font-size:13px}
+.hero{text-align:center;margin:14px auto 22px}
+.eyebrow{color:#a9baff;font-size:12px;letter-spacing:3px;font-weight:bold}
+h1{font-size:clamp(30px,5vw,48px);margin:8px 0;background:linear-gradient(90deg,#fff,#ffb9e3,#a9baff);background-clip:text;color:transparent}
+.hero p{color:var(--muted);max-width:650px;margin:0 auto;line-height:1.6;font-size:14px}
+.game-shell{
+ max-width:900px;margin:auto;padding:16px;
+ border:1px solid #46558b;border-radius:22px;
+ background:linear-gradient(145deg,rgba(28,39,78,.96),rgba(14,20,44,.98));
+ box-shadow:0 25px 80px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.08);
+}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:14px}
+.stat{
+ background:rgba(6,11,29,.65);border:1px solid #344574;
+ border-radius:12px;padding:10px;text-align:center;min-width:0
+}
+.stat small{display:block;color:#aebce2;text-transform:uppercase;font-size:9px;letter-spacing:1.2px;margin-bottom:5px}
+.stat strong{font-size:19px;color:#fff}
+.stat .gold{color:var(--gold)}
+.progress-wrap{height:9px;background:#080e21;border-radius:20px;overflow:hidden;margin:0 2px 14px;border:1px solid #394775}
+#progress{height:100%;width:0;background:linear-gradient(90deg,#42e3c2,#6e9dff,#ca70ff);transition:width .25s}
+.game-layout{display:grid;grid-template-columns:minmax(0,1fr) 205px;gap:14px;align-items:start}
+.board-wrap{
+ position:relative;padding:10px;border-radius:17px;
+ background:linear-gradient(145deg,#0a1129,#202b57);
+ border:1px solid #5366a3;
+ box-shadow:inset 0 0 28px rgba(0,0,0,.45);
+}
+#board{
+ display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;
+ width:100%;aspect-ratio:1;
+}
+.cell{
+ position:relative;min-width:0;aspect-ratio:1;border:1px solid rgba(255,255,255,.09);
+ border-radius:11px;background:linear-gradient(145deg,#25325f,#111b3a);
+ display:flex;align-items:center;justify-content:center;
+ cursor:pointer;user-select:none;touch-action:manipulation;
+ transition:transform .12s,filter .12s,background .12s;
+ overflow:hidden;
+}
+.cell:before{content:"";position:absolute;inset:2px;border-radius:9px;background:linear-gradient(145deg,rgba(255,255,255,.07),transparent 55%);pointer-events:none}
+.cell:hover{filter:brightness(1.2)}
+.cell.selected{outline:3px solid #fff;outline-offset:-3px;transform:scale(.93);z-index:2}
+.cell.hint{animation:hint .6s infinite alternate}
+.cell.matched{animation:pop .22s forwards}
+.candy{position:relative;z-index:1;width:76%;height:76%;display:flex;align-items:center;justify-content:center;border-radius:28%;font-size:clamp(16px,3.5vw,34px);font-weight:900;text-shadow:0 2px 3px rgba(0,0,0,.3);box-shadow:inset 0 4px 5px rgba(255,255,255,.35),inset 0 -5px 7px rgba(0,0,0,.2),0 4px 6px rgba(0,0,0,.3)}
+.c0{background:linear-gradient(145deg,#ff7b9c,#e92d62)}
+.c1{background:linear-gradient(145deg,#71e9ff,#188de9)}
+.c2{background:linear-gradient(145deg,#ffe78a,#e8a526)}
+.c3{background:linear-gradient(145deg,#b9ff9d,#3cbd64)}
+.c4{background:linear-gradient(145deg,#d6a1ff,#8743e9)}
+.c5{background:linear-gradient(145deg,#ffb47b,#ed6739)}
+.special{outline:3px solid #fff4a6;outline-offset:-4px;box-shadow:0 0 13px #ffe47a,inset 0 4px 5px rgba(255,255,255,.45)}
+.special:after{content:"✦";position:absolute;top:-4px;right:-3px;font-size:13px;color:#fff8b0;text-shadow:0 0 7px #fff}
+.side-panel{display:flex;flex-direction:column;gap:10px}
+.target-card,.power-card{
+ background:rgba(7,12,30,.65);border:1px solid #354779;border-radius:13px;padding:13px
+}
+.target-card h3,.power-card h3{font-size:13px;margin:0 0 10px;color:#dfe6ff}
+.target-number{font-size:27px;font-weight:900;color:var(--gold)}
+.target-caption{font-size:11px;color:#aebce2}
+.mini-row{display:flex;justify-content:space-between;align-items:center;margin-top:9px;font-size:12px;color:#d4ddf7}
+.action-btn{
+ border:1px solid #5268a8;border-radius:10px;padding:11px 10px;
+ color:#fff;background:linear-gradient(110deg,#315de3,#774ce1);
+ font-weight:800;font-size:12px;cursor:pointer;transition:.15s
+}
+.action-btn:hover{filter:brightness(1.15);transform:translateY(-1px)}
+.action-btn.secondary{background:#1b294c;border-color:#405581}
+.action-btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.power-card p{font-size:11px;color:#aebce2;line-height:1.5;margin:0}
+#status{min-height:22px;text-align:center;color:#c7d6ff;font-size:12px;margin-top:12px}
+.game-footer{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
+.sound-btn{background:transparent;border:1px solid #485d8f;border-radius:9px;color:#dce5ff;padding:9px 12px;cursor:pointer;font-size:12px}
+.level-dots{display:flex;gap:5px}
+.level-dots span{width:7px;height:7px;border-radius:50%;background:#45557e}
+.level-dots span.active{background:#ffe07a;box-shadow:0 0 8px #ffe07a}
+.overlay{
+ position:absolute;inset:0;z-index:10;border-radius:17px;
+ background:rgba(5,9,24,.88);backdrop-filter:blur(7px);
+ display:flex;align-items:center;justify-content:center;padding:20px
+}
+.overlay-card{
+ width:min(360px,100%);padding:24px;text-align:center;
+ border:1px solid #6478ba;border-radius:18px;
+ background:linear-gradient(145deg,#1b2851,#10172f);
+ box-shadow:0 20px 60px #0009
+}
+.overlay-card h2{font-size:27px;margin:0 0 9px}
+.overlay-card p{font-size:13px;color:#c1cce8;line-height:1.6}
+.overlay-card .big-icon{font-size:45px;margin-bottom:8px}
+.overlay-card button{width:100%;margin-top:8px}
+.content{max-width:900px;margin:38px auto 0;line-height:1.75}
+.content h2{font-size:23px;margin-top:30px;color:#fff}
+.content h3{font-size:16px;color:#d9e1ff}
+.content p,.content li{color:#b8c5e1;font-size:14px}
+.content a{color:#91b5ff}
+.how-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.how-card{background:#141e3a;border:1px solid #2d416d;border-radius:11px;padding:13px;color:#c5d2ef;font-size:13px}
+kbd{background:#2c3d69;border:1px solid #51689e;padding:3px 7px;border-radius:5px;color:#fff}
+@keyframes pop{to{transform:scale(.1);opacity:0}}
+@keyframes hint{to{filter:brightness(1.7);transform:scale(.94)}}
+@media(max-width:720px){
+ .page{padding:14px 8px 40px}
+ .game-shell{padding:9px;border-radius:15px}
+ .game-layout{grid-template-columns:1fr}
+ .side-panel{display:grid;grid-template-columns:1fr 1fr}
+ .side-panel .action-btn{min-height:43px}
+ .board-wrap{padding:6px}
+ #board{gap:3px}
+ .cell{border-radius:7px}
+ .candy{border-radius:25%}
+ .stats{gap:5px}
+ .stat{padding:8px 4px}
+ .stat strong{font-size:16px}
+ .stat small{font-size:8px;letter-spacing:.5px}
+ .target-card,.power-card{padding:10px}
+ .target-card h3,.power-card h3{font-size:11px}
+ .game-footer{justify-content:center}
+}
+</style>
+</head>
+
+<body>
+<div class="page">
+ <nav class="topnav">
+  <div class="logo">PLAY<span>ZONE</span></div>
+  <a class="navlink" href="/">← Back to Home</a>
+ </nav>
+
+ <header class="hero">
+  <div class="eyebrow">SWEET MATCHING ADVENTURE</div>
+  <h1>🍬 Candy Blast Mania</h1>
+  <p>Match colorful candies, create explosive combinations and complete exciting puzzle levels. How far can you go?</p>
+ </header>
+
+ <section class="game-shell" aria-label="Candy Blast Mania game">
+  <div class="stats">
+   <div class="stat"><small>Level</small><strong id="level">1</strong></div>
+   <div class="stat"><small>Score</small><strong id="score">0</strong></div>
+   <div class="stat"><small>Moves Left</small><strong id="moves">25</strong></div>
+   <div class="stat"><small>Best Score</small><strong class="gold" id="best">0</strong></div>
+  </div>
+  <div class="progress-wrap"><div id="progress"></div></div>
+
+  <div class="game-layout">
+   <div class="board-wrap">
+    <div id="board" role="grid" aria-label="Candy game board"></div>
+    <div class="overlay" id="overlay">
+     <div class="overlay-card">
+      <div class="big-icon" id="overlayIcon">🍭</div>
+      <h2 id="overlayTitle">Candy Blast Mania</h2>
+      <p id="overlayText">Match three or more candies of the same color. Complete the target before your moves run out!</p>
+      <button class="action-btn" id="startBtn">START GAME</button>
+     </div>
+    </div>
+   </div>
+
+   <aside class="side-panel">
+    <div class="target-card">
+     <h3>LEVEL TARGET</h3>
+     <div class="target-number" id="target">1,000</div>
+     <div class="target-caption">points to complete</div>
+     <div class="mini-row"><span>Collected</span><strong id="collected">0</strong></div>
+     <div class="mini-row"><span>Stars</span><strong id="stars">☆☆☆</strong></div>
+    </div>
+    <div class="power-card">
+     <h3>POWER-UPS</h3>
+     <p>Special candies are created by matching four or five candies. Use their blasts to clear more tiles.</p>
+    </div>
+    <button class="action-btn" id="shuffleBtn">↻ SHUFFLE BOARD</button>
+    <button class="action-btn secondary" id="hintBtn">✦ SHOW A HINT</button>
+    <button class="action-btn secondary" id="restartBtn">↻ RESTART LEVEL</button>
+    <button class="action-btn secondary" id="pauseBtn">Ⅱ PAUSE GAME</button>
+   </aside>
+  </div>
+
+  <div id="status" aria-live="polite">Make your first match to begin!</div>
+  <div class="game-footer">
+   <button class="sound-btn" id="soundBtn">♫ Sound: ON</button>
+   <div class="level-dots" id="levelDots"></div>
+   <span style="font-size:11px;color:#9eadd0">Match 3+ candies</span>
+  </div>
+ </section>
+
+ <article class="content">
+  <h2>About Candy Blast Mania</h2>
+  <p>Candy Blast Mania is a colorful match-3 puzzle game where you swap neighboring candies to create rows or columns of matching colors. Every successful match earns points and removes candies from the board. New candies fall into empty spaces, creating opportunities for chain reactions and bigger scores.</p>
+
+  <h2>How to Play Candy Blast Mania</h2>
+  <div class="how-grid">
+   <div class="how-card"><strong>1. Select a Candy</strong><br>Tap or click a candy on the board.</div>
+   <div class="how-card"><strong>2. Swap Neighbors</strong><br>Choose an adjacent candy to swap positions.</div>
+   <div class="how-card"><strong>3. Match Colors</strong><br>Make a line of at least three matching candies.</div>
+   <div class="how-card"><strong>4. Complete the Target</strong><br>Reach the required score before moves run out.</div>
+  </div>
+
+  <h2>Special Candy Combinations</h2>
+  <ul>
+   <li><strong>Three in a row:</strong> Clears the matched candies and earns points.</li>
+   <li><strong>Four in a row:</strong> Creates a striped candy that clears an entire row or column when matched.</li>
+   <li><strong>Five in a row:</strong> Creates a powerful color bomb that clears candies of a selected color when activated.</li>
+   <li><strong>Chain reactions:</strong> Falling candies can form additional matches and increase your score.</li>
+  </ul>
+
+  <h2>Tips to Get a Higher Score</h2>
+  <ul>
+   <li>Look for matches near the bottom to make more candies fall.</li>
+   <li>Try to create four- and five-candy matches.</li>
+   <li>Plan swaps ahead instead of using moves randomly.</li>
+   <li>Use the hint button if you cannot find a move.</li>
+   <li>Save special candies for moments when they can clear larger areas.</li>
+  </ul>
+
+  <h2>Frequently Asked Questions</h2>
+  <h3>Is Candy Blast Mania free to play?</h3>
+  <p>Yes. This browser game is free to play on PlayZone.</p>
+  <h3>How do I make a special candy?</h3>
+  <p>Match four candies in a line to create a striped candy, or match five in a line to create a color bomb.</p>
+  <h3>Can I play on a mobile phone?</h3>
+  <p>Yes. The board supports touch input, so you can swap candies by tapping them.</p>
+  <h3>What happens when I run out of moves?</h3>
+  <p>If you have not reached the level target, the level ends and you can try again.</p>
+  <h3>Does the game save my best score?</h3>
+  <p>Your best score is saved in your browser on the same device.</p>
+
+  <h2>Play More Free Games</h2>
+  <ul>
+   <li><a href="/games/memory-match.html">Memory Match</a></li>
+   <li><a href="/games/2048.html">2048 Puzzle</a></li>
+   <li><a href="/games/word-search.html">Word Search</a></li>
+   <li><a href="/games/minesweeper.html">Minesweeper</a></li>
+   <li><a href="/games/">Explore all PlayZone games</a></li>
+  </ul>
+ </article>
+</div>
+
+<script type="application/ld+json">
+{
+ "@context":"https://schema.org",
+ "@type":"VideoGame",
+ "name":"Candy Blast Mania",
+ "url":"https://playzone-6rp.pages.dev/games/candy-blast-mania.html",
+ "description":"A free browser match-3 candy puzzle game with special candies, levels and score targets.",
+ "genre":["Puzzle","Casual","Match 3"],
+ "gamePlatform":"Web Browser",
+ "applicationCategory":"Game",
+ "operatingSystem":"Any"
+}
+</script>
+
+<script>
+"use strict";
+
+const SIZE=8;
+const COLORS=6;
+const boardEl=document.getElementById("board");
+const $=id=>document.getElementById(id);
+const EMOJIS=["🍓","💎","🍋","🍏","🍇","🍊"];
+
+let board=[];
+let selected=null;
+let score=0;
+let moves=25;
+let level=1;
+let target=1000;
+let best=Number(localStorage.getItem("candyBlastBest")||0);
+let busy=false;
+let started=false;
+let paused=false;
+let soundOn=true;
+let audioContext=null;
+let hintTimer=null;
+let initialMoves=25;
+let levelStars=0;
+
+const LEVELS=[
+ {target:1000,moves:25},
+ {target:1600,moves:25},
+ {target:2300,moves:24},
+ {target:3000,moves:24},
+ {target:3800,moves:23},
+ {target:4700,moves:23},
+ {target:5700,moves:22},
+ {target:6800,moves:22},
+ {target:8000,moves:21},
+ {target:9300,moves:20}
+];
+
+function levelConfig(){
+ const config=LEVELS[Math.min(level-1,LEVELS.length-1)];
+ if(level<=LEVELS.length) return {...config};
+ return {target:config.target+(level-LEVELS.length)*1400,moves:Math.max(16,config.moves-(level-LEVELS.length))};
+}
+
+function randomCandy(){
+ return Math.floor(Math.random()*COLORS);
+}
+
+function makeCandy(color=randomCandy(),special=null){
+ return {color,special};
+}
+
+function createEmptyBoard(){
+ board=Array.from({length:SIZE},()=>Array(SIZE).fill(null));
+ for(let r=0;r<SIZE;r++){
+  for(let c=0;c<SIZE;c++){
+   let color;
+   do{
+    color=randomCandy();
+   }while(
+    (c>=2&&board[r][c-1]?.color===color&&board[r][c-2]?.color===color)||
+    (r>=2&&board[r-1][c]?.color===color&&board[r-2][c]?.color===color)
+   );
+   board[r][c]=makeCandy(color);
+  }
+ }
+}
+
+function renderBoard(){
+ boardEl.innerHTML="";
+ for(let r=0;r<SIZE;r++){
+  for(let c=0;c<SIZE;c++){
+   const cell=document.createElement("button");
+   cell.type="button";
+   cell.className="cell";
+   cell.setAttribute("role","gridcell");
+   cell.setAttribute("aria-label","Row "+(r+1)+", column "+(c+1));
+   cell.dataset.row=r;
+   cell.dataset.col=c;
+
+   const candy=board[r][c];
+   if(candy){
+    const item=document.createElement("span");
+    item.className="candy c"+candy.color+(candy.special?" special":"");
+    item.textContent=candy.special==="bomb"?"🌟":candy.special==="row"?"↔":candy.special==="column"?"↕":EMOJIS[candy.color];
+    cell.appendChild(item);
+   }
+
+   if(selected&&selected.r===r&&selected.c===c) cell.classList.add("selected");
+   cell.addEventListener("click",()=>selectCell(r,c));
+   boardEl.appendChild(cell);
+  }
+ }
+ updateHUD();
+}
+
+function getCellElement(r,c){
+ return boardEl.children[r*SIZE+c];
+}
+
+function updateHUD(){
+ $("level").textContent=level;
+ $("score").textContent=score.toLocaleString();
+ $("moves").textContent=moves;
+ $("best").textContent=best.toLocaleString();
+ $("target").textContent=target.toLocaleString();
+ $("collected").textContent=score.toLocaleString();
+ $("progress").style.width=Math.min(100,score/target*100)+"%";
+ const stars=score>=target?3:score>=target*.7?2:score>=target*.4?1:0;
+ $("stars").textContent="★".repeat(stars)+"☆".repeat(3-stars);
+ $("pauseBtn").textContent=paused?"▶ RESUME GAME":"Ⅱ PAUSE GAME";
+}
+
+function updateDots(){
+ $("levelDots").innerHTML="";
+ for(let i=1;i<=5;i++){
+  const dot=document.createElement("span");
+  if(i===((level-1)%5)+1) dot.className="active";
+  $("levelDots").appendChild(dot);
+ }
+}
+
+function selectCell(r,c){
+ if(!started||paused||busy) return;
+ clearHint();
+ if(!selected){
+  selected={r,c};
+  renderBoard();
+  return;
+ }
+ const first=selected;
+ if(first.r===r&&first.c===c){
+  selected=null;
+  renderBoard();
+  return;
+ }
+ if(Math.abs(first.r-r)+Math.abs(first.c-c)!==1){
+  selected={r,c};
+  renderBoard();
+  return;
+ }
+
+ selected=null;
+ swapCells(first.r,first.c,r,c,true);
+}
+
+function swapCells(r1,c1,r2,c2,consumeMove){
+ if(busy||!started||paused) return;
+ const a=board[r1][c1];
+ const b=board[r2][c2];
+ if(!a||!b) return;
+
+ board[r1][c1]=b;
+ board[r2][c2]=a;
+
+ const specialMove=a.special==="bomb"||b.special==="bomb";
+ const matches=findMatches();
+
+ if(!matches.length&&!specialMove){
+  board[r1][c1]=a;
+  board[r2][c2]=b;
+  renderBoard();
+  $("status").textContent="That swap does not make a match. Try another!";
+  playTone(180,.06,"sawtooth");
+  return;
+ }
+
+ if(consumeMove) moves--;
+ busy=true;
+ renderBoard();
+ playTone(450,.08,"sine");
+ setTimeout(()=>{
+  processSwapSpecials(r1,c1,r2,c2);
+ },100);
+}
+
+function findMatches(){
+ const matches=new Map();
+
+ function add(r,c){
+  matches.set(r+","+c,{r,c});
+ }
+
+ for(let r=0;r<SIZE;r++){
+  let start=0;
+  while(start<SIZE){
+   const color=board[r][start]?.color;
+   let end=start+1;
+   if(color===undefined){start++;continue}
+   while(end<SIZE&&board[r][end]?.color===color) end++;
+   if(end-start>=3){
+    for(let c=start;c<end;c++) add(r,c);
+   }
+   start=end;
+  }
+ }
+
+ for(let c=0;c<SIZE;c++){
+  let start=0;
+  while(start<SIZE){
+   const color=board[start][c]?.color;
+   let end=start+1;
+   if(color===undefined){start++;continue}
+   while(end<SIZE&&board[end][c]?.color===color) end++;
+   if(end-start>=3){
+    for(let r=start;r<end;r++) add(r,c);
+   }
+   start=end;
+  }
+ }
+ return [...matches.values()];
+}
+
+function processSwapSpecials(r1,c1,r2,c2){
+ const a=board[r1][c1];
+ const b=board[r2][c2];
+
+ if(a?.special==="bomb"||b?.special==="bomb"){
+  const bomb=a?.special==="bomb"?a:b;
+  const other=a?.special==="bomb"?b:a;
+  const color=other?.color;
+  const cells=[];
+  for(let r=0;r<SIZE;r++){
+   for(let c=0;c<SIZE;c++){
+    if(board[r][c]?.color===color||board[r][c]?.special==="bomb"){
+     cells.push({r,c});
+    }
+   }
+  }
+  clearCells(cells,70);
+  return;
+ }
+
+ if(a?.special&&b?.special){
+  clearCells([
+   ...Array.from({length:SIZE},(_,i)=>({r:r1,c:i})),
+   ...Array.from({length:SIZE},(_,i)=>({r:i,c:c1})),
+   ...Array.from({length:SIZE},(_,i)=>({r:r2,c:i})),
+   ...Array.from({length:SIZE},(_,i)=>({r:i,c:c2}))
+  ],100);
+  return;
+ }
+
+ resolveMatches();
+}
+
+function resolveMatches(){
+ const matches=findMatches();
+ if(!matches.length){
+  busy=false;
+  renderBoard();
+  checkEndState();
+  return;
+ }
+
+ const groups=getMatchGroups();
+ const specialCandidates=[];
+
+ for(const group of groups){
+  if(group.cells.length>=5){
+   const center=group.cells[Math.floor(group.cells.length/2)];
+   specialCandidates.push({...center,special:"bomb"});
+  }else if(group.cells.length===4){
+   const first=group.cells[0],last=group.cells[group.cells.length-1];
+   const horizontal=group.cells.every(p=>p.r===group.cells[0].r);
+   specialCandidates.push({
+    ...group.cells[Math.floor(group.cells.length/2)],
+    special:horizontal?"row":"column"
+   });
+  }
+ }
+
+ const specialPositions=new Map(specialCandidates.map(s=>[s.r+","+s.c,s]));
+ const cellsToClear=new Map();
+
+ for(const p of matches){
+  const candy=board[p.r][p.c];
+  if(candy?.special){
+   for(const extra of activateSpecial(p.r,p.c,candy.special)){
+    cellsToClear.set(extra.r+","+extra.c,extra);
+   }
+  }
+  if(!specialPositions.has(p.r+","+p.c)){
+   cellsToClear.set(p.r+","+p.c,p);
+  }
+ }
+
+ // A newly created special candy remains on the board instead of being removed.
+ for(const [key,special] of specialPositions){
+  cellsToClear.delete(key);
+  board[special.r][special.c]=makeCandy(board[special.r][special.c].color,special.special);
+ }
+
+ clearCells([...cellsToClear.values()],matches.length*50);
+}
+
+function getMatchGroups(){
+ const all=findMatches();
+ const set=new Set(all.map(p=>p.r+","+p.c));
+ const groups=[];
+ const used=new Set();
+
+ for(const p of all){
+  const key=p.r+","+p.c;
+  if(used.has(key)) continue;
+  const group=[];
+  const queue=[p];
+  used.add(key);
+
+  while(queue.length){
+   const current=queue.shift();
+   group.push(current);
+   for(const other of all){
+    const otherKey=other.r+","+other.c;
+    if(used.has(otherKey)) continue;
+    if(board[current.r][current.c]?.color===board[other.r][other.c]?.color&&
+      Math.abs(current.r-other.r)+Math.abs(current.c-other.c)===1){
+     used.add(otherKey);
+     queue.push(other);
+    }
+   }
+  }
+  groups.push({cells:group});
+ }
+ return groups;
+}
+
+function activateSpecial(r,c,type){
+ const cells=[];
+ if(type==="row"){
+  for(let x=0;x<SIZE;x++) cells.push({r,c:x});
+ }else if(type==="column"){
+  for(let x=0;x<SIZE;x++) cells.push({r:x,c});
+ }else if(type==="bomb"){
+  for(let y=Math.max(0,r-1);y<=Math.min(SIZE-1,r+1);y++){
+   for(let x=Math.max(0,c-1);x<=Math.min(SIZE-1,c+1);x++){
+    cells.push({r:y,c:x});
+   }
+  }
+ }
+ return cells;
+}
+
+function clearCells(cells,pointsPerCandy){
+ const unique=new Map(cells.map(p=>[p.r+","+p.c,p]));
+ const valid=[...unique.values()].filter(p=>board[p.r][p.c]);
+ if(!valid.length){
+  busy=false;
+  checkEndState();
+  return;
+ }
+
+ let gained=0;
+ for(const p of valid){
+  const candy=board[p.r][p.c];
+  if(!candy) continue;
+  gained+=pointsPerCandy;
+  if(candy.special){
+   for(const extra of activateSpecial(p.r,p.c,candy.special)){
+    if(board[extra.r][extra.c]) unique.set(extra.r+","+extra.c,extra);
+   }
+  }
+ }
+
+ // Process any additional special candy tiles triggered by a blast.
+ const finalCells=[...unique.values()].filter(p=>board[p.r][p.c]);
+ gained=finalCells.length*pointsPerCandy;
+
+ finalCells.forEach(p=>{
+  const cell=getCellElement(p.r,p.c);
+  if(cell) cell.classList.add("matched");
+ });
+
+ score+=gained;
+ if(score>best){
+  best=score;
+  localStorage.setItem("candyBlastBest",String(best));
+ }
+ updateHUD();
+ playTone(520,.12,"triangle");
+
+ setTimeout(()=>{
+  for(const p of finalCells) board[p.r][p.c]=null;
+  dropCandies();
+  renderBoard();
+  setTimeout(resolveMatches,170);
+ },190);
+}
+
+function dropCandies(){
+ for(let c=0;c<SIZE;c++){
+  let write=SIZE-1;
+  for(let r=SIZE-1;r>=0;r--){
+   if(board[r][c]){
+    board[write][c]=board[r][c];
+    if(write!==r) board[r][c]=null;
+    write--;
+   }
+  }
+  for(let r=write;r>=0;r--){
+   board[r][c]=makeCandy();
+  }
+ }
+}
+
+function checkEndState(){
+ if(score>=target){
+  completeLevel();
+  return;
+ }
+ if(moves<=0){
+  busy=false;
+  endLevel();
+  return;
+ }
+ if(!hasPossibleMove()){
+  shuffleBoard(false);
+  return;
+ }
+ busy=false;
+ $("status").textContent="Great! Keep matching candies to reach your target.";
+ renderBoard();
+}
+
+function completeLevel(){
+ busy=false;
+ levelStars=score>=target*1.5?3:score>=target*1.2?2:1;
+ $("overlayIcon").textContent="🏆";
+ $("overlayTitle").textContent="LEVEL COMPLETE!";
+ $("overlayText").textContent="You earned "+levelStars+" star"+(levelStars>1?"s":"")+"! Your score is "+score.toLocaleString()+".";
+ $("startBtn").textContent="NEXT LEVEL";
+ $("overlay").style.display="flex";
+ started=false;
+ playTone(760,.2,"triangle");
+ setTimeout(()=>playTone(980,.25,"triangle"),180);
+}
+
+function endLevel(){
+ busy=false;
+ $("overlayIcon").textContent="💔";
+ $("overlayTitle").textContent="OUT OF MOVES!";
+ $("overlayText").textContent="You scored "+score.toLocaleString()+" points. The target was "+target.toLocaleString()+". Try again!";
+ $("startBtn").textContent="RETRY LEVEL";
+ $("overlay").style.display="flex";
+ started=false;
+}
+
+function hasPossibleMove(){
+ for(let r=0;r<SIZE;r++){
+  for(let c=0;c<SIZE;c++){
+   if(c<SIZE-1){
+    swapRaw(r,c,r,c+1);
+    const found=findMatches().length>0||board[r][c]?.special||board[r][c+1]?.special;
+    swapRaw(r,c,r,c+1);
+    if(found) return true;
+   }
+   if(r<SIZE-1){
+    swapRaw(r,c,r+1,c);
+    const found=findMatches().length>0||board[r][c]?.special||board[r+1][c]?.special;
+    swapRaw(r,c,r+1,c);
+    if(found) return true;
+   }
+  }
+ }
+ return false;
+}
+
+function swapRaw(r1,c1,r2,c2){
+ const temp=board[r1][c1];
+ board[r1][c1]=board[r2][c2];
+ board[r2][c2]=temp;
+}
+
+function shuffleBoard(showMessage=true){
+ if(busy||!started||paused) return;
+ let attempts=0;
+ do{
+  const candies=board.flat().filter(Boolean);
+  for(let i=candies.length-1;i>0;i--){
+   const j=Math.floor(Math.random()*(i+1));
+   [candies[i],candies[j]]=[candies[j],candies[i]];
+  }
+  board=Array.from({length:SIZE},(_,r)=>candies.slice(r*SIZE,(r+1)*SIZE));
+  attempts++;
+ }while((findMatches().length||!hasPossibleMove())&&attempts<100);
+
+ renderBoard();
+ if(showMessage) $("status").textContent="Board shuffled. Find a new match!";
+}
+
+function showHint(){
+ if(!started||busy||paused) return;
+ clearHint();
+ for(let r=0;r<SIZE;r++){
+  for(let c=0;c<SIZE;c++){
+   if(c<SIZE-1){
+    swapRaw(r,c,r,c+1);
+    const match=findMatches().length>0||board[r][c]?.special||board[r][c+1]?.special;
+    swapRaw(r,c,r,c+1);
+    if(match){highlightHint(r,c,r,c+1);return}
+   }
+   if(r<SIZE-1){
+    swapRaw(r,c,r+1,c);
+    const match=findMatches().length>0||board[r][c]?.special||board[r+1][c]?.special;
+    swapRaw(r,c,r+1,c);
+    if(match){highlightHint(r,c,r+1,c);return}
+   }
+  }
+ }
+ shuffleBoard(false);
+}
+
+function highlightHint(r1,c1,r2,c2){
+ const a=getCellElement(r1,c1),b=getCellElement(r2,c2);
+ a?.classList.add("hint");
+ b?.classList.add("hint");
+ hintTimer=setTimeout(clearHint,1600);
+ $("status").textContent="Try swapping the highlighted candies.";
+}
+
+function clearHint(){
+ clearTimeout(hintTimer);
+ boardEl.querySelectorAll(".hint").forEach(el=>el.classList.remove("hint"));
+}
+
+function startLevel(isNext=false){
+ if(isNext) level++;
+ const config=levelConfig();
+ target=config.target;
+ moves=config.moves;
+ initialMoves=moves;
+ score=0;
+ selected=null;
+ busy=false;
+ paused=false;
+ started=true;
+ createEmptyBoard();
+ while(!hasPossibleMove()||findMatches().length){
+  createEmptyBoard();
+ }
+ $("overlay").style.display="none";
+ $("status").textContent="Match candies and reach "+target.toLocaleString()+" points!";
+ updateDots();
+ renderBoard();
+}
+
+function restartLevel(){
+ if(!started&&$("overlayTitle").textContent==="LEVEL COMPLETE!"){
+  level=Math.max(1,level);
+ }
+ startLevel(false);
+}
+
+function pauseGame(){
+ if(!started) return;
+ paused=!paused;
+ if(paused){
+  $("overlayIcon").textContent="⏸️";
+  $("overlayTitle").textContent="GAME PAUSED";
+  $("overlayText").textContent="Take a break. Your candy adventure is waiting!";
+  $("startBtn").textContent="RESUME GAME";
+  $("overlay").style.display="flex";
+ }else{
+  $("overlay").style.display="none";
+ }
+ updateHUD();
+}
+
+function playTone(freq,duration,type){
+ if(!soundOn) return;
+ try{
+  audioContext=audioContext||new(window.AudioContext||window.webkitAudioContext)();
+  if(audioContext.state==="suspended") audioContext.resume();
+  const oscillator=audioContext.createOscillator();
+  const gain=audioContext.createGain();
+  oscillator.type=type||"sine";
+  oscillator.frequency.value=freq;
+  gain.gain.setValueAtTime(.045,audioContext.currentTime);
+  gain.gain.exponentialRampToValueAtTime(.001,audioContext.currentTime+duration);
+  oscillator.connect(gain);
+  gain.connect(audioContext.destination);
+  oscillator.start();
+  oscillator.stop(audioContext.currentTime+duration);
+ }catch(e){}
+}
+
+$("startBtn").addEventListener("click",()=>{
+ if(paused){
+  paused=false;
+  $("overlay").style.display="none";
+  updateHUD();
+  return;
+ }
+ if($("overlayTitle").textContent==="LEVEL COMPLETE!"){
+  startLevel(true);
+ }else{
+  startLevel(false);
+ }
+});
+
+$("shuffleBtn").addEventListener("click",()=>{
+ if(!started||busy||paused) return;
+ if(moves<=0) return;
+ moves--;
+ shuffleBoard();
+ updateHUD();
+ checkEndState();
+});
+
+$("hintBtn").addEventListener("click",showHint);
+$("restartBtn").addEventListener("click",restartLevel);
+$("pauseBtn").addEventListener("click",pauseGame);
+
+$("soundBtn").addEventListener("click",()=>{
+ soundOn=!soundOn;
+ $("soundBtn").textContent=soundOn?"♫ Sound: ON":"♫ Sound: OFF";
+ if(soundOn) playTone(600,.1,"sine");
+});
+
+createEmptyBoard();
+renderBoard();
+updateDots();
+</script>
+</body>
+</html>
