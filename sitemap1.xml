@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
+  <!-- Homepage -->
   <url><loc>https://playzone-6rp.pages.dev/</loc></url>
 
-  <!-- Arcade and puzzle games -->
+  <!-- Arcade and Puzzle Games -->
   <url><loc>https://playzone-6rp.pages.dev/games/2048.html</loc></url>
   <url><loc>https://playzone-6rp.pages.dev/games/brick-breaker.html</loc></url>
   <url><loc>https://playzone-6rp.pages.dev/games/connect-four.html</loc></url>
@@ -17,21 +18,35 @@
   <url><loc>https://playzone-6rp.pages.dev/games/whack-a-mole.html</loc></url>
   <url><loc>https://playzone-6rp.pages.dev/games/word-search.html</loc></url>
 
-  <!-- Racing and driving games -->
+  <!-- Racing and Driving Games -->
   <url><loc>https://playzone-6rp.pages.dev/games/car-parking-master.html</loc></url>
   <url><loc>https://playzone-6rp.pages.dev/games/mini-racing-championship.html</loc></url>
   <url><loc>https://playzone-6rp.pages.dev/games/ultimate-street-racer.html</loc></url>
   <url><loc>https://playzone-6rp.pages.dev/games/neon-drift-racer.html</loc></url>
   <url><loc>https://playzone-6rp.pages.dev/games/highway-traffic-racer.html</loc></url>
 
-  <!-- Shooter and action games -->
+  <!-- Shooter and Action Games -->
   <url><loc>https://playzone-6rp.pages.dev/games/chicken-invaders.html</loc></url>
   <url><loc>https://playzone-6rp.pages.dev/games/commando-mission.html</loc></url>
   <url><loc>https://playzone-6rp.pages.dev/games/fps-target-shooter.html</loc></url>
   <url><loc>https://playzone-6rp.pages.dev/games/space-shooter.html</loc></url>
   <url><loc>https://playzone-6rp.pages.dev/games/zombie-survival.html</loc></url>
 
-  <!-- Website pages -->
+  <!-- New 3D and Advanced Games -->
+  <url><loc>https://playzone-6rp.pages.dev/games/metro-rush-3d.html</loc></url>
+  <url><loc>https://playzone-6rp.pages.dev/games/zombie-apocalypse-3d.html</loc></url>
+  <url><loc>https://playzone-6rp.pages.dev/games/candy-blast-mania.html</loc></url>
+  <url><loc>https://playzone-6rp.pages.dev/games/modern-commando-3d.html</loc></url>
+  <url><loc>https://playzone-6rp.pages.dev/games/jungle-escape-3d.html</loc></url>
+  <url><loc>https://playzone-6rp.pages.dev/games/jewels-quest.html</loc></url>
+
+  <!-- Kids Learning Matching Games -->
+  <url><loc>https://playzone-6rp.pages.dev/kids-learning-games/match-fruits-names.html</loc></url>
+  <url><loc>https://playzone-6rp.pages.dev/kids-learning-games/match-vehicles-names.html</loc></url>
+  <url><loc>https://playzone-6rp.pages.dev/kids-learning-games/match-animals-names.html</loc></url>
+  <url><loc>https://playzone-6rp.pages.dev/kids-learning-games/match-everyday-things.html</loc></url>
+
+  <!-- Website Pages -->
   <url><loc>https://playzone-6rp.pages.dev/about.html</loc></url>
   <url><loc>https://playzone-6rp.pages.dev/contact.html</loc></url>
   <url><loc>https://playzone-6rp.pages.dev/privacy-policy.html</loc></url>
@@ -39,11 +54,27 @@
   <url><loc>https://playzone-6rp.pages.dev/disclaimer.html</loc></url>
   <url><loc>https://playzone-6rp.pages.dev/cookie-policy.html</loc></url>
 
-  <!-- Blog -->
+  <!-- Blog Homepage -->
   <url><loc>https://playzone-6rp.pages.dev/blog/</loc></url>
+
+  <!-- Existing Gaming Guides -->
   <url><loc>https://playzone-6rp.pages.dev/blog/best-free-browser-games.html</loc></url>
   <url><loc>https://playzone-6rp.pages.dev/blog/2048-tips-for-beginners.html</loc></url>
   <url><loc>https://playzone-6rp.pages.dev/blog/sudoku-for-beginners.html</loc></url>
   <url><loc>https://playzone-6rp.pages.dev/blog/car-parking-game-tips.html</loc></url>
+
+  <!-- New Gaming Guides -->
+  <url><loc>https://playzone-6rp.pages.dev/blog/match-3-games-tips.html</loc></url>
+  <url><loc>https://playzone-6rp.pages.dev/blog/endless-runner-games-guide.html</loc></url>
+  <url><loc>https://playzone-6rp.pages.dev/blog/zombie-survival-game-tips.html</loc></url>
+  <url><loc>https://playzone-6rp.pages.dev/blog/space-shooter-games-guide.html</loc></url>
+  <url><loc>https://playzone-6rp.pages.dev/blog/free-online-puzzle-games.html</loc></url>
+
+  <!-- Kids Educational Gaming Articles -->
+  <url><loc>https://playzone-6rp.pages.dev/blog/screen-time-learning-games-for-kids.html</loc></url>
+  <url><loc>https://playzone-6rp.pages.dev/blog/best-educational-games-for-kids.html</loc></url>
+  <url><loc>https://playzone-6rp.pages.dev/blog/educational-games-vs-regular-games.html</loc></url>
+  <url><loc>https://playzone-6rp.pages.dev/blog/healthy-screen-time-rules-for-kids.html</loc></url>
+  <url><loc>https://playzone-6rp.pages.dev/blog/parents-guide-to-learning-games.html</loc></url>
 
 </urlset>
