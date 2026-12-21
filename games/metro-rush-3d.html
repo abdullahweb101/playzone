@@ -1,0 +1,536 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#080d20">
+<title>Metro Rush 3D – Free Online Endless Runner Game | PlayZone</title>
+<meta name="description" content="Play Metro Rush 3D free online at PlayZone. Run through a busy metro railway, dodge trains and barriers, collect coins, use power-ups and beat your high score.">
+<meta name="keywords" content="Metro Rush 3D, endless runner game, subway running game, free online runner, train dodging game, PlayZone games">
+<link rel="canonical" href="https://playzone-6rp.pages.dev/games/metro-rush-3d.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Metro Rush 3D – Free Online Endless Runner">
+<meta property="og:description" content="Dodge trains, jump barriers, slide under obstacles and collect coins in this exciting endless runner.">
+<meta property="og:url" content="https://playzone-6rp.pages.dev/games/metro-rush-3d.html">
+<meta property="og:site_name" content="PlayZone">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+ "@context":"https://schema.org",
+ "@type":"VideoGame",
+ "name":"Metro Rush 3D",
+ "genre":["Endless Runner","Arcade","Action"],
+ "gamePlatform":"Web Browser",
+ "applicationCategory":"Game",
+ "operatingSystem":"Any",
+ "description":"An original 3D-style endless metro runner. Dodge trains and obstacles, collect coins and power-ups, and survive as long as possible.",
+ "url":"https://playzone-6rp.pages.dev/games/metro-rush-3d.html",
+ "author":{"@type":"Organization","name":"PlayZone"},
+ "publisher":{"@type":"Organization","name":"PlayZone"},
+ "playMode":"SinglePlayer",
+ "isAccessibleForFree":true
+}
+</script>
+<style>
+:root{--bg:#080d20;--panel:#111a35;--blue:#3478ff;--purple:#8958ff;--text:#f4f7ff;--muted:#9aa8c8;--green:#39e5ae}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(circle at 50% 0,#172858 0,#080d20 48%,#060914 100%);color:var(--text);font-family:Inter,system-ui,Arial,sans-serif;min-height:100vh}
+a{color:#8db5ff;text-decoration:none}
+a:hover{color:#fff}
+.topbar{height:66px;padding:0 max(18px,calc((100% - 1180px)/2));display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12;background:#080d20dd;position:sticky;top:0;z-index:20;backdrop-filter:blur(14px)}
+.brand{font-size:23px;font-weight:900;letter-spacing:-1px;color:#fff}
+.brand span{color:#6d8cff}
+.nav{display:flex;gap:22px;font-size:13px;font-weight:700;color:#b9c7e7}
+main{max-width:1180px;margin:auto;padding:28px 18px 65px}
+.intro{text-align:center;margin:5px auto 22px}
+.eyebrow{display:inline-block;border:1px solid #648bff55;background:#23417b55;color:#9bbaff;border-radius:30px;padding:7px 13px;font-size:11px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.1;margin:13px 0 8px;letter-spacing:-1.8px}
+.intro p{margin:0;color:var(--muted);font-size:15px}
+.game-shell{background:linear-gradient(145deg,#17244a,#0c1430 60%,#10102b);border:1px solid #6e8dff3b;border-radius:22px;padding:14px;box-shadow:0 24px 80px #0008,0 0 55px #315eea17}
+.hud{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:12px}
+.stat{background:#080e22;border:1px solid #ffffff12;border-radius:12px;padding:9px 12px;text-align:center}
+.stat small{display:block;color:#8799c3;text-transform:uppercase;letter-spacing:1px;font-size:9px;font-weight:900}
+.stat strong{display:block;font-size:20px;margin-top:2px;font-variant-numeric:tabular-nums}
+.game-stage{position:relative;width:100%;aspect-ratio:16/9;min-height:300px;max-height:650px;overflow:hidden;border-radius:14px;background:#172c4a;touch-action:none}
+canvas{width:100%;height:100%;display:block}
+.overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(#071025a8,#080d20d9);padding:18px;text-align:center;z-index:3}
+.overlay.hidden{display:none}
+.dialog{width:min(430px,100%);background:linear-gradient(145deg,#182a55f5,#10152ff5);border:1px solid #7796ff66;border-radius:20px;padding:25px 22px;box-shadow:0 20px 60px #0009}
+.dialog h2{font-size:30px;margin:0 0 8px}
+.dialog p{color:#b6c5e5;line-height:1.55;font-size:13px;margin:7px 0 17px}
+.primary{border:0;border-radius:11px;padding:13px 24px;color:white;font-weight:900;font-size:14px;cursor:pointer;background:linear-gradient(110deg,#3478ff,#8958ff);box-shadow:0 8px 25px #426dff4c}
+.primary:hover{filter:brightness(1.13);transform:translateY(-1px)}
+.secondary{border:1px solid #ffffff2b;background:#ffffff0c;color:#dce6ff;border-radius:10px;padding:10px 15px;font-weight:800;cursor:pointer}
+.actions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:12px}
+.game-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;flex-wrap:wrap}
+.hint{font-size:12px;color:#9caccd;line-height:1.5}
+.sound{display:flex;gap:8px}
+.mobile-controls{display:none;grid-template-columns:repeat(3,1fr);gap:9px;max-width:360px;margin:14px auto 0}
+.mobile-controls button{height:52px;border-radius:13px;border:1px solid #7899ff55;background:#172852;color:white;font-size:20px;font-weight:900;touch-action:none}
+.mobile-controls button:active{background:#315eea}
+.mobile-controls .jump{background:#2459ad}
+.mobile-controls .slide{background:#5739a4}
+.content{margin-top:30px;display:grid;grid-template-columns:1.5fr 1fr;gap:18px}
+.article,.side-card{background:#101a35;border:1px solid #ffffff13;border-radius:17px;padding:22px}
+.article h2,.side-card h2{margin:0 0 12px;font-size:21px}
+.article h3{font-size:16px;margin:22px 0 7px;color:#dbe6ff}
+.article p,.article li{font-size:14px;line-height:1.8;color:#b5c2df}
+.article ul{padding-left:20px}
+.side-card{margin-bottom:15px}
+.side-card p{color:#b5c2df;font-size:13px;line-height:1.7}
+.link-list{display:grid;gap:9px}
+.link-list a{padding:10px 12px;background:#ffffff08;border:1px solid #ffffff10;border-radius:9px;font-size:13px;font-weight:750}
+.faq{border-top:1px solid #ffffff14;padding:13px 0}
+.faq h3{margin:0 0 5px;font-size:14px}
+.faq p{margin:0}
+footer{text-align:center;color:#7888aa;font-size:12px;padding:25px 10px;border-top:1px solid #ffffff12}
+@media(max-width:760px){
+ .nav{gap:12px;font-size:11px}
+ main{padding:20px 10px 45px}
+ .game-shell{padding:8px;border-radius:16px}
+ .game-stage{aspect-ratio:4/5;min-height:390px;max-height:650px}
+ .hud{gap:5px}
+ .stat{padding:7px 3px}
+ .stat strong{font-size:17px}
+ .stat small{font-size:8px}
+ .mobile-controls{display:grid}
+ .content{grid-template-columns:1fr}
+ .game-bottom{align-items:flex-start}
+ .dialog{padding:21px 16px}
+}
+@media(max-width:390px){.nav a:nth-child(2){display:none}.game-stage{min-height:360px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+ <a class="brand" href="../index.html">PLAY<span>ZONE</span></a>
+ <nav class="nav"><a href="../index.html">Home</a><a href="highway-traffic-racer.html">Racing</a><a href="space-shooter.html">Action Games</a></nav>
+</header>
+<main>
+ <section class="intro">
+  <span class="eyebrow">3D Style Endless Runner</span>
+  <h1>Metro Rush 3D</h1>
+  <p>Run fast. Dodge trains. Collect coins. How far can you survive?</p>
+ </section>
+
+ <section class="game-shell" aria-label="Metro Rush 3D game">
+  <div class="hud">
+   <div class="stat"><small>Distance</small><strong id="distance">0 m</strong></div>
+   <div class="stat"><small>Coins</small><strong id="coins">0</strong></div>
+   <div class="stat"><small>Score</small><strong id="score">0</strong></div>
+   <div class="stat"><small>Best</small><strong id="best">0</strong></div>
+  </div>
+  <div class="game-stage" id="stage">
+   <canvas id="game" aria-label="Metro Rush 3D gameplay canvas"></canvas>
+   <div class="overlay" id="overlay">
+    <div class="dialog">
+     <div style="font-size:42px">🚇</div>
+     <h2 id="overlayTitle">Metro Rush 3D</h2>
+     <p id="overlayText">Dash through the metro tracks, avoid trains and obstacles, and collect as many coins as you can. The longer you run, the faster it gets!</p>
+     <button class="primary" id="startBtn">START RUNNING</button>
+     <p style="font-size:11px;margin:14px 0 0">← → Move &nbsp; • &nbsp; ↑ Jump &nbsp; • &nbsp; ↓ Slide</p>
+    </div>
+   </div>
+  </div>
+  <div class="game-bottom">
+   <div class="hint">Keyboard: ← → or A/D to change lanes · ↑/W/Space to jump · ↓/S to slide · P to pause</div>
+   <div class="sound">
+    <button class="secondary" id="soundBtn">🔊 Sound On</button>
+    <button class="secondary" id="pauseBtn">Ⅱ Pause</button>
+   </div>
+  </div>
+  <div class="mobile-controls" aria-label="Touch game controls">
+   <button id="leftBtn" aria-label="Move left">◀</button>
+   <button class="jump" id="jumpBtn" aria-label="Jump">⬆ JUMP</button>
+   <button id="rightBtn" aria-label="Move right">▶</button>
+   <button class="slide" id="slideBtn" style="grid-column:2" aria-label="Slide">⬇ SLIDE</button>
+  </div>
+ </section>
+
+ <section class="content">
+  <article class="article">
+   <h2>About Metro Rush 3D</h2>
+   <p>Metro Rush 3D is a fast-paced endless running game where you race along a busy railway corridor. Switch between three lanes, leap over barriers, slide beneath overhead obstacles and avoid approaching metro trains. Every second you survive adds to your distance and score.</p>
+   <h3>How to Play</h3>
+   <ul>
+    <li>Move left or right to switch between the three railway lanes.</li>
+    <li>Jump over low barriers and track obstacles.</li>
+    <li>Slide beneath overhead signs and low obstacles.</li>
+    <li>Collect shining coins to increase your coin total and score.</li>
+    <li>Avoid trains and large obstacles. One collision ends your run.</li>
+    <li>Survive longer to face faster gameplay and more frequent obstacles.</li>
+   </ul>
+   <h3>Power-ups and Collectibles</h3>
+   <p>Collect coins placed along the tracks to build your score. A magnet temporarily attracts nearby coins, a shield protects you from one collision, and a speed boost gives you a short burst of extra distance. Watch the track carefully: a power-up is useful only if you can reach it safely.</p>
+   <h3>Tips for a Better Run</h3>
+   <ul>
+    <li>Look ahead and plan your next lane before reaching an obstacle.</li>
+    <li>Do not jump or slide too early; time your movement to clear the obstacle.</li>
+    <li>Coins are optional. Avoid risky moves just to collect a coin line.</li>
+    <li>Use the middle lane when it is clear so you can react in either direction.</li>
+    <li>As the speed increases, make smaller and earlier decisions.</li>
+   </ul>
+   <h3>Game Features</h3>
+   <ul>
+    <li>Three-lane endless running gameplay with a perspective 3D-style view.</li>
+    <li>Trains, barriers, overhead obstacles and coin formations.</li>
+    <li>Jumping, sliding, lane switching and collectible power-ups.</li>
+    <li>Progressively increasing speed and difficulty.</li>
+    <li>Keyboard and mobile touch controls.</li>
+    <li>Locally saved personal best score.</li>
+   </ul>
+   <h3>Frequently Asked Questions</h3>
+   <div class="faq"><h3>Is Metro Rush 3D free to play?</h3><p>Yes. You can play this browser game for free on PlayZone without creating an account.</p></div>
+   <div class="faq"><h3>Can I play on a mobile phone?</h3><p>Yes. The game includes touch controls for moving, jumping and sliding on mobile devices.</p></div>
+   <div class="faq"><h3>How do I avoid trains?</h3><p>Watch the lane ahead and move to a clear lane before the train reaches you. Trains cannot be cleared by jumping or sliding.</p></div>
+   <div class="faq"><h3>Does the game become harder?</h3><p>Yes. The running speed gradually increases, making obstacles more challenging as your distance grows.</p></div>
+   <div class="faq"><h3>Is my best score saved?</h3><p>Your best score is saved locally in your browser on the device you use to play.</p></div>
+  </article>
+  <aside>
+   <div class="side-card">
+    <h2>Game Controls</h2>
+    <p><b>Move:</b> Arrow keys or A / D</p>
+    <p><b>Jump:</b> Up arrow, W or Space</p>
+    <p><b>Slide:</b> Down arrow or S</p>
+    <p><b>Pause:</b> P or pause button</p>
+    <p><b>Mobile:</b> Use the on-screen buttons or swipe on the game.</p>
+   </div>
+   <div class="side-card">
+    <h2>More Games on PlayZone</h2>
+    <div class="link-list">
+     <a href="highway-traffic-racer.html">🏎️ Highway Traffic Racer</a>
+     <a href="neon-drift-racer.html">🚘 Neon Drift Racer</a>
+     <a href="mini-racing-championship.html">🏁 Mini Racing Championship</a>
+     <a href="space-shooter.html">🚀 Space Shooter</a>
+     <a href="chicken-invaders.html">🐔 Chicken Invaders</a>
+     <a href="zombie-survival.html">🧟 Zombie Survival</a>
+    </div>
+   </div>
+  </aside>
+ </section>
+</main>
+<footer>© 2026 PlayZone · Free Online Browser Games</footer>
+
+<script>
+(()=>{
+"use strict";
+const canvas=document.getElementById("game"),ctx=canvas.getContext("2d");
+const stage=document.getElementById("stage");
+const $=id=>document.getElementById(id);
+let W=900,H=506,dpr=1;
+let running=false,paused=false,gameOver=false,sound=true;
+let lane=0,playerX=0,jump=0,slide=0,vy=0;
+let distance=0,coins=0,score=0,speed=0.34,world=0;
+let objects=[],particles=[],power=null,powerTimer=0,shield=false;
+let spawnTimer=0,coinTimer=0,last=0,anim=0;
+let best=0;
+try{best=Number(localStorage.getItem("pzMetroRushBest")||0)}catch(e){}
+$("best").textContent=best;
+const rand=(a,b)=>a+Math.random()*(b-a);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function resize(){
+ const r=stage.getBoundingClientRect();
+ dpr=Math.min(devicePixelRatio||1,2);
+ W=Math.max(320,r.width);H=Math.max(360,r.height);
+ canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);
+ ctx.setTransform(dpr,0,0,dpr,0,0);
+}
+new ResizeObserver(resize).observe(stage);resize();
+function laneX(l,z){
+ const horizon=H*.24;
+ const depth=(z+0.05)/1.05;
+ const perspective=clamp(depth,0,1);
+ const roadHalf=W*(.10+.37*perspective);
+ return W/2+l*roadHalf*.56;
+}
+function project(z){
+ const t=clamp(z,0,1);
+ const y=H*.24+Math.pow(t,1.65)*H*.82;
+ const half=W*(.10+.37*t);
+ return {y,half,scale:.18+t*1.12};
+}
+function rounded(x,y,w,h,r,fill,stroke){
+ ctx.beginPath();ctx.roundRect(x,y,w,h,r);
+ if(fill){ctx.fillStyle=fill;ctx.fill()}
+ if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1.5;ctx.stroke()}
+}
+function drawBackground(){
+ const sky=ctx.createLinearGradient(0,0,0,H*.55);
+ sky.addColorStop(0,"#101d42");sky.addColorStop(1,"#6385a2");
+ ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
+ // distant city skyline
+ for(let i=0;i<24;i++){
+  const x=i*W/20-(world*8%45);
+  const bw=rand(22,47),bh=rand(H*.09,H*.27);
+  ctx.fillStyle=i%2?"#172c48":"#203653";
+  ctx.fillRect(x,H*.24-bh,bw,bh);
+  ctx.fillStyle="#f5d58a55";
+  for(let yy=H*.24-bh+9;yy<H*.23;yy+=13)
+   for(let xx=x+7;xx<x+bw-5;xx+=12)if((Math.floor(xx+yy)%3)!==0)ctx.fillRect(xx,yy,3,4);
+ }
+ // tunnel/rail corridor
+ const g=ctx.createLinearGradient(0,H*.2,0,H);
+ g.addColorStop(0,"#40566a");g.addColorStop(.35,"#27394b");g.addColorStop(1,"#101a2a");
+ ctx.fillStyle=g;ctx.fillRect(0,H*.24,W,H*.76);
+ const p=project(0);
+ ctx.fillStyle="#293a4d";
+ ctx.beginPath();ctx.moveTo(W/2-p.half,H*.24);ctx.lineTo(W/2+p.half,H*.24);ctx.lineTo(W*.98,H);ctx.lineTo(W*.02,H);ctx.closePath();ctx.fill();
+ // platform edges
+ ctx.strokeStyle="#a9b9c8";ctx.lineWidth=4;
+ ctx.beginPath();ctx.moveTo(W/2-p.half,H*.24);ctx.lineTo(W*.02,H);ctx.moveTo(W/2+p.half,H*.24);ctx.lineTo(W*.98,H);ctx.stroke();
+ // track beds and rails
+ for(let l=-1;l<=1;l++){
+  const top=laneX(l,.02),bottom=laneX(l,1);
+  const off=W*.075;
+  for(const side of [-1,1]){
+   ctx.strokeStyle="#a9b4c0";ctx.lineWidth=3;
+   ctx.beginPath();ctx.moveTo(top+side*off*.5,H*.25);ctx.lineTo(bottom+side*off,H);ctx.stroke();
+  }
+ }
+ // sleepers
+ for(let i=0;i<16;i++){
+  let t=((i/16+world*.7)%1);
+  let pr=project(t);
+  ctx.strokeStyle="#b0a18a";ctx.globalAlpha=.12+t*.5;ctx.lineWidth=1+7*t;
+  ctx.beginPath();ctx.moveTo(W/2-pr.half*.87,pr.y);ctx.lineTo(W/2+pr.half*.87,pr.y);ctx.stroke();
+ }
+ ctx.globalAlpha=1;
+ // lane dividers
+ ctx.setLineDash([13,12]);ctx.lineWidth=2;ctx.strokeStyle="#d9e9ed88";
+ for(let l of [-.5,.5]){
+  ctx.beginPath();ctx.moveTo(W/2+l*W*.11,H*.24);ctx.lineTo(W/2+l*W*.39,H);ctx.stroke();
+ }
+ ctx.setLineDash([]);
+}
+function drawTrain(x,y,s,color){
+ const w=68*s,h=145*s;
+ ctx.save();ctx.translate(x,y);
+ ctx.fillStyle="#0006";ctx.beginPath();ctx.ellipse(0,h*.45,w*.7,9*s,0,0,Math.PI*2);ctx.fill();
+ const grad=ctx.createLinearGradient(-w/2,0,w/2,0);
+ grad.addColorStop(0,"#263c57");grad.addColorStop(.5,color);grad.addColorStop(1,"#162b45");
+ rounded(-w/2,-h,w,h,9*s,grad,"#b8d6e8");
+ rounded(-w*.39,-h*.84,w*.78,h*.27,5*s,"#14283d","#8eacc0");
+ for(let i=0;i<3;i++)rounded(-w*.34+i*w*.24,-h*.48,w*.18,h*.16,3*s,"#8bd7ed");
+ ctx.fillStyle="#fff1a2";ctx.fillRect(-w*.35,-h*.08,w*.18,5*s);ctx.fillRect(w*.17,-h*.08,w*.18,5*s);
+ ctx.restore();
+}
+function drawObject(o){
+ const p=project(o.z),x=laneX(o.lane,o.z),s=p.scale;
+ if(o.type==="train"){drawTrain(x,p.y,Math.max(.25,s),o.color);return}
+ if(o.type==="coin"){
+  const r=10*s;
+  ctx.save();ctx.translate(x,p.y);
+  ctx.rotate(anim*.04);
+  ctx.fillStyle="#ffcb38";ctx.strokeStyle="#fff0a1";ctx.lineWidth=2*s;
+  ctx.beginPath();ctx.ellipse(0,0,r*.72,r,0,0,Math.PI*2);ctx.fill();ctx.stroke();
+  ctx.fillStyle="#a95c05";ctx.font=`bold ${Math.max(7,12*s)}px Arial`;ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText("$",0,0);
+  ctx.restore();return;
+ }
+ if(o.type==="magnet"||o.type==="shield"||o.type==="boost"){
+  const r=17*s;
+  ctx.save();ctx.translate(x,p.y);
+  ctx.fillStyle=o.type==="magnet"?"#d54dff":o.type==="shield"?"#39caff":"#ff9a36";
+  ctx.shadowColor=ctx.fillStyle;ctx.shadowBlur=15*s;
+  ctx.beginPath();ctx.arc(0,0,r,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;
+  ctx.fillStyle="#fff";ctx.font=`bold ${Math.max(10,18*s)}px Arial`;ctx.textAlign="center";ctx.textBaseline="middle";
+  ctx.fillText(o.type==="magnet"?"M":o.type==="shield"?"S":"⚡",0,0);ctx.restore();return;
+ }
+ const w=(o.type==="barrier"?66:82)*s,h=(o.type==="barrier"?37:23)*s;
+ ctx.save();ctx.translate(x,p.y);
+ if(o.type==="barrier"){
+  rounded(-w/2,-h,w,h,4*s,"#ed6a38","#ffd1a0");
+  ctx.strokeStyle="#fff0d7";ctx.lineWidth=5*s;
+  for(let i=-2;i<=2;i++) {ctx.beginPath();ctx.moveTo(i*w*.2,-h);ctx.lineTo((i*w*.2)+h*.6,0);ctx.stroke()}
+  rounded(-w*.42,-h*.35,w*.84,h*.22,3*s,"#fff0ca");
+ }else{
+  rounded(-w/2,-h,w,h,5*s,"#e5b84d","#fff1b3");
+  ctx.fillStyle="#33415b";ctx.font=`bold ${Math.max(7,10*s)}px Arial`;ctx.textAlign="center";ctx.fillText("CAUTION",0,-h*.35);
+  ctx.fillStyle="#e5b84d";ctx.fillRect(-w*.38,-h*.1,8*s,20*s);ctx.fillRect(w*.28,-h*.1,8*s,20*s);
+ }
+ ctx.restore();
+}
+function drawPlayer(){
+ const x=laneX(playerX,1),base=H*.83-jump;
+ const sliding=slide>0;
+ const scale=Math.min(W/700,1.2);
+ ctx.save();ctx.translate(x,base);
+ ctx.fillStyle="#0006";ctx.beginPath();ctx.ellipse(0,10,24*scale,7*scale,0,0,Math.PI*2);ctx.fill();
+ if(shield){
+  ctx.strokeStyle="#5ce5ff";ctx.lineWidth=3;ctx.shadowColor="#4ddcff";ctx.shadowBlur=17;
+  ctx.beginPath();ctx.arc(0,-35*scale,34*scale,0,Math.PI*2);ctx.stroke();ctx.shadowBlur=0;
+ }
+ if(sliding){
+  ctx.rotate(-.12);
+  rounded(-25*scale,-24*scale,50*scale,24*scale,10*scale,"#286eea","#a7d1ff");
+  ctx.fillStyle="#e5b99b";ctx.beginPath();ctx.arc(20*scale,-24*scale,11*scale,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle="#172b54";ctx.fillRect(-25*scale,-4*scale,18*scale,7*scale);ctx.fillRect(5*scale,-4*scale,20*scale,7*scale);
+ }else{
+  const run=Math.sin(anim*.22)*4*scale;
+  ctx.strokeStyle="#172b52";ctx.lineWidth=9*scale;ctx.lineCap="round";
+  ctx.beginPath();ctx.moveTo(-8*scale,-17*scale);ctx.lineTo(-12*scale+run,-3*scale);ctx.moveTo(8*scale,-17*scale);ctx.lineTo(13*scale-run,-3*scale);ctx.stroke();
+  rounded(-17*scale,-66*scale,34*scale,48*scale,10*scale,"#2877e9","#a6d8ff");
+  ctx.strokeStyle="#e2b89b";ctx.lineWidth=7*scale;
+  ctx.beginPath();ctx.moveTo(-15*scale,-56*scale);ctx.lineTo(-24*scale+run,-35*scale);ctx.moveTo(15*scale,-56*scale);ctx.lineTo(24*scale-run,-36*scale);ctx.stroke();
+  ctx.fillStyle="#e7bda0";ctx.beginPath();ctx.arc(0,-78*scale,14*scale,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle="#202d49";ctx.beginPath();ctx.arc(0,-83*scale,14*scale,Math.PI,Math.PI*2);ctx.fill();
+  ctx.fillStyle="#fff";ctx.fillRect(-7*scale,-79*scale,3*scale,2*scale);ctx.fillRect(4*scale,-79*scale,3*scale,2*scale);
+ }
+ ctx.restore();
+}
+function draw(){
+ ctx.clearRect(0,0,W,H);drawBackground();
+ objects.slice().sort((a,b)=>a.z-b.z).forEach(drawObject);
+ drawPlayer();
+ if(powerTimer>0){
+  ctx.fillStyle="#fff";ctx.font="bold 13px Arial";ctx.textAlign="center";
+  ctx.fillText(power==="magnet"?"🧲 MAGNET":power==="boost"?"⚡ SPEED BOOST":"🛡 SHIELD",W/2,30);
+ }
+}
+function spawn(){
+ const z=.02;
+ const difficulty=Math.min(.35,distance/6000);
+ const r=Math.random();
+ if(r<.42){
+  const l=Math.floor(rand(-1.5,1.5));
+  objects.push({type:"train",lane:l,z,color:["#e34e54","#328bd1","#39a98a"][Math.floor(rand(0,3))]});
+ }else if(r<.76){
+  const l=Math.floor(rand(-1.5,1.5));
+  objects.push({type:Math.random()<.52?"barrier":"sign",lane:l,z});
+ }else{
+  const safe=Math.floor(rand(-1.5,1.5));
+  for(let l=-1;l<=1;l++)if(l!==safe&&Math.random()<.75)
+   objects.push({type:Math.random()<.7?"barrier":"train",lane:l,z,color:"#d64e5b"});
+ }
+ // coin trail in a lane that may be safely reached
+ if(Math.random()<.8){
+  const l=Math.floor(rand(-1.5,1.5));
+  for(let i=0;i<5;i++)objects.push({type:"coin",lane:l,z:.08+i*.075});
+ }
+ if(Math.random()<.12){
+  const l=Math.floor(rand(-1.5,1.5));
+  objects.push({type:["magnet","shield","boost"][Math.floor(rand(0,3))],lane:l,z:.18});
+ }
+}
+function hit(o){
+ if(o.type==="coin"){
+  coins++;score+=10;return;
+ }
+ if(["magnet","shield","boost"].includes(o.type)){
+  if(o.type==="shield"){shield=true;power="shield";powerTimer=700}
+  if(o.type==="magnet"){power="magnet";powerTimer=600}
+  if(o.type==="boost"){power="boost";powerTimer=450;score+=100}
+  return;
+ }
+ if(o.type==="train"||o.type==="barrier"||o.type==="sign"){
+  const canPass=o.type==="barrier"?jump>27:o.type==="sign"?slide>8:false;
+  if(canPass)return;
+  if(shield){shield=false;powerTimer=0;return}
+  endGame();
+ }
+}
+function endGame(){
+ if(!running)return;
+ running=false;gameOver=true;
+ score=Math.floor(distance/2)+coins*10;
+ if(score>best){best=score;try{localStorage.setItem("pzMetroRushBest",best)}catch(e){}}
+ $("best").textContent=best;
+ $("overlayTitle").textContent="Run Over!";
+ $("overlayText").innerHTML=`You travelled <b>${Math.floor(distance)} m</b> and collected <b>${coins} coins</b>.<br>Your score: <b>${score}</b><br>Best score: <b>${best}</b>`;
+ $("startBtn").textContent="RUN AGAIN";
+ $("overlay").classList.remove("hidden");
+}
+function update(dt){
+ if(!running||paused)return;
+ const frame=dt/16.67;
+ anim+=frame;world+=speed*frame*.025;
+ distance+=speed*frame*2.1;
+ speed=Math.min(.82,.34+distance/10000);
+ score=Math.floor(distance/2)+coins*10;
+ if(powerTimer>0){
+  powerTimer-=frame;
+  if(powerTimer<=0){power=null;if(power!=="shield")shield=false}
+ }
+ if(power==="magnet"){
+  for(const o of objects)if(o.type==="coin"&&Math.abs(o.lane-playerX)<1.8)o.lane=playerX;
+ }
+ if(power==="boost")distance+=speed*frame*1.2;
+ if(jump>0){jump+=vy*frame;vy-=.85*frame;if(jump<=0){jump=0;vy=0}}
+ if(slide>0)slide=Math.max(0,slide-frame);
+ playerX+=(lane-playerX)*Math.min(1,.23*frame);
+ spawnTimer-=frame;coinTimer-=frame;
+ if(spawnTimer<=0){spawn();spawnTimer=Math.max(23,58-speed*30)*rand(.75,1.15)}
+ for(let i=objects.length-1;i>=0;i--){
+  const o=objects[i];o.z+=speed*frame*.013;
+  if(o.z>.92&&o.z<1.06&&Math.abs(o.lane-playerX)<.43&&!o.done){
+   o.done=true;hit(o);
+  }
+  if(o.z>1.13)objects.splice(i,1);
+ }
+ if(powerTimer<=0&&power==="shield"){power=null;shield=false}
+ $("distance").textContent=Math.floor(distance)+" m";
+ $("coins").textContent=coins;
+ $("score").textContent=score;
+}
+function loop(t){
+ const dt=Math.min(40,t-(last||t));last=t;
+ update(dt);draw();requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+function start(){
+ running=true;paused=false;gameOver=false;
+ lane=0;playerX=0;jump=0;vy=0;slide=0;
+ distance=0;coins=0;score=0;speed=.34;world=0;
+ objects=[];particles=[];power=null;powerTimer=0;shield=false;
+ spawnTimer=25;
+ $("overlay").classList.add("hidden");
+ $("pauseBtn").textContent="Ⅱ Pause";
+}
+function move(dir){if(!running||paused)return;lane=clamp(lane+dir,-1,1)}
+function doJump(){if(!running||paused||jump>0||slide>0)return;jump=1;vy=12.5}
+function doSlide(){if(!running||paused||jump>8)return;slide=28}
+function pause(){
+ if(!running)return;
+ paused=!paused;
+ $("pauseBtn").textContent=paused?"▶ Resume":"Ⅱ Pause";
+ if(paused){
+  $("overlayTitle").textContent="Paused";
+  $("overlayText").textContent="Take a breath. Your run is waiting.";
+  $("startBtn").textContent="RESUME";
+  $("overlay").classList.remove("hidden");
+ }else $("overlay").classList.add("hidden");
+}
+$("startBtn").addEventListener("click",()=>{if(paused){paused=false;$("overlay").classList.add("hidden");$("pauseBtn").textContent="Ⅱ Pause"}else start()});
+$("pauseBtn").addEventListener("click",pause);
+$("leftBtn").addEventListener("pointerdown",e=>{e.preventDefault();move(-1)});
+$("rightBtn").addEventListener("pointerdown",e=>{e.preventDefault();move(1)});
+$("jumpBtn").addEventListener("pointerdown",e=>{e.preventDefault();doJump()});
+$("slideBtn").addEventListener("pointerdown",e=>{e.preventDefault();doSlide()});
+document.addEventListener("keydown",e=>{
+ if(["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"," "].includes(e.key))e.preventDefault();
+ if(e.repeat)return;
+ if(e.key==="ArrowLeft"||e.key.toLowerCase()==="a")move(-1);
+ if(e.key==="ArrowRight"||e.key.toLowerCase()==="d")move(1);
+ if(e.key==="ArrowUp"||e.key.toLowerCase()==="w"||e.code==="Space")doJump();
+ if(e.key==="ArrowDown"||e.key.toLowerCase()==="s")doSlide();
+ if(e.key.toLowerCase()==="p")pause();
+ if(e.key==="Enter"&&!running){if(paused){paused=false;$("overlay").classList.add("hidden")}else start()}
+});
+let touchX=0,touchY=0;
+stage.addEventListener("touchstart",e=>{
+ const t=e.changedTouches[0];touchX=t.clientX;touchY=t.clientY;
+},{passive:true});
+stage.addEventListener("touchend",e=>{
+ const t=e.changedTouches[0],dx=t.clientX-touchX,dy=t.clientY-touchY;
+ if(Math.max(Math.abs(dx),Math.abs(dy))<25)return;
+ if(Math.abs(dx)>Math.abs(dy))move(dx>0?1:-1);
+ else if(dy<0)doJump();else doSlide();
+},{passive:true});
+$("soundBtn").addEventListener("click",()=>{
+ sound=!sound;$("soundBtn").textContent=sound?"🔊 Sound On":"🔇 Sound Off";
+});
+})();
+</script>
+</body>
+</html>
