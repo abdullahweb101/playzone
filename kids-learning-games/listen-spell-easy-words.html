@@ -1,0 +1,1238 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Listen & Spell Easy Words - English Spelling Game for Kids | PlayZone</title>
+<meta name="description" content="Listen to simple English words, learn their spelling and practice typing letters in this free interactive spelling game for kids.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://playzone-6rp.pages.dev/kids-learning-games/listen-spell-easy-words.html">
+<meta name="theme-color" content="#10152b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+<script type="application/ld+json">
+{
+ "@context":"https://schema.org",
+ "@type":"VideoGame",
+ "name":"Listen & Spell Easy Words",
+ "description":"A free educational spelling game where children listen to English words and practice spelling them with interactive typing exercises.",
+ "genre":["Educational","Kids","Spelling","Language Learning"],
+ "gamePlatform":["Web Browser","Mobile Browser"],
+ "url":"https://playzone-6rp.pages.dev/kids-learning-games/listen-spell-easy-words.html",
+ "isAccessibleForFree":true,
+ "publisher":{"@type":"Organization","name":"PlayZone"}
+}
+</script>
+
+<style>
+:root{
+ --bg:#0d1226;
+ --panel:#151d38;
+ --panel2:#202b4d;
+ --text:#f5f7ff;
+ --muted:#aab4d0;
+ --line:rgba(255,255,255,.11);
+ --blue:#5278ff;
+ --purple:#9b70ff;
+ --cyan:#48d7e8;
+ --green:#62dfa5;
+ --red:#ff8293;
+ --yellow:#ffd166;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ min-height:100vh;
+ color:var(--text);
+ background:
+ radial-gradient(circle at 8% 0%,rgba(82,120,255,.17),transparent 30rem),
+ radial-gradient(circle at 95% 15%,rgba(255,117,183,.1),transparent 25rem),
+ var(--bg);
+ font-family:"DM Sans",sans-serif;
+ line-height:1.55;
+}
+button,input,select{font:inherit}
+button{touch-action:manipulation}
+a{color:inherit;text-decoration:none}
+.container{width:min(1000px,calc(100% - 30px));margin:auto}
+.topbar{
+ background:rgba(13,18,38,.9);
+ border-bottom:1px solid var(--line);
+ backdrop-filter:blur(15px);
+}
+.nav{
+ min-height:66px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:12px;
+}
+.brand{
+ display:flex;
+ align-items:center;
+ gap:10px;
+ font:700 22px "Space Grotesk",sans-serif;
+}
+.brand-icon{
+ width:37px;height:37px;
+ display:grid;place-items:center;
+ border-radius:12px;
+ background:linear-gradient(135deg,var(--blue),var(--purple));
+}
+.back-link{color:#b9c7ff;font-size:13px;font-weight:700}
+.heading{text-align:center;padding:38px 0 22px}
+.eyebrow{
+ display:inline-block;
+ padding:6px 13px;
+ color:#8cecf5;
+ background:rgba(72,215,232,.08);
+ border:1px solid rgba(72,215,232,.23);
+ border-radius:30px;
+ font-size:11px;
+ font-weight:800;
+ letter-spacing:1px;
+}
+h1,h2,h3{font-family:"Space Grotesk",sans-serif;line-height:1.15}
+h1{
+ margin:15px 0 9px;
+ font-size:clamp(31px,5vw,47px);
+ letter-spacing:-1.8px;
+}
+.gradient{
+ background:linear-gradient(100deg,#72dff0,#9b8cff,#ff8cc6);
+ color:transparent;
+ background-clip:text;
+ -webkit-background-clip:text;
+}
+.heading p{max-width:680px;margin:auto;color:var(--muted);font-size:14px}
+.game-shell{
+ overflow:hidden;
+ margin:12px auto 30px;
+ border:1px solid var(--line);
+ border-radius:24px;
+ background:rgba(21,29,56,.94);
+ box-shadow:0 25px 80px rgba(0,0,0,.22);
+}
+.game-top{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:12px;
+ padding:16px 20px;
+ border-bottom:1px solid var(--line);
+ background:rgba(255,255,255,.025);
+}
+.game-name{font-size:14px;font-weight:800}
+.round-name{font-size:12px;color:var(--muted)}
+.stats{display:flex;gap:8px;flex-wrap:wrap}
+.stat{
+ padding:7px 11px;
+ border:1px solid var(--line);
+ border-radius:11px;
+ background:rgba(255,255,255,.04);
+ color:var(--muted);
+ font-size:12px;
+}
+.stat strong{color:white;margin-left:4px}
+.settings-area{padding:17px 18px 0}
+.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.setting-box{
+ padding:13px;
+ border:1px solid var(--line);
+ border-radius:14px;
+ background:rgba(255,255,255,.025);
+}
+.setting-box label{
+ display:block;
+ margin-bottom:7px;
+ color:var(--muted);
+ font-size:11px;
+ font-weight:800;
+}
+.setting-box select,.field select{
+ width:100%;
+ min-height:40px;
+ padding:8px 10px;
+ border:1px solid var(--line);
+ border-radius:10px;
+ color:white;
+ background:var(--panel2);
+}
+.progress-wrap{padding:16px 20px 0}
+.progress-info{
+ display:flex;
+ justify-content:space-between;
+ color:var(--muted);
+ font-size:11px;
+ margin-bottom:7px;
+}
+.progress-track{
+ height:8px;
+ overflow:hidden;
+ border-radius:20px;
+ background:rgba(255,255,255,.08);
+}
+.progress-fill{
+ height:100%;
+ width:0;
+ border-radius:20px;
+ background:linear-gradient(90deg,var(--cyan),var(--purple));
+ transition:width .3s;
+}
+.game-content{padding:24px clamp(14px,4vw,36px) 30px;text-align:center}
+.tabs{
+ display:flex;
+ gap:9px;
+ justify-content:center;
+ flex-wrap:wrap;
+ margin-bottom:22px;
+}
+.tab{
+ padding:10px 15px;
+ border:1px solid var(--line);
+ border-radius:12px;
+ background:rgba(255,255,255,.04);
+ color:var(--muted);
+ font-weight:800;
+ font-size:12px;
+ cursor:pointer;
+}
+.tab.active{
+ border-color:rgba(72,215,232,.5);
+ background:rgba(72,215,232,.13);
+ color:#a3f4ff;
+}
+button:focus-visible,input:focus-visible,select:focus-visible{
+ outline:3px solid var(--yellow);
+ outline-offset:3px;
+}
+.instruction-box{
+ max-width:750px;
+ margin:0 auto 20px;
+ padding:19px 15px;
+ border:1px solid rgba(155,112,255,.25);
+ border-radius:18px;
+ background:linear-gradient(120deg,rgba(82,120,255,.12),rgba(155,112,255,.1));
+}
+.instruction-label{
+ color:var(--cyan);
+ font-size:11px;
+ font-weight:800;
+ letter-spacing:1.3px;
+}
+.instruction-title{
+ margin:8px 0;
+ font:700 clamp(19px,4vw,25px) "Space Grotesk",sans-serif;
+}
+.instruction-text{margin:0;color:var(--muted);font-size:13px}
+.word-card{
+ max-width:650px;
+ margin:20px auto;
+ padding:24px 16px;
+ border:1px solid var(--line);
+ border-radius:20px;
+ background:linear-gradient(135deg,rgba(82,120,255,.11),rgba(255,117,183,.07));
+}
+.word-emoji{font-size:75px;line-height:1.3}
+.word-title{margin:8px 0 3px;font:700 20px "Space Grotesk",sans-serif}
+.word-subtitle{color:var(--muted);font-size:12px}
+.listen-button{
+ display:inline-flex;
+ justify-content:center;
+ align-items:center;
+ gap:9px;
+ margin-top:17px;
+ padding:13px 22px;
+ border:0;
+ border-radius:14px;
+ color:white;
+ background:linear-gradient(120deg,var(--blue),var(--purple));
+ font-weight:800;
+ cursor:pointer;
+ box-shadow:0 8px 25px rgba(82,120,255,.2);
+}
+.listen-button:hover{filter:brightness(1.12)}
+.spelling-input{
+ width:min(430px,100%);
+ min-height:59px;
+ margin:12px auto;
+ padding:12px 17px;
+ display:block;
+ border:2px solid rgba(82,120,255,.45);
+ border-radius:14px;
+ background:#101a35;
+ color:white;
+ font:700 25px "Space Grotesk",sans-serif;
+ text-align:center;
+ letter-spacing:4px;
+ text-transform:lowercase;
+}
+.spelling-input::placeholder{color:#657395;letter-spacing:1px;font-size:15px}
+.hint-area{
+ min-height:38px;
+ margin:8px auto;
+ color:#c7d5ff;
+ font-size:13px;
+}
+.feedback{
+ min-height:51px;
+ max-width:650px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ margin:13px auto 0;
+ padding:10px 14px;
+ border-radius:13px;
+ color:var(--muted);
+ font-size:14px;
+ font-weight:700;
+}
+.feedback.good{color:#9dffd0;background:rgba(98,223,165,.09)}
+.feedback.try{color:#ffc0c8;background:rgba(255,130,147,.08)}
+.feedback.neutral{color:#c4d0f4;background:rgba(255,255,255,.04)}
+.action-row{
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:10px;
+ margin-top:16px;
+}
+.control-btn{
+ padding:10px 15px;
+ border:1px solid var(--line);
+ border-radius:12px;
+ color:white;
+ background:rgba(255,255,255,.07);
+ font-weight:800;
+ cursor:pointer;
+ transition:transform .15s,background .15s;
+}
+.control-btn:hover{transform:translateY(-2px);background:rgba(255,255,255,.13)}
+.control-btn.primary{border:0;background:linear-gradient(120deg,var(--blue),var(--purple))}
+.control-btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.letter-box{
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:8px;
+ margin:18px auto;
+}
+.letter-tile{
+ width:42px;height:46px;
+ display:grid;place-items:center;
+ border:1px solid var(--line);
+ border-radius:10px;
+ background:rgba(255,255,255,.07);
+ color:white;
+ font:700 19px "Space Grotesk",sans-serif;
+}
+.missing-letters{
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:8px;
+ margin:23px auto;
+}
+.letter-slot{
+ width:43px;height:48px;
+ display:grid;place-items:center;
+ border-bottom:3px solid #8092c9;
+ border-radius:5px;
+ background:rgba(255,255,255,.045);
+ font:700 21px "Space Grotesk",sans-serif;
+}
+.letter-slot.filled{color:#a8ffd4;border-color:var(--green)}
+.voice-panel{
+ margin-top:24px;
+ padding:17px;
+ border:1px solid var(--line);
+ border-radius:17px;
+ background:rgba(255,255,255,.025);
+ text-align:left;
+}
+.voice-panel h3{margin:0 0 5px;font-size:16px}
+.voice-panel p{margin:0 0 13px;color:var(--muted);font-size:12px}
+.voice-controls{
+ display:grid;
+ grid-template-columns:1fr 1fr auto;
+ gap:10px;
+ align-items:end;
+}
+.field label{
+ display:block;
+ margin-bottom:5px;
+ color:var(--muted);
+ font-size:11px;
+ font-weight:700;
+}
+.voice-status{margin-top:10px;color:var(--muted);font-size:11px}
+.how-panel{
+ margin:0 auto 45px;
+ padding:24px;
+ border:1px solid var(--line);
+ border-radius:20px;
+ background:rgba(255,255,255,.025);
+}
+.how-panel h2{margin:0 0 12px;font-size:23px}
+.how-panel p,.how-panel li{color:var(--muted);font-size:14px}
+.how-panel ul{padding-left:20px;margin-bottom:0}
+footer{
+ padding:22px 0;
+ border-top:1px solid var(--line);
+ color:var(--muted);
+ font-size:12px;
+}
+.footer-inner{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+footer a{color:#c4ceeb}
+.modal{
+ position:fixed;
+ inset:0;
+ z-index:50;
+ display:none;
+ align-items:center;
+ justify-content:center;
+ padding:18px;
+ background:rgba(5,8,20,.8);
+ backdrop-filter:blur(8px);
+}
+.modal.show{display:flex}
+.modal-card{
+ width:min(430px,100%);
+ padding:30px;
+ border:1px solid var(--line);
+ border-radius:24px;
+ background:#192342;
+ text-align:center;
+ box-shadow:0 20px 70px rgba(0,0,0,.4);
+}
+.modal-star{font-size:55px}
+.modal-card h2{margin:9px 0;font-size:28px}
+.modal-card p{color:var(--muted)}
+.modal-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:9px}
+[hidden]{display:none!important}
+@media(max-width:650px){
+ .container{width:calc(100% - 22px)}
+ .nav{min-height:59px}
+ .brand{font-size:19px}
+ .heading{padding-top:27px}
+ .game-top{padding:13px}
+ .stats{width:100%}
+ .stat{flex:1;text-align:center}
+ .settings-grid{grid-template-columns:1fr}
+ .game-content{padding:17px 11px 22px}
+ .word-emoji{font-size:65px}
+ .voice-controls{grid-template-columns:1fr}
+ .how-panel{padding:19px}
+ .spelling-input{font-size:23px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{
+  scroll-behavior:auto!important;
+  animation-duration:.01ms!important;
+  transition-duration:.01ms!important;
+ }
+}
+</style>
+</head>
+
+<body>
+<header class="topbar">
+ <div class="container nav">
+  <a class="brand" href="/"><span class="brand-icon">P</span> PlayZone</a>
+  <a class="back-link" href="/kids-learning-games/">← All Kids Games</a>
+ </div>
+</header>
+
+<main class="container">
+<section class="heading">
+ <span class="eyebrow">🔤 KIDS ENGLISH LEARNING</span>
+ <h1>Listen & <span class="gradient">Spell Easy Words</span></h1>
+ <p>Listen carefully, discover the word and practice spelling it one letter at a time!</p>
+</section>
+
+<section class="game-shell">
+ <div class="game-top">
+  <div>
+   <div class="game-name">🎧 Word Listening Challenge</div>
+   <div class="round-name" id="roundLabel">Listen & Spell · Ready to learn</div>
+  </div>
+  <div class="stats">
+   <div class="stat">⭐ Stars <strong id="stars">0</strong></div>
+   <div class="stat">✓ Correct <strong id="score">0</strong></div>
+   <div class="stat">🔥 Streak <strong id="streak">0</strong></div>
+  </div>
+ </div>
+
+ <div class="settings-area">
+  <div class="settings-grid">
+   <div class="setting-box">
+    <label for="levelSelect">DIFFICULTY</label>
+    <select id="levelSelect">
+     <option value="easy">Easy · 5 words</option>
+     <option value="medium">Medium · 8 words</option>
+     <option value="hard">Hard · 10 words</option>
+    </select>
+   </div>
+   <div class="setting-box">
+    <label for="categorySelect">WORD CATEGORY</label>
+    <select id="categorySelect">
+     <option value="all">All categories</option>
+     <option value="animals">Animals</option>
+     <option value="food">Food & Fruits</option>
+     <option value="objects">Everyday Objects</option>
+     <option value="nature">Nature & Things</option>
+    </select>
+   </div>
+  </div>
+ </div>
+
+ <div class="progress-wrap">
+  <div class="progress-info">
+   <span id="progressLabel">Your spelling progress</span>
+   <span id="progressText">0 / 5 words</span>
+  </div>
+  <div class="progress-track">
+   <div class="progress-fill" id="progressFill"></div>
+  </div>
+ </div>
+
+ <div class="game-content">
+  <div class="tabs" role="group" aria-label="Spelling game modes">
+   <button class="tab active" data-mode="spell" type="button">🎧 Listen & Spell</button>
+   <button class="tab" data-mode="missing" type="button">🔡 Missing Letters</button>
+   <button class="tab" data-mode="learn" type="button">📚 Learn Words</button>
+  </div>
+
+  <div class="instruction-box">
+   <div class="instruction-label" id="instructionLabel">LISTEN CAREFULLY</div>
+   <div class="instruction-title" id="instructionTitle">Can you spell the word?</div>
+   <p class="instruction-text" id="instructionText">Press the listen button, hear the word and type its spelling.</p>
+  </div>
+
+  <div id="playPanel">
+   <div class="word-card">
+    <div class="word-emoji" id="wordEmoji" aria-hidden="true">🍎</div>
+    <div class="word-title" id="wordPrompt">Listen to the word</div>
+    <div class="word-subtitle" id="wordSubtitle">Type the correct spelling below</div>
+    <button class="listen-button" id="listenButton" type="button">
+     🔊 Listen to Word
+    </button>
+   </div>
+
+   <div id="spellMode">
+    <label for="spellingInput" class="instruction-text">YOUR ANSWER</label>
+    <input
+     id="spellingInput"
+     class="spelling-input"
+     type="text"
+     maxlength="15"
+     autocomplete="off"
+     autocapitalize="none"
+     spellcheck="false"
+     placeholder="Type the word..."
+     aria-label="Type the spelling of the word"
+    >
+    <div class="hint-area" id="hintText" aria-live="polite">Need help? Use the Hint button.</div>
+    <div class="feedback neutral" id="feedback" role="status" aria-live="polite">Listen to the word and type your answer!</div>
+    <div class="action-row">
+     <button class="control-btn" id="hintButton" type="button">💡 Get a Hint</button>
+     <button class="control-btn" id="checkButton" type="button">✓ Check Spelling</button>
+     <button class="control-btn primary" id="nextButton" type="button" disabled>Next Word →</button>
+    </div>
+   </div>
+
+   <div id="missingMode" hidden>
+    <div class="missing-letters" id="missingSlots" aria-label="Word with missing letters"></div>
+    <div class="letter-box" id="letterChoices"></div>
+    <div class="feedback neutral" id="missingFeedback" role="status" aria-live="polite">Choose the letters in the correct order.</div>
+    <div class="action-row">
+     <button class="control-btn" id="clearLetters" type="button">↶ Clear</button>
+     <button class="control-btn" id="checkMissing" type="button">✓ Check Word</button>
+     <button class="control-btn primary" id="nextMissing" type="button" disabled>Next Word →</button>
+    </div>
+   </div>
+  </div>
+
+  <div id="learnPanel" hidden>
+   <div class="word-card">
+    <div class="word-emoji" id="learnEmoji">🍎</div>
+    <div class="word-title" id="learnWord">Apple</div>
+    <div class="word-subtitle" id="learnMeaning">A fruit</div>
+    <button class="listen-button" id="learnListen" type="button">🔊 Hear Word</button>
+   </div>
+   <div class="letter-box" id="learnLetters"></div>
+   <div class="action-row">
+    <button class="control-btn" id="previousWord" type="button">← Previous</button>
+    <button class="control-btn primary" id="nextLearn" type="button">Next Word →</button>
+   </div>
+  </div>
+
+  <div class="voice-panel">
+   <h3>🔊 Voice & Accent Settings</h3>
+   <p>Choose an English accent and an available voice for listening practice.</p>
+   <div class="voice-controls">
+    <div class="field">
+     <label for="accentSelect">Accent preference</label>
+     <select id="accentSelect">
+      <option value="en-US">American English</option>
+      <option value="en-GB">British English</option>
+     </select>
+    </div>
+    <div class="field">
+     <label for="voiceSelect">Available voice</label>
+     <select id="voiceSelect">
+      <option value="auto">Automatic best match</option>
+     </select>
+    </div>
+    <button class="control-btn primary" id="testVoice" type="button">Test Voice</button>
+   </div>
+   <div class="voice-status" id="voiceStatus" aria-live="polite">Loading available voices...</div>
+  </div>
+ </div>
+</section>
+
+<section class="how-panel">
+ <h2>What will children learn?</h2>
+ <p>Listen & Spell Easy Words introduces children to everyday English vocabulary and basic spelling practice.</p>
+ <ul>
+  <li>Recognize and listen to common English words.</li>
+  <li>Practice spelling by typing letters in the correct order.</li>
+  <li>Understand the relationship between spoken words and written letters.</li>
+  <li>Practice completing words with missing letters.</li>
+  <li>Learn beginner vocabulary from animals, food, objects and nature.</li>
+  <li>Build listening, memory, typing and early literacy skills.</li>
+ </ul>
+ <p>Children can use hints and repeat the audio as often as needed. The game is designed for practice and learning rather than speed.</p>
+</section>
+</main>
+
+<div class="modal" id="finishModal" role="dialog" aria-modal="true" aria-labelledby="finishTitle">
+ <div class="modal-card">
+  <div class="modal-star">🏆</div>
+  <h2 id="finishTitle">Spelling Champion!</h2>
+  <p id="finishMessage"></p>
+  <div class="modal-actions">
+   <button class="control-btn primary" id="playAgain" type="button">Play Again</button>
+   <button class="control-btn" id="backLearn" type="button">Learn Words</button>
+  </div>
+ </div>
+</div>
+
+<footer>
+ <div class="container footer-inner">
+  <span>© <span id="year"></span> PlayZone</span>
+  <span>
+   <a href="/kids-learning-games/">Kids Learning Games</a> ·
+   <a href="/">PlayZone Home</a>
+  </span>
+ </div>
+</footer>
+
+<script>
+(() => {
+"use strict";
+
+const words=[
+ {word:"cat",emoji:"🐱",category:"animals",meaning:"A small pet animal",hint:"It starts with C and has 3 letters."},
+ {word:"dog",emoji:"🐶",category:"animals",meaning:"A friendly pet animal",hint:"It starts with D and ends with G."},
+ {word:"fish",emoji:"🐟",category:"animals",meaning:"An animal that lives in water",hint:"It starts with F and has 4 letters."},
+ {word:"bird",emoji:"🐦",category:"animals",meaning:"An animal that can fly",hint:"It starts with B and has 4 letters."},
+ {word:"duck",emoji:"🦆",category:"animals",meaning:"A water bird",hint:"It starts with D and has 4 letters."},
+ {word:"lion",emoji:"🦁",category:"animals",meaning:"A big wild cat",hint:"It starts with L and has 4 letters."},
+ {word:"apple",emoji:"🍎",category:"food",meaning:"A popular fruit",hint:"It starts with A and has 5 letters."},
+ {word:"mango",emoji:"🥭",category:"food",meaning:"A sweet tropical fruit",hint:"It starts with M and has 5 letters."},
+ {word:"grape",emoji:"🍇",category:"food",meaning:"A small juicy fruit",hint:"It starts with G and has 5 letters."},
+ {word:"bread",emoji:"🍞",category:"food",meaning:"A food made from flour",hint:"It starts with B and has 5 letters."},
+ {word:"milk",emoji:"🥛",category:"food",meaning:"A white drink",hint:"It starts with M and has 4 letters."},
+ {word:"cake",emoji:"🎂",category:"food",meaning:"A sweet baked dessert",hint:"It starts with C and has 4 letters."},
+ {word:"ball",emoji:"⚽",category:"objects",meaning:"A round toy used in games",hint:"It starts with B and has 4 letters."},
+ {word:"book",emoji:"📚",category:"objects",meaning:"Something we read",hint:"It starts with B and ends with K."},
+ {word:"chair",emoji:"🪑",category:"objects",meaning:"Something we sit on",hint:"It starts with C and has 5 letters."},
+ {word:"table",emoji:"🪵",category:"objects",meaning:"Furniture with a flat top",hint:"It starts with T and has 5 letters."},
+ {word:"clock",emoji:"🕒",category:"objects",meaning:"Something that tells time",hint:"It starts with C and has 5 letters."},
+ {word:"pencil",emoji:"✏️",category:"objects",meaning:"Something used for writing",hint:"It starts with P and has 6 letters."},
+ {word:"sun",emoji:"☀️",category:"nature",meaning:"The star that gives us light",hint:"It starts with S and has 3 letters."},
+ {word:"moon",emoji:"🌙",category:"nature",meaning:"An object seen in the night sky",hint:"It starts with M and has 4 letters."},
+ {word:"star",emoji:"⭐",category:"nature",meaning:"A bright object in the night sky",hint:"It starts with S and has 4 letters."},
+ {word:"tree",emoji:"🌳",category:"nature",meaning:"A tall plant with branches",hint:"It starts with T and has 4 letters."},
+ {word:"rain",emoji:"🌧️",category:"nature",meaning:"Water falling from clouds",hint:"It starts with R and has 4 letters."},
+ {word:"flower",emoji:"🌸",category:"nature",meaning:"A colorful part of a plant",hint:"It starts with F and has 6 letters."},
+ {word:"house",emoji:"🏠",category:"objects",meaning:"A place where people live",hint:"It starts with H and has 5 letters."},
+ {word:"car",emoji:"🚗",category:"objects",meaning:"A vehicle with four wheels",hint:"It starts with C and has 3 letters."},
+ {word:"frog",emoji:"🐸",category:"animals",meaning:"A small animal that can jump",hint:"It starts with F and has 4 letters."},
+ {word:"horse",emoji:"🐴",category:"animals",meaning:"A large animal people can ride",hint:"It starts with H and has 5 letters."},
+ {word:"lemon",emoji:"🍋",category:"food",meaning:"A yellow sour fruit",hint:"It starts with L and has 5 letters."},
+ {word:"orange",emoji:"🍊",category:"food",meaning:"A round citrus fruit",hint:"It starts with O and has 6 letters."}
+];
+
+const $=id=>document.getElementById(id);
+
+const ui={
+ level:$("levelSelect"),
+ category:$("categorySelect"),
+ stars:$("stars"),
+ score:$("score"),
+ streak:$("streak"),
+ progress:$("progressFill"),
+ progressText:$("progressText"),
+ round:$("roundLabel"),
+ accent:$("accentSelect"),
+ voice:$("voiceSelect"),
+ voiceStatus:$("voiceStatus"),
+ modal:$("finishModal")
+};
+
+const modeButtons=[...document.querySelectorAll("[data-mode]")];
+const roundCounts={easy:5,medium:8,hard:10};
+
+let mode="spell";
+let pool=[...words];
+let deck=[];
+let currentIndex=0;
+let score=0;
+let stars=0;
+let streak=0;
+let hintUsed=false;
+let answered=false;
+let voices=[];
+let learnIndex=0;
+let selectedLetters=[];
+let missingOptions=[];
+let finished=false;
+
+const hasSpeech="speechSynthesis" in window &&
+ "SpeechSynthesisUtterance" in window;
+
+function shuffle(array){
+ const copy=[...array];
+ for(let i=copy.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [copy[i],copy[j]]=[copy[j],copy[i]];
+ }
+ return copy;
+}
+
+function getPool(){
+ const category=ui.category.value;
+ return words.filter(item=>category==="all"||item.category===category);
+}
+
+function updateStats(){
+ ui.stars.textContent=stars;
+ ui.score.textContent=score;
+ ui.streak.textContent=streak;
+}
+
+function updateProgress(current,total){
+ ui.progressText.textContent=`${current} / ${total} words`;
+ ui.progress.style.width=`${total?current/total*100:0}%`;
+}
+
+function showFeedback(id,message,type="neutral"){
+ const element=$(id);
+ element.textContent=message;
+ element.className=`feedback ${type}`;
+}
+
+function langCode(value){
+ return (value||"").replaceAll("_","-").toLowerCase();
+}
+
+function voiceQuality(voice){
+ const name=voice.name.toLowerCase();
+ let points=0;
+ if(/natural|neural|enhanced|premium/.test(name))points+=100;
+ if(/google/.test(name))points+=35;
+ if(/microsoft/.test(name))points+=30;
+ if(/samantha|ava|alex|daniel/.test(name))points+=20;
+ if(voice.localService===false)points+=5;
+ return points;
+}
+
+function recommendedVoice(){
+ const preferred=voices.filter(v=>
+  langCode(v.lang).startsWith(ui.accent.value.toLowerCase())
+ );
+ const available=preferred.length?preferred:
+  voices.filter(v=>langCode(v.lang).startsWith("en"));
+ return [...available].sort((a,b)=>voiceQuality(b)-voiceQuality(a))[0]||null;
+}
+
+function refreshVoices(){
+ if(!hasSpeech){
+  ui.voiceStatus.textContent="Speech is not supported by this browser. You can still play.";
+  ui.voice.disabled=true;
+  $("testVoice").disabled=true;
+  $("listenButton").disabled=true;
+  $("learnListen").disabled=true;
+  return;
+ }
+
+ voices=window.speechSynthesis.getVoices();
+ const previous=ui.voice.value;
+ ui.voice.innerHTML="";
+
+ const automatic=document.createElement("option");
+ automatic.value="auto";
+ automatic.textContent="Automatic best match";
+ ui.voice.appendChild(automatic);
+
+ const english=voices.filter(v=>langCode(v.lang).startsWith("en"));
+ const sorted=english.sort((a,b)=>{
+  const aMatch=langCode(a.lang).startsWith(ui.accent.value.toLowerCase());
+  const bMatch=langCode(b.lang).startsWith(ui.accent.value.toLowerCase());
+  if(aMatch!==bMatch)return aMatch?-1:1;
+  return voiceQuality(b)-voiceQuality(a);
+ });
+
+ sorted.forEach(v=>{
+  const option=document.createElement("option");
+  option.value=String(voices.indexOf(v));
+  option.textContent=`${v.name} (${v.lang})`;
+  ui.voice.appendChild(option);
+ });
+
+ if([...ui.voice.options].some(o=>o.value===previous)){
+  ui.voice.value=previous;
+ }else{
+  ui.voice.value="auto";
+ }
+
+ const best=recommendedVoice();
+ ui.voiceStatus.textContent=english.length
+  ?`${english.length} English voice(s) available. Recommended: ${best?best.name:"Automatic voice"}.`
+  :"No English voice found. Check your device's speech settings.";
+}
+
+function getSelectedVoice(){
+ if(!hasSpeech)return null;
+ if(ui.voice.value!=="auto")return voices[Number(ui.voice.value)]||null;
+ return recommendedVoice();
+}
+
+function speak(text,rate=.82){
+ if(!hasSpeech)return;
+ try{
+  window.speechSynthesis.cancel();
+  const utterance=new SpeechSynthesisUtterance(text);
+  const voice=getSelectedVoice();
+  utterance.voice=voice;
+  utterance.lang=voice?voice.lang:ui.accent.value;
+  utterance.rate=rate;
+  utterance.pitch=1.04;
+  utterance.volume=1;
+  utterance.onerror=()=>{
+   ui.voiceStatus.textContent="Voice playback failed. Try another available voice.";
+  };
+  window.speechSynthesis.speak(utterance);
+ }catch(error){
+  ui.voiceStatus.textContent="Voice unavailable. You can continue playing.";
+ }
+}
+
+function getCurrent(){
+ return deck[currentIndex];
+}
+
+function startGame(){
+ pool=getPool();
+ const total=Math.min(roundCounts[ui.level.value],pool.length);
+ deck=shuffle(pool).slice(0,total);
+ currentIndex=0;
+ score=0;
+ stars=0;
+ streak=0;
+ hintUsed=false;
+ answered=false;
+ finished=false;
+ ui.modal.classList.remove("show");
+ updateStats();
+
+ $("instructionLabel").textContent=
+  mode==="spell"?"LISTEN AND TYPE":"COMPLETE THE WORD";
+ $("instructionTitle").textContent=
+  mode==="spell"?"Can you spell the word?":"Find the missing letters!";
+ $("instructionText").textContent=
+  mode==="spell"
+  ?"Listen carefully and type the word you hear."
+  :"Listen to the word and complete the missing letters.";
+
+ $("roundLabel").textContent=
+  `${mode==="spell"?"Listen & Spell":"Missing Letters"} · ${total} words`;
+
+ $("playPanel").hidden=false;
+ $("learnPanel").hidden=true;
+ $("spellMode").hidden=mode!=="spell";
+ $("missingMode").hidden=mode!=="missing";
+
+ renderQuestion();
+}
+
+function renderQuestion(){
+ const item=getCurrent();
+ if(!item){
+  finishGame();
+  return;
+ }
+
+ answered=false;
+ hintUsed=false;
+
+ $("wordEmoji").textContent=item.emoji;
+ $("wordPrompt").textContent="Listen to the word";
+ $("wordSubtitle").textContent=
+  mode==="spell"?"Type the correct spelling below":"Fill in the missing letters";
+ $("spellingInput").value="";
+ $("spellingInput").disabled=false;
+ $("spellingInput").setAttribute("maxlength",item.word.length);
+ $("spellingInput").placeholder=`${item.word.length} letters...`;
+ $("hintText").textContent="Need help? Use the Hint button.";
+ $("checkButton").disabled=false;
+ $("hintButton").disabled=false;
+ $("nextButton").disabled=true;
+
+ showFeedback("feedback","Listen to the word and type your answer!");
+ showFeedback("missingFeedback","Choose the letters in the correct order.");
+ $("nextMissing").disabled=true;
+
+ if(mode==="missing"){
+  createMissingExercise(item);
+ }
+
+ updateProgress(currentIndex,deck.length);
+}
+
+function listenCurrent(){
+ const item=getCurrent();
+ if(!item)return;
+ speak(item.word,.78);
+}
+
+function checkSpelling(){
+ if(answered)return;
+
+ const item=getCurrent();
+ const answer=$("spellingInput").value.trim().toLowerCase();
+ if(!answer){
+  showFeedback("feedback","Please type your answer first!","try");
+  $("spellingInput").focus();
+  return;
+ }
+
+ if(answer===item.word){
+  answered=true;
+  score++;
+  stars+=hintUsed?1:2;
+  streak++;
+  updateStats();
+  showFeedback("feedback",hintUsed
+   ?`Correct! The word is ${item.word}. Great work!`
+   :`Perfect spelling! You spelled ${item.word} correctly!`,"good");
+  $("spellingInput").disabled=true;
+  $("checkButton").disabled=true;
+  $("hintButton").disabled=true;
+  $("nextButton").disabled=false;
+  speak(`Excellent! ${item.word}. Correct spelling!`);
+ }else{
+  streak=0;
+  updateStats();
+  const correctLetters=matchingPrefix(answer,item.word);
+  showFeedback("feedback",`Not quite! ${correctLetters} starting letter(s) are correct. Try again!`,"try");
+  $("spellingInput").focus();
+  $("spellingInput").select();
+ }
+}
+
+function matchingPrefix(answer,target){
+ let count=0;
+ for(let i=0;i<Math.min(answer.length,target.length);i++){
+  if(answer[i]===target[i])count++;
+  else break;
+ }
+ return count;
+}
+
+function showHint(){
+ if(answered)return;
+ const item=getCurrent();
+ hintUsed=true;
+ const first=item.word[0].toUpperCase();
+ $("hintText").textContent=
+  `💡 Hint: ${item.hint} First letter: ${first}`;
+ speak(`The first letter is ${first}.`);
+ $("hintButton").disabled=true;
+}
+
+function createMissingExercise(item){
+ selectedLetters=[];
+ const word=item.word.toUpperCase();
+ const missingIndexes=[];
+ const missingCount=word.length<=3?1:
+  word.length<=5?2:3;
+
+ while(missingIndexes.length<missingCount){
+  const index=Math.floor(Math.random()*word.length);
+  if(!missingIndexes.includes(index))missingIndexes.push(index);
+ }
+
+ const slots=$("missingSlots");
+ slots.innerHTML="";
+
+ [...word].forEach((letter,index)=>{
+  const slot=document.createElement("span");
+  slot.className="letter-slot";
+  slot.dataset.index=index;
+
+  if(missingIndexes.includes(index)){
+   slot.textContent="_";
+   slot.setAttribute("aria-label","Missing letter");
+  }else{
+   slot.textContent=letter;
+  }
+  slots.appendChild(slot);
+ });
+
+ const missingLetters=missingIndexes.map(index=>word[index]);
+ const extraLetters="ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+  .split("")
+  .filter(letter=>!missingLetters.includes(letter));
+
+ missingOptions=shuffle([
+  ...missingLetters,
+  ...shuffle(extraLetters).slice(0,Math.min(5,extraLetters.length))
+ ]);
+
+ const choices=$("letterChoices");
+ choices.innerHTML="";
+
+ missingOptions.forEach(letter=>{
+  const button=document.createElement("button");
+  button.type="button";
+  button.className="letter-tile";
+  button.textContent=letter;
+  button.setAttribute("aria-label",`Choose letter ${letter}`);
+  button.addEventListener("click",()=>{
+   if(answered||button.disabled)return;
+   const nextIndex=missingIndexes.find(index=>
+    !selectedLetters.some(entry=>entry.index===index)
+   );
+   if(nextIndex===undefined)return;
+
+   selectedLetters.push({index:nextIndex,letter,button});
+   button.disabled=true;
+   button.style.opacity=".4";
+
+   const slot=slots.querySelector(`[data-index="${nextIndex}"]`);
+   slot.textContent=letter;
+   slot.classList.add("filled");
+  });
+  choices.appendChild(button);
+ });
+}
+
+function checkMissing(){
+ if(answered)return;
+
+ const item=getCurrent();
+ const expected=item.word.toUpperCase();
+ const slots=[...$("missingSlots").children];
+ const complete=slots.every(slot=>slot.textContent!=="_");
+
+ if(!complete){
+  showFeedback("missingFeedback","Fill all the missing spaces first!","try");
+  return;
+ }
+
+ const correct=slots.map(slot=>slot.textContent).join("")===expected;
+ if(correct){
+  answered=true;
+  score++;
+  stars+=2;
+  streak++;
+  updateStats();
+  showFeedback("missingFeedback",`Amazing! You completed ${item.word.toUpperCase()} correctly!`,"good");
+  $("nextMissing").disabled=false;
+  $("checkMissing").disabled=true;
+  $("clearLetters").disabled=true;
+  $("letterChoices").querySelectorAll("button").forEach(button=>button.disabled=true);
+  speak(`Excellent! The word is ${item.word}.`);
+ }else{
+  streak=0;
+  updateStats();
+  showFeedback("missingFeedback","Some letters are in the wrong place. Try again!","try");
+ }
+}
+
+function clearMissing(){
+ if(answered)return;
+ selectedLetters=[];
+ $("missingSlots").querySelectorAll(".letter-slot").forEach(slot=>{
+  if(slot.dataset.index!==undefined){
+   const item=getCurrent();
+   const word=item.word.toUpperCase();
+   const index=Number(slot.dataset.index);
+   const isMissing=selectedLetters.some(entry=>entry.index===index);
+   if(slot.classList.contains("filled")){
+    slot.textContent="_";
+    slot.classList.remove("filled");
+   }
+  }
+ });
+ $("letterChoices").querySelectorAll("button").forEach(button=>{
+  button.disabled=false;
+  button.style.opacity="1";
+ });
+ showFeedback("missingFeedback","Letters cleared. Try again!");
+}
+
+function nextQuestion(){
+ if(!answered)return;
+ currentIndex++;
+ renderQuestion();
+ if(mode==="spell")$("spellingInput").focus();
+}
+
+function finishGame(){
+ finished=true;
+ $("finishTitle").textContent="Spelling Champion!";
+ $("finishMessage").textContent=
+  `You completed ${deck.length} words and spelled ${score} correctly. You earned ${stars} stars. ${score===deck.length?"Perfect spelling! Amazing work!":"Keep practicing. You are getting better every time!"}`;
+ ui.modal.classList.add("show");
+ speak(`Great work! You completed the spelling challenge. You got ${score} correct answers out of ${deck.length}.`);
+}
+
+function renderLearn(){
+ pool=getPool();
+ if(learnIndex>=pool.length)learnIndex=0;
+ if(learnIndex<0)learnIndex=pool.length-1;
+
+ const item=pool[learnIndex];
+ $("learnEmoji").textContent=item.emoji;
+ $("learnWord").textContent=item.word.toUpperCase();
+ $("learnMeaning").textContent=item.meaning;
+
+ const letters=$("learnLetters");
+ letters.innerHTML="";
+ [...item.word.toUpperCase()].forEach(letter=>{
+  const tile=document.createElement("span");
+  tile.className="letter-tile";
+  tile.textContent=letter;
+  letters.appendChild(tile);
+ });
+
+ $("roundLabel").textContent=
+  `Learn Words · ${learnIndex+1} of ${pool.length}`;
+ updateProgress(learnIndex+1,pool.length);
+}
+
+function switchMode(newMode){
+ mode=newMode;
+ modeButtons.forEach(button=>
+  button.classList.toggle("active",button.dataset.mode===mode)
+ );
+
+ $("playPanel").hidden=mode==="learn";
+ $("learnPanel").hidden=mode!=="learn";
+
+ if(mode==="learn"){
+  learnIndex=0;
+  renderLearn();
+  speak("Let's learn some easy English words!");
+ }else{
+  startGame();
+ }
+}
+
+modeButtons.forEach(button=>{
+ button.addEventListener("click",()=>switchMode(button.dataset.mode));
+});
+
+$("listenButton").addEventListener("click",listenCurrent);
+
+$("checkButton").addEventListener("click",checkSpelling);
+
+$("spellingInput").addEventListener("keydown",event=>{
+ if(event.key==="Enter"){
+  event.preventDefault();
+  if(answered)nextQuestion();
+  else checkSpelling();
+ }
+});
+
+$("hintButton").addEventListener("click",showHint);
+
+$("nextButton").addEventListener("click",nextQuestion);
+
+$("checkMissing").addEventListener("click",checkMissing);
+$("clearLetters").addEventListener("click",clearMissing);
+$("nextMissing").addEventListener("click",nextQuestion);
+
+$("learnListen").addEventListener("click",()=>{
+ const item=pool[learnIndex];
+ if(item)speak(`${item.word}. ${item.meaning}`);
+});
+
+$("previousWord").addEventListener("click",()=>{
+ learnIndex--;
+ renderLearn();
+});
+
+$("nextLearn").addEventListener("click",()=>{
+ learnIndex++;
+ renderLearn();
+});
+
+ui.level.addEventListener("change",()=>{
+ if(mode!=="learn")startGame();
+});
+
+ui.category.addEventListener("change",()=>{
+ if(mode==="learn"){
+  learnIndex=0;
+  renderLearn();
+ }else{
+  startGame();
+ }
+});
+
+$("testVoice").addEventListener("click",()=>{
+ speak("Hello little learner! Welcome to Listen and Spell Easy Words. Listen carefully and spell the words. Great job!",.82);
+});
+
+ui.accent.addEventListener("change",refreshVoices);
+
+ui.voice.addEventListener("change",()=>{
+ const voice=getSelectedVoice();
+ if(voice){
+  ui.voiceStatus.textContent=`Selected voice: ${voice.name} (${voice.lang}). Press Test Voice to listen.`;
+ }
+});
+
+$("playAgain").addEventListener("click",()=>{
+ ui.modal.classList.remove("show");
+ startGame();
+});
+
+$("backLearn").addEventListener("click",()=>{
+ ui.modal.classList.remove("show");
+ switchMode("learn");
+});
+
+$("year").textContent=new Date().getFullYear();
+
+if(hasSpeech){
+ refreshVoices();
+ window.speechSynthesis.addEventListener("voiceschanged",refreshVoices);
+}else{
+ refreshVoices();
+}
+
+startGame();
+})();
+</script>
+</body>
+</html>
