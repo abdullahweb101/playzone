@@ -4,10 +4,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+
 <title>Metro Rush 3D - Free Online Endless Runner | PlayZone</title>
 <meta name="description" content="Play Metro Rush 3D free online. Dodge metro trains, jump barriers, slide under obstacles and collect coins in this exciting 3D endless runner.">
 <meta name="theme-color" content="#080e20">
 <link rel="canonical" href="https://playzone-6rp.pages.dev/games/metro-rush-3d.html">
+
 <meta property="og:title" content="Metro Rush 3D | PlayZone">
 <meta property="og:description" content="Run, jump, slide and dodge trains in this free 3D endless runner.">
 <meta property="og:type" content="website">
@@ -79,14 +81,21 @@ main{max-width:1200px;margin:auto;padding:18px 14px}
 .info h2,.info h3{color:white}
 .info a{color:#9dbaff}
 .footer{text-align:center;padding:24px;color:#8192b2;font-size:12px}
+
 @media(max-width:600px){
- .top{height:54px}main{padding:10px 6px}#game{height:490px}
- .stat{padding:6px 7px;min-width:48px}.stat strong{font-size:13px}
- .stat small{font-size:9px}.hud{top:7px;left:6px;right:6px;gap:4px}
- .ctrl{width:57px;height:49px}.modal{padding:18px}
+ .top{height:54px}
+ main{padding:10px 6px}
+ #game{height:490px}
+ .stat{padding:6px 7px;min-width:48px}
+ .stat strong{font-size:13px}
+ .stat small{font-size:9px}
+ .hud{top:7px;left:6px;right:6px;gap:4px}
+ .ctrl{width:57px;height:49px}
+ .modal{padding:18px}
 }
 @media(max-width:380px){
- #game{height:430px}.stat{min-width:41px;padding:5px 3px}
+ #game{height:430px}
+ .stat{min-width:41px;padding:5px 3px}
 }
 </style>
 </head>
@@ -105,6 +114,7 @@ main{max-width:1200px;margin:auto;padding:18px 14px}
 
  <section class="game">
   <div id="game"></div>
+
   <div class="hud">
    <div class="stat"><small>Distance</small><strong id="distance">0 m</strong></div>
    <div class="stat"><small>Coins</small><strong id="coins">0</strong></div>
@@ -112,6 +122,7 @@ main{max-width:1200px;margin:auto;padding:18px 14px}
    <div class="stat"><small>Lives</small><strong id="lives">♥ ♥ ♥</strong></div>
    <div class="stat"><small>Best</small><strong id="best">0</strong></div>
   </div>
+
   <div class="power-status" id="powerStatus"></div>
 
   <div class="loading" id="loading">
@@ -152,6 +163,7 @@ main{max-width:1200px;margin:auto;padding:18px 14px}
  <article class="info">
   <h2>How to Play Metro Rush 3D</h2>
   <p>Metro Rush is a 3D endless runner. Run through a busy railway station, dodge moving obstacles and avoid metro trains. Collect coins and power-ups while the running speed increases over time.</p>
+
   <h3>Game Controls</h3>
   <ul>
    <li><b>Left / Right:</b> Switch between three lanes.</li>
@@ -159,6 +171,7 @@ main{max-width:1200px;margin:auto;padding:18px 14px}
    <li><b>Down:</b> Slide under overhead signs.</li>
    <li><b>Mobile:</b> Use buttons or swipe gestures.</li>
   </ul>
+
   <h3>Power-ups</h3>
   <ul>
    <li>🧲 Magnet: Attract nearby coins.</li>
@@ -167,12 +180,15 @@ main{max-width:1200px;margin:auto;padding:18px 14px}
    <li>🚀 Jetpack: Fly above the tracks and collect coins.</li>
    <li>👟 Super Jump: Jump higher for a limited time.</li>
   </ul>
+
   <h3>Tips for a High Score</h3>
   <p>Watch the tracks ahead, change lanes early and use jumps and slides at the right moment. Collect coins whenever the path is safe.</p>
+
   <h3>Frequently Asked Questions</h3>
   <p><b>Is Metro Rush free?</b><br>Yes. Play directly in your browser without installing anything.</p>
   <p><b>Can I play on mobile?</b><br>Yes. Touch controls and swipe gestures are supported.</p>
   <p><b>Does the game become harder?</b><br>Yes. Running speed and obstacle frequency increase as you progress.</p>
+
   <h3>More Free Games</h3>
   <p>Explore <a href="../index.html">PlayZone</a>, including <a href="space-shooter.html">Space Shooter</a>, <a href="zombie-survival.html">Zombie Survival</a>, <a href="neon-drift-racer.html">Neon Drift Racer</a> and <a href="snake.html">Snake</a>.</p>
  </article>
@@ -195,10 +211,15 @@ const FILES={
 
 const LANE_X=[-2.65,0,2.65];
 const models={},objects=[],trackSegments=[];
-let scene,camera,renderer,loader,runner,runnerVisual,runnerMixer,runAction;
+
+let scene,camera,renderer,loader;
+let runner,runnerVisual,runnerMixer,runAction;
 let hoverboardMesh,jetpackMesh;
-let state="loading",lastTime=0,elapsed=0,hudTimer=0;
-let lane=1,playerLane=1,jumpHeight=0,jumpVelocity=0,slideTime=0,invulnerable=0;
+
+let state="loading";
+let lastTime=0,elapsed=0,hudTimer=0;
+let lane=1,playerLane=1;
+let jumpHeight=0,jumpVelocity=0,slideTime=0,invulnerable=0;
 let distance=0,coins=0,score=0,lives=3,speed=17,spawnTimer=1;
 let best=0,power="",powerTime=0;
 let shield=false,hoverboard=false,magnet=false,jetpack=false,superJump=false;
@@ -262,6 +283,7 @@ function initRenderer(){
   powerPreference:"high-performance",
   stencil:false
  });
+
  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.2));
  renderer.outputColorSpace=THREE.SRGBColorSpace;
  renderer.toneMapping=THREE.ACESFilmicToneMapping;
@@ -319,9 +341,12 @@ async function loadModel(key,url){
  }
 }
 
+/* CLEAN TRACK */
+
 function makeCleanTrackSegment(){
  const g=new THREE.Group();
  const length=30;
+
  box(9.5,.22,length,mats.floor,0,-.2,0,g);
 
  for(const x of LANE_X){
@@ -334,6 +359,7 @@ function makeCleanTrackSegment(){
 
  box(.13,.035,length,mats.gold,-4.45,-.065,0,g);
  box(.13,.035,length,mats.gold,4.45,-.065,0,g);
+
  return g;
 }
 
@@ -348,6 +374,8 @@ function createRepeatingWorld(){
   trackSegments.push({mesh:track,length:segmentLength});
  }
 }
+
+/* CHARACTER */
 
 function createRunnerFallback(){
  const g=new THREE.Group();
@@ -373,6 +401,7 @@ function createRunnerFallback(){
  hair.scale.y=.5;
  hair.position.y=2.4;
  g.add(hair);
+
  return g;
 }
 
@@ -391,11 +420,13 @@ function createPowerVisuals(){
   wheel.position.set(x,-.1,0);
   hoverboardMesh.add(wheel);
  }
+
  hoverboardMesh.position.y=.3;
  hoverboardMesh.visible=false;
  runner.add(hoverboardMesh);
 
  jetpackMesh=new THREE.Group();
+
  box(.48,.65,.3,new THREE.MeshStandardMaterial({
   color:0x6d7d95,metalness:.7,roughness:.3
  }),0,0,0,jetpackMesh);
@@ -409,6 +440,7 @@ function createPowerVisuals(){
   flame.position.set(x,-.52,0);
   jetpackMesh.add(flame);
  }
+
  jetpackMesh.position.set(0,1.25,.38);
  jetpackMesh.visible=false;
  runner.add(jetpackMesh);
@@ -428,11 +460,12 @@ function createRunner(){
   centerAndGround(runnerVisual);
 
   /*
-   IMPORTANT:
-   Use the model's original forward orientation.
-   No additional 90-degree right rotation.
+    FIXED CHARACTER DIRECTION:
+    Screenshot showed the face pointing towards the camera.
+    The track runs away from the camera in the -Z direction.
+    Rotate the original model by 180 degrees.
   */
-  runnerVisual.rotation.y=0;
+  runnerVisual.rotation.y=Math.PI;
 
   if(models.character.animations.length){
    runnerMixer=new THREE.AnimationMixer(runnerVisual);
@@ -449,8 +482,11 @@ function createRunner(){
  runner.add(runnerVisual);
  runner.position.set(0,0,2.3);
  scene.add(runner);
+
  createPowerVisuals();
 }
+
+/* TRAIN */
 
 function trainModel(parent){
  let train;
@@ -458,9 +494,15 @@ function trainModel(parent){
  if(models.train){
   train=cloneSkeleton(models.train.scene);
   orientLongAxisToZ(train);
+
   const b=boundsOf(train);
   const s=b.getSize(new THREE.Vector3());
-  const scale=Math.min(2.25/Math.max(.01,s.x),3.5/Math.max(.01,s.y));
+
+  const scale=Math.min(
+   2.25/Math.max(.01,s.x),
+   3.5/Math.max(.01,s.y)
+  );
+
   train.scale.setScalar(scale);
   centerAndGround(train);
  }else{
@@ -468,12 +510,14 @@ function trainModel(parent){
 
   for(let i=0;i<3;i++){
    const z=(i-1)*5.5;
+
    box(2.3,3.3,5.3,mats.blue,0,1.65,z,train);
    box(2.05,1.1,.12,mats.glass,0,2.25,z+2.68,train);
    box(2.05,1.1,.12,mats.glass,0,2.25,z-2.68,train);
    box(2.34,.12,5.35,mats.white,0,.45,z,train);
   }
  }
+
  parent.add(train);
  return train;
 }
@@ -481,20 +525,30 @@ function trainModel(parent){
 function createTrainObstacle(l,z){
  const root=new THREE.Group();
  const model=trainModel(root);
+
  root.position.set(LANE_X[l],0,z);
  scene.add(root);
+
  const b=boundsOf(model);
  const size=b.getSize(new THREE.Vector3());
 
  objects.push({
-  type:"train",mesh:root,lane:l,
-  halfLength:Math.max(2,size.z/2),hit:false
+  type:"train",
+  mesh:root,
+  lane:l,
+  halfLength:Math.max(2,size.z/2),
+  hit:false
  });
 }
 
+/* COINS */
+
 const coinGeometry=new THREE.TorusGeometry(.32,.105,10,18);
 const coinMat=new THREE.MeshStandardMaterial({
- color:0xffcb27,metalness:.75,roughness:.18,emissive:0x805000
+ color:0xffcb27,
+ metalness:.75,
+ roughness:.18,
+ emissive:0x805000
 });
 
 function spawnCoin(l,z){
@@ -502,8 +556,16 @@ function spawnCoin(l,z){
  g.position.set(LANE_X[l],1.25,z);
  g.rotation.y=Math.PI/2;
  scene.add(g);
- objects.push({type:"coin",mesh:g,lane:l,hit:false});
+
+ objects.push({
+  type:"coin",
+  mesh:g,
+  lane:l,
+  hit:false
+ });
 }
+
+/* POWERUPS */
 
 function spawnPower(l,z){
  const g=new THREE.Group();
@@ -513,16 +575,29 @@ function spawnPower(l,z){
  const crystal=new THREE.Mesh(
   new THREE.OctahedronGeometry(.48,1),
   new THREE.MeshStandardMaterial({
-   color,emissive:color,emissiveIntensity:.55,metalness:.5,roughness:.2
+   color,
+   emissive:color,
+   emissiveIntensity:.55,
+   metalness:.5,
+   roughness:.2
   })
  );
+
  crystal.position.y=1.5;
  g.add(crystal);
  g.position.set(LANE_X[l],0,z);
  scene.add(g);
 
- objects.push({type:"power",mesh:g,lane:l,hit:false,phase:Math.random()*6});
+ objects.push({
+  type:"power",
+  mesh:g,
+  lane:l,
+  hit:false,
+  phase:Math.random()*6
+ });
 }
+
+/* OBSTACLES */
 
 function spawnObstacle(type,l,z=-90){
  if(type==="train"){
@@ -545,8 +620,17 @@ function spawnObstacle(type,l,z=-90){
 
  g.position.set(LANE_X[l],0,z);
  scene.add(g);
- objects.push({type,mesh:g,lane:l,hit:false,halfLength:.8});
+
+ objects.push({
+  type,
+  mesh:g,
+  lane:l,
+  hit:false,
+  halfLength:.8
+ });
 }
+
+/* SPAWN WAVES */
 
 function spawnWave(){
  const r=Math.random();
@@ -557,7 +641,9 @@ function spawnWave(){
  }else if(r<.40){
   const safe=Math.floor(Math.random()*3);
   for(let i=0;i<3;i++){
-   if(i!==safe)spawnObstacle(Math.random()<.5?"barrier":"train",i);
+   if(i!==safe){
+    spawnObstacle(Math.random()<.5?"barrier":"train",i);
+   }
   }
  }else if(r<.58){
   spawnObstacle("barrier",l);
@@ -576,11 +662,14 @@ function spawnWave(){
  }
 }
 
+/* SOUND */
+
 function beep(freq=500,duration=.07){
  if(!soundEnabled)return;
 
  try{
   audioContext=audioContext||(new(window.AudioContext||window.webkitAudioContext)());
+
   if(audioContext.state==="suspended")audioContext.resume();
 
   const osc=audioContext.createOscillator();
@@ -588,13 +677,21 @@ function beep(freq=500,duration=.07){
 
   osc.frequency.value=freq;
   gain.gain.value=.035;
+
   osc.connect(gain);
   gain.connect(audioContext.destination);
   osc.start();
-  gain.gain.exponentialRampToValueAtTime(.001,audioContext.currentTime+duration);
+
+  gain.gain.exponentialRampToValueAtTime(
+   .001,
+   audioContext.currentTime+duration
+  );
+
   osc.stop(audioContext.currentTime+duration);
  }catch(e){}
 }
+
+/* HUD */
 
 function updateHUD(){
  $("distance").textContent=Math.floor(distance)+" m";
@@ -613,6 +710,7 @@ function updateHUD(){
    jetpack:"🚀 JETPACK",
    super:"👟 SUPER JUMP"
   };
+
   status.style.display="block";
   status.textContent=(names[power]||power)+" · "+powerTime.toFixed(1)+"s";
  }else{
@@ -620,28 +718,45 @@ function updateHUD(){
  }
 }
 
+/* POWER RESET */
+
 function resetPower(){
  power="";
  powerTime=0;
+
  shield=false;
  hoverboard=false;
  magnet=false;
  jetpack=false;
  superJump=false;
+
  if(hoverboardMesh)hoverboardMesh.visible=false;
  if(jetpackMesh)jetpackMesh.visible=false;
 }
+
+/* RESET GAME */
 
 function resetGame(){
  for(const o of objects)scene.remove(o.mesh);
  objects.length=0;
 
- distance=0;coins=0;score=0;lives=3;
- speed=17;lane=1;playerLane=1;
- jumpHeight=0;jumpVelocity=0;slideTime=0;invulnerable=0;
- spawnTimer=1;elapsed=0;hudTimer=0;
+ distance=0;
+ coins=0;
+ score=0;
+ lives=3;
+ speed=17;
+ lane=1;
+ playerLane=1;
+ jumpHeight=0;
+ jumpVelocity=0;
+ slideTime=0;
+ invulnerable=0;
+ spawnTimer=1;
+ elapsed=0;
+ hudTimer=0;
 
  resetPower();
+
  runner.position.set(0,0,2.3);
  runner.rotation.set(0,0,0);
  runner.scale.set(1,1,1);
@@ -651,8 +766,11 @@ function resetGame(){
   runAction.reset();
   runAction.play();
  }
+
  updateHUD();
 }
+
+/* START GAME */
 
 function startGame(){
  resetGame();
@@ -662,16 +780,22 @@ function startGame(){
  beep(650,.12);
 }
 
+/* GAME OVER */
+
 function gameOver(){
  if(state!=="playing")return;
+
  state="over";
 
  if(score>best){
   best=score;
-  try{localStorage.setItem("metroRush3DBest",String(best))}catch(e){}
+  try{
+   localStorage.setItem("metroRush3DBest",String(best));
+  }catch(e){}
  }
 
  updateHUD();
+
  $("modalTitle").textContent="RUN OVER!";
  $("modalText").innerHTML=
   "Distance: <b>"+Math.floor(distance)+" m</b><br>"+
@@ -681,8 +805,11 @@ function gameOver(){
 
  $("startBtn").textContent="RUN AGAIN";
  $("overlay").style.display="flex";
+
  beep(120,.3);
 }
+
+/* COLLISION */
 
 function collision(){
  if(state!=="playing"||invulnerable>0)return;
@@ -692,7 +819,9 @@ function collision(){
   hoverboard=false;
   power="";
   powerTime=0;
+
   if(hoverboardMesh)hoverboardMesh.visible=false;
+
   invulnerable=1.3;
   beep(850,.13);
   return;
@@ -702,8 +831,11 @@ function collision(){
  invulnerable=1.4;
  updateHUD();
  beep(120,.22);
+
  if(lives<=0)gameOver();
 }
+
+/* COLLECT ITEMS */
 
 function collect(o){
  if(o.type==="coin"){
@@ -715,6 +847,7 @@ function collect(o){
 
  if(o.type==="power"){
   const types=["magnet","shield","hoverboard","jetpack","super"];
+
   power=types[Math.floor(Math.random()*types.length)];
   powerTime=power==="jetpack"?6:9;
 
@@ -726,9 +859,12 @@ function collect(o){
 
   hoverboardMesh.visible=hoverboard;
   jetpackMesh.visible=jetpack;
+
   beep(950,.14);
  }
 }
+
+/* PLAYER CONTROLS */
 
 function moveLane(dir){
  if(state!=="playing")return;
@@ -739,6 +875,7 @@ function moveLane(dir){
 function jump(){
  if(state!=="playing")return;
  if(jumpHeight>.05||jetpack)return;
+
  jumpVelocity=superJump?15.5:11.5;
  beep(600,.05);
 }
@@ -748,11 +885,15 @@ function slide(){
  slideTime=.85;
 }
 
+/* UPDATE PLAYER */
+
 function updateRunner(dt){
  playerLane+=(lane-playerLane)*Math.min(1,dt*13);
 
  runner.position.x=THREE.MathUtils.lerp(
-  LANE_X[0],LANE_X[2],playerLane/2
+  LANE_X[0],
+  LANE_X[2],
+  playerLane/2
  );
 
  if(jetpack){
@@ -761,6 +902,7 @@ function updateRunner(dt){
  }else if(jumpHeight>0||jumpVelocity>0){
   jumpHeight+=jumpVelocity*dt;
   jumpVelocity-=27*dt;
+
   if(jumpHeight<0){
    jumpHeight=0;
    jumpVelocity=0;
@@ -770,14 +912,26 @@ function updateRunner(dt){
  runner.position.y=jumpHeight;
 
  const crouch=slideTime>0?.72:1;
- runnerVisual.scale.y+=(crouch-runnerVisual.scale.y)*Math.min(1,dt*12);
 
- runner.rotation.z+=(lane-playerLane)*-.1-runner.rotation.z*Math.min(1,dt*4);
+ runnerVisual.scale.y+=
+  (crouch-runnerVisual.scale.y)*Math.min(1,dt*12);
+
+ runner.rotation.z+=
+  (lane-playerLane)*-.1-
+  runner.rotation.z*Math.min(1,dt*4);
 
  if(runnerMixer)runnerMixer.update(dt);
- if(hoverboardMesh)hoverboardMesh.rotation.z=Math.sin(elapsed*7)*.06;
- if(jetpackMesh)jetpackMesh.rotation.x=Math.sin(elapsed*8)*.04;
+
+ if(hoverboardMesh){
+  hoverboardMesh.rotation.z=Math.sin(elapsed*7)*.06;
+ }
+
+ if(jetpackMesh){
+  jetpackMesh.rotation.x=Math.sin(elapsed*8)*.04;
+ }
 }
+
+/* TRACK MOVEMENT */
 
 function updateWorld(dt){
  for(const item of trackSegments){
@@ -785,19 +939,27 @@ function updateWorld(dt){
 
   if(item.mesh.position.z>item.length){
    let farthest=Infinity;
+
    for(const segment of trackSegments){
-    if(segment.mesh.position.z<farthest)farthest=segment.mesh.position.z;
+    if(segment.mesh.position.z<farthest){
+     farthest=segment.mesh.position.z;
+    }
    }
+
    item.mesh.position.z=farthest-item.length;
   }
  }
 }
 
+/* OBJECT MOVEMENT AND COLLISIONS */
+
 function updateObjects(dt){
  for(const o of objects){
   o.mesh.position.z+=speed*dt;
 
-  if(o.type==="coin")o.mesh.rotation.y+=dt*3.5;
+  if(o.type==="coin"){
+   o.mesh.rotation.y+=dt*3.5;
+  }
 
   if(o.type==="power"){
    o.mesh.rotation.y+=dt*2;
@@ -824,6 +986,7 @@ function updateObjects(dt){
   }
 
   const half=o.halfLength||.8;
+
   if(zDistance>half+1.1||o.lane!==lane)continue;
 
   let safe=false;
@@ -840,12 +1003,15 @@ function updateObjects(dt){
 
  for(let i=objects.length-1;i>=0;i--){
   const o=objects[i];
+
   if(o.hit||o.mesh.position.z>18){
    scene.remove(o.mesh);
    objects.splice(i,1);
   }
  }
 }
+
+/* MAIN UPDATE */
 
 function update(dt){
  if(state!=="playing")return;
@@ -867,6 +1033,7 @@ function update(dt){
  updateWorld(dt);
 
  spawnTimer-=dt;
+
  if(spawnTimer<=0){
   spawnWave();
   spawnTimer=Math.max(.62,1.2-distance/20000);
@@ -874,43 +1041,58 @@ function update(dt){
 
  updateObjects(dt);
 
- camera.position.x+=(runner.position.x*.2-camera.position.x)*Math.min(1,dt*2.2);
+ camera.position.x+=
+  (runner.position.x*.2-camera.position.x)*
+  Math.min(1,dt*2.2);
+
  camera.lookAt(runner.position.x*.12,1.3,-8);
 
  hudTimer+=dt;
+
  if(hudTimer>=.12){
   updateHUD();
   hudTimer=0;
  }
 }
 
+/* RENDER LOOP */
+
 function renderLoop(time){
  requestAnimationFrame(renderLoop);
+
  const dt=Math.min(.04,Math.max(0,(time-lastTime)/1000));
  lastTime=time;
 
  update(dt);
 
  if(runner){
-  runner.visible=!(invulnerable>0&&Math.floor(elapsed*12)%2===0);
+  runner.visible=!(
+   invulnerable>0&&Math.floor(elapsed*12)%2===0
+  );
  }
 
  renderer.render(scene,camera);
 }
 
+/* PAUSE */
+
 function pauseGame(){
  if(state==="playing"){
   state="paused";
+
   $("modalTitle").textContent="PAUSED";
   $("modalText").textContent="Your run is paused. Press resume when you are ready.";
   $("startBtn").textContent="RESUME";
   $("overlay").style.display="flex";
+
  }else if(state==="paused"){
   state="playing";
   $("overlay").style.display="none";
   lastTime=performance.now();
  }
 }
+
+/* INPUT SYSTEM */
 
 function connectControls(){
  function bind(id,fn){
@@ -940,7 +1122,8 @@ function connectControls(){
 
  $("soundBtn").onclick=()=>{
   soundEnabled=!soundEnabled;
-  $("soundBtn").textContent=soundEnabled?"🔊 Sound ON":"🔇 Sound OFF";
+  $("soundBtn").textContent=
+   soundEnabled?"🔊 Sound ON":"🔇 Sound OFF";
  };
 
  $("fullBtn").onclick=async()=>{
@@ -962,6 +1145,7 @@ function connectControls(){
   if(["arrowleft","arrowright","arrowup","arrowdown"," "].includes(k)){
    e.preventDefault();
   }
+
   if(e.repeat)return;
 
   if(k==="arrowleft"||k==="a")moveLane(-1);
@@ -970,13 +1154,16 @@ function connectControls(){
   if(k==="arrowdown"||k==="s")slide();
   if(k==="p"||k==="escape")pauseGame();
 
-  if(k==="enter"&&(state==="menu"||state==="over"))startGame();
+  if(k==="enter"&&(state==="menu"||state==="over")){
+   startGame();
+  }
  });
 
  let startX=0,startY=0;
 
  gameBox.addEventListener("touchstart",e=>{
   if(!e.changedTouches.length)return;
+
   startX=e.changedTouches[0].clientX;
   startY=e.changedTouches[0].clientY;
  },{passive:true});
@@ -1003,6 +1190,8 @@ function connectControls(){
  });
 }
 
+/* INITIALIZATION */
+
 async function initialize(){
  try{
   progress("Starting 3D engine",5,"Preparing graphics...");
@@ -1027,6 +1216,7 @@ async function initialize(){
 
   $("loading").style.display="none";
   $("overlay").style.display="flex";
+
   state="menu";
   lastTime=performance.now();
 
@@ -1034,8 +1224,10 @@ async function initialize(){
 
  }catch(err){
   console.error("Initialization error:",err);
+
   $("loadText").textContent="Game initialization failed";
-  $("loadDetail").textContent=err.message||"Check internet connection and browser console.";
+  $("loadDetail").textContent=
+   err.message||"Check internet connection and browser console.";
  }
 }
 
