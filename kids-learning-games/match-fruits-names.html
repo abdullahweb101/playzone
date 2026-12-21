@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Match Fruits with Names - Fruit Matching Game for Kids | PlayZone</title>
+<meta name="description" content="Play a fun fruit matching game for kids. Drag fruit names to the correct pictures, learn fruit vocabulary and hear A for Apple.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://playzone-6rp.pages.dev/kids-learning-games/match-fruits-names.html">
+<meta name="theme-color" content="#10152b">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"VideoGame","name":"Match Fruits with Names","description":"An interactive fruit name and picture matching game for children.","genre":["Educational","Kids","Matching"],"gamePlatform":"Web Browser","isAccessibleForFree":true,"url":"https://playzone-6rp.pages.dev/kids-learning-games/match-fruits-names.html"}
+</script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0d1226;color:#f5f7ff;font-family:Arial,sans-serif;line-height:1.5}.wrap{width:min(950px,calc(100% - 24px));margin:auto}.nav{height:65px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff1c}.nav a{color:#b9c7ff;text-decoration:none;font-weight:bold;font-size:13px}.logo{font-size:20px;font-weight:900;color:white!important}.hero{text-align:center;padding:32px 0 22px}.hero h1{font-size:clamp(28px,5vw,42px);margin:10px 0}.hero p{color:#aab5d1;font-size:14px}.tag{color:#8deaf3;font-size:11px;font-weight:900;letter-spacing:1.4px}.game{position:relative;overflow:hidden;background:#151d38;border:1px solid #ffffff20;border-radius:22px;box-shadow:0 20px 60px #0003}footer{padding:25px 0;color:#aab5d1;text-align:center;font-size:12px}footer a{color:#c3d1ff;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="nav">
+<a class="logo" href="/">🎮 PlayZone</a>
+<a href="/kids-learning-games/">← All Kids Games</a>
+</header>
+<section class="hero">
+<div class="tag">🍎 FRUIT VOCABULARY CHALLENGE</div>
+<h1>Match <span style="color:#62dfa5">Fruits with Names</span></h1>
+<p>Drag each fruit name to its correct picture. Listen and learn as you match!</p>
+</section>
+<main class="game"><div id="matchingGame"></div></main>
+<footer>© <span id="year"></span> PlayZone · <a href="/kids-learning-games/">More Kids Learning Games</a></footer>
+</div>
+<script>
+document.getElementById("year").textContent=new Date().getFullYear();
+window.MATCH_GAME_CONFIG={
+ title:"Fruit Matching",
+ subtitle:"Connect each fruit name to its picture.",
+ items:[
+  {id:"apple",name:"Apple",emoji:"🍎"},
+  {id:"banana",name:"Banana",emoji:"🍌"},
+  {id:"mango",name:"Mango",emoji:"🥭"},
+  {id:"orange",name:"Orange",emoji:"🍊"},
+  {id:"grapes",name:"Grapes",emoji:"🍇"},
+  {id:"watermelon",name:"Watermelon",emoji:"🍉"},
+  {id:"strawberry",name:"Strawberry",emoji:"🍓"},
+  {id:"pineapple",name:"Pineapple",emoji:"🍍"}
+ ],
+ speech:item=>{
+  const first=item.name[0].toUpperCase();
+  return `${first} for ${item.name}!`;
+ }
+};
+</script>
+<script src="/kids-learning-games/match-connect-engine.js"></script>
+</body>
+</html>
