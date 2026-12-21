@@ -2,55 +2,1411 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Match Fruits with Names - Fruit Matching Game for Kids | PlayZone</title>
-<meta name="description" content="Play a fun fruit matching game for kids. Drag fruit names to the correct pictures, learn fruit vocabulary and hear A for Apple.">
-<meta name="robots" content="index,follow">
-<link rel="canonical" href="https://playzone-6rp.pages.dev/kids-learning-games/match-fruits-names.html">
-<meta name="theme-color" content="#10152b">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"VideoGame","name":"Match Fruits with Names","description":"An interactive fruit name and picture matching game for children.","genre":["Educational","Kids","Matching"],"gamePlatform":"Web Browser","isAccessibleForFree":true,"url":"https://playzone-6rp.pages.dev/kids-learning-games/match-fruits-names.html"}
-</script>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#0d1226;color:#f5f7ff;font-family:Arial,sans-serif;line-height:1.5}.wrap{width:min(950px,calc(100% - 24px));margin:auto}.nav{height:65px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff1c}.nav a{color:#b9c7ff;text-decoration:none;font-weight:bold;font-size:13px}.logo{font-size:20px;font-weight:900;color:white!important}.hero{text-align:center;padding:32px 0 22px}.hero h1{font-size:clamp(28px,5vw,42px);margin:10px 0}.hero p{color:#aab5d1;font-size:14px}.tag{color:#8deaf3;font-size:11px;font-weight:900;letter-spacing:1.4px}.game{position:relative;overflow:hidden;background:#151d38;border:1px solid #ffffff20;border-radius:22px;box-shadow:0 20px 60px #0003}footer{padding:25px 0;color:#aab5d1;text-align:center;font-size:12px}footer a{color:#c3d1ff;text-decoration:none}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Fruit Matching Game for Kids - Match Fruit Names with Pictures | PlayZone</title>
+
+  <meta name="description" content="Play a free fruit matching game for kids. Match fruit names with pictures, learn English vocabulary, practise spelling and listen to fruit names with voice pronunciation.">
+  <meta name="keywords" content="fruit matching game, match fruits with pictures, fruit names for kids, fruit learning game, fruits vocabulary game, English learning games for kids, preschool fruit games, kindergarten matching game, free educational games">
+  <meta name="author" content="PlayZone">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+
+  <link rel="canonical" href="https://playzone-6rp.pages.dev/kids-learning-games/match-fruits-names.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Fruit Matching Game for Kids | PlayZone">
+  <meta property="og:description" content="Match fruit names with pictures and learn English fruit vocabulary through a fun interactive game.">
+  <meta property="og:url" content="https://playzone-6rp.pages.dev/kids-learning-games/match-fruits-names.html">
+  <meta property="og:site_name" content="PlayZone">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Fruit Matching Game for Kids">
+  <meta name="twitter:description" content="Learn fruit names and English vocabulary with this free matching game for children.">
+
+  <meta name="theme-color" content="#6754df">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "name": "Fruit Matching Game for Kids",
+    "description": "An educational fruit matching game that helps children connect fruit names with pictures and learn English vocabulary.",
+    "genre": ["Educational", "Puzzle", "Kids"],
+    "gamePlatform": ["Web Browser", "Mobile Browser", "Desktop Browser"],
+    "applicationCategory": "EducationalGame",
+    "operatingSystem": "Any",
+    "isAccessibleForFree": true,
+    "inLanguage": "en",
+    "author": {
+      "@type": "Organization",
+      "name": "PlayZone"
+    },
+    "url": "https://playzone-6rp.pages.dev/kids-learning-games/match-fruits-names.html"
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "PlayZone",
+        "item": "https://playzone-6rp.pages.dev/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Kids Learning Games",
+        "item": "https://playzone-6rp.pages.dev/kids-learning-games/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Fruit Matching Game",
+        "item": "https://playzone-6rp.pages.dev/kids-learning-games/match-fruits-names.html"
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --primary: #6754df;
+      --primary-dark: #4c39bd;
+      --secondary: #ff9d45;
+      --green: #19ad78;
+      --red: #e65d69;
+      --text: #24304a;
+      --muted: #718096;
+      --background: #f5f7ff;
+      --surface: #ffffff;
+      --border: #e7eaf5;
+      --shadow: 0 12px 35px rgba(50, 55, 110, 0.09);
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+    }
+
+    button,
+    select {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .site-header {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .header-inner {
+      width: min(1160px, 92%);
+      margin: auto;
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      color: var(--primary);
+      font-size: 25px;
+      font-weight: 900;
+      letter-spacing: -1px;
+    }
+
+    .brand span {
+      color: var(--secondary);
+    }
+
+    .header-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .header-links a {
+      color: #49536b;
+    }
+
+    .hero {
+      padding: 52px 20px 35px;
+      text-align: center;
+      background:
+        radial-gradient(circle at 15% 15%, #e9e5ff 0, transparent 30%),
+        radial-gradient(circle at 85% 20%, #fff0d9 0, transparent 28%),
+        linear-gradient(135deg, #f8f7ff, #eef3ff);
+    }
+
+    .hero-label {
+      display: inline-block;
+      background: #e8e4ff;
+      color: var(--primary-dark);
+      border-radius: 30px;
+      padding: 7px 15px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .5px;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      font-size: clamp(29px, 5vw, 46px);
+      line-height: 1.15;
+      margin: 17px auto 12px;
+      max-width: 850px;
+      letter-spacing: -1.5px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 720px;
+      margin: auto;
+      font-size: 16px;
+    }
+
+    .main-container {
+      width: min(1120px, 94%);
+      margin: 30px auto 70px;
+    }
+
+    .game-shell {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 25px;
+      box-shadow: var(--shadow);
+      padding: 25px;
+      overflow: hidden;
+    }
+
+    .game-heading {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .game-heading h2 {
+      font-size: 26px;
+      margin: 0 0 5px;
+    }
+
+    .game-heading p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 22px 0;
+    }
+
+    .stat-card {
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 13px 10px;
+      text-align: center;
+      background: #fbfbff;
+    }
+
+    .stat-card span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .stat-card strong {
+      display: block;
+      font-size: 23px;
+      margin-top: 3px;
+      color: var(--primary-dark);
+    }
+
+    .progress-area {
+      margin: 20px 0 25px;
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .progress-track {
+      background: #eceef7;
+      height: 10px;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    #game-progress {
+      background: linear-gradient(90deg, #6754df, #a18af9);
+      width: 0%;
+      height: 100%;
+      border-radius: inherit;
+      transition: width .3s ease;
+    }
+
+    .level-bar {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 20px 0;
+    }
+
+    .level-pill {
+      background: #f0efff;
+      color: var(--primary-dark);
+      border: 1px solid #e1dcff;
+      border-radius: 25px;
+      padding: 7px 15px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .board-instructions {
+      text-align: center;
+      font-size: 14px;
+      color: var(--muted);
+      margin: 20px 0 15px;
+    }
+
+    #matching-board {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      padding: 20px 5px;
+      min-height: 300px;
+    }
+
+    .match-column {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .column-heading {
+      text-align: center;
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+    }
+
+    .match-word-card,
+    .match-picture-card {
+      position: relative;
+      width: 100%;
+      min-height: 66px;
+      border: 2px solid var(--border);
+      border-radius: 15px;
+      background: white;
+      color: var(--text);
+      padding: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 800;
+      transition:
+        border-color .2s,
+        background .2s,
+        transform .2s,
+        opacity .2s;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .match-word-card {
+      touch-action: none;
+      cursor: grab;
+    }
+
+    .match-word-card:active {
+      cursor: grabbing;
+    }
+
+    .match-word-card:hover,
+    .match-picture-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .match-word-card.is-selected {
+      background: #f0edff;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(103, 84, 223, .12);
+    }
+
+    .match-word-card.is-dragging {
+      border-color: var(--secondary);
+      background: #fff8ef;
+      transform: scale(1.03);
+      z-index: 5;
+    }
+
+    .match-word-card.is-matched,
+    .match-picture-card.is-matched {
+      border-color: #77d4ae;
+      background: #edfff6;
+      color: #128357;
+      opacity: .85;
+      cursor: default;
+      transform: none;
+    }
+
+    .match-picture-card {
+      flex-direction: column;
+      gap: 3px;
+      touch-action: manipulation;
+    }
+
+    .match-picture-emoji {
+      font-size: 34px;
+      line-height: 1.25;
+    }
+
+    .match-picture-caption {
+      color: #8a91a4;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .hint-highlight {
+      border-color: var(--secondary) !important;
+      background: #fff6e8 !important;
+      animation: hintPulse .6s ease-in-out 2;
+    }
+
+    @keyframes hintPulse {
+      50% {
+        transform: scale(1.04);
+      }
+    }
+
+    #connection-lines {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .connection-line {
+      stroke: #19ad78;
+      stroke-width: 4;
+      stroke-linecap: round;
+      opacity: .9;
+    }
+
+    .connection-line.is-temporary {
+      stroke: var(--primary);
+      stroke-dasharray: 7 6;
+      opacity: .7;
+    }
+
+    .feedback-box {
+      min-height: 52px;
+      padding: 12px 15px;
+      margin: 20px 0;
+      background: #f3f1ff;
+      color: var(--primary-dark);
+      border-radius: 13px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .feedback-box[data-type="success"] {
+      color: #087b50;
+      background: #eafff4;
+    }
+
+    .feedback-box[data-type="warning"] {
+      color: #a55a00;
+      background: #fff5e7;
+    }
+
+    .feedback-box[data-type="error"] {
+      color: #a32d3b;
+      background: #fff0f1;
+    }
+
+    .game-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .game-button {
+      border: 0;
+      border-radius: 12px;
+      padding: 12px 19px;
+      background: var(--primary);
+      color: white;
+      font-size: 14px;
+      font-weight: 800;
+      box-shadow: 0 5px 12px rgba(103, 84, 223, .17);
+      transition: transform .2s, background .2s;
+    }
+
+    .game-button:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+
+    .game-button.secondary {
+      background: #fff0df;
+      color: #a95b0d;
+      box-shadow: none;
+    }
+
+    .game-button.secondary:hover {
+      background: #ffe3c4;
+    }
+
+    .game-button.green {
+      background: var(--green);
+    }
+
+    .game-button.green:hover {
+      background: #0e9062;
+    }
+
+    .game-button:disabled {
+      opacity: .5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    #next-round-button {
+      display: block;
+      margin: 15px auto 0;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    .voice-panel {
+      margin-top: 27px;
+      border: 1px solid var(--border);
+      border-radius: 17px;
+      background: #fbfbff;
+      padding: 18px;
+    }
+
+    .voice-panel h3 {
+      margin: 0 0 12px;
+      font-size: 17px;
+    }
+
+    .voice-settings {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 13px;
+    }
+
+    .voice-field label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 800;
+      margin-bottom: 5px;
+    }
+
+    .voice-field select {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: white;
+      border-radius: 10px;
+      padding: 11px;
+      color: var(--text);
+      min-width: 0;
+    }
+
+    .voice-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-top: 13px;
+    }
+
+    #voice-status {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .completion-panel {
+      margin-top: 20px;
+      padding: 20px;
+      text-align: center;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #edfff5, #f3f0ff);
+      border: 1px solid #d9f5e6;
+    }
+
+    .completion-panel h3 {
+      margin: 0 0 7px;
+      font-size: 22px;
+    }
+
+    .completion-panel p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .content-section {
+      margin-top: 35px;
+      padding: 27px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: white;
+      box-shadow: var(--shadow);
+    }
+
+    .content-section h2 {
+      font-size: 25px;
+      line-height: 1.3;
+      margin: 0 0 14px;
+    }
+
+    .content-section h3 {
+      font-size: 19px;
+      margin: 23px 0 8px;
+    }
+
+    .content-section p {
+      color: #58647a;
+      margin: 10px 0;
+    }
+
+    .content-section ul,
+    .content-section ol {
+      color: #58647a;
+      padding-left: 23px;
+    }
+
+    .content-section li {
+      margin: 8px 0;
+    }
+
+    .fruit-learning-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 18px 0;
+    }
+
+    .fruit-learning-card {
+      text-align: center;
+      padding: 16px 8px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: #fbfbff;
+    }
+
+    .fruit-learning-card span {
+      display: block;
+      font-size: 32px;
+      margin-bottom: 5px;
+    }
+
+    .fruit-learning-card strong {
+      font-size: 13px;
+    }
+
+    .tip-box {
+      padding: 16px;
+      border-radius: 12px;
+      background: #fff7eb;
+      border-left: 4px solid var(--secondary);
+      margin: 18px 0;
+    }
+
+    .tip-box strong {
+      color: #99520d;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+      padding: 15px 0;
+    }
+
+    .faq-item:last-child {
+      border-bottom: 0;
+    }
+
+    .faq-item h3 {
+      font-size: 16px;
+      margin: 0 0 6px;
+    }
+
+    .faq-item p {
+      margin: 0;
+    }
+
+    .related-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 15px;
+    }
+
+    .related-links a {
+      display: inline-block;
+      border: 1px solid #e2defd;
+      background: #f5f3ff;
+      padding: 10px 13px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .site-footer {
+      background: #25233e;
+      color: #d8d7e6;
+      text-align: center;
+      padding: 25px 15px;
+      font-size: 13px;
+    }
+
+    .site-footer a {
+      color: white;
+      margin: 0 7px;
+    }
+
+    button:focus-visible,
+    select:focus-visible,
+    a:focus-visible {
+      outline: 3px solid #ffad54;
+      outline-offset: 3px;
+    }
+
+    @media (max-width: 700px) {
+      .header-inner {
+        min-height: 60px;
+      }
+
+      .header-links {
+        gap: 10px;
+        font-size: 12px;
+      }
+
+      .hero {
+        padding-top: 37px;
+      }
+
+      .game-shell {
+        padding: 15px;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      #matching-board {
+        gap: 15px;
+        padding: 15px 0;
+      }
+
+      .match-word-card,
+      .match-picture-card {
+        min-height: 61px;
+        padding: 8px 5px;
+        font-size: 13px;
+      }
+
+      .match-picture-emoji {
+        font-size: 29px;
+      }
+
+      .content-section {
+        padding: 19px;
+      }
+
+      .fruit-learning-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 420px) {
+      .header-links a:nth-child(2) {
+        display: none;
+      }
+
+      .voice-settings {
+        grid-template-columns: 1fr;
+      }
+
+      .game-button {
+        flex: 1 1 42%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
 </head>
+
 <body>
-<div class="wrap">
-<header class="nav">
-<a class="logo" href="/">🎮 PlayZone</a>
-<a href="/kids-learning-games/">← All Kids Games</a>
-</header>
-<section class="hero">
-<div class="tag">🍎 FRUIT VOCABULARY CHALLENGE</div>
-<h1>Match <span style="color:#62dfa5">Fruits with Names</span></h1>
-<p>Drag each fruit name to its correct picture. Listen and learn as you match!</p>
-</section>
-<main class="game"><div id="matchingGame"></div></main>
-<footer>© <span id="year"></span> PlayZone · <a href="/kids-learning-games/">More Kids Learning Games</a></footer>
-</div>
-<script>
-document.getElementById("year").textContent=new Date().getFullYear();
-window.MATCH_GAME_CONFIG={
- title:"Fruit Matching",
- subtitle:"Connect each fruit name to its picture.",
- items:[
-  {id:"apple",name:"Apple",emoji:"🍎"},
-  {id:"banana",name:"Banana",emoji:"🍌"},
-  {id:"mango",name:"Mango",emoji:"🥭"},
-  {id:"orange",name:"Orange",emoji:"🍊"},
-  {id:"grapes",name:"Grapes",emoji:"🍇"},
-  {id:"watermelon",name:"Watermelon",emoji:"🍉"},
-  {id:"strawberry",name:"Strawberry",emoji:"🍓"},
-  {id:"pineapple",name:"Pineapple",emoji:"🍍"}
- ],
- speech:item=>{
-  const first=item.name[0].toUpperCase();
-  return `${first} for ${item.name}!`;
- }
-};
-</script>
-<script src="/kids-learning-games/match-connect-engine.js"></script>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/" aria-label="PlayZone Home">
+        Play<span>Zone</span>
+      </a>
+
+      <nav class="header-links" aria-label="Main navigation">
+        <a href="/">Home</a>
+        <a href="/kids-learning-games/">Kids Games</a>
+        <a href="#how-to-play">How to Play</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <span class="hero-label">Free Educational Game for Children</span>
+
+    <h1>Fruit Matching Game for Kids</h1>
+
+    <p>
+      Learn fruit names, recognise colourful fruit pictures and practise
+      English vocabulary with this fun and interactive matching game.
+    </p>
+  </section>
+
+  <main class="main-container">
+
+    <section class="game-shell" aria-labelledby="game-title">
+
+      <div class="game-heading">
+        <h2 id="game-title">🍎 Match the Fruit Names</h2>
+        <p>Connect every fruit word with its correct picture!</p>
+      </div>
+
+      <div class="stats-grid">
+
+        <div class="stat-card">
+          <span>YOUR SCORE</span>
+          <strong id="game-score">0</strong>
+        </div>
+
+        <div class="stat-card">
+          <span>ROUND</span>
+          <strong id="game-round">1 / 3</strong>
+        </div>
+
+        <div class="stat-card">
+          <span>LEVEL</span>
+          <strong id="game-level">Easy</strong>
+        </div>
+
+        <div class="stat-card">
+          <span>STREAK</span>
+          <strong id="game-streak">0</strong>
+        </div>
+
+      </div>
+
+      <div class="progress-area">
+
+        <div class="progress-top">
+          <span>Matching Progress</span>
+          <span id="progress-text">0 of 4 pairs matched</span>
+        </div>
+
+        <div
+          class="progress-track"
+          role="progressbar"
+          aria-label="Matching progress"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0"
+        >
+          <div id="game-progress"></div>
+        </div>
+
+      </div>
+
+      <div class="level-bar">
+        <span class="level-pill">★ Easy: 4 pairs</span>
+        <span class="level-pill">★★ Medium: 6 pairs</span>
+        <span class="level-pill">★★★ Hard: 8 pairs</span>
+      </div>
+
+      <p class="board-instructions">
+        Drag a fruit name to its picture, or tap a name and then tap its picture.
+      </p>
+
+      <div id="matching-board">
+
+        <svg
+          id="connection-lines"
+          aria-hidden="true"
+          preserveAspectRatio="none"
+        ></svg>
+
+        <div class="match-column" id="word-column">
+          <div class="column-heading">FRUIT NAMES</div>
+        </div>
+
+        <div class="match-column" id="picture-column">
+          <div class="column-heading">FRUIT PICTURES</div>
+        </div>
+
+      </div>
+
+      <div
+        class="feedback-box"
+        id="game-feedback"
+        role="status"
+        aria-live="polite"
+      >
+        Welcome! Match each fruit name with its picture.
+      </div>
+
+      <div class="game-controls">
+
+        <button class="game-button secondary" id="hint-button" type="button">
+          💡 Get a Hint
+        </button>
+
+        <button class="game-button" id="shuffle-button" type="button">
+          🔀 Shuffle Cards
+        </button>
+
+        <button class="game-button secondary" id="restart-button" type="button">
+          ↻ Restart Game
+        </button>
+
+      </div>
+
+      <button
+        class="game-button green"
+        id="next-round-button"
+        type="button"
+        hidden
+      >
+        Start Next Round
+      </button>
+
+      <div class="completion-panel" id="completion-panel" hidden>
+        <h3>🎉 Excellent Work!</h3>
+        <p>
+          You matched all the fruit pictures correctly. Keep practising
+          to become a fruit vocabulary champion!
+        </p>
+      </div>
+
+      <section class="voice-panel" aria-labelledby="voice-heading">
+
+        <h3 id="voice-heading">🔊 English Voice Settings</h3>
+
+        <div class="voice-settings">
+
+          <div class="voice-field">
+            <label for="accent-select">Choose English Accent</label>
+            <select id="accent-select">
+              <option value="en-US">American English</option>
+              <option value="en-GB">British English</option>
+            </select>
+          </div>
+
+          <div class="voice-field">
+            <label for="voice-select">Available Voice</label>
+            <select id="voice-select">
+              <option value="">Loading voices...</option>
+            </select>
+          </div>
+
+        </div>
+
+        <div class="voice-actions">
+          <button class="game-button secondary" id="test-voice-button" type="button">
+            🔊 Test Voice
+          </button>
+
+          <span id="voice-status" aria-live="polite">
+            Loading available English voices...
+          </span>
+        </div>
+
+        <p style="font-size:12px;color:#718096;margin-bottom:0">
+          Voice quality depends on the English voices installed in your
+          browser and operating system. Select a different voice if the
+          pronunciation does not sound clear.
+        </p>
+
+      </section>
+
+    </section>
+
+    <section class="content-section" id="how-to-play">
+
+      <h2>How to Play the Fruit Matching Game</h2>
+
+      <p>
+        This free fruit matching game is designed to help young children
+        recognise common fruits and learn their English names. Each round
+        displays a list of fruit names in one column and fruit pictures in
+        another. The goal is to connect every word to the correct picture.
+      </p>
+
+      <h3>Step-by-Step Instructions</h3>
+
+      <ol>
+        <li>Look at the fruit names displayed in the left column.</li>
+        <li>Look carefully at the fruit pictures in the right column.</li>
+        <li>Choose a fruit name and drag it towards the matching picture.</li>
+        <li>You can also tap a word first and then tap its matching picture.</li>
+        <li>A correct match earns points and the game reads the fruit name aloud.</li>
+        <li>Continue until all the pairs have been matched.</li>
+        <li>Complete the rounds and progress through Easy, Medium and Hard levels.</li>
+      </ol>
+
+      <div class="tip-box">
+        <strong>Learning tip:</strong>
+        Encourage children to say the fruit name aloud before making a match.
+        This helps connect the written word, the picture and its pronunciation.
+      </div>
+
+      <h3>Game Levels Explained</h3>
+
+      <ul>
+        <li><strong>Easy Level:</strong> Match four fruit names with four pictures.</li>
+        <li><strong>Medium Level:</strong> Match six fruit names with six pictures.</li>
+        <li><strong>Hard Level:</strong> Match eight fruit names with eight pictures.</li>
+      </ul>
+
+      <p>
+        Each level contains three rounds. Children can practise at their own
+        pace, use hints when needed and restart whenever they want.
+      </p>
+
+    </section>
+
+    <section class="content-section">
+
+      <h2>Learn Common Fruit Names in English</h2>
+
+      <p>
+        Learning fruit vocabulary is a useful early language activity.
+        Children can start with familiar fruits they see at home, in shops
+        and in their lunch boxes. Here are some examples included in this
+        educational matching game.
+      </p>
+
+      <div class="fruit-learning-grid">
+
+        <div class="fruit-learning-card">
+          <span aria-hidden="true">🍎</span>
+          <strong>Apple</strong>
+        </div>
+
+        <div class="fruit-learning-card">
+          <span aria-hidden="true">🍌</span>
+          <strong>Banana</strong>
+        </div>
+
+        <div class="fruit-learning-card">
+          <span aria-hidden="true">🍊</span>
+          <strong>Orange</strong>
+        </div>
+
+        <div class="fruit-learning-card">
+          <span aria-hidden="true">🍇</span>
+          <strong>Grapes</strong>
+        </div>
+
+        <div class="fruit-learning-card">
+          <span aria-hidden="true">🍓</span>
+          <strong>Strawberry</strong>
+        </div>
+
+        <div class="fruit-learning-card">
+          <span aria-hidden="true">🍍</span>
+          <strong>Pineapple</strong>
+        </div>
+
+        <div class="fruit-learning-card">
+          <span aria-hidden="true">🥭</span>
+          <strong>Mango</strong>
+        </div>
+
+        <div class="fruit-learning-card">
+          <span aria-hidden="true">🍉</span>
+          <strong>Watermelon</strong>
+        </div>
+
+      </div>
+
+      <h3>Why Should Children Learn Fruit Names?</h3>
+
+      <p>
+        Fruit vocabulary gives children useful words they can use in
+        everyday conversations. They can identify foods, describe what
+        they see and communicate their preferences. Matching a written
+        word to a picture also gives children an opportunity to practise
+        visual recognition and early reading skills.
+      </p>
+
+      <p>
+        Parents can make this activity more engaging by asking children
+        to identify fruits at home, describe their colours and talk about
+        which fruits they have tasted. These simple conversations can
+        reinforce the words introduced in the game.
+      </p>
+
+    </section>
+
+    <section class="content-section">
+
+      <h2>Educational Benefits of Fruit Matching Games</h2>
+
+      <p>
+        Picture matching activities can make early learning more
+        interactive. Instead of only reading a list of words, children
+        actively look for relationships between pictures and vocabulary.
+        This game combines several simple learning activities in one place.
+      </p>
+
+      <h3>1. English Vocabulary Development</h3>
+      <p>
+        Children practise recognising and remembering common fruit names.
+        Repeated exposure to words such as apple, banana, mango and orange
+        can help build a useful everyday English vocabulary.
+      </p>
+
+      <h3>2. Picture Recognition</h3>
+      <p>
+        Children observe different fruit shapes and colours to identify
+        the correct picture. This encourages attention to visual details
+        and helps them distinguish between familiar objects.
+      </p>
+
+      <h3>3. Early Reading Practice</h3>
+      <p>
+        Connecting a printed fruit name to its picture gives children
+        practice recognising written words. It can be a helpful
+        supplementary activity for preschool and kindergarten learners.
+      </p>
+
+      <h3>4. Listening and Pronunciation</h3>
+      <p>
+        When a correct pair is connected, the game can pronounce its
+        fruit name using the browser's speech feature. Children can listen
+        and repeat the word to practise speaking and listening.
+      </p>
+
+      <h3>5. Attention and Concentration</h3>
+      <p>
+        Children need to observe the words and pictures carefully before
+        choosing a match. This encourages them to focus on the activity
+        and check their choices.
+      </p>
+
+      <h3>6. Independent Learning</h3>
+      <p>
+        The hint and restart controls allow children to practise at
+        their own pace. They can try again after an incorrect choice
+        without needing to start a new page.
+      </p>
+
+    </section>
+
+    <section class="content-section">
+
+      <h2>Tips for Parents and Teachers</h2>
+
+      <p>
+        Parents and teachers can use this fruit matching activity as a
+        short vocabulary exercise at home or in the classroom. The aim
+        should be to make learning enjoyable rather than putting pressure
+        on children to finish quickly.
+      </p>
+
+      <h3>Useful Ways to Practise</h3>
+
+      <ul>
+        <li>Ask children to pronounce each fruit name before connecting it.</li>
+        <li>Show them a real fruit and ask them to find its name in the game.</li>
+        <li>Talk about the colour and shape of each fruit.</li>
+        <li>Ask children to name fruits they have eaten recently.</li>
+        <li>Start with Easy mode and move to harder levels when they feel ready.</li>
+        <li>Celebrate correct answers and encourage children to try again after mistakes.</li>
+        <li>Keep practice sessions short and enjoyable for younger learners.</li>
+      </ul>
+
+      <div class="tip-box">
+        <strong>For classroom use:</strong>
+        A teacher can ask the class to say the fruit name together after
+        each successful match. Children can then practise spelling the
+        same word on paper.
+      </div>
+
+    </section>
+
+    <section class="content-section">
+
+      <h2>Frequently Asked Questions</h2>
+
+      <div class="faq-item">
+        <h3>What is the fruit matching game?</h3>
+        <p>
+          It is a free educational activity in which children connect
+          fruit names with their matching pictures to practise vocabulary
+          and picture recognition.
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <h3>Is this fruit game free to play?</h3>
+        <p>
+          Yes. The game is designed to run directly in a web browser
+          without a paid subscription or account.
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <h3>Can young children play this game on a mobile phone?</h3>
+        <p>
+          Yes. The layout supports mobile screens and touch interaction.
+          Children can tap a fruit name and then tap its matching picture.
+          Supported devices can also use touch dragging.
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <h3>Does the game pronounce fruit names?</h3>
+        <p>
+          Yes. It uses the browser's built-in speech synthesis feature
+          to pronounce a fruit name after a correct match. Available
+          voices depend on the device and browser.
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <h3>Can I choose an American or British English accent?</h3>
+        <p>
+          Yes. The voice settings provide American and British English
+          preferences. The actual available voice options depend on
+          installed browser and operating system voices.
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <h3>What are the different game levels?</h3>
+        <p>
+          Easy mode has four pairs, Medium mode has six pairs and
+          Hard mode has eight pairs. Each level includes three rounds.
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <h3>What happens when I select the wrong picture?</h3>
+        <p>
+          The game displays a message asking the child to try again.
+          The child can select another picture and continue playing.
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <h3>Does this game teach fruit spelling?</h3>
+        <p>
+          It introduces the written forms of common fruit names and
+          encourages children to recognise them. For additional spelling
+          practice, parents can ask children to write each word.
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <h3>Can teachers use this game in a classroom?</h3>
+        <p>
+          Yes. Teachers can use it as a supplementary vocabulary and
+          picture recognition activity on a compatible computer,
+          tablet or interactive display.
+        </p>
+      </div>
+
+    </section>
+
+    <section class="content-section">
+
+      <h2>Explore More Free Kids Learning Games</h2>
+
+      <p>
+        Continue practising with more educational activities on PlayZone.
+        Children can explore letters, numbers, colours, shapes and other
+        beginner-friendly learning topics.
+      </p>
+
+      <div class="related-links">
+        <a href="/kids-learning-games/">All Kids Learning Games</a>
+        <a href="/kids-learning-games/letter-sound-matching.html">Letter Sound Matching</a>
+        <a href="/kids-learning-games/learn-numbers.html">Learn Numbers</a>
+        <a href="/kids-learning-games/colour-recognition.html">Colour Recognition</a>
+        <a href="/kids-learning-games/animal-sounds-names.html">Animal Sounds and Names</a>
+        <a href="/kids-learning-games/shape-recognition.html">Shape Recognition</a>
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>© <span id="current-year"></span> PlayZone. Free games and learning activities.</p>
+    <p>
+      <a href="/">Home</a>
+      <a href="/kids-learning-games/">Kids Learning Games</a>
+    </p>
+  </footer>
+
+  <script>
+    window.MATCH_GAME_CONFIG = {
+      title: "Fruit Matching Game",
+      defaultAccent: "en-US",
+      voiceTestText: "Hello! Welcome to the fruit matching game. Let's learn fruit names together!",
+
+      items: [
+        {
+          id: "apple",
+          name: "Apple",
+          emoji: "🍎",
+          speech: "A for Apple"
+        },
+        {
+          id: "banana",
+          name: "Banana",
+          emoji: "🍌",
+          speech: "B for Banana"
+        },
+        {
+          id: "orange",
+          name: "Orange",
+          emoji: "🍊",
+          speech: "O for Orange"
+        },
+        {
+          id: "grapes",
+          name: "Grapes",
+          emoji: "🍇",
+          speech: "G for Grapes"
+        },
+        {
+          id: "strawberry",
+          name: "Strawberry",
+          emoji: "🍓",
+          speech: "S for Strawberry"
+        },
+        {
+          id: "pineapple",
+          name: "Pineapple",
+          emoji: "🍍",
+          speech: "P for Pineapple"
+        },
+        {
+          id: "mango",
+          name: "Mango",
+          emoji: "🥭",
+          speech: "M for Mango"
+        },
+        {
+          id: "watermelon",
+          name: "Watermelon",
+          emoji: "🍉",
+          speech: "W for Watermelon"
+        },
+        {
+          id: "cherries",
+          name: "Cherries",
+          emoji: "🍒",
+          speech: "C for Cherries"
+        },
+        {
+          id: "lemon",
+          name: "Lemon",
+          emoji: "🍋",
+          speech: "L for Lemon"
+        },
+        {
+          id: "peach",
+          name: "Peach",
+          emoji: "🍑",
+          speech: "P for Peach"
+        },
+        {
+          id: "pear",
+          name: "Pear",
+          emoji: "🍐",
+          speech: "P for Pear"
+        }
+      ]
+    };
+  </script>
+
+  <script src="/kids-learning-games/match-connect-engine.js" defer></script>
+
+  <script>
+    document.getElementById("current-year").textContent =
+      new Date().getFullYear();
+  </script>
+
 </body>
 </html>
