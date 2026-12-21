@@ -3,464 +3,975 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Zombie Apocalypse 3D - Realistic Zombie Survival Shooter | PlayZone</title>
-<meta name="description" content="Survive realistic 3D zombie waves in Zombie Apocalypse 3D. Aim, shoot, reload, explore an abandoned city and fight for survival. Play free on PlayZone.">
-<meta name="theme-color" content="#080d14">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zombie Apocalypse 3D - Free Online FPS Zombie Survival Game | PlayZone</title>
+<meta name="description" content="Survive a dangerous zombie apocalypse in this free 3D first-person shooter. Fight zombie waves, switch weapons, reload and protect yourself in an abandoned city.">
+<meta name="keywords" content="zombie apocalypse 3d, zombie shooter game, 3d zombie survival, fps zombie game, free online shooting game">
+<meta name="robots" content="index,follow">
 <link rel="canonical" href="https://playzone-6rp.pages.dev/games/zombie-apocalypse-3d.html">
-<meta property="og:title" content="Zombie Apocalypse 3D | PlayZone">
-<meta property="og:description" content="Fight zombie waves in an abandoned 3D city. Play free.">
+<meta property="og:title" content="Zombie Apocalypse 3D - PlayZone">
+<meta property="og:description" content="Fight zombie waves and survive the apocalypse in this free 3D FPS game.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://playzone-6rp.pages.dev/games/zombie-apocalypse-3d.html">
+
 <script type="importmap">
-{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+  }
+}
 </script>
+
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#080d18;color:#eef3ff;font-family:Arial,Helvetica,sans-serif}
+body{overflow-x:hidden}
+button{font:inherit}
+#gameWrap{position:relative;width:100%;height:min(78vh,760px);min-height:490px;background:#05080e;overflow:hidden;border:1px solid #263653;border-radius:14px}
+#game{position:absolute;inset:0}
+canvas{display:block;width:100%;height:100%}
+#hud{position:absolute;inset:0;pointer-events:none}
+.topbar{position:absolute;top:15px;left:15px;right:15px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.statbox{background:rgba(5,10,20,.78);border:1px solid rgba(130,160,210,.3);padding:9px 13px;border-radius:9px;min-width:90px;backdrop-filter:blur(5px)}
+.statbox small{display:block;color:#9eacc5;font-size:10px;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px}
+.statbox strong{font-size:17px;color:#fff}
+#healthValue{color:#ff626b}
+#ammoValue{color:#ffdc79}
+#weaponValue{color:#9bc7ff}
+#crosshair{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:22px;height:22px}
+#crosshair:before,#crosshair:after{content:"";position:absolute;background:#fff;box-shadow:0 0 5px #000}
+#crosshair:before{width:2px;height:20px;left:10px;top:1px}
+#crosshair:after{height:2px;width:20px;left:1px;top:10px}
+#message{position:absolute;top:27%;left:50%;transform:translateX(-50%);font-size:22px;font-weight:900;text-align:center;color:#fff;text-shadow:0 2px 8px #000;white-space:pre-line}
+#hint{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);padding:8px 12px;background:rgba(0,0,0,.65);border-radius:8px;color:#d6e1f5;font-size:12px;text-align:center;white-space:nowrap}
+#overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(3,7,14,.82);z-index:5;padding:20px}
+.panel{width:min(440px,100%);padding:28px;background:linear-gradient(145deg,#121e33,#0a1120);border:1px solid #334a70;border-radius:17px;text-align:center;box-shadow:0 20px 70px #000}
+.panel h1{font-size:30px;margin:0 0 9px;color:#fff}
+.panel p{color:#b7c5dc;line-height:1.6;font-size:14px}
+.primary{border:0;border-radius:9px;padding:13px 24px;background:linear-gradient(100deg,#3267ed,#8057e9);color:white;font-weight:800;cursor:pointer;margin-top:12px}
+.primary:hover{filter:brightness(1.15)}
+.secondary{border:1px solid #536783;border-radius:8px;padding:10px 16px;background:#18263d;color:white;cursor:pointer}
+#pauseBtn{position:absolute;right:16px;bottom:55px;pointer-events:auto}
+#mobileControls{display:none;position:absolute;inset:auto 12px 55px;justify-content:space-between;pointer-events:none}
+.mobileGroup{display:grid;grid-template-columns:repeat(3,45px);gap:5px;pointer-events:auto}
+.mobileGroup button{height:42px;border:1px solid #7184a4;background:rgba(8,15,28,.75);color:white;border-radius:8px;font-weight:bold;touch-action:none}
+.mobileActions{display:flex;gap:7px;align-items:end;pointer-events:auto}
+.mobileActions button{height:48px;min-width:55px;border:1px solid #7184a4;background:rgba(8,15,28,.8);color:white;border-radius:9px;font-size:11px;font-weight:bold;touch-action:none}
+.content{max-width:1050px;margin:28px auto;padding:0 18px 50px;line-height:1.7}
+.content h2{color:#fff;margin-top:28px}
+.content p,.content li{color:#b8c5d9}
+.content a{color:#8eb5ff}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.control{background:#101a2b;border:1px solid #263b5c;padding:12px;border-radius:9px;color:#bdcbe0}
+kbd{background:#273a58;border:1px solid #52698c;padding:3px 7px;border-radius:5px;color:#fff}
+@media(max-width:700px){
+ #gameWrap{height:75vh;min-height:520px;border-radius:0}
+ .topbar{top:8px;left:8px;right:8px;gap:5px}
+ .statbox{min-width:65px;padding:7px 8px}
+ .statbox small{font-size:8px}
+ .statbox strong{font-size:13px}
+ #hint{font-size:10px;bottom:8px}
+ #mobileControls{display:flex}
+ #pauseBtn{bottom:160px;right:10px}
+}
+</style>
+</head>
+
+<body>
+<main>
+<div id="gameWrap">
+ <div id="game"></div>
+
+ <div id="hud">
+  <div class="topbar">
+   <div class="statbox"><small>Health</small><strong id="healthValue">100</strong></div>
+   <div class="statbox"><small>Wave</small><strong id="waveValue">1</strong></div>
+   <div class="statbox"><small>Score</small><strong id="scoreValue">0</strong></div>
+   <div class="statbox"><small>Weapon</small><strong id="weaponValue">PISTOL</strong></div>
+   <div class="statbox"><small>Ammo</small><strong id="ammoValue">12 / 60</strong></div>
+  </div>
+
+  <div id="crosshair"></div>
+  <div id="message">ZOMBIE APOCALYPSE</div>
+  <div id="hint">WASD: Move | Mouse: Aim | Click: Fire | Enter: Reload | Shift: Change Gun</div>
+  <button id="pauseBtn" class="secondary">PAUSE</button>
+
+  <div id="mobileControls">
+   <div class="mobileGroup">
+    <span></span><button data-move="forward">▲</button><span></span>
+    <button data-move="left">◀</button><button data-move="back">▼</button><button data-move="right">▶</button>
+   </div>
+   <div class="mobileActions">
+    <button id="mobileFire">FIRE</button>
+    <button id="mobileReload">RELOAD</button>
+    <button id="mobileSwitch">SWITCH</button>
+   </div>
+  </div>
+ </div>
+
+ <div id="overlay">
+  <div class="panel">
+   <h1 id="panelTitle">ZOMBIE APOCALYPSE 3D</h1>
+   <p id="panelText">The city has fallen. Survive the zombie waves, manage your ammunition and stay alive.</p>
+   <p><strong>Desktop:</strong> WASD to move, mouse to aim, click to shoot. Enter reloads. Shift changes weapon.</p>
+   <button id="startBtn" class="primary">START SURVIVAL</button>
+  </div>
+ </div>
+</div>
+
+<div class="content">
+ <h2>About Zombie Apocalypse 3D</h2>
+ <p>Zombie Apocalypse 3D is a free browser-based first-person survival shooter. Fight through an abandoned city, defend yourself against approaching zombies and survive increasingly difficult waves. Choose between a pistol and an assault rifle, watch your ammunition and reload before enemies get too close.</p>
+
+ <h2>How to Play</h2>
+ <div class="controls">
+  <div class="control"><kbd>W A S D</kbd> Move around the city</div>
+  <div class="control"><kbd>Mouse</kbd> Look and aim</div>
+  <div class="control"><kbd>Left Click</kbd> Fire your weapon</div>
+  <div class="control"><kbd>Enter</kbd> Reload your weapon</div>
+  <div class="control"><kbd>Shift</kbd> Switch between guns</div>
+  <div class="control"><kbd>Esc</kbd> Pause the game</div>
+ </div>
+
+ <h2>Survival Tips</h2>
+ <ul>
+  <li>Keep moving so zombies cannot surround you.</li>
+  <li>Reload when you have enough distance from enemies.</li>
+  <li>Use the pistol to conserve ammunition and the rifle when you need faster fire.</li>
+  <li>Aim carefully and avoid letting zombies reach you.</li>
+ </ul>
+
+ <h2>Frequently Asked Questions</h2>
+ <h3>Is Zombie Apocalypse 3D free?</h3>
+ <p>Yes. You can play this browser game for free on PlayZone.</p>
+ <h3>How do I reload?</h3>
+ <p>Press Enter on your keyboard or use the Reload button on mobile.</p>
+ <h3>How do I change weapons?</h3>
+ <p>Press either Shift key or use the Switch button on mobile.</p>
+ <h3>Can I play on mobile?</h3>
+ <p>The game includes touch movement, firing, reloading and weapon switching controls. Performance depends on your device and browser.</p>
+
+ <h2>More Games on PlayZone</h2>
+ <ul>
+  <li><a href="/games/commando-mission.html">Commando Mission</a></li>
+  <li><a href="/games/fps-target-shooter.html">FPS Target Shooter</a></li>
+  <li><a href="/games/space-shooter.html">Space Shooter</a></li>
+  <li><a href="/games/chicken-invaders.html">Chicken Invaders</a></li>
+  <li><a href="/games/">Explore all games</a></li>
+ </ul>
+</div>
+</main>
+
 <script type="application/ld+json">
 {
  "@context":"https://schema.org",
  "@type":"VideoGame",
  "name":"Zombie Apocalypse 3D",
+ "url":"https://playzone-6rp.pages.dev/games/zombie-apocalypse-3d.html",
+ "description":"A free 3D first-person zombie survival shooter game.",
  "genre":["Action","Shooter","Survival"],
  "gamePlatform":"Web Browser",
  "applicationCategory":"Game",
- "operatingSystem":"Any",
- "url":"https://playzone-6rp.pages.dev/games/zombie-apocalypse-3d.html",
- "author":{"@type":"Organization","name":"PlayZone"}
+ "operatingSystem":"Any"
 }
 </script>
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#080d14;color:#fff;font-family:Arial,sans-serif}
-button{font:inherit;cursor:pointer}
-.top{height:60px;padding:0 5%;display:flex;align-items:center;justify-content:space-between;background:#0c1421;border-bottom:1px solid #29384b}
-.logo{font-size:22px;font-weight:900}.logo span{color:#62a5ff}
-.top a{color:#c3d1e2;text-decoration:none;font-size:13px}
-main{max-width:1200px;margin:auto;padding:18px 14px}
-.heading{text-align:center;margin:4px 0 18px}
-.heading h1{font-size:clamp(27px,5vw,40px);margin:0}
-.heading p{font-size:14px;color:#aebbd0}
-.game{position:relative;overflow:hidden;border:1px solid #394c60;border-radius:14px;background:#080d14;box-shadow:0 15px 45px #0009}
-#world{height:640px;width:100%;position:relative;touch-action:none}
-#world canvas{display:block;width:100%;height:100%;touch-action:none}
-.hud{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;gap:7px;pointer-events:none;z-index:2}
-.stat{padding:8px 12px;min-width:68px;text-align:center;border-radius:8px;background:#08111ddd;border:1px solid #73839b55;backdrop-filter:blur(8px)}
-.stat small{display:block;font-size:10px;color:#aabbd6;text-transform:uppercase}
-.stat strong{font-size:17px}
-#health{color:#ff6976}#ammo{color:#ffd36b}
-.crosshair{position:absolute;left:50%;top:50%;width:24px;height:24px;transform:translate(-50%,-50%);pointer-events:none;z-index:2}
-.crosshair:before,.crosshair:after{content:"";position:absolute;background:#e8f1ed;box-shadow:0 0 5px #000}
-.crosshair:before{width:2px;height:22px;left:11px;top:1px}
-.crosshair:after{height:2px;width:22px;left:1px;top:11px}
-#hitmark{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:30px;color:#ff5050;opacity:0;pointer-events:none;z-index:3}
-.message{position:absolute;top:70px;left:50%;transform:translateX(-50%);padding:8px 15px;border-radius:30px;background:#101a2aeb;border:1px solid #65758c;font-size:13px;z-index:3;white-space:nowrap;display:none}
-.overlay{position:absolute;inset:0;background:#030812d9;z-index:5;display:flex;align-items:center;justify-content:center;padding:15px}
-.modal{width:min(440px,100%);padding:26px;border:1px solid #506078;border-radius:15px;background:linear-gradient(145deg,#202d3a,#101722);text-align:center}
-.modal h2{font-size:27px;margin:8px 0}
-.modal p{color:#c0cde1;font-size:14px;line-height:1.65}
-.primary{border:0;border-radius:9px;padding:13px 25px;background:linear-gradient(110deg,#3283ff,#7552e8);color:white;font-weight:bold;margin:8px}
-.controls{display:flex;justify-content:center;align-items:center;gap:9px;flex-wrap:wrap;padding:13px;background:#0c1522}
-.ctrl{border:1px solid #40516a;background:#1b293a;color:white;border-radius:10px;padding:13px 17px;min-width:56px;min-height:48px;user-select:none;touch-action:none}
-.ctrl:active{background:#326ee8}
-.ctrl.fire{background:#842b32;border-color:#d65c64;font-weight:bold;min-width:85px}
-.ctrl.reload{background:#59451d;border-color:#ae8b3e}
-.mobile-note{text-align:center;color:#8e9eb9;font-size:11px;padding:5px}
-.actions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;padding:12px}
-.actions button{background:#172438;color:#fff;border:1px solid #3a4f68;border-radius:8px;padding:9px 15px;font-size:13px}
-.info{margin-top:24px;padding:22px;background:#101a28;border:1px solid #2b3c50;border-radius:13px;color:#c3cfe1;line-height:1.7}
-.info h2,.info h3{color:#fff}.info a{color:#a5c0ff}
-.footer{text-align:center;padding:24px;color:#8493ad;font-size:12px}
-.loading{position:absolute;inset:0;background:#071020;z-index:8;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px}
-.loading p{color:#aabbd0;font-size:13px}
-.bar{height:7px;width:230px;background:#273752;border-radius:8px;overflow:hidden;margin:auto}
-.bar i{display:block;width:0;height:100%;background:#448aff}
-@media(max-width:600px){main{padding:10px 6px}#world{height:490px}.top{height:54px}.hud{top:6px;left:5px;right:5px;gap:4px}.stat{padding:6px 5px;min-width:49px}.stat small{font-size:9px}.stat strong{font-size:13px}.modal{padding:19px}.ctrl{min-width:49px;padding:11px}}
-@media(max-width:380px){#world{height:430px}.stat{min-width:43px;padding:5px 2px}}
-</style>
-</head>
-<body>
-<header class="top">
- <div class="logo">PLAY<span>ZONE</span></div>
- <a href="../index.html">← Back to Games</a>
-</header>
-<main>
- <div class="heading">
-  <h1>🧟 Zombie Apocalypse 3D</h1>
-  <p>Survive the outbreak. Fight the horde. Stay alive.</p>
- </div>
- <section class="game">
-  <div id="world">
-   <div class="hud">
-    <div class="stat"><small>Health</small><strong id="health">100%</strong></div>
-    <div class="stat"><small>Wave</small><strong id="wave">1</strong></div>
-    <div class="stat"><small>Kills</small><strong id="kills">0</strong></div>
-    <div class="stat"><small>Ammo</small><strong id="ammo">12 / 60</strong></div>
-    <div class="stat"><small>Score</small><strong id="score">0</strong></div>
-   </div>
-   <div class="crosshair"></div><div id="hitmark">×</div>
-   <div class="message" id="message"></div>
-   <div class="loading" id="loading"><div><h2>Preparing Survival Zone</h2><p id="loadText">Building abandoned city...</p><div class="bar"><i id="loadBar"></i></div></div></div>
-   <div class="overlay" id="overlay">
-    <div class="modal">
-     <div style="font-size:44px">🧟</div>
-     <h2 id="modalTitle">ZOMBIE APOCALYPSE</h2>
-     <p id="modalText">The city has fallen. Survive the zombie waves, aim carefully and protect yourself.</p>
-     <button class="primary" id="startBtn">START SURVIVAL</button>
-     <p style="font-size:11px">WASD Move · Mouse Aim · Click Shoot · R Reload · Shift Sprint · P Pause</p>
-    </div>
-   </div>
-  </div>
-  <div class="controls">
-   <button class="ctrl" id="forward">▲</button>
-   <button class="ctrl" id="left">◀</button>
-   <button class="ctrl" id="back">▼</button>
-   <button class="ctrl" id="right">▶</button>
-   <button class="ctrl fire" id="fire">FIRE</button>
-   <button class="ctrl reload" id="reload">RELOAD</button>
-  </div>
-  <div class="mobile-note">Mobile: movement buttons, drag the game screen to aim, hold FIRE to shoot.</div>
-  <div class="actions">
-   <button id="pauseBtn">Ⅱ Pause</button>
-   <button id="soundBtn">🔊 Sound ON</button>
-   <button id="restartBtn">↻ Restart</button>
-   <button id="fullBtn">⛶ Fullscreen</button>
-  </div>
- </section>
- <article class="info">
-  <h2>How to Play Zombie Apocalypse 3D</h2>
-  <p>Fight through an abandoned city and survive increasingly dangerous zombie waves. Aim carefully, conserve ammunition and keep moving to avoid being surrounded.</p>
-  <h3>Controls</h3>
-  <ul><li>WASD / Arrow keys: Move.</li><li>Mouse: Aim.</li><li>Left click: Shoot.</li><li>R: Reload.</li><li>Shift: Sprint.</li><li>P: Pause.</li></ul>
-  <h3>Survival Tips</h3>
-  <ul><li>Keep moving when enemies approach.</li><li>Aim for the head to deal extra damage.</li><li>Reload when you have some distance.</li><li>Prioritize nearby zombies.</li></ul>
-  <h3>Frequently Asked Questions</h3>
-  <p><b>Is the game free?</b><br>Yes, play directly in your browser.</p>
-  <p><b>Can I play on mobile?</b><br>Yes, touch movement, aiming and shooting are supported.</p>
-  <p><b>Does difficulty increase?</b><br>Yes, each wave becomes more challenging.</p>
-  <h3>More Free Games</h3>
-  <p>Explore <a href="../index.html">PlayZone</a>, <a href="space-shooter.html">Space Shooter</a>, <a href="chicken-invaders.html">Chicken Invaders</a>, <a href="fps-target-shooter.html">FPS Target Shooter</a> and <a href="commando-mission.html">Commando Mission</a>.</p>
- </article>
-</main>
-<div class="footer">© 2026 PlayZone · Free Online Browser Games</div>
 
 <script type="module">
 import * as THREE from "three";
 
-const $=id=>document.getElementById(id);
-const world=$("world");
-let scene,camera,renderer;
-let state="menu",zombies=[],effects=[];
-let wave=1,kills=0,score=0,health=100;
-let magazine=12,reserve=60,reloading=false,reloadTimer=0;
-let spawnTimer=0,damageTimer=0,fireTimer=0,elapsed=0,lastHud=0;
-let yaw=0,pitch=0,mouseDown=false,soundEnabled=true,audioCtx=null;
-let keys={},moveButtons={forward:false,back:false,left:false,right:false};
-const player=new THREE.Vector3(0,0,8);
-const clock=new THREE.Clock();
-const raycaster=new THREE.Raycaster();
-const tempVector=new THREE.Vector3();
-let weapon;
+const host = document.getElementById("game");
+const wrap = document.getElementById("gameWrap");
+const $ = id => document.getElementById(id);
 
-function canvasTexture(base,draw,repeatX=1,repeatY=1){
- const c=document.createElement("canvas");c.width=512;c.height=512;
- const x=c.getContext("2d");x.fillStyle=base;x.fillRect(0,0,512,512);
- draw(x);
- const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;
- t.repeat.set(repeatX,repeatY);t.colorSpace=THREE.SRGBColorSpace;return t;
-}
-function makeTextures(){
- const asphalt=canvasTexture("#343b3e",x=>{
-  for(let i=0;i<16000;i++){const n=Math.random()*55;x.fillStyle=`rgba(${n+35},${n+35},${n+35},${Math.random()*.35})`;x.fillRect(Math.random()*512,Math.random()*512,Math.random()*3+1,Math.random()*2+1)}
-  for(let i=0;i<15;i++){x.strokeStyle="rgba(12,14,15,.7)";x.lineWidth=1+Math.random()*3;x.beginPath();let a=Math.random()*512,b=Math.random()*512;x.moveTo(a,b);for(let j=0;j<5;j++){a+=(Math.random()-.5)*50;b+=(Math.random()-.5)*50;x.lineTo(a,b)}x.stroke()}
- },3,16);
- const concrete=canvasTexture("#656461",x=>{
-  for(let i=0;i<9000;i++){let n=Math.random()*90;x.fillStyle=`rgba(${n},${n},${n},.15)`;x.fillRect(Math.random()*512,Math.random()*512,2,2)}
-  for(let i=0;i<30;i++){x.strokeStyle="rgba(25,25,25,.28)";x.beginPath();x.moveTo(Math.random()*512,Math.random()*512);x.lineTo(Math.random()*512,Math.random()*512);x.stroke()}
- },2,8);
- const brick=canvasTexture("#56534e",x=>{
-  for(let y=0;y<512;y+=32){x.strokeStyle="#292c2c";x.lineWidth=3;x.beginPath();x.moveTo(0,y);x.lineTo(512,y);x.stroke();for(let xx=(y/32%2)*38;xx<512;xx+=76){x.beginPath();x.moveTo(xx,y);x.lineTo(xx,y+32);x.stroke()}}
-  for(let i=0;i<1500;i++){x.fillStyle=`rgba(0,0,0,${Math.random()*.16})`;x.fillRect(Math.random()*512,Math.random()*512,Math.random()*12,Math.random()*12)}
- },1,2);
- const windowTex=canvasTexture("#202a30",x=>{
-  x.fillStyle="#313d43";x.fillRect(0,0,512,512);
-  for(let y=15;y<512;y+=85)for(let xx=15;xx<512;xx+=90){
-   x.fillStyle=Math.random()>.72?"#82765b":"#172329";x.fillRect(xx,y,55,57);
-   x.strokeStyle="#697078";x.lineWidth=5;x.strokeRect(xx,y,55,57);
-   if(Math.random()>.7){x.strokeStyle="#a9a398";x.lineWidth=2;x.beginPath();x.moveTo(xx+4,y+5);x.lineTo(xx+42,y+39);x.lineTo(xx+25,y+57);x.stroke()}
-  }
- },1,1);
- return {asphalt,concrete,brick,windowTex};
-}
-let tex;
-const mat=(color,roughness=.9,metalness=0)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
-const mats={};
-function mesh(geo,material,parent,x=0,y=0,z=0){
- const m=new THREE.Mesh(geo,material);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m;
-}
-function box(parent,w,h,d,material,x,y,z){
- return mesh(new THREE.BoxGeometry(w,h,d),material,parent,x,y,z);
-}
+let scene, camera, renderer, clock;
+let weaponGroup, pistolModel, rifleModel, muzzleFlash, muzzleLight;
+let zombies = [], bullets = [], effects = [], buildings = [];
+let gameState = "menu";
+let score = 0, wave = 1, health = 100;
+let lastShot = 0, isReloading = false, reloadEnd = 0;
+let damageCooldown = 0, spawnTimer = 0, waveDelay = 0;
+let yaw = 0, pitch = 0;
+let firing = false;
+let pointerLocked = false;
+const keys = {};
+const raycaster = new THREE.Raycaster();
+const center = new THREE.Vector2(0,0);
+
+const weapons = [
+ {
+  name:"PISTOL", capacity:12, magazine:12, reserve:60,
+  damage:42, delay:320, reloadTime:1250, automatic:false
+ },
+ {
+  name:"ASSAULT RIFLE", capacity:30, magazine:30, reserve:150,
+  damage:25, delay:105, reloadTime:1650, automatic:true
+ }
+];
+let currentWeapon = 0;
+
+const mat = (color, roughness=0.9, metalness=0) =>
+ new THREE.MeshStandardMaterial({color,roughness,metalness});
+
 function init(){
- scene=new THREE.Scene();scene.background=new THREE.Color(0x77818a);
- scene.fog=new THREE.FogExp2(0x77818a,.012);
- camera=new THREE.PerspectiveCamera(73,1,.1,150);
- renderer=new THREE.WebGLRenderer({antialias:false,powerPreference:"high-performance"});
- renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.35));
- renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
- renderer.outputColorSpace=THREE.SRGBColorSpace;
- renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;
- world.appendChild(renderer.domElement);
- tex=makeTextures();
- mats.asphalt=new THREE.MeshStandardMaterial({map:tex.asphalt,roughness:1});
- mats.concrete=new THREE.MeshStandardMaterial({map:tex.concrete,roughness:1});
- mats.brick=new THREE.MeshStandardMaterial({map:tex.brick,roughness:.96});
- mats.glass=new THREE.MeshStandardMaterial({map:tex.windowTex,roughness:.35,metalness:.3});
- scene.add(new THREE.HemisphereLight(0xbac9d4,0x30302b,1.35));
- const sun=new THREE.DirectionalLight(0xffd5a1,2.3);sun.position.set(-12,24,9);sun.castShadow=true;
- sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.left=-35;sun.shadow.camera.right=35;sun.shadow.camera.top=35;sun.shadow.camera.bottom=-35;sun.shadow.bias=-.0004;scene.add(sun);
- const ambient=new THREE.AmbientLight(0x8b9aaa,.35);scene.add(ambient);
- buildWorld();buildWeapon();resize();window.addEventListener("resize",resize);
+ scene = new THREE.Scene();
+ scene.background = new THREE.Color(0x87919b);
+ scene.fog = new THREE.FogExp2(0x87919b,0.012);
+
+ camera = new THREE.PerspectiveCamera(75,wrap.clientWidth/wrap.clientHeight,0.1,350);
+ camera.position.set(0,1.72,8);
+ camera.rotation.order = "YXZ";
+
+ renderer = new THREE.WebGLRenderer({antialias:true,powerPreference:"high-performance"});
+ renderer.setSize(wrap.clientWidth,wrap.clientHeight);
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+ renderer.shadowMap.enabled = true;
+ renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+ renderer.outputColorSpace = THREE.SRGBColorSpace;
+ host.appendChild(renderer.domElement);
+
+ clock = new THREE.Clock();
+
+ const hemi = new THREE.HemisphereLight(0xc5d4e4,0x34302c,2.0);
+ scene.add(hemi);
+
+ const sun = new THREE.DirectionalLight(0xffe0bd,2.1);
+ sun.position.set(-25,40,20);
+ sun.castShadow = true;
+ sun.shadow.mapSize.set(1024,1024);
+ sun.shadow.camera.left=-45;
+ sun.shadow.camera.right=45;
+ sun.shadow.camera.top=45;
+ sun.shadow.camera.bottom=-45;
+ scene.add(sun);
+
+ createCity();
+ createWeapon();
+ bindEvents();
+ updateHUD();
+ animate();
 }
-function resize(){if(!renderer)return;let w=world.clientWidth,h=world.clientHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false)}
-function buildWorld(){
- const ground=mesh(new THREE.PlaneGeometry(180,180),mats.asphalt,scene,0,-.08,-30);ground.rotation.x=-Math.PI/2;
- // road lane markings and worn curb
- for(let z=20;z>-100;z-=9)box(scene,.13,.025,3,mat(0xb8ae8f),0,.005,z);
- for(let side of [-1,1]){
-  box(scene,2.5,.18,120,mats.concrete,side*10.2,.02,-35);
-  box(scene,.22,.25,120,mat(0x77766c),side*8.8,.06,-35);
-  for(let z=15;z>-100;z-=5)box(scene,.15,.025,1.8,mat(0x8c8b81),side*8.8,.2,z);
+
+function createCity(){
+ const ground = new THREE.Mesh(
+  new THREE.PlaneGeometry(260,260),
+  mat(0x34383a)
+ );
+ ground.rotation.x=-Math.PI/2;
+ ground.position.y=-0.08;
+ ground.receiveShadow=true;
+ scene.add(ground);
+
+ // Main road and pavement
+ const road = new THREE.Mesh(new THREE.PlaneGeometry(22,230),mat(0x24282b));
+ road.rotation.x=-Math.PI/2;
+ road.position.y=-0.045;
+ scene.add(road);
+
+ for(let z=-105;z<110;z+=12){
+  const line = new THREE.Mesh(new THREE.BoxGeometry(.16,.025,5),mat(0xb7a982));
+  line.position.set(0,-.015,z);
+  scene.add(line);
  }
- // damaged city blocks
- for(let i=0;i<22;i++){
-  const z=12-i*5.1;
-  for(const side of [-1,1]){
-   const w=4+Math.random()*3,h=7+Math.random()*10,d=4+Math.random()*4;
-   const x=side*(13+Math.random()*2);
-   const building=new THREE.Group();building.position.set(x,0,z);scene.add(building);
-   box(building,w,h,d,mats.brick,0,h/2,0);
-   // rows of dark windows and occasional broken frames
-   for(let yy=1.5;yy<h-1;yy+=2.1){
-    for(let xx=-w/2+.7;xx<w/2-.3;xx+=1.25){
-     const win=box(building,.72,1.05,.06,mats.glass,xx,yy,d/2+.04);
-     if(Math.random()>.7){
-      const crack=box(building,.035,.9,.025,mat(0x96958c),xx+.12,yy,d/2+.09);crack.rotation.z=.35;
-     }
-    }
-   }
-   // broken rooftop edge
-   for(let k=0;k<4;k++)box(building,.7,.35,.6,mat(0x393b3a),-w/2+k*w/3,h+.12,0);
+
+ // Sidewalks
+ for(const x of [-13,13]){
+  const sidewalk = new THREE.Mesh(new THREE.BoxGeometry(4,.22,230),mat(0x77736c));
+  sidewalk.position.set(x,.03,0);
+  sidewalk.receiveShadow=true;
+  scene.add(sidewalk);
+ }
+
+ // Building blocks
+ for(let side of [-1,1]){
+  for(let i=0;i<11;i++){
+   const z=-95+i*19+Math.random()*4;
+   const x=side*(20+Math.random()*5);
+   const w=9+Math.random()*7;
+   const h=10+Math.random()*17;
+   const d=12+Math.random()*8;
+   createBuilding(x,z,w,h,d);
   }
  }
- // parked abandoned cars with body, windows, wheels and lights
- for(let i=0;i<9;i++){
-  const side=i%2?1:-1,z=8-Math.floor(i/2)*17;
-  const car=new THREE.Group();car.position.set(side*(5.6+Math.random()),0,z);car.rotation.y=(Math.random()-.5)*.18;scene.add(car);
-  const bodyMat=mat([0x454e52,0x56504a,0x343e48,0x665b4d][i%4],.55,.35);
-  box(car,2.1,.65,4.2,bodyMat,0,.72,0);
-  box(car,1.7,.58,1.9,mat(0x1e2c33,.25,.35),0,1.27,-.15);
-  box(car,1.9,.13,1.4,bodyMat,0,1.56,-.12);
-  for(let wx of [-1.08,1.08])for(let wz of [-1.35,1.35]){
-   const wheel=mesh(new THREE.CylinderGeometry(.42,.42,.22,16),mat(0x151719),car,wx,.43,wz);wheel.rotation.z=Math.PI/2;
-   mesh(new THREE.CylinderGeometry(.22,.22,.23,12),mat(0x6b7070,.4,.7),car,wx*1.01,.43,wz).rotation.z=Math.PI/2;
-  }
-  for(let x of [-.72,.72])box(car,.35,.2,.06,mat(0x9b5e37,.35),x,.8,2.12);
+
+ // Abandoned vehicles
+ for(let i=0;i<12;i++){
+  const x=(Math.random()>.5?1:-1)*(5.8+Math.random()*3);
+  const z=-85+i*15+Math.random()*6;
+  createCar(x,z);
  }
- // street lights, trash, rubble, barriers and fire barrels
- for(let z=12;z>-95;z-=15)for(let side of [-1,1]){
-  const x=side*8;
-  box(scene,.12,5,.12,mat(0x343a3c,.65,.5),x,2.5,z);
-  box(scene,.85,.12,.3,mat(0x353a3a,.5,.5),x,5,z);
-  const lamp=mesh(new THREE.SphereGeometry(.14,8,8),new THREE.MeshBasicMaterial({color:0xffd18a}),scene,x,4.9,z);
-  if(z%30===0){const light=new THREE.PointLight(0xffc47a,3,9);light.position.set(x,4.7,z);scene.add(light)}
- }
- for(let i=0;i<100;i++){
-  const x=(Math.random()-.5)*17,z=10-Math.random()*105;
-  if(Math.abs(x)<2.1&&z>-20)continue;
-  const size=.15+Math.random()*.8;
-  const debris=box(scene,size,size*.5,size,mat([0x565650,0x77736a,0x3b4141][i%3]),x,size*.25,z);
-  debris.rotation.set(Math.random(),Math.random(),Math.random());
- }
- for(let side of [-1,1])for(let i=0;i<5;i++){
-  const z=5-i*20,x=side*(7+Math.random());
-  const barrel=new THREE.Group();barrel.position.set(x,0,z);scene.add(barrel);
-  mesh(new THREE.CylinderGeometry(.35,.35,1,12),mat(0x514a3d,.7,.5),barrel,0,.5,0);
-  box(barrel,.7,.07,.7,mat(0x25282a),0,1,0);
- }
-}
-function buildWeapon(){
- weapon=new THREE.Group();camera.add(weapon);scene.add(camera);
- const gun=mat(0x333a3e,.3,.8),black=mat(0x171c20,.6,.2),steel=mat(0x737b7e,.24,.85);
- box(weapon,.2,.22,.7,gun,0,0,0);
- box(weapon,.14,.31,.2,black,0,-.2,.15);
- box(weapon,.1,.1,.52,black,0,.13,-.16);
- box(weapon,.075,.075,.42,steel,0,.08,-.48);
- box(weapon,.16,.08,.27,black,0,-.1,-.08);
- const sight=box(weapon,.055,.06,.08,steel,0,.18,-.28);
- weapon.position.set(.34,-.32,-.66);
-}
-function createZombie(){
- const root=new THREE.Group();
- const skin=mat(0x78836a,.95),skinDark=mat(0x465343),shirt=mat([0x444a43,0x4b4140,0x35434a,0x625746][Math.floor(Math.random()*4)],.95);
- const pants=mat(0x292e30),shoe=mat(0x171a1b),eye= new THREE.MeshBasicMaterial({color:0xb72b20});
- // torso and neck
- const torso=mesh(new THREE.CapsuleGeometry(.34,.62,5,8),shirt,root,0,1.12,0);torso.scale.set(1,1.12,.72);
- mesh(new THREE.CylinderGeometry(.12,.13,.18,8),skin,root,0,1.62,0);
- const head=mesh(new THREE.SphereGeometry(.245,16,12),skin,root,0,1.86,0);
- head.scale.set(.86,1.12,.86);
- // jaw, nose, ears
- mesh(new THREE.BoxGeometry(.27,.1,.22),skinDark,root,0,1.69,-.12);
- mesh(new THREE.ConeGeometry(.065,.15,6),skin,root,0,1.82,-.23);
+
+ // Street lights
  for(let side of [-1,1]){
-  mesh(new THREE.SphereGeometry(.045,8,8),eye,root,side*.09,1.91,-.207);
-  mesh(new THREE.SphereGeometry(.065,8,8),skinDark,root,side*.25,1.84,0);
- }
- // torn cloth strips
- for(let i=0;i<3;i++){
-  const strip=mesh(new THREE.BoxGeometry(.09,.35,.035),skinDark,root,(i-1)*.17,.83,-.25);
-  strip.rotation.z=(i-1)*.2;
- }
- const limbs={};
- for(let side of [-1,1]){
-  const arm=new THREE.Group();arm.position.set(side*.42,1.42,0);root.add(arm);
-  mesh(new THREE.CapsuleGeometry(.105,.42,4,7),shirt,arm,0,-.25,0);
-  mesh(new THREE.SphereGeometry(.11,8,8),skin,arm,0,-.52,-.015);
-  limbs[side===-1?"leftArm":"rightArm"]=arm;
-  const leg=new THREE.Group();leg.position.set(side*.17,.72,0);root.add(leg);
-  mesh(new THREE.CapsuleGeometry(.13,.42,4,7),pants,leg,0,-.19,0);
-  mesh(new THREE.SphereGeometry(.12,8,8),shoe,leg,0,-.47,-.08);
-  limbs[side===-1?"leftLeg":"rightLeg"]=leg;
- }
- // small blood-stained patches
- const stain=mat(0x493b35);
- for(let i=0;i<3;i++)mesh(new THREE.SphereGeometry(.055,7,6),stain,root,(Math.random()-.5)*.35,1+Math.random()*.5,-.245);
- root.userData={hp:100,speed:1.05+Math.random()*.35,phase:Math.random()*6,head,...limbs};
- scene.add(root);zombies.push(root);return root;
-}
-function spawnZombie(){
- if(zombies.length>=22)return;
- const z=createZombie(),a=Math.random()*Math.PI*2,r=23+Math.random()*10;
- z.position.set(player.x+Math.sin(a)*r,0,player.z-Math.cos(a)*r);
- z.userData.hp=100+(wave-1)*15;z.userData.speed=1.1+Math.random()*.3+wave*.055;
-}
-function showMessage(t,d=1.6){$("message").textContent=t;$("message").style.display="block";messageTimer=d}
-let messageTimer=0;
-function sound(freq=400,duration=.08){
- if(!soundEnabled)return;
- try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==="suspended")audioCtx.resume();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type="sawtooth";o.frequency.value=freq;g.gain.value=.025;o.connect(g);g.connect(audioCtx.destination);o.start();g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+duration);o.stop(audioCtx.currentTime+duration)}catch(e){}
-}
-function hitEffect(point){
- const m=mesh(new THREE.SphereGeometry(.11,8,6),new THREE.MeshBasicMaterial({color:0x9c2420}),scene,point.x,point.y,point.z);
- effects.push({mesh:m,time:.3});
- $("hitmark").style.opacity=1;setTimeout(()=>$("hitmark").style.opacity=0,110);
-}
-function shoot(){
- if(state!=="playing"||reloading||fireTimer>0)return;
- if(magazine<=0){showMessage("OUT OF AMMO — RELOAD!");return}
- magazine--;fireTimer=.23;sound(110,.09);
- weapon.position.z=-.49;setTimeout(()=>{if(weapon)weapon.position.z=-.66},65);
- raycaster.setFromCamera(new THREE.Vector2(0,0),camera);
- const objects=[];
- zombies.forEach(z=>z.traverse(o=>{if(o.isMesh){o.userData.owner=z;objects.push(o)}}));
- const hits=raycaster.intersectObjects(objects,false);
- if(hits.length){
-  const h=hits[0],z=h.object.userData.owner;
-  if(z){
-   const headshot=h.object===z.userData.head;
-   z.userData.hp-=headshot?100:42;
-   hitEffect(h.point);sound(headshot?850:560,.04);
-   if(z.userData.hp<=0){
-    scene.remove(z);zombies=zombies.filter(a=>a!==z);kills++;score+=headshot?150:100;
-    if(kills%5===0){health=Math.min(100,health+5);showMessage("ZOMBIE ELIMINATED · +5 HEALTH")}
-   }
+  for(let z=-85;z<100;z+=28){
+   const pole = new THREE.Mesh(new THREE.CylinderGeometry(.09,.13,6,8),mat(0x343a40));
+   pole.position.set(side*15,3,z);
+   pole.castShadow=true;
+   scene.add(pole);
+
+   const arm = new THREE.Mesh(new THREE.BoxGeometry(1.7,.12,.12),mat(0x343a40));
+   arm.position.set(side*14.2,5.8,z);
+   scene.add(arm);
+
+   const lamp = new THREE.Mesh(new THREE.BoxGeometry(.55,.16,.4),new THREE.MeshStandardMaterial({color:0xffe2a3,emissive:0xffbd64,emissiveIntensity:1.3}));
+   lamp.position.set(side*13.5,5.7,z);
+   scene.add(lamp);
   }
  }
+
+ // Scattered debris
+ for(let i=0;i<75;i++){
+  const x=(Math.random()-.5)*36;
+  const z=(Math.random()-.5)*190;
+  if(Math.abs(x)<5) continue;
+  const debris = new THREE.Mesh(
+   new THREE.BoxGeometry(.25+Math.random()*.8,.12+Math.random()*.3,.3+Math.random()*.8),
+   mat([0x514b43,0x625b50,0x3c4142][i%3])
+  );
+  debris.position.set(x,.15,z);
+  debris.rotation.y=Math.random()*Math.PI;
+  debris.castShadow=true;
+  scene.add(debris);
+ }
+}
+
+function createBuilding(x,z,w,h,d){
+ const colors=[0x5b5b58,0x655d55,0x4b5052,0x6b6259,0x494d50];
+ const building = new THREE.Group();
+ const body = new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(colors[Math.floor(Math.random()*colors.length)]));
+ body.position.y=h/2;
+ body.castShadow=true;
+ body.receiveShadow=true;
+ building.add(body);
+
+ const floors=Math.floor(h/3);
+ const cols=Math.max(2,Math.floor(w/2.3));
+ for(let f=0;f<floors;f++){
+  for(let c=0;c<cols;c++){
+   const wx=-w/2+1.2+c*(w-2.4)/Math.max(1,cols-1);
+   const wy=1.8+f*2.8;
+   const windowMesh = new THREE.Mesh(
+    new THREE.BoxGeometry(.85,1.15,.08),
+    new THREE.MeshStandardMaterial({
+     color:Math.random()>.48?0x18242b:0x665e4f,
+     emissive:Math.random()>.82?0x493b20:0x000000,
+     emissiveIntensity:.5,
+     roughness:.5
+    })
+   );
+   windowMesh.position.set(wx,wy,d/2+.05);
+   building.add(windowMesh);
+
+   const frame = new THREE.Mesh(new THREE.BoxGeometry(.98,1.28,.1),mat(0x292d30));
+   frame.position.set(wx,wy,d/2);
+   building.add(frame);
+  }
+ }
+ building.position.set(x,0,z);
+ scene.add(building);
+ buildings.push(building);
+}
+
+function createCar(x,z){
+ const car=new THREE.Group();
+ const body=new THREE.Mesh(new THREE.BoxGeometry(2.1,.72,4.2),mat(Math.random()>.5?0x555b5e:0x343b42,.65,.2));
+ body.position.y=.75;
+ body.castShadow=true;
+ car.add(body);
+
+ const cabin=new THREE.Mesh(new THREE.BoxGeometry(1.7,.75,2.1),mat(0x202a30,.4,.15));
+ cabin.position.set(0,1.42,-.1);
+ car.add(cabin);
+
+ for(let side of [-1,1]){
+  for(let end of [-1,1]){
+   const wheel=new THREE.Mesh(new THREE.CylinderGeometry(.38,.38,.22,12),mat(0x111315));
+   wheel.rotation.z=Math.PI/2;
+   wheel.position.set(side*1.08,.4,end*1.35);
+   car.add(wheel);
+  }
+ }
+ car.position.set(x,0,z);
+ car.rotation.y=(Math.random()-.5)*.2;
+ scene.add(car);
+}
+
+function createWeapon(){
+ weaponGroup=new THREE.Group();
+ camera.add(weaponGroup);
+ scene.add(camera);
+ weaponGroup.position.set(.38,-.34,-.72);
+ weaponGroup.rotation.set(-.04,-.08,0);
+
+ // Pistol model
+ pistolModel=new THREE.Group();
+ const dark=mat(0x20252b,.35,.7);
+ const steel=mat(0x4d555d,.3,.8);
+ const grip=mat(0x16191d,.8,.1);
+
+ const pSlide=new THREE.Mesh(new THREE.BoxGeometry(.17,.14,.55),steel);
+ pSlide.position.set(0,.06,-.18);
+ pistolModel.add(pSlide);
+
+ const pBarrel=new THREE.Mesh(new THREE.CylinderGeometry(.045,.045,.22,12),dark);
+ pBarrel.rotation.x=Math.PI/2;
+ pBarrel.position.set(0,.06,-.55);
+ pistolModel.add(pBarrel);
+
+ const pGrip=new THREE.Mesh(new THREE.BoxGeometry(.14,.28,.17),grip);
+ pGrip.position.set(0,-.13,.02);
+ pGrip.rotation.x=-.18;
+ pistolModel.add(pGrip);
+
+ const pTrigger=new THREE.Mesh(new THREE.TorusGeometry(.07,.018,6,12,Math.PI),dark);
+ pTrigger.position.set(0,-.04,-.03);
+ pistolModel.add(pTrigger);
+ weaponGroup.add(pistolModel);
+
+ // Assault rifle model
+ rifleModel=new THREE.Group();
+ const rBody=new THREE.Mesh(new THREE.BoxGeometry(.2,.17,.72),dark);
+ rBody.position.set(0,.03,-.2);
+ rifleModel.add(rBody);
+
+ const rBarrel=new THREE.Mesh(new THREE.CylinderGeometry(.045,.045,.72,12),steel);
+ rBarrel.rotation.x=Math.PI/2;
+ rBarrel.position.set(0,.06,-.78);
+ rifleModel.add(rBarrel);
+
+ const rStock=new THREE.Mesh(new THREE.BoxGeometry(.16,.15,.36),grip);
+ rStock.position.set(0,.02,.32);
+ rifleModel.add(rStock);
+
+ const rGrip=new THREE.Mesh(new THREE.BoxGeometry(.13,.28,.17),grip);
+ rGrip.position.set(0,-.16,-.05);
+ rifleModel.add(rGrip);
+
+ const magazine=new THREE.Mesh(new THREE.BoxGeometry(.13,.35,.19),dark);
+ magazine.position.set(0,-.21,-.25);
+ magazine.rotation.x=-.12;
+ rifleModel.add(magazine);
+
+ const sight=new THREE.Mesh(new THREE.BoxGeometry(.08,.12,.12),steel);
+ sight.position.set(0,.17,-.28);
+ rifleModel.add(sight);
+ weaponGroup.add(rifleModel);
+
+ // Muzzle flash at barrel end
+ muzzleFlash=new THREE.Mesh(
+  new THREE.SphereGeometry(.13,10,10),
+  new THREE.MeshBasicMaterial({color:0xffd36b,transparent:true,opacity:0})
+ );
+ muzzleFlash.position.set(0,.06,-1.12);
+ weaponGroup.add(muzzleFlash);
+
+ const flashCore=new THREE.Mesh(
+  new THREE.SphereGeometry(.065,8,8),
+  new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0})
+ );
+ flashCore.name="flashCore";
+ flashCore.position.copy(muzzleFlash.position);
+ weaponGroup.add(flashCore);
+
+ muzzleLight=new THREE.PointLight(0xffa83b,0,5,2);
+ muzzleLight.position.copy(muzzleFlash.position);
+ weaponGroup.add(muzzleLight);
+
+ setWeaponModel();
+}
+
+function setWeaponModel(){
+ pistolModel.visible=currentWeapon===0;
+ rifleModel.visible=currentWeapon===1;
+ muzzleFlash.position.z=currentWeapon===0?-.68:-1.12;
+ muzzleLight.position.copy(muzzleFlash.position);
+ const core=weaponGroup.getObjectByName("flashCore");
+ if(core) core.position.copy(muzzleFlash.position);
+}
+
+function flashMuzzle(){
+ muzzleFlash.material.opacity=1;
+ muzzleLight.intensity=5.5;
+ const core=weaponGroup.getObjectByName("flashCore");
+ if(core) core.material.opacity=1;
+
+ weaponGroup.position.z=-.62;
+ setTimeout(()=>{
+  if(!muzzleFlash) return;
+  muzzleFlash.material.opacity=0;
+  muzzleLight.intensity=0;
+  if(core) core.material.opacity=0;
+  weaponGroup.position.z=-.72;
+ },65);
+}
+
+function syncWeaponAmmo(){
+ const gun=weapons[currentWeapon];
+ gun.magazine=ammo;
+ gun.reserve=reserveAmmo;
+}
+
+let ammo=12, reserveAmmo=60;
+
+function loadWeaponAmmo(){
+ ammo=weapons[currentWeapon].magazine;
+ reserveAmmo=weapons[currentWeapon].reserve;
  updateHUD();
 }
+
+function switchWeapon(){
+ if(gameState!=="playing"||isReloading) return;
+ syncWeaponAmmo();
+ currentWeapon=(currentWeapon+1)%weapons.length;
+ loadWeaponAmmo();
+ setWeaponModel();
+ showMessage(weapons[currentWeapon].name);
+}
+
 function reload(){
- if(state!=="playing"||reloading||magazine>=12||reserve<=0)return;
- reloading=true;reloadTimer=1.5;showMessage("RELOADING...");sound(240,.06);
+ if(gameState!=="playing"||isReloading) return;
+ const gun=weapons[currentWeapon];
+ if(ammo>=gun.capacity||reserveAmmo<=0) return;
+
+ isReloading=true;
+ reloadEnd=performance.now()+gun.reloadTime;
+ showMessage("RELOADING...");
+
+ setTimeout(()=>{
+  if(gameState!=="playing") return;
+  const needed=gun.capacity-ammo;
+  const loaded=Math.min(needed,reserveAmmo);
+  ammo+=loaded;
+  reserveAmmo-=loaded;
+  gun.magazine=ammo;
+  gun.reserve=reserveAmmo;
+  isReloading=false;
+  updateHUD();
+  showMessage("READY");
+ },gun.reloadTime);
 }
-function updateHUD(){
- $("health").textContent=Math.ceil(health)+"%";$("wave").textContent=wave;$("kills").textContent=kills;$("ammo").textContent=magazine+" / "+reserve;$("score").textContent=score;
+
+function shoot(){
+ if(gameState!=="playing"||isReloading) return;
+ const gun=weapons[currentWeapon];
+ const now=performance.now();
+ if(now-lastShot<gun.delay) return;
+ if(ammo<=0){
+  showMessage("PRESS ENTER TO RELOAD");
+  return;
+ }
+
+ lastShot=now;
+ ammo--;
+ syncWeaponAmmo();
+ updateHUD();
+ flashMuzzle();
+
+ // Small recoil
+ camera.rotation.x=Math.max(-1.3,Math.min(1.3,pitch-.012));
+ pitch=camera.rotation.x;
+
+ const direction=new THREE.Vector3();
+ camera.getWorldDirection(direction);
+ raycaster.set(camera.position,direction);
+ raycaster.far=85;
+
+ const targets=[];
+ zombies.forEach(z=>{
+  z.group.traverse(obj=>{
+   if(obj.isMesh) targets.push(obj);
+  });
+ });
+
+ const hits=raycaster.intersectObjects(targets,false);
+ if(hits.length){
+  const hit=hits[0];
+  const zombie=zombies.find(z=>{
+   let found=false;
+   z.group.traverse(o=>{if(o===hit.object) found=true;});
+   return found;
+  });
+  if(zombie){
+   const headshot=hit.object.userData.isHead===true;
+   damageZombie(zombie,headshot?gun.damage*2:gun.damage,hit.point);
+  }
+ }
+
+ createShotEffect(camera.position.clone().add(direction.clone().multiplyScalar(1.3)));
 }
-function updatePlayer(dt){
- let f=0,s=0;
- if(keys.KeyW||keys.ArrowUp||moveButtons.forward)f++;
- if(keys.KeyS||keys.ArrowDown||moveButtons.back)f--;
- if(keys.KeyA||keys.ArrowLeft||moveButtons.left)s--;
- if(keys.KeyD||keys.ArrowRight||moveButtons.right)s++;
- const len=Math.hypot(f,s);
- if(len){f/=len;s/=len;const speed=6.3*(keys.ShiftLeft||keys.ShiftRight?1.5:1);player.x+=(Math.cos(yaw)*s+Math.sin(yaw)*f)*speed*dt;player.z+=(-Math.sin(yaw)*s-Math.cos(yaw)*f)*speed*dt}
- player.x=THREE.MathUtils.clamp(player.x,-7.3,7.3);player.z=THREE.MathUtils.clamp(player.z,-100,15);
- camera.position.set(player.x,1.72,player.z);camera.rotation.order="YXZ";camera.rotation.y=yaw;camera.rotation.x=pitch;
+
+function createShotEffect(position){
+ const puff=new THREE.Mesh(
+  new THREE.SphereGeometry(.045,6,6),
+  new THREE.MeshBasicMaterial({color:0xffd18a,transparent:true,opacity:.8})
+ );
+ puff.position.copy(position);
+ scene.add(puff);
+ effects.push({mesh:puff,life:.12,max:.12});
 }
-function updateZombies(dt){
- for(const z of [...zombies]){
-  const dx=player.x-z.position.x,dz=player.z-z.position.z,d=Math.hypot(dx,dz);
-  if(d>.9){z.position.x+=dx/d*z.userData.speed*dt;z.position.z+=dz/d*z.userData.speed*dt}
-  z.rotation.y=Math.atan2(dx,dz);z.userData.phase+=dt*6;
-  const sw=Math.sin(z.userData.phase)*.48;
-  z.userData.leftArm.rotation.x=sw-.3;z.userData.rightArm.rotation.x=-sw-.3;
-  z.userData.leftLeg.rotation.x=-sw;z.userData.rightLeg.rotation.x=sw;
-  if(d<1.55&&damageTimer<=0){health-=10;damageTimer=.9;showMessage("YOU ARE UNDER ATTACK!");sound(90,.12);if(health<=0){health=0;updateHUD();gameOver();return}}
+
+function damageZombie(zombie,damage,point){
+ zombie.hp-=damage;
+ createHitEffect(point);
+ if(zombie.hp<=0){
+  score+=100;
+  removeZombie(zombie);
+  updateHUD();
  }
 }
-function update(dt){
- if(state!=="playing")return;
- elapsed+=dt;damageTimer=Math.max(0,damageTimer-dt);fireTimer=Math.max(0,fireTimer-dt);
- if(messageTimer>0){messageTimer-=dt;if(messageTimer<=0)$("message").style.display="none"}
- updatePlayer(dt);updateZombies(dt);
- if(reloading&&((reloadTimer-=dt)<=0)){const n=Math.min(12-magazine,reserve);magazine+=n;reserve-=n;reloading=false;showMessage("RELOADED");sound(500,.07);updateHUD()}
- if((spawnTimer-=dt)<=0){spawnZombie();spawnTimer=Math.max(.5,1.7-wave*.07)}
- if(kills>=wave*6){wave++;score+=250;showMessage("WAVE "+wave+" — THE HORDE IS GROWING!");for(let i=0;i<Math.min(3,wave);i++)spawnZombie()}
- if(mouseDown&&fireTimer<=0)shoot();
- for(const e of [...effects]){e.time-=dt;e.mesh.scale.multiplyScalar(1.04);if(e.time<=0){scene.remove(e.mesh);effects=effects.filter(x=>x!==e)}}
- if((lastHud+=dt)>.15){updateHUD();lastHud=0}
+
+function createHitEffect(position){
+ const hit=new THREE.Mesh(
+  new THREE.SphereGeometry(.12,7,7),
+  new THREE.MeshBasicMaterial({color:0x9c2222,transparent:true,opacity:.85})
+ );
+ hit.position.copy(position);
+ scene.add(hit);
+ effects.push({mesh:hit,life:.25,max:.25});
 }
-function gameOver(){
- if(state!=="playing")return;state="over";mouseDown=false;document.exitPointerLock?.();
- $("modalTitle").textContent="YOU WERE OVERRUN";
- $("modalText").innerHTML="Survival ended.<br>Wave reached: <b>"+wave+"</b><br>Zombies eliminated: <b>"+kills+"</b><br>Final score: <b>"+score+"</b>";
- $("startBtn").textContent="TRY AGAIN";$("overlay").style.display="flex";
+
+function createZombie(x,z){
+ const group=new THREE.Group();
+ const skin=mat(0x777d69);
+ const darkSkin=mat(0x51584b);
+ const shirt=mat([0x343c39,0x55443c,0x454d55,0x5c3938][Math.floor(Math.random()*4)]);
+ const pants=mat(0x292e32);
+ const eyeMat=new THREE.MeshBasicMaterial({color:0xff2929});
+
+ function part(geo,material,pos,head=false){
+  const mesh=new THREE.Mesh(geo,material);
+  mesh.position.set(...pos);
+  mesh.castShadow=true;
+  if(head) mesh.userData.isHead=true;
+  group.add(mesh);
+  return mesh;
+ }
+
+ const torso=part(new THREE.BoxGeometry(.62,.85,.34),shirt,[0,1.12,0]);
+ torso.rotation.z=(Math.random()-.5)*.12;
+
+ const head=part(new THREE.SphereGeometry(.28,12,10),skin,[0,1.78,-.015],true);
+ head.scale.set(.9,1.12,.85);
+
+ part(new THREE.BoxGeometry(.12,.12,.05),eyeMat,[-.1,1.82,-.24]);
+ part(new THREE.BoxGeometry(.12,.12,.05),eyeMat,[.1,1.82,-.24]);
+
+ part(new THREE.BoxGeometry(.19,.52,.22),darkSkin,[0,1.48,.02]);
+
+ const armL=part(new THREE.CapsuleGeometry(.105,.5,4,7),skin,[-.42,1.15,0]);
+ const armR=part(new THREE.CapsuleGeometry(.105,.5,4,7),skin,[.42,1.15,0]);
+ armL.rotation.z=-.5;
+ armR.rotation.z=.5;
+
+ const legL=part(new THREE.CapsuleGeometry(.13,.55,4,7),pants,[-.18,.43,0]);
+ const legR=part(new THREE.CapsuleGeometry(.13,.55,4,7),pants,[.18,.43,0]);
+
+ const blood = new THREE.Mesh(
+  new THREE.SphereGeometry(.12,7,7),
+  new THREE.MeshBasicMaterial({color:0x4b1010})
+ );
+ blood.position.set(.17,1.35,-.18);
+ group.add(blood);
+
+ group.position.set(x,0,z);
+ scene.add(group);
+
+ const zombie={
+  group,hp:100,speed:1.05+Math.random()*.45,
+  attackTimer:0,walkTime:Math.random()*5,
+  armL,armR,legL,legR,dead:false
+ };
+ zombies.push(zombie);
 }
-function reset(){
- zombies.forEach(z=>scene.remove(z));zombies=[];effects.forEach(e=>scene.remove(e.mesh));effects=[];
- player.set(0,0,8);yaw=0;pitch=0;wave=1;kills=0;score=0;health=100;magazine=12;reserve=60;reloading=false;reloadTimer=0;damageTimer=0;spawnTimer=1;fireTimer=0;elapsed=0;updateHUD();
+
+function removeZombie(zombie){
+ zombie.dead=true;
+ scene.remove(zombie.group);
+ zombies=zombies.filter(z=>z!==zombie);
 }
-function start(){reset();state="playing";$("overlay").style.display="none";renderer.domElement.requestPointerLock?.();showMessage("SURVIVE THE FIRST WAVE!")}
-function pause(){
- if(state==="playing"){state="paused";mouseDown=false;document.exitPointerLock?.();$("modalTitle").textContent="PAUSED";$("modalText").textContent="Your survival mission is paused.";$("startBtn").textContent="RESUME";$("overlay").style.display="flex"}
- else if(state==="paused"){state="playing";$("overlay").style.display="none"}
+
+function spawnWave(){
+ const count=Math.min(3+wave*2,22);
+ for(let i=0;i<count;i++){
+  const angle=Math.random()*Math.PI*2;
+  const distance=24+Math.random()*22;
+  const x=camera.position.x+Math.sin(angle)*distance;
+  const z=camera.position.z+Math.cos(angle)*distance;
+  createZombie(x,z);
+ }
+ showMessage("WAVE "+wave);
 }
-function bindMove(id,key){
- const el=$(id),on=e=>{e.preventDefault();moveButtons[key]=true},off=e=>{e.preventDefault();moveButtons[key]=false};
- el.addEventListener("pointerdown",on);el.addEventListener("pointerup",off);el.addEventListener("pointerleave",off);el.addEventListener("pointercancel",off);
+
+function updateZombies(dt){
+ for(const z of zombies){
+  const dx=camera.position.x-z.group.position.x;
+  const dz=camera.position.z-z.group.position.z;
+  const distance=Math.sqrt(dx*dx+dz*dz);
+  const angle=Math.atan2(dx,dz);
+  z.group.rotation.y=angle;
+  z.walkTime+=dt*7;
+
+  z.armL.rotation.x=Math.sin(z.walkTime)*.55;
+  z.armR.rotation.x=-Math.sin(z.walkTime)*.55;
+  z.legL.rotation.x=-Math.sin(z.walkTime)*.48;
+  z.legR.rotation.x=Math.sin(z.walkTime)*.48;
+
+  if(distance>1.55){
+   const speed=z.speed*(distance<5?1.15:1);
+   z.group.position.x+=(dx/distance)*speed*dt;
+   z.group.position.z+=(dz/distance)*speed*dt;
+  }else{
+   z.attackTimer-=dt;
+   if(z.attackTimer<=0&&damageCooldown<=0){
+    health=Math.max(0,health-8);
+    damageCooldown=.7;
+    z.attackTimer=1.05;
+    updateHUD();
+    showMessage("YOU ARE UNDER ATTACK!");
+    if(health<=0) endGame();
+   }
+  }
+ }
 }
-function controls(){
- window.addEventListener("keydown",e=>{keys[e.code]=true;if(e.code==="KeyR")reload();if(e.code==="KeyP"||e.code==="Escape")pause()});
- window.addEventListener("keyup",e=>keys[e.code]=false);
- renderer.domElement.addEventListener("click",()=>{if(state==="playing"&&document.pointerLockElement!==renderer.domElement)renderer.domElement.requestPointerLock?.()});
- document.addEventListener("mousemove",e=>{if(state!=="playing"||document.pointerLockElement!==renderer.domElement)return;yaw-=e.movementX*.0022;pitch=THREE.MathUtils.clamp(pitch-e.movementY*.0022,-1,1)});
- renderer.domElement.addEventListener("mousedown",e=>{if(e.button===0&&state==="playing")mouseDown=true});
- window.addEventListener("mouseup",()=>mouseDown=false);
- let tx=0,ty=0;
- renderer.domElement.addEventListener("touchstart",e=>{if(state==="playing"&&e.touches.length){tx=e.touches[0].clientX;ty=e.touches[0].clientY}},{passive:true});
- renderer.domElement.addEventListener("touchmove",e=>{if(state!=="playing"||!e.touches.length)return;const t=e.touches[0];yaw-=(t.clientX-tx)*.006;pitch=THREE.MathUtils.clamp(pitch-(t.clientY-ty)*.005,-1,1);tx=t.clientX;ty=t.clientY},{passive:true});
- ["forward","back","left","right"].forEach(k=>bindMove(k,k));
- $("fire").addEventListener("pointerdown",e=>{e.preventDefault();mouseDown=true;shoot()});window.addEventListener("pointerup",()=>mouseDown=false);
- $("reload").addEventListener("pointerdown",e=>{e.preventDefault();reload()});
- $("startBtn").onclick=()=>{if(state==="paused"){state="playing";$("overlay").style.display="none"}else start()};
- $("pauseBtn").onclick=pause;$("restartBtn").onclick=start;
- $("soundBtn").onclick=()=>{soundEnabled=!soundEnabled;$("soundBtn").textContent=soundEnabled?"🔊 Sound ON":"🔇 Sound OFF"};
- $("fullBtn").onclick=async()=>{try{if(!document.fullscreenElement)await document.querySelector(".game").requestFullscreen();else await document.exitFullscreen();resize()}catch(e){}};
- document.addEventListener("visibilitychange",()=>{if(document.hidden&&state==="playing")pause()});
+
+function updateEffects(dt){
+ for(let i=effects.length-1;i>=0;i--){
+  const e=effects[i];
+  e.life-=dt;
+  e.mesh.material.opacity=Math.max(0,e.life/e.max);
+  e.mesh.scale.multiplyScalar(1+dt*2);
+  if(e.life<=0){
+   scene.remove(e.mesh);
+   e.mesh.geometry.dispose();
+   e.mesh.material.dispose();
+   effects.splice(i,1);
+  }
+ }
 }
-function loop(){requestAnimationFrame(loop);const dt=Math.min(clock.getDelta(),.04);update(dt);renderer.render(scene,camera)}
-function boot(){
- try{$("loadText").textContent="Creating realistic city environment...";$("loadBar").style.width="35%";init();$("loadText").textContent="Preparing zombie models and weapons...";$("loadBar").style.width="80%";controls();updateHUD();$("loading").style.display="none";$("overlay").style.display="flex";state="menu";loop()}
- catch(e){console.error(e);$("loadText").textContent="Could not start: "+e.message}
+
+function updatePlayer(dt){
+ const forward=new THREE.Vector3();
+ camera.getWorldDirection(forward);
+ forward.y=0;
+ forward.normalize();
+
+ const right=new THREE.Vector3().crossVectors(forward,new THREE.Vector3(0,1,0)).normalize();
+ const move=new THREE.Vector3();
+
+ if(keys.KeyW||keys.ArrowUp||mobileMove.forward) move.add(forward);
+ if(keys.KeyS||keys.ArrowDown||mobileMove.back) move.sub(forward);
+ if(keys.KeyD||keys.ArrowRight||mobileMove.right) move.add(right);
+ if(keys.KeyA||keys.ArrowLeft||mobileMove.left) move.sub(right);
+
+ if(move.lengthSq()>0){
+  move.normalize();
+  camera.position.addScaledVector(move,6.2*dt);
+ }
+
+ camera.position.x=THREE.MathUtils.clamp(camera.position.x,-11,11);
+ camera.position.z=THREE.MathUtils.clamp(camera.position.z,-112,112);
+ camera.position.y=1.72;
 }
-boot();
+
+function updateHUD(){
+ $("healthValue").textContent=health;
+ $("waveValue").textContent=wave;
+ $("scoreValue").textContent=score;
+ $("weaponValue").textContent=weapons[currentWeapon].name;
+ $("ammoValue").textContent=ammo+" / "+reserveAmmo;
+}
+
+function showMessage(text){
+ $("message").textContent=text;
+ $("message").style.opacity="1";
+ clearTimeout(showMessage.timer);
+ showMessage.timer=setTimeout(()=>{
+  if(gameState==="playing") $("message").style.opacity="0";
+ },900);
+}
+
+function startGame(){
+ score=0;
+ wave=1;
+ health=100;
+ zombies.forEach(z=>scene.remove(z.group));
+ zombies=[];
+ bullets.forEach(b=>scene.remove(b));
+ bullets=[];
+ currentWeapon=0;
+ weapons[0].magazine=12;
+ weapons[0].reserve=60;
+ weapons[1].magazine=30;
+ weapons[1].reserve=150;
+ loadWeaponAmmo();
+ setWeaponModel();
+
+ camera.position.set(0,1.72,8);
+ yaw=0;
+ pitch=0;
+ camera.rotation.set(0,0,0);
+ spawnTimer=0;
+ waveDelay=0;
+ isReloading=false;
+ gameState="playing";
+ $("overlay").style.display="none";
+ $("crosshair").style.display="block";
+ $("message").style.opacity="0";
+ updateHUD();
+
+ if(renderer.domElement.requestPointerLock && window.innerWidth>700){
+  renderer.domElement.requestPointerLock();
+ }
+}
+
+function pauseGame(){
+ if(gameState==="playing"){
+  gameState="paused";
+  document.exitPointerLock?.();
+  $("panelTitle").textContent="GAME PAUSED";
+  $("panelText").textContent="Take a breath. Your survival mission is waiting.";
+  $("startBtn").textContent="RESUME GAME";
+  $("overlay").style.display="flex";
+ }else if(gameState==="paused"){
+  gameState="playing";
+  $("overlay").style.display="none";
+  if(window.innerWidth>700) renderer.domElement.requestPointerLock?.();
+ }
+}
+
+function endGame(){
+ gameState="over";
+ document.exitPointerLock?.();
+ $("panelTitle").textContent="YOU WERE OVERRUN";
+ $("panelText").textContent="Final score: "+score+" | Wave reached: "+wave+". Try again and survive longer.";
+ $("startBtn").textContent="PLAY AGAIN";
+ $("overlay").style.display="flex";
+}
+
+const mobileMove={forward:false,back:false,left:false,right:false};
+
+function bindEvents(){
+ $("startBtn").addEventListener("click",()=>{
+  if(gameState==="paused") pauseGame();
+  else startGame();
+ });
+
+ $("pauseBtn").addEventListener("click",pauseGame);
+
+ document.addEventListener("pointerlockchange",()=>{
+  pointerLocked=document.pointerLockElement===renderer.domElement;
+ });
+
+ document.addEventListener("mousemove",e=>{
+  if(!pointerLocked||gameState!=="playing") return;
+  yaw-=e.movementX*.0022;
+  pitch-=e.movementY*.0022;
+  pitch=THREE.MathUtils.clamp(pitch,-1.35,1.35);
+  camera.rotation.set(pitch,yaw,0);
+ });
+
+ renderer.domElement.addEventListener("mousedown",e=>{
+  if(e.button===0&&gameState==="playing"){
+   if(!pointerLocked&&window.innerWidth>700){
+    renderer.domElement.requestPointerLock?.();
+   }
+   shoot();
+   if(weapons[currentWeapon].automatic) firing=true;
+  }
+ });
+
+ document.addEventListener("mouseup",()=>firing=false);
+
+ window.addEventListener("keydown",e=>{
+  if(e.repeat) return;
+  keys[e.code]=true;
+
+  if(e.code==="Enter"){
+   e.preventDefault();
+   reload();
+  }
+
+  if(e.code==="ShiftLeft"||e.code==="ShiftRight"){
+   e.preventDefault();
+   switchWeapon();
+  }
+
+  if(e.code==="Escape"||e.code==="KeyP"){
+   if(gameState==="playing") pauseGame();
+  }
+ });
+
+ window.addEventListener("keyup",e=>{
+  keys[e.code]=false;
+ });
+
+ $("mobileFire").addEventListener("touchstart",e=>{
+  e.preventDefault();
+  shoot();
+  if(weapons[currentWeapon].automatic) firing=true;
+ },{passive:false});
+ $("mobileFire").addEventListener("touchend",()=>firing=false);
+
+ $("mobileReload").addEventListener("click",reload);
+ $("mobileSwitch").addEventListener("click",switchWeapon);
+
+ document.querySelectorAll("[data-move]").forEach(btn=>{
+  const direction=btn.dataset.move;
+  btn.addEventListener("touchstart",e=>{
+   e.preventDefault();
+   mobileMove[direction]=true;
+  },{passive:false});
+  btn.addEventListener("touchend",()=>mobileMove[direction]=false);
+  btn.addEventListener("touchcancel",()=>mobileMove[direction]=false);
+ });
+
+ window.addEventListener("resize",()=>{
+  if(!camera||!renderer) return;
+  camera.aspect=wrap.clientWidth/wrap.clientHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(wrap.clientWidth,wrap.clientHeight);
+  renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+ });
+}
+
+function animate(){
+ requestAnimationFrame(animate);
+ const dt=Math.min(clock.getDelta(),.04);
+
+ if(gameState==="playing"){
+  updatePlayer(dt);
+  updateZombies(dt);
+  updateEffects(dt);
+  damageCooldown=Math.max(0,damageCooldown-dt);
+
+  if(firing&&weapons[currentWeapon].automatic) shoot();
+
+  if(isReloading&&performance.now()>reloadEnd){
+   isReloading=false;
+  }
+
+  if(zombies.length===0){
+   waveDelay+=dt;
+   if(waveDelay>2.5){
+    wave++;
+    waveDelay=0;
+    spawnWave();
+    updateHUD();
+   }
+  }else{
+   waveDelay=0;
+  }
+ }
+
+ // Gentle weapon idle movement
+ if(weaponGroup&&gameState==="playing"){
+  const t=performance.now()*.003;
+  weaponGroup.position.y=-.34+Math.sin(t)*.006;
+ }
+
+ renderer.render(scene,camera);
+}
+
+init();
 </script>
 </body>
 </html>
