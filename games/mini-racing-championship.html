@@ -1,0 +1,725 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080d20">
+<title>Mini Racing Championship - Free Online Racing Game | PlayZone</title>
+<meta name="description" content="Race against AI opponents in Mini Racing Championship. Complete three laps, master corners, beat your best time and enjoy free online racing on desktop and mobile.">
+<link rel="canonical" href="https://playzone-6rp.pages.dev/games/mini-racing-championship.html">
+<meta property="og:title" content="Mini Racing Championship | PlayZone">
+<meta property="og:description" content="Compete in a fast three-lap racing championship. Play free on desktop and mobile.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://playzone-6rp.pages.dev/games/mini-racing-championship.html">
+<script type="application/ld+json">
+{
+ "@context":"https://schema.org",
+ "@type":"VideoGame",
+ "name":"Mini Racing Championship",
+ "description":"A free browser racing game featuring AI opponents, three laps, driving controls and mobile support.",
+ "genre":["Racing","Arcade"],
+ "gamePlatform":["Web Browser","Mobile"],
+ "applicationCategory":"Game",
+ "operatingSystem":"Any"
+}
+</script>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark}
+body{
+ margin:0;background:#080d20;color:#eef3ff;
+ font-family:Arial,Helvetica,sans-serif;
+ min-height:100vh;
+}
+button{font:inherit;cursor:pointer}
+.page{max-width:1250px;margin:auto;padding:18px}
+.topbar{
+ display:flex;justify-content:space-between;align-items:center;
+ gap:12px;margin-bottom:16px;flex-wrap:wrap
+}
+.brand{font-size:23px;font-weight:900;letter-spacing:.5px}
+.brand span{color:#55a6ff}
+.back{
+ color:#dbe8ff;text-decoration:none;background:#172342;
+ padding:10px 15px;border-radius:10px;font-weight:700
+}
+.game-shell{
+ background:#101a35;border:1px solid #293b68;
+ border-radius:18px;padding:14px;
+ box-shadow:0 15px 50px #0006
+}
+.game-heading{
+ display:flex;justify-content:space-between;align-items:center;
+ gap:10px;flex-wrap:wrap;margin-bottom:12px
+}
+.game-heading h1{font-size:21px;margin:0}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.action{
+ border:1px solid #344a7c;background:#1b2b50;
+ color:white;padding:10px 13px;border-radius:9px;font-weight:700
+}
+.action.primary{background:#2869ec;border-color:#5591ff}
+.action:hover{filter:brightness(1.2)}
+.hud{
+ display:grid;grid-template-columns:repeat(6,minmax(0,1fr));
+ gap:8px;margin-bottom:12px
+}
+.stat{
+ background:#0a132b;border:1px solid #26385f;
+ border-radius:10px;padding:9px;text-align:center;min-width:0
+}
+.stat small{display:block;color:#91a8d7;font-size:11px;margin-bottom:5px}
+.stat strong{font-size:18px;white-space:nowrap}
+.game-area{
+ position:relative;width:100%;overflow:hidden;
+ border:1px solid #334b7c;border-radius:13px;
+ background:#101b2d;line-height:0
+}
+canvas{display:block;width:100%;height:auto;touch-action:none}
+.overlay{
+ position:absolute;inset:0;display:flex;align-items:center;
+ justify-content:center;background:#050b1dcc;
+ padding:18px;text-align:center;z-index:5
+}
+.overlay.hidden{display:none}
+.dialog{
+ width:min(440px,100%);background:#111e3d;
+ border:1px solid #4566a6;border-radius:17px;
+ padding:25px;line-height:1.5;box-shadow:0 15px 50px #0009
+}
+.dialog h2{font-size:27px;margin:0 0 8px}
+.dialog p{color:#b7c8eb;line-height:1.6}
+.dialog button{
+ background:#3479ff;color:white;border:0;
+ padding:13px 22px;border-radius:10px;font-weight:800
+}
+.controls{
+ display:grid;grid-template-columns:1fr 1fr;
+ gap:12px;margin-top:13px
+}
+.control-group{
+ display:flex;justify-content:center;align-items:center;
+ gap:9px;background:#0b142b;border:1px solid #26385f;
+ padding:10px;border-radius:12px
+}
+.control-btn{
+ width:64px;height:57px;border:1px solid #405b91;
+ border-radius:12px;background:#1c315b;color:white;
+ font-size:23px;font-weight:900;touch-action:none;
+ user-select:none;-webkit-user-select:none
+}
+.control-btn.gas{background:#145e48;border-color:#278e6c}
+.control-btn.brake{background:#78334a;border-color:#b64c6a}
+.control-btn:active{transform:scale(.95);filter:brightness(1.3)}
+.help{
+ color:#a9badc;font-size:13px;line-height:1.7;
+ margin-top:15px
+}
+.help strong{color:#eaf1ff}
+.instructions{
+ background:#101a35;border:1px solid #293b68;
+ padding:18px;border-radius:14px;margin-top:16px
+}
+.instructions h2{font-size:18px;margin:0 0 10px}
+.instructions p,.instructions li{
+ color:#b9c9e8;font-size:14px;line-height:1.7
+}
+.instructions ul{padding-left:20px}
+@media(max-width:700px){
+ .page{padding:10px}
+ .game-shell{padding:9px}
+ .hud{grid-template-columns:repeat(3,1fr)}
+ .stat strong{font-size:16px}
+ .game-heading h1{font-size:18px}
+ .action{padding:9px 10px;font-size:12px}
+ .control-btn{width:58px;height:54px}
+}
+@media(max-width:380px){
+ .brand{font-size:19px}
+ .control-btn{width:49px}
+}
+:fullscreen .page{max-width:none;width:100%;height:100%;padding:8px}
+:fullscreen .game-shell{height:100%;display:flex;flex-direction:column}
+:fullscreen .game-area{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+:fullscreen canvas{width:100%;height:100%;object-fit:contain}
+:fullscreen .instructions{display:none}
+:fullscreen .controls{margin-top:6px}
+</style>
+</head>
+<body>
+<div class="page">
+ <header class="topbar">
+  <div class="brand">PLAY<span>ZONE</span></div>
+  <a class="back" href="../index.html">← Back to Games</a>
+ </header>
+
+ <main>
+  <section class="game-shell">
+   <div class="game-heading">
+    <h1>🏁 Mini Racing Championship</h1>
+    <div class="actions">
+     <button class="action" id="soundBtn">🔊 Sound</button>
+     <button class="action" id="pauseBtn">Ⅱ Pause</button>
+     <button class="action" id="restartBtn">↻ Restart</button>
+     <button class="action primary" id="fullscreenBtn">⛶ Fullscreen (F)</button>
+    </div>
+   </div>
+
+   <div class="hud">
+    <div class="stat"><small>POSITION</small><strong id="position">2 / 2</strong></div>
+    <div class="stat"><small>LAP</small><strong id="lap">1 / 3</strong></div>
+    <div class="stat"><small>SPEED</small><strong id="speed">0 km/h</strong></div>
+    <div class="stat"><small>RACE TIME</small><strong id="timer">00:00.0</strong></div>
+    <div class="stat"><small>BEST TIME</small><strong id="best">--:--.-</strong></div>
+    <div class="stat"><small>RIVAL GAP</small><strong id="gap">--</strong></div>
+   </div>
+
+   <div class="game-area" id="gameArea">
+    <canvas id="game" width="1100" height="700"></canvas>
+    <div class="overlay" id="overlay">
+     <div class="dialog">
+      <h2 id="overlayTitle">🏁 Ready to Race?</h2>
+      <p id="overlayText">Challenge your rival, complete three laps and become the Mini Racing Champion!</p>
+      <button id="startBtn">START RACE</button>
+     </div>
+    </div>
+   </div>
+
+   <div class="controls">
+    <div class="control-group">
+     <button class="control-btn" id="leftBtn" aria-label="Steer left">◀</button>
+     <button class="control-btn" id="rightBtn" aria-label="Steer right">▶</button>
+    </div>
+    <div class="control-group">
+     <button class="control-btn brake" id="brakeBtn">▼</button>
+     <button class="control-btn gas" id="gasBtn">▲</button>
+    </div>
+   </div>
+
+   <div class="help">
+    <strong>Keyboard:</strong> Arrow keys or WASD to drive.
+    <strong>Space:</strong> Brake.
+    <strong>P:</strong> Pause.
+    <strong>R:</strong> Restart.
+    <strong>F:</strong> Fullscreen.
+    <br>Mobile: Use the on-screen steering, accelerator and brake buttons.
+   </div>
+  </section>
+
+  <section class="instructions">
+   <h2>How to Play</h2>
+   <ul>
+    <li>Race against the AI rival and complete three full laps.</li>
+    <li>Use acceleration to gain speed and brake before sharp corners.</li>
+    <li>Steer carefully and stay on the racing track. Driving on grass slows your car down.</li>
+    <li>Avoid hitting your rival and try to finish in first position.</li>
+    <li>Your best finish time is saved in your browser.</li>
+   </ul>
+  </section>
+ </main>
+</div>
+
+<script>
+"use strict";
+
+const canvas=document.getElementById("game");
+const ctx=canvas.getContext("2d");
+const W=1100,H=700;
+const CX=550,CY=350;
+const RX=390,RY=255;
+const ROAD=105;
+const TOTAL_LAPS=3;
+const TAU=Math.PI*2;
+
+const $=id=>document.getElementById(id);
+const keys={};
+const touch={left:false,right:false,gas:false,brake:false};
+
+let state="ready";
+let lastTime=0;
+let raceTime=0;
+let playerAngle=-Math.PI/2;
+let playerSpeed=0;
+let playerLane=0;
+let playerLaps=0;
+let playerProgress=0;
+let rivalAngle=-Math.PI/2;
+let rivalSpeed=0;
+let rivalLane=-18;
+let rivalLaps=0;
+let rivalProgress=0;
+let countdown=0;
+let soundOn=true;
+let audioCtx=null;
+let particles=[];
+let shake=0;
+let finishMessage="";
+let bestTime=Number(localStorage.getItem("pzMiniRacingBest")||0);
+
+const MAX_SPEED=390;
+const TRACK_INNER=ROAD/2;
+const TRACK_OUTER=ROAD/2;
+
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+function angleNorm(a){return (a%TAU+TAU)%TAU}
+function formatTime(t){
+ const m=Math.floor(t/60);
+ const s=(t%60).toFixed(1).padStart(4,"0");
+ return String(m).padStart(2,"0")+":"+s;
+}
+function distanceOnTrack(a,b){
+ let d=Math.abs(angleNorm(a)-angleNorm(b));
+ return Math.min(d,TAU-d);
+}
+function trackPoint(a,lane=0){
+ return {
+  x:CX+(RX+lane)*Math.cos(a),
+  y:CY+(RY+lane*.72)*Math.sin(a)
+ };
+}
+function trackRadius(x,y){
+ const dx=(x-CX)/RX,dy=(y-CY)/RY;
+ return (Math.sqrt(dx*dx+dy*dy)-1)*ROAD/2;
+}
+function progressOf(angle){
+ return angleNorm(angle+Math.PI/2)/TAU;
+}
+function beep(freq=440,duration=.08){
+ if(!soundOn)return;
+ try{
+  audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();
+  const osc=audioCtx.createOscillator();
+  const gain=audioCtx.createGain();
+  osc.frequency.value=freq;
+  gain.gain.setValueAtTime(.06,audioCtx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+duration);
+  osc.connect(gain);gain.connect(audioCtx.destination);
+  osc.start();osc.stop(audioCtx.currentTime+duration);
+ }catch(e){}
+}
+
+function resetRace(){
+ state="ready";
+ raceTime=0;
+ playerAngle=-Math.PI/2;
+ playerSpeed=0;
+ playerLane=0;
+ playerLaps=0;
+ playerProgress=0;
+ rivalAngle=-Math.PI/2;
+ rivalSpeed=0;
+ rivalLane=-18;
+ rivalLaps=0;
+ rivalProgress=0;
+ countdown=0;
+ particles=[];
+ finishMessage="";
+ updateHUD();
+ draw();
+ showOverlay("🏁 Ready to Race?","Challenge your rival, complete three laps and become the Mini Racing Champion!","START RACE");
+}
+function startRace(){
+ if(state==="finished"||state==="ready"||state==="paused"){
+  state="countdown";
+  countdown=3;
+  raceTime=0;
+  lastTime=performance.now();
+  hideOverlay();
+  beep(550);
+ }
+}
+function showOverlay(title,text,button){
+ $("overlayTitle").textContent=title;
+ $("overlayText").textContent=text;
+ $("startBtn").textContent=button;
+ $("overlay").classList.remove("hidden");
+}
+function hideOverlay(){$("overlay").classList.add("hidden")}
+
+function pauseGame(){
+ if(state==="running"||state==="countdown"){
+  state="paused";
+  showOverlay("⏸ Race Paused","Take a breath. Your championship is waiting.","RESUME RACE");
+ }else if(state==="paused"){
+  startRace();
+ }
+}
+function toggleFullscreen(){
+ const el=$("gameArea");
+ if(!document.fullscreenElement){
+  if(el.requestFullscreen)el.requestFullscreen().catch(()=>{});
+ }else if(document.exitFullscreen){
+  document.exitFullscreen();
+ }
+}
+function finishRace(won){
+ state="finished";
+ finishMessage=won?"🏆 CHAMPION!":"Race Finished";
+ if(won&&(!bestTime||raceTime<bestTime)){
+  bestTime=raceTime;
+  localStorage.setItem("pzMiniRacingBest",String(bestTime));
+ }
+ updateHUD();
+ beep(won?880:220,.25);
+ showOverlay(finishMessage,
+  (won?"Amazing driving! You beat your rival. ":"Your rival finished ahead this time. ")+
+  "Race time: "+formatTime(raceTime),
+  "RACE AGAIN");
+}
+
+function updateHUD(){
+ const pos=playerProgress>=rivalProgress?1:2;
+ $("position").textContent=pos+" / 2";
+ $("lap").textContent=Math.min(playerLaps+1,TOTAL_LAPS)+" / "+TOTAL_LAPS;
+ $("speed").textContent=Math.round(Math.abs(playerSpeed)*.55)+" km/h";
+ $("timer").textContent=formatTime(raceTime);
+ $("best").textContent=bestTime?formatTime(bestTime):"--:--.-";
+ const diff=Math.abs(playerProgress-rivalProgress);
+ $("gap").textContent=state==="ready"?"--":(diff*TAU*100).toFixed(1)+" m";
+}
+
+function drawTrack(){
+ ctx.fillStyle="#183d2b";
+ ctx.fillRect(0,0,W,H);
+
+ // Grass details
+ for(let i=0;i<150;i++){
+  const x=(i*173)%W,y=(i*293)%H;
+  ctx.fillStyle=i%2?"#205036":"#1c482f";
+  ctx.fillRect(x,y,3,3);
+ }
+
+ // Outer grass border and road
+ ctx.beginPath();
+ ctx.ellipse(CX,CY,RX+ROAD/2+8,RY+ROAD*.36+8,0,0,TAU);
+ ctx.fillStyle="#c4cbd0";ctx.fill();
+
+ ctx.beginPath();
+ ctx.ellipse(CX,CY,RX+ROAD/2,RY+ROAD*.36,0,0,TAU);
+ ctx.fillStyle="#303843";ctx.fill();
+
+ ctx.beginPath();
+ ctx.ellipse(CX,CY,RX-ROAD/2,RY-ROAD*.36,0,0,TAU);
+ ctx.fillStyle="#183d2b";ctx.fill();
+
+ // Road surface
+ ctx.beginPath();
+ ctx.ellipse(CX,CY,RX,RY,0,0,TAU);
+ ctx.strokeStyle="#343c49";
+ ctx.lineWidth=ROAD;
+ ctx.stroke();
+
+ // Road edge lines
+ ctx.beginPath();
+ ctx.ellipse(CX,CY,RX+ROAD/2,RY+ROAD*.36,0,0,TAU);
+ ctx.strokeStyle="#e7e8e8";ctx.lineWidth=4;ctx.stroke();
+ ctx.beginPath();
+ ctx.ellipse(CX,CY,RX-ROAD/2,RY-ROAD*.36,0,0,TAU);
+ ctx.strokeStyle="#e7e8e8";ctx.lineWidth=4;ctx.stroke();
+
+ // Dashed centre line
+ ctx.beginPath();
+ ctx.ellipse(CX,CY,RX,RY,0,0,TAU);
+ ctx.strokeStyle="#d4d5a1";
+ ctx.lineWidth=3;
+ ctx.setLineDash([23,22]);
+ ctx.stroke();
+ ctx.setLineDash([]);
+
+ // Start/finish line
+ const p1=trackPoint(-Math.PI/2,-ROAD/2);
+ const p2=trackPoint(-Math.PI/2,ROAD/2);
+ const lineX= p1.x;
+ const lineY1=CY-RY-ROAD*.36;
+ const lineY2=CY-RY+ROAD*.36;
+ const blocks=12;
+ for(let i=0;i<blocks;i++){
+  const y=lineY1+(lineY2-lineY1)*i/blocks;
+  ctx.fillStyle=i%2?"#fff":"#151515";
+  ctx.fillRect(lineX-7,y,14,(lineY2-lineY1)/blocks+1);
+ }
+
+ // Track label
+ ctx.fillStyle="#ffffff18";
+ ctx.font="bold 26px Arial";
+ ctx.textAlign="center";
+ ctx.fillText("PLAYZONE RACING CIRCUIT",CX,CY+12);
+ ctx.textAlign="left";
+}
+
+function drawCar(x,y,angle,color,accent,isPlayer){
+ ctx.save();
+ ctx.translate(x,y);
+ ctx.rotate(angle+Math.PI/2);
+
+ // Shadow
+ ctx.fillStyle="#0008";
+ ctx.beginPath();ctx.ellipse(4,8,16,29,0,0,TAU);ctx.fill();
+
+ // Wheels
+ ctx.fillStyle="#11151b";
+ ctx.fillRect(-16,-20,7,16);
+ ctx.fillRect(9,-20,7,16);
+ ctx.fillRect(-16,7,7,15);
+ ctx.fillRect(9,7,7,15);
+
+ // Car body
+ const grad=ctx.createLinearGradient(-14,0,14,0);
+ grad.addColorStop(0,"#333");
+ grad.addColorStop(.35,color);
+ grad.addColorStop(1,"#171b26");
+ ctx.fillStyle=grad;
+ ctx.beginPath();
+ ctx.moveTo(0,-30);
+ ctx.lineTo(12,-17);
+ ctx.lineTo(13,18);
+ ctx.lineTo(8,27);
+ ctx.lineTo(-8,27);
+ ctx.lineTo(-13,18);
+ ctx.lineTo(-12,-17);
+ ctx.closePath();ctx.fill();
+
+ // Front bumper
+ ctx.fillStyle=accent;
+ ctx.fillRect(-10,-27,20,5);
+
+ // Windshield
+ ctx.fillStyle="#91d9ff";
+ ctx.beginPath();
+ ctx.moveTo(-8,-12);ctx.lineTo(8,-12);
+ ctx.lineTo(7,0);ctx.lineTo(-7,0);ctx.closePath();ctx.fill();
+
+ // Rear window
+ ctx.fillStyle="#273b59";
+ ctx.fillRect(-8,8,16,8);
+
+ // Headlights
+ ctx.fillStyle="#fff6c0";
+ ctx.fillRect(-10,-26,4,4);
+ ctx.fillRect(6,-26,4,4);
+
+ // Tail lights
+ ctx.fillStyle="#ff3c4e";
+ ctx.fillRect(-10,22,4,4);
+ ctx.fillRect(6,22,4,4);
+
+ if(isPlayer){
+  ctx.fillStyle="#ffffff";
+  ctx.font="bold 9px Arial";
+  ctx.textAlign="center";
+  ctx.fillText("YOU",0,40);
+ }
+ ctx.restore();
+}
+
+function draw(){
+ ctx.clearRect(0,0,W,H);
+ drawTrack();
+
+ // Decorative trees
+ for(let i=0;i<24;i++){
+  const a=i/24*TAU;
+  const x=CX+(RX+ROAD/2+55)*Math.cos(a);
+  const y=CY+(RY+ROAD*.36+45)*Math.sin(a);
+  ctx.fillStyle="#102d20";
+  ctx.beginPath();ctx.arc(x,y,13,0,TAU);ctx.fill();
+  ctx.fillStyle="#327a43";
+  ctx.beginPath();ctx.arc(x-3,y-4,10,0,TAU);ctx.fill();
+ }
+
+ // Particles
+ particles.forEach(p=>{
+  ctx.globalAlpha=p.life;
+  ctx.fillStyle=p.color;
+  ctx.fillRect(p.x,p.y,p.size,p.size);
+ });
+ ctx.globalAlpha=1;
+
+ const rp=trackPoint(rivalAngle,rivalLane);
+ const pp=trackPoint(playerAngle,playerLane);
+ drawCar(rp.x,rp.y,rivalAngle,"#ff454f","#ffe18b",false);
+ drawCar(pp.x,pp.y,playerAngle,"#2389ff","#b8edff",true);
+
+ // Countdown
+ if(state==="countdown"){
+  ctx.fillStyle="#0008";ctx.fillRect(0,0,W,H);
+  ctx.fillStyle="#fff";ctx.font="bold 100px Arial";
+  ctx.textAlign="center";
+  ctx.fillText(Math.ceil(countdown),CX,CY+30);
+  ctx.textAlign="left";
+ }
+ if(state==="paused"||state==="finished"){
+  ctx.fillStyle="#0005";ctx.fillRect(0,0,W,H);
+ }
+}
+
+function spawnDust(x,y){
+ for(let i=0;i<2;i++){
+  particles.push({
+   x:x+(Math.random()-.5)*12,
+   y:y+(Math.random()-.5)*12,
+   life:1,size:2+Math.random()*3,
+   color:"#c6b68a"
+  });
+ }
+}
+function update(dt){
+ if(state!=="running"&&state!=="countdown")return;
+
+ if(state==="countdown"){
+  countdown-=dt;
+  if(countdown<=0){
+   state="running";
+   countdown=0;
+   beep(700);
+  }
+  return;
+ }
+
+ raceTime+=dt;
+
+ const left=keys.ArrowLeft||keys.KeyA||touch.left;
+ const right=keys.ArrowRight||keys.KeyD||touch.right;
+ const gas=keys.ArrowUp||keys.KeyW||touch.gas;
+ const brake=keys.ArrowDown||keys.KeyS||keys.Space||touch.brake;
+
+ if(gas)playerSpeed+=260*dt;
+ else playerSpeed-=75*dt;
+
+ if(brake)playerSpeed-=390*dt;
+ playerSpeed=clamp(playerSpeed,-80,MAX_SPEED);
+
+ const steer=(left?-1:0)+(right?1:0);
+ const steeringFactor=.45+Math.abs(playerSpeed)/MAX_SPEED*.8;
+ playerAngle+=steer*dt*steeringFactor*(playerSpeed>=0?1:-1);
+
+ // Lane movement makes steering feel responsive
+ playerLane+=steer*dt*115;
+ playerLane*=Math.pow(.985,dt*60);
+ playerLane=clamp(playerLane,-ROAD*.52,ROAD*.52);
+
+ // Off-road slowdown
+ const edge=Math.abs(playerLane);
+ if(edge>ROAD*.36){
+  playerSpeed*=Math.pow(.91,dt*60);
+  const p=trackPoint(playerAngle,playerLane);
+  if(Math.random()<.35)spawnDust(p.x,p.y);
+ }
+
+ // Progress and lap tracking
+ const oldProgress=playerProgress;
+ playerProgress+=Math.max(0,playerSpeed)*dt/(TAU*320);
+ const newAngle=angleNorm(playerAngle);
+ const oldAngle=playerAngle;
+ playerAngle=angleNorm(playerAngle+playerSpeed*dt/320);
+
+ if(oldAngle>Math.PI*1.5&&playerAngle<Math.PI*.5&&playerSpeed>40){
+  playerLaps++;
+  beep(650,.12);
+  if(playerLaps>=TOTAL_LAPS){
+   finishRace(playerProgress>=rivalProgress);
+   return;
+  }
+ }
+
+ // AI rival speed adjusts to the race
+ const targetRivalSpeed=245+Math.min(80,rivalLaps*12)+Math.sin(raceTime*.7)*18;
+ rivalSpeed+=(targetRivalSpeed-rivalSpeed)*dt*.6;
+ const oldRivalAngle=rivalAngle;
+ rivalAngle=angleNorm(rivalAngle+rivalSpeed*dt/320);
+ if(oldRivalAngle>Math.PI*1.5&&rivalAngle<Math.PI*.5){
+  rivalLaps++;
+ }
+ rivalProgress=rivalLaps+progressOf(rivalAngle);
+
+ // Player progress as lap + track fraction
+ playerProgress=playerLaps+progressOf(playerAngle);
+
+ // Rival collision
+ const gap=distanceOnTrack(playerAngle,rivalAngle);
+ if(gap<.075&&Math.abs(playerLane-rivalLane)<28&&playerSpeed>30){
+  playerSpeed*=.76;
+  rivalSpeed*=.94;
+  shake=5;
+  beep(130,.08);
+  for(let i=0;i<8;i++){
+   particles.push({
+    x:CX+(RX+playerLane)*Math.cos(playerAngle),
+    y:CY+(RY+playerLane*.72)*Math.sin(playerAngle),
+    life:1,size:3+Math.random()*3,color:"#ffd36b"
+   });
+  }
+ }
+
+ // AI lane variation
+ rivalLane=-18+Math.sin(raceTime*.8)*8;
+
+ // Update particles
+ particles.forEach(p=>p.life-=dt*1.7);
+ particles=particles.filter(p=>p.life>0);
+
+ if(shake>0)shake=Math.max(0,shake-dt*20);
+ updateHUD();
+}
+
+function loop(now){
+ const dt=Math.min((now-lastTime)/1000||0,.04);
+ lastTime=now;
+ update(dt);
+ draw();
+ requestAnimationFrame(loop);
+}
+
+// Keyboard controls
+window.addEventListener("keydown",e=>{
+ keys[e.code]=true;
+ if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight","Space"].includes(e.code))e.preventDefault();
+ if(e.repeat)return;
+ if(e.code==="KeyF")toggleFullscreen();
+ if(e.code==="KeyP")pauseGame();
+ if(e.code==="KeyR")resetRace();
+});
+window.addEventListener("keyup",e=>{keys[e.code]=false});
+window.addEventListener("blur",()=>{
+ Object.keys(keys).forEach(k=>keys[k]=false);
+ Object.keys(touch).forEach(k=>touch[k]=false);
+});
+
+// Mobile / pointer controls
+function bindHold(id,key){
+ const el=$(id);
+ const down=e=>{e.preventDefault();touch[key]=true;el.setPointerCapture?.(e.pointerId)};
+ const up=e=>{e.preventDefault();touch[key]=false};
+ el.addEventListener("pointerdown",down);
+ el.addEventListener("pointerup",up);
+ el.addEventListener("pointercancel",up);
+ el.addEventListener("lostpointercapture",up);
+}
+bindHold("leftBtn","left");
+bindHold("rightBtn","right");
+bindHold("gasBtn","gas");
+bindHold("brakeBtn","brake");
+
+$("startBtn").addEventListener("click",()=>{
+ if(state==="paused")startRace();
+ else if(state==="finished")resetRace(),startRace();
+ else startRace();
+});
+$("pauseBtn").addEventListener("click",pauseGame);
+$("restartBtn").addEventListener("click",()=>resetRace());
+$("fullscreenBtn").addEventListener("click",toggleFullscreen);
+$("soundBtn").addEventListener("click",()=>{
+ soundOn=!soundOn;
+ $("soundBtn").textContent=soundOn?"🔊 Sound":"🔇 Sound";
+ if(soundOn)beep(600);
+});
+document.addEventListener("fullscreenchange",()=>{
+ $("fullscreenBtn").textContent=document.fullscreenElement?"⛶ Exit Fullscreen (F)":"⛶ Fullscreen (F)";
+});
+
+resetRace();
+requestAnimationFrame(t=>{lastTime=t;requestAnimationFrame(loop)});
+</script>
+</body>
+</html>
