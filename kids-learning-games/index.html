@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kids Learning Games | PlayZone</title>
+  <meta name="description" content="Explore free kids learning games on PlayZone. Help children learn ABC letters, phonics, numbers, colours, animals, shapes and simple words through fun browser activities.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://playzone-6rp.pages.dev/kids-learning-games/">
+  <meta name="theme-color" content="#10152b">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #0d1226;
+      --panel: #151d38;
+      --panel2: #1b2545;
+      --text: #f5f7ff;
+      --muted: #aab4d0;
+      --line: rgba(255,255,255,.10);
+      --blue: #5278ff;
+      --purple: #9b70ff;
+      --cyan: #48d7e8;
+      --pink: #ff75b7;
+      --yellow: #ffd166;
+      --green: #62dfa5;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 10% 0%, rgba(82,120,255,.16), transparent 32rem),
+        radial-gradient(circle at 90% 15%, rgba(155,112,255,.13), transparent 28rem),
+        var(--bg);
+      color: var(--text);
+      font-family: "DM Sans", sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .container { width: min(1120px, calc(100% - 36px)); margin: auto; }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(13,18,38,.88);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      min-height: 70px; display: flex; align-items: center;
+      justify-content: space-between; gap: 20px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      font: 700 23px "Space Grotesk", sans-serif;
+      letter-spacing: -.7px;
+    }
+    .brand-mark {
+      width: 37px; height: 37px; border-radius: 12px;
+      display: grid; place-items: center;
+      color: white; font-size: 20px;
+      background: linear-gradient(135deg,var(--blue),var(--purple));
+      box-shadow: 0 7px 24px rgba(82,120,255,.28);
+    }
+    .nav-links { display: flex; align-items: center; gap: 24px; color: var(--muted); font-size: 14px; }
+    .nav-links a:hover { color: white; }
+    .nav-cta, .button {
+      display: inline-flex; align-items: center; justify-content: center;
+      gap: 9px; padding: 12px 18px; border-radius: 12px;
+      background: linear-gradient(120deg,var(--blue),var(--purple));
+      color: white; font-weight: 800; border: 0;
+      box-shadow: 0 8px 25px rgba(82,120,255,.22);
+      transition: transform .2s, filter .2s;
+    }
+    .nav-cta:hover, .button:hover { transform: translateY(-2px); filter: brightness(1.08); }
+
+    .hero { padding: 76px 0 50px; text-align: center; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 7px 13px; border: 1px solid rgba(72,215,232,.25);
+      background: rgba(72,215,232,.08); color: #8cecf5;
+      border-radius: 99px; font-size: 12px; font-weight: 800;
+      letter-spacing: 1.2px; text-transform: uppercase;
+    }
+    h1,h2,h3 { font-family: "Space Grotesk", sans-serif; line-height: 1.15; }
+    h1 { max-width: 820px; margin: 22px auto 16px; font-size: clamp(38px,7vw,68px); letter-spacing: -2.8px; }
+    .gradient {
+      background: linear-gradient(100deg,#72dff0,#9b8cff,#ff8cc6);
+      color: transparent; background-clip: text; -webkit-background-clip: text;
+    }
+    .hero p { max-width: 720px; margin: auto; color: var(--muted); font-size: 17px; }
+    .hero-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .button.secondary { background: var(--panel2); border: 1px solid var(--line); box-shadow: none; }
+
+    .learning-strip {
+      display: grid; grid-template-columns: repeat(3,1fr); gap: 14px;
+      margin: 12px auto 65px;
+    }
+    .strip-item {
+      padding: 18px; border: 1px solid var(--line);
+      border-radius: 16px; background: rgba(255,255,255,.035);
+      text-align: center;
+    }
+    .strip-item strong { display: block; font-size: 15px; }
+    .strip-item span { color: var(--muted); font-size: 13px; }
+
+    .section-heading { margin-bottom: 24px; }
+    .section-heading .small { color: var(--cyan); font-size: 12px; font-weight: 800; letter-spacing: 1.4px; }
+    .section-heading h2 { margin: 8px 0; font-size: clamp(28px,4vw,39px); letter-spacing: -1px; }
+    .section-heading p { color: var(--muted); max-width: 700px; margin: 0; }
+
+    .games-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
+    .game-card {
+      position: relative; overflow: hidden; min-height: 240px;
+      display: flex; flex-direction: column; padding: 23px;
+      border-radius: 20px; border: 1px solid var(--line);
+      background: linear-gradient(145deg,rgba(255,255,255,.065),rgba(255,255,255,.018));
+      transition: transform .2s,border-color .2s,background .2s;
+    }
+    .game-card.available { border-color: rgba(98,223,165,.35); }
+    .game-card.available:hover { transform: translateY(-5px); border-color: var(--green); background: var(--panel); }
+    .game-icon {
+      width: 58px; height: 58px; display: grid; place-items: center;
+      border-radius: 17px; font-size: 29px; margin-bottom: 17px;
+      background: linear-gradient(135deg,rgba(82,120,255,.25),rgba(155,112,255,.2));
+    }
+    .game-card h3 { font-size: 19px; margin: 0 0 8px; }
+    .game-card p { color: var(--muted); font-size: 14px; margin: 0 0 20px; }
+    .card-bottom { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; }
+    .status { font-size: 11px; font-weight: 800; letter-spacing: .5px; text-transform: uppercase; color: var(--yellow); }
+    .status.ready { color: var(--green); }
+    .play-link { font-size: 13px; color: #9eb2ff; font-weight: 800; }
+    .coming { opacity: .83; }
+
+    .info-panel {
+      margin: 64px 0; padding: 30px;
+      border: 1px solid var(--line); border-radius: 22px;
+      background: linear-gradient(120deg,rgba(82,120,255,.12),rgba(155,112,255,.09));
+    }
+    .info-panel h2 { margin: 0 0 12px; font-size: 27px; }
+    .info-panel p { color: var(--muted); margin: 0; }
+    .info-panel ul { color: var(--muted); padding-left: 20px; margin-bottom: 0; }
+    footer { border-top: 1px solid var(--line); padding: 27px 0; color: var(--muted); font-size: 13px; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
+    footer a { color: #c4ceeb; }
+
+    @media(max-width:800px) {
+      .games-grid { grid-template-columns: repeat(2,1fr); }
+      .nav-links { gap: 13px; }
+    }
+    @media(max-width:600px) {
+      .nav { min-height: 62px; }
+      .nav-links { display: none; }
+      .nav-cta { padding: 10px 13px; font-size: 13px; }
+      .hero { padding: 58px 0 35px; }
+      h1 { letter-spacing: -1.8px; }
+      .hero p { font-size: 15px; }
+      .learning-strip { grid-template-columns: 1fr; margin-bottom: 48px; }
+      .games-grid { grid-template-columns: 1fr; }
+      .game-card { min-height: 215px; }
+      .info-panel { padding: 23px; }
+    }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"CollectionPage",
+    "name":"Kids Learning Games",
+    "description":"Free browser-based educational games for learning letters, phonics, numbers, colours, animals, shapes and simple words.",
+    "url":"https://playzone-6rp.pages.dev/kids-learning-games/",
+    "isPartOf":{"@type":"WebSite","name":"PlayZone","url":"https://playzone-6rp.pages.dev/"}
+  }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <a class="brand" href="/" aria-label="PlayZone home">
+        <span class="brand-mark">P</span> PlayZone
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="/">Home</a>
+        <a href="/#games">Games</a>
+        <a href="/blog/">Blog</a>
+      </nav>
+      <a class="nav-cta" href="#kids-games">Explore Kids Games <span aria-hidden="true">→</span></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <span class="eyebrow">🌈 Learning can be an adventure</span>
+      <h1>Little learners, <span class="gradient">big discoveries.</span></h1>
+      <p>
+        Welcome to PlayZone Kids Learning Games — a collection of playful activities
+        that introduce young children to letters, sounds, numbers, colours, shapes,
+        animals and simple words. Learn by listening, tapping, matching and exploring.
+      </p>
+      <div class="hero-actions">
+        <a class="button" href="/kids-learning-games/abc-sound-tap-challenge.html">▶ Play ABC Challenge</a>
+        <a class="button secondary" href="#kids-games">Browse all learning games</a>
+      </div>
+    </section>
+
+    <section class="container learning-strip" aria-label="Learning features">
+      <div class="strip-item"><strong>🔤 Letters & Sounds</strong><span>Explore the alphabet and phonics</span></div>
+      <div class="strip-item"><strong>🔢 Numbers & Colours</strong><span>Practise early recognition skills</span></div>
+      <div class="strip-item"><strong>🧩 Shapes & Words</strong><span>Discover everyday objects and words</span></div>
+    </section>
+
+    <section class="container" id="kids-games">
+      <div class="section-heading">
+        <span class="small">THE KIDS COLLECTION</span>
+        <h2>Choose a learning game</h2>
+        <p>Start with the alphabet challenge. More activities will be added to this collection one by one.</p>
+      </div>
+
+      <div class="games-grid">
+        <article class="game-card available">
+          <div class="game-icon">🔤</div>
+          <h3>ABC Sound & Tap Challenge</h3>
+          <p>Listen to a letter, find it on the screen and hear its phonics sound.</p>
+          <div class="card-bottom"><span class="status ready">● Available now</span><a class="play-link" href="/kids-learning-games/abc-sound-tap-challenge.html">Play game →</a></div>
+        </article>
+
+        <article class="game-card coming">
+          <div class="game-icon">🖼️</div>
+          <h3>Letter Sound Matching</h3>
+          <p>Match a starting letter with a picture and practise letter sounds.</p>
+          <div class="card-bottom"><span class="status">Coming soon</span><span class="play-link">In development</span></div>
+        </article>
+
+        <article class="game-card coming">
+          <div class="game-icon">🔢</div>
+          <h3>Learn Numbers</h3>
+          <p>Recognise numbers, count objects and practise number sequences.</p>
+          <div class="card-bottom"><span class="status">Coming soon</span><span class="play-link">In development</span></div>
+        </article>
+
+        <article class="game-card coming">
+          <div class="game-icon">🎨</div>
+          <h3>Colour Recognition</h3>
+          <p>Identify colours through simple listening and selection activities.</p>
+          <div class="card-bottom"><span class="status">Coming soon</span><span class="play-link">In development</span></div>
+        </article>
+
+        <article class="game-card coming">
+          <div class="game-icon">🐘</div>
+          <h3>Animal Sounds & Names</h3>
+          <p>Discover animal names and listen to familiar animal sounds.</p>
+          <div class="card-bottom"><span class="status">Coming soon</span><span class="play-link">In development</span></div>
+        </article>
+
+        <article class="game-card coming">
+          <div class="game-icon">🔡</div>
+          <h3>Missing Alphabet</h3>
+          <p>Complete alphabet sequences by finding the missing letter.</p>
+          <div class="card-bottom"><span class="status">Coming soon</span><span class="play-link">In development</span></div>
+        </article>
+
+        <article class="game-card coming">
+          <div class="game-icon">🧠</div>
+          <h3>Match the Same Letter</h3>
+          <p>Find matching uppercase and lowercase letters.</p>
+          <div class="card-bottom"><span class="status">Coming soon</span><span class="play-link">In development</span></div>
+        </article>
+
+        <article class="game-card coming">
+          <div class="game-icon">🍎</div>
+          <h3>Fruit Name Learning</h3>
+          <p>Learn common fruit names with colourful picture-based prompts.</p>
+          <div class="card-bottom"><span class="status">Coming soon</span><span class="play-link">In development</span></div>
+        </article>
+
+        <article class="game-card coming">
+          <div class="game-icon">⭐</div>
+          <h3>Shape Recognition</h3>
+          <p>Identify circles, squares, triangles and other simple shapes.</p>
+          <div class="card-bottom"><span class="status">Coming soon</span><span class="play-link">In development</span></div>
+        </article>
+
+        <article class="game-card coming">
+          <div class="game-icon">📝</div>
+          <h3>Listen & Spell Easy Words</h3>
+          <p>Listen to short words and practise spelling them with letters.</p>
+          <div class="card-bottom"><span class="status">Coming soon</span><span class="play-link">In development</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="container info-panel">
+      <h2>Learning through play</h2>
+      <p>
+        Young children often enjoy learning when they can interact with what they see and hear.
+        These browser activities are designed around simple actions such as tapping a letter,
+        matching a picture, recognising a colour or completing a short sequence.
+      </p>
+      <ul>
+        <li>Large controls designed for touchscreens and mouse input.</li>
+        <li>Simple instructions and encouraging feedback.</li>
+        <li>Voice prompts use the speech features available in the child's browser and device.</li>
+        <li>No account is required to play these activities.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> PlayZone. All rights reserved.</span>
+      <span><a href="/">PlayZone Home</a> · <a href="/#games">All Games</a> · <a href="/blog/">Gaming Blog</a></span>
+    </div>
+  </footer>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>
