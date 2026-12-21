@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,24 +6,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b1020">
 
-<title>PlayZone — 28 Free Online Browser Games to Play</title>
-<meta name="description" content="Play 28 free online games at PlayZone. Enjoy arcade action, space shooters, racing games, puzzles, brain games and classic challenges. No downloads required.">
+<title>PlayZone — 28 Free Online Browser Games & Kids Learning Games</title>
+<meta name="description" content="Play 28 free online browser games at PlayZone, including arcade, racing, puzzles and shooters. Explore our separate Kids Learning Games section for fun alphabet, numbers, colours and educational activities.">
 <meta name="robots" content="index,follow">
 <meta name="author" content="PlayZone">
 
 <link rel="canonical" href="https://playzone-6rp.pages.dev/">
 
 <meta property="og:type" content="website">
-<meta property="og:title" content="PlayZone — 28 Free Online Browser Games">
-<meta property="og:description" content="Play free arcade, puzzle, shooter, classic and racing games directly in your browser.">
+<meta property="og:title" content="PlayZone — Free Online Games & Kids Learning Games">
+<meta property="og:description" content="Play free arcade, puzzle, shooter, classic and racing games. Discover a separate collection of fun educational games for kids.">
 <meta property="og:url" content="https://playzone-6rp.pages.dev/">
 <meta property="og:image" content="https://playzone-6rp.pages.dev/assets/images/playzone-social-preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="PlayZone — 28 Free Online Browser Games">
-<meta name="twitter:description" content="Play free browser games on mobile, tablet and desktop.">
+<meta name="twitter:title" content="PlayZone — Free Online Games & Kids Learning Games">
+<meta name="twitter:description" content="Play free browser games and explore educational activities for kids on mobile, tablet and desktop.">
 <meta name="twitter:image" content="https://playzone-6rp.pages.dev/assets/images/playzone-social-preview.png">
 
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23315eea'/%3E%3Cpath d='M28 22h44v13H43v10h25v13H43v20H28z' fill='white'/%3E%3C/svg%3E">
@@ -73,6 +74,136 @@
  background:radial-gradient(circle at 50% 30%,#65477e,#17142e 78%)
 }
 .art-action .racing-art-icon{filter:drop-shadow(0 0 15px #c68aff)}
+
+/* KIDS LEARNING GAMES HOMEPAGE SECTION */
+.kids-home-section{
+ position:relative;
+ overflow:hidden;
+ padding:76px 0;
+}
+.kids-home-card{
+ position:relative;
+ display:grid;
+ grid-template-columns:1.25fr .75fr;
+ align-items:center;
+ gap:35px;
+ padding:clamp(25px,5vw,48px);
+ border:1px solid rgba(119,143,255,.24);
+ border-radius:24px;
+ background:
+ radial-gradient(circle at 88% 18%,rgba(118,89,232,.2),transparent 34%),
+ radial-gradient(circle at 8% 100%,rgba(49,94,234,.17),transparent 36%),
+ linear-gradient(125deg,#111b35,#171b3b);
+ box-shadow:0 20px 60px rgba(0,0,0,.16);
+}
+.kids-home-copy{
+ position:relative;
+ z-index:1;
+}
+.kids-home-label{
+ display:inline-flex;
+ align-items:center;
+ gap:8px;
+ margin-bottom:15px;
+ color:#a9baff;
+ font-size:11px;
+ font-weight:800;
+ letter-spacing:1.7px;
+}
+.kids-home-label span{
+ width:8px;
+ height:8px;
+ border-radius:50%;
+ background:#8b79ff;
+ box-shadow:0 0 14px #8b79ff;
+}
+.kids-home-copy h2{
+ margin:0 0 16px;
+ color:#f4f6ff;
+ font:700 clamp(28px,4vw,42px)/1.15 "Space Grotesk",sans-serif;
+ letter-spacing:-1.3px;
+}
+.kids-home-copy p{
+ max-width:680px;
+ margin:0;
+ color:#aab7d1;
+ font-size:14px;
+ line-height:1.9;
+}
+.kids-home-actions{
+ display:flex;
+ flex-wrap:wrap;
+ align-items:center;
+ gap:14px;
+ margin-top:25px;
+}
+.kids-home-button{
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ gap:10px;
+ min-height:48px;
+ padding:0 22px;
+ border:1px solid transparent;
+ border-radius:10px;
+ background:linear-gradient(110deg,#315eea,#7659e8);
+ color:#fff;
+ font-size:13px;
+ font-weight:800;
+ text-decoration:none;
+ transition:transform .2s ease,box-shadow .2s ease;
+}
+.kids-home-button:hover{
+ transform:translateY(-3px);
+ box-shadow:0 10px 25px rgba(83,91,231,.3);
+}
+.kids-home-note{
+ color:#8393b2;
+ font-size:11px;
+}
+.kids-home-art{
+ position:relative;
+ display:grid;
+ grid-template-columns:repeat(2,minmax(90px,125px));
+ justify-content:center;
+ gap:13px;
+ transform:rotate(-4deg);
+}
+.kids-home-tile{
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ aspect-ratio:1;
+ border:1px solid rgba(255,255,255,.15);
+ border-radius:22px;
+ background:linear-gradient(145deg,#253d72,#1b2850);
+ color:#fff;
+ font:700 clamp(34px,5vw,54px) "Space Grotesk",sans-serif;
+ box-shadow:0 14px 30px rgba(0,0,0,.2);
+}
+.kids-home-tile:nth-child(2){
+ background:linear-gradient(145deg,#5b438d,#33295e);
+ transform:translateY(14px);
+}
+.kids-home-tile:nth-child(3){
+ background:linear-gradient(145deg,#287c86,#174b64);
+}
+.kids-home-tile:nth-child(4){
+ background:linear-gradient(145deg,#a16b42,#66412f);
+ transform:translateY(14px);
+}
+@media(max-width:700px){
+ .kids-home-section{padding:48px 0}
+ .kids-home-card{
+  grid-template-columns:1fr;
+  gap:28px;
+ }
+ .kids-home-art{
+  grid-template-columns:repeat(2,90px);
+ }
+ .kids-home-tile{border-radius:17px}
+ .kids-home-actions{align-items:flex-start}
+}
 </style>
 
 <script type="application/ld+json">
@@ -81,7 +212,7 @@
  "@type":"WebSite",
  "name":"PlayZone",
  "url":"https://playzone-6rp.pages.dev/",
- "description":"Play 28 free online browser games including arcade, puzzle, shooter, brain, classic and racing games.",
+ "description":"Play free online browser games including arcade, puzzle, shooter, brain, classic and racing games. Explore a separate collection of educational games for kids.",
  "inLanguage":"en"
 }
 </script>
@@ -147,6 +278,7 @@
    <a class="nav-link" href="#categories">Categories</a>
    <a class="nav-link" href="#game-guide">Game Guide</a>
    <a class="nav-link" href="/blog/">Blog</a>
+   <a class="nav-link" href="/kids-learning-games/">Kids Learning Games</a>
    <a class="nav-link" href="#about">About</a>
   </nav>
 
@@ -216,6 +348,34 @@
   <div class="stat-item"><span class="stat-icon">⌁</span><div><strong>28 free games</strong><small>One place to explore</small></div></div>
   <div class="stat-item"><span class="stat-icon">◎</span><div><strong>Instant access</strong><small>Play in your browser</small></div></div>
   <div class="stat-item"><span class="stat-icon">▣</span><div><strong>Screen friendly</strong><small>Mobile & desktop</small></div></div>
+ </div>
+</section>
+
+<!-- KIDS LEARNING GAMES INTRODUCTION -->
+<section class="kids-home-section" aria-labelledby="kids-home-title">
+ <div class="container">
+  <div class="kids-home-card">
+   <div class="kids-home-copy">
+    <div class="kids-home-label"><span></span> LEARNING CAN BE PLAYFUL</div>
+    <h2 id="kids-home-title">A fun place for little learners.</h2>
+    <p>
+     Discover the PlayZone Kids Learning Games collection, a separate area created for young children to explore early learning through simple browser activities. Children can practise the alphabet, listen to letter sounds, recognise numbers and colours, discover animals and shapes, and explore easy words through playful interactions. The activities are designed with clear instructions and large touch-friendly controls for phones, tablets and computers. No app download is needed.
+    </p>
+    <div class="kids-home-actions">
+     <a class="kids-home-button" href="/kids-learning-games/">
+      Browse Kids Games <span aria-hidden="true">→</span>
+     </a>
+     <span class="kids-home-note">A separate collection for curious young learners</span>
+    </div>
+   </div>
+
+   <div class="kids-home-art" aria-hidden="true">
+    <div class="kids-home-tile">A</div>
+    <div class="kids-home-tile">1</div>
+    <div class="kids-home-tile">★</div>
+    <div class="kids-home-tile">B</div>
+   </div>
+  </div>
  </div>
 </section>
 
@@ -454,7 +614,7 @@
    <article class="game-card" data-category="shooter arcade" data-name="zombie apocalypse 3d zombie survival action">
     <a class="game-card-link" href="/games/zombie-apocalypse-3d.html" aria-label="Play Zombie Apocalypse 3D">
      <div class="game-art art-action"><span class="art-label">3D SURVIVAL</span><div class="racing-art-icon">🧟</div><span class="art-corner">26</span></div>
-     <div class="game-card-body"><div class="game-meta"><span>SURVIVAL</span><span class="available-label">PLAY NOW</span></div><h3>Zombie Apocalypse 3D</h3><p>Face waves of undead enemies, stay alert and fight to survive a 3D apocalypse.</p><span class="card-status card-play">Play game <span>→</span></span></div>
+     <div class="game-card-body"><div class="game-meta"><span>SHOOTER</span><span class="available-label">PLAY NOW</span></div><h3>Zombie Apocalypse 3D</h3><p>Face waves of undead enemies, stay alert and fight to survive a 3D apocalypse.</p><span class="card-status card-play">Play game <span>→</span></span></div>
     </a>
    </article>
 
@@ -630,7 +790,7 @@
   <div>
    <div class="section-kicker">A LITTLE ABOUT PLAYZONE</div>
    <h2>Good games. Simple moments.</h2>
-   <p>PlayZone brings together free browser games that are easy to discover and enjoyable to play. Explore classic challenges, test your memory, solve puzzles, enjoy shooting action and take a driving challenge on the device you already use.</p>
+   <p>PlayZone brings together free browser games that are easy to discover and enjoyable to play. Explore classic challenges, test your memory, solve puzzles, enjoy shooting action and take a driving challenge on the device you already use. Our separate Kids Learning Games area also offers simple educational activities for young learners.</p>
   </div>
   <a class="text-link" href="#games">Start playing <span>✦</span></a>
  </div>
@@ -645,7 +805,7 @@
     <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
     <span>play<span class="brand-accent">zone</span></span>
    </a>
-   <p>Free browser games for curious minds and playful breaks. Explore arcade challenges, classic games, brain puzzles, shooting action and racing games on your phone, tablet or computer.</p>
+   <p>Free browser games for curious minds and playful breaks. Explore arcade challenges, classic games, brain puzzles, shooting action and racing games on your phone, tablet or computer. Discover our separate Kids Learning Games collection for playful early learning.</p>
   </div>
 
   <div class="footer-links">
@@ -653,6 +813,7 @@
    <a href="/#games">All Games</a>
    <a href="/#categories">Game Categories</a>
    <a href="/#game-guide">Game Guide & FAQs</a>
+   <a href="/kids-learning-games/">Kids Learning Games</a>
    <a href="/#about">About PlayZone</a>
   </div>
 
