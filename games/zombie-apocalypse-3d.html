@@ -1,0 +1,902 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Zombie Apocalypse 3D - Free Online Zombie Survival Shooter | PlayZone</title>
+<meta name="description" content="Survive zombie waves in Zombie Apocalypse 3D. Aim, shoot, reload, collect ammo and fight your way through a dangerous 3D zombie apocalypse. Play free on PlayZone.">
+<meta name="theme-color" content="#080d19">
+<link rel="canonical" href="https://playzone-6rp.pages.dev/games/zombie-apocalypse-3d.html">
+<meta property="og:title" content="Zombie Apocalypse 3D | PlayZone">
+<meta property="og:description" content="Fight zombie waves in this free 3D survival shooter.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://playzone-6rp.pages.dev/games/zombie-apocalypse-3d.html">
+
+<script type="application/ld+json">
+{
+ "@context":"https://schema.org",
+ "@type":"VideoGame",
+ "name":"Zombie Apocalypse 3D",
+ "genre":["Action","Shooter","Survival"],
+ "gamePlatform":"Web Browser",
+ "applicationCategory":"Game",
+ "operatingSystem":"Any",
+ "description":"A browser-based 3D zombie survival shooter featuring waves, aiming, weapons, ammunition and health.",
+ "url":"https://playzone-6rp.pages.dev/games/zombie-apocalypse-3d.html",
+ "author":{"@type":"Organization","name":"PlayZone"}
+}
+</script>
+
+<script type="importmap">
+{
+ "imports":{
+  "three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+ }
+}
+</script>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080d19;color:#fff;font-family:Arial,sans-serif}
+button{font:inherit;cursor:pointer}
+.top{height:60px;padding:0 5%;display:flex;align-items:center;justify-content:space-between;background:#0d1629;border-bottom:1px solid #263653}
+.logo{font-size:22px;font-weight:900}.logo span{color:#60a5fa}
+.top a{color:#b7c9e8;text-decoration:none;font-size:13px}
+main{max-width:1200px;margin:auto;padding:18px 14px}
+.heading{text-align:center;margin:4px 0 18px}
+.heading h1{font-size:clamp(27px,5vw,40px);margin:0}
+.heading p{font-size:14px;color:#aebbd0}
+.game{position:relative;overflow:hidden;border:1px solid #394c6e;border-radius:15px;background:#080d19;box-shadow:0 15px 40px #0008}
+#world{height:640px;width:100%;position:relative;touch-action:none}
+#world canvas{display:block;width:100%;height:100%}
+.hud{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;gap:7px;pointer-events:none;z-index:2}
+.stat{padding:8px 12px;min-width:68px;text-align:center;border-radius:9px;background:#091326df;border:1px solid #7185a955}
+.stat small{display:block;font-size:10px;color:#aabbd6;text-transform:uppercase}
+.stat strong{font-size:17px}
+#health{color:#ff5f70}#ammo{color:#ffd36b}
+.crosshair{position:absolute;left:50%;top:50%;width:28px;height:28px;transform:translate(-50%,-50%);pointer-events:none;z-index:2}
+.crosshair:before,.crosshair:after{content:"";position:absolute;background:#fff;box-shadow:0 0 5px #000}
+.crosshair:before{width:2px;height:24px;left:13px;top:2px}
+.crosshair:after{height:2px;width:24px;left:2px;top:13px}
+.hitmark{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:32px;color:#ff5555;opacity:0;pointer-events:none;z-index:3}
+.message{position:absolute;top:72px;left:50%;transform:translateX(-50%);padding:8px 15px;border-radius:30px;background:#101d34e8;border:1px solid #52688d;font-size:13px;z-index:3;white-space:nowrap;display:none}
+.overlay{position:absolute;inset:0;background:#030812df;z-index:5;display:flex;align-items:center;justify-content:center;padding:15px}
+.modal{width:min(440px,100%);padding:26px;border:1px solid #50668e;border-radius:17px;background:linear-gradient(145deg,#1a2a43,#101729);text-align:center}
+.modal h2{font-size:28px;margin:8px 0}
+.modal p{color:#c0cde1;font-size:14px;line-height:1.65}
+.primary{border:0;border-radius:10px;padding:13px 25px;background:linear-gradient(110deg,#3283ff,#7552e8);color:white;font-weight:bold;margin:8px}
+.controls{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;padding:13px;background:#0c1629}
+.ctrl{border:1px solid #40577c;background:#192a48;color:white;border-radius:11px;padding:13px 17px;min-width:60px;min-height:48px;user-select:none;touch-action:none}
+.ctrl:active{background:#326ee8}
+.ctrl.fire{background:#8c2435;border-color:#e65a6b;font-weight:bold;min-width:90px}
+.ctrl.reload{background:#59451d;border-color:#ae8b3e}
+.mobile-note{text-align:center;color:#8e9eb9;font-size:11px;padding:5px}
+.actions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;padding:12px}
+.actions button{background:#172541;color:#fff;border:1px solid #3a4f74;border-radius:9px;padding:9px 15px;font-size:13px}
+.info{margin-top:24px;padding:22px;background:#101a2d;border:1px solid #2b3c5b;border-radius:14px;color:#c3cfe1;line-height:1.7}
+.info h2,.info h3{color:#fff}
+.info a{color:#a5c0ff}
+.footer{text-align:center;padding:24px;color:#8493ad;font-size:12px}
+.loading{position:absolute;inset:0;background:#071020;z-index:8;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px}
+.loading p{color:#aabbd0;font-size:13px}
+.bar{height:7px;width:230px;background:#273752;border-radius:8px;overflow:hidden;margin:auto}
+.bar i{display:block;width:0;height:100%;background:#448aff}
+@media(max-width:600px){
+ main{padding:10px 6px}
+ #world{height:490px}
+ .top{height:54px}
+ .hud{top:6px;left:5px;right:5px;gap:4px}
+ .stat{padding:6px 5px;min-width:50px}
+ .stat small{font-size:9px}.stat strong{font-size:13px}
+ .modal{padding:19px}
+ .ctrl{min-width:51px;padding:11px}
+}
+@media(max-width:380px){#world{height:430px}.stat{min-width:43px;padding:5px 2px}}
+</style>
+</head>
+
+<body>
+<header class="top">
+ <div class="logo">PLAY<span>ZONE</span></div>
+ <a href="../index.html">← Back to Games</a>
+</header>
+
+<main>
+ <div class="heading">
+  <h1>🧟 Zombie Apocalypse 3D</h1>
+  <p>Survive the outbreak. Fight the horde. Stay alive!</p>
+ </div>
+
+ <section class="game">
+  <div id="world">
+   <div class="hud">
+    <div class="stat"><small>Health</small><strong id="health">100%</strong></div>
+    <div class="stat"><small>Wave</small><strong id="wave">1</strong></div>
+    <div class="stat"><small>Kills</small><strong id="kills">0</strong></div>
+    <div class="stat"><small>Ammo</small><strong id="ammo">12 / 60</strong></div>
+    <div class="stat"><small>Score</small><strong id="score">0</strong></div>
+   </div>
+   <div class="crosshair"></div>
+   <div class="hitmark" id="hitmark">×</div>
+   <div class="message" id="message"></div>
+
+   <div class="loading" id="loading">
+    <div>
+     <h2>Preparing Survival Zone</h2>
+     <p id="loadText">Starting 3D engine...</p>
+     <div class="bar"><i id="loadBar"></i></div>
+    </div>
+   </div>
+
+   <div class="overlay" id="overlay">
+    <div class="modal">
+     <div style="font-size:44px">🧟</div>
+     <h2 id="modalTitle">ZOMBIE APOCALYPSE</h2>
+     <p id="modalText">The city has fallen. Survive the zombie waves, aim carefully and protect yourself.</p>
+     <button class="primary" id="startBtn">START SURVIVAL</button>
+     <p style="font-size:11px">WASD Move · Mouse Aim · Click Shoot · R Reload · Shift Sprint · P Pause</p>
+    </div>
+   </div>
+  </div>
+
+  <div class="controls">
+   <button class="ctrl" id="forward">▲</button>
+   <button class="ctrl" id="left">◀</button>
+   <button class="ctrl" id="back">▼</button>
+   <button class="ctrl" id="right">▶</button>
+   <button class="ctrl fire" id="fire">FIRE</button>
+   <button class="ctrl reload" id="reload">RELOAD</button>
+  </div>
+  <div class="mobile-note">Mobile: Use movement buttons, drag the game screen to aim, and hold FIRE to shoot.</div>
+
+  <div class="actions">
+   <button id="pauseBtn">Ⅱ Pause</button>
+   <button id="soundBtn">🔊 Sound ON</button>
+   <button id="restartBtn">↻ Restart</button>
+   <button id="fullBtn">⛶ Fullscreen</button>
+  </div>
+ </section>
+
+ <article class="info">
+  <h2>How to Play Zombie Apocalypse 3D</h2>
+  <p>Enter a dangerous abandoned city and fight against waves of zombies. Aim for the enemies, shoot before they reach you, and survive as long as possible. Every new wave brings more enemies.</p>
+
+  <h3>Controls</h3>
+  <ul>
+   <li><b>WASD / Arrow keys:</b> Move around the survival zone.</li>
+   <li><b>Mouse:</b> Aim your weapon.</li>
+   <li><b>Left mouse button:</b> Shoot.</li>
+   <li><b>R:</b> Reload your weapon.</li>
+   <li><b>Shift:</b> Sprint.</li>
+   <li><b>P:</b> Pause or resume.</li>
+  </ul>
+
+  <h3>Survival Tips</h3>
+  <ul>
+   <li>Keep moving so zombies cannot surround you.</li>
+   <li>Aim at the head to deal extra damage.</li>
+   <li>Reload when you have a safe distance.</li>
+   <li>Prioritize zombies that are closest to you.</li>
+  </ul>
+
+  <h3>Frequently Asked Questions</h3>
+  <p><b>Is the game free?</b><br>Yes. Play directly in your browser.</p>
+  <p><b>Can I play on mobile?</b><br>Yes. The game includes touch movement, aiming and shooting controls.</p>
+  <p><b>Does the difficulty increase?</b><br>Yes. Zombie waves become progressively larger and more challenging.</p>
+
+  <h3>More Free Games</h3>
+  <p>Visit <a href="../index.html">PlayZone</a> and explore <a href="space-shooter.html">Space Shooter</a>, <a href="chicken-invaders.html">Chicken Invaders</a>, <a href="fps-target-shooter.html">FPS Target Shooter</a> and <a href="commando-mission.html">Commando Mission</a>.</p>
+ </article>
+</main>
+<div class="footer">© 2026 PlayZone · Free Online Browser Games</div>
+
+<script type="module">
+import * as THREE from "three";
+
+const $=id=>document.getElementById(id);
+const world=$("world");
+
+let scene,camera,renderer,clock;
+let state="menu";
+let zombies=[],bullets=[],decorations=[];
+let wave=1,kills=0,score=0,health=100;
+let magazine=12,reserve=60;
+const MAG_SIZE=12;
+let reloading=false,reloadTimer=0;
+let spawnTimer=0,damageTimer=0,fireTimer=0;
+let yaw=0,pitch=0;
+let elapsed=0,lastHud=0;
+let soundEnabled=true,audioCtx=null;
+let mouseDown=false;
+let mobileAim=false,lastTouchX=0,lastTouchY=0;
+let keys={};
+let moveButtons={forward:false,back:false,left:false,right:false};
+let player=new THREE.Vector3(0,0,8);
+let messageTimer=0;
+
+const raycaster=new THREE.Raycaster();
+const clockDelta=new THREE.Clock();
+
+const zombieMeshes=[];
+const zombieMaterial=new THREE.MeshStandardMaterial({
+ color:0x688b59,roughness:.9
+});
+const zombieDark=new THREE.MeshStandardMaterial({
+ color:0x384f39,roughness:.95
+});
+const zombieSkin=new THREE.MeshStandardMaterial({
+ color:0x829b64,roughness:.9
+});
+const buildingMat=new THREE.MeshStandardMaterial({
+ color:0x293546,roughness:1
+});
+const concreteMat=new THREE.MeshStandardMaterial({
+ color:0x505b65,roughness:1
+});
+
+const geo={
+ sphere:new THREE.SphereGeometry(1,12,10),
+ body:new THREE.BoxGeometry(.72,1.05,.42),
+ head:new THREE.SphereGeometry(.28,12,10),
+ limb:new THREE.BoxGeometry(.22,.76,.25),
+ ground:new THREE.PlaneGeometry(180,180),
+ bullet:new THREE.SphereGeometry(.055,8,8)
+};
+
+function progress(text,pct){
+ $("loadText").textContent=text;
+ $("loadBar").style.width=pct+"%";
+}
+
+function box(parent,w,h,d,mat,x,y,z){
+ const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);
+ m.position.set(x,y,z);
+ parent.add(m);
+ return m;
+}
+
+function init(){
+ scene=new THREE.Scene();
+ scene.background=new THREE.Color(0x657485);
+ scene.fog=new THREE.Fog(0x657485,25,90);
+
+ camera=new THREE.PerspectiveCamera(75,1,.1,120);
+ camera.position.set(player.x,1.75,player.z);
+
+ renderer=new THREE.WebGLRenderer({
+  antialias:false,
+  powerPreference:"high-performance"
+ });
+ renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.25));
+ renderer.outputColorSpace=THREE.SRGBColorSpace;
+ renderer.toneMapping=THREE.ACESFilmicToneMapping;
+ renderer.toneMappingExposure=1.2;
+ world.appendChild(renderer.domElement);
+
+ scene.add(new THREE.HemisphereLight(0xc9d8e9,0x303b38,2));
+ const sun=new THREE.DirectionalLight(0xffe1b4,2.2);
+ sun.position.set(-12,20,8);
+ scene.add(sun);
+
+ const fill=new THREE.PointLight(0x6e9fff,30,50);
+ fill.position.set(0,8,-15);
+ scene.add(fill);
+
+ const ground=new THREE.Mesh(geo.ground,new THREE.MeshStandardMaterial({
+  color:0x3b4647,roughness:1
+ }));
+ ground.rotation.x=-Math.PI/2;
+ ground.position.y=-.05;
+ scene.add(ground);
+
+ createCity();
+ createWeapon();
+ resize();
+ window.addEventListener("resize",resize);
+}
+
+function resize(){
+ if(!renderer||!camera)return;
+ const w=world.clientWidth,h=world.clientHeight;
+ camera.aspect=w/h;
+ camera.updateProjectionMatrix();
+ renderer.setSize(w,h,false);
+}
+
+function createCity(){
+ // Main road
+ box(scene,18,.1,110,concreteMat,0,0,-28);
+
+ // Road markings
+ const lineMat=new THREE.MeshBasicMaterial({color:0xd3c9a6});
+ for(let z=10;z>-85;z-=9){
+  box(scene,.16,.025,3,lineMat,0,.065,z);
+ }
+
+ // Sidewalks
+ box(scene,3,.2,110,buildingMat,-10,.02,-28);
+ box(scene,3,.2,110,buildingMat,10,.02,-28);
+
+ // Buildings along both sides
+ for(let i=0;i<24;i++){
+  const z=12-i*4.3;
+  for(const side of [-1,1]){
+   const h=5+Math.random()*9;
+   const w=3+Math.random()*3;
+   const depth=3+Math.random()*3;
+   const x=side*(12+Math.random()*3);
+   const b=box(scene,w,h,depth,buildingMat,x,h/2,z);
+   b.material=buildingMat;
+
+   for(let y=1.4;y<h-1;y+=1.8){
+    for(let xx=-w/2+.6;xx<w/2-.3;xx+=1.25){
+     const windowMesh=box(scene,.55,.7,.035,
+      new THREE.MeshStandardMaterial({
+       color:Math.random()>.55?0x9a8b5e:0x263c4c,
+       emissive:Math.random()>.55?0x514225:0x050a10
+      }),
+      x+xx,y,z+depth/2+.025
+     );
+    }
+   }
+  }
+ }
+
+ // Street lamps
+ for(let z=10;z>-80;z-=12){
+  for(const side of [-1,1]){
+   const x=side*8.3;
+   box(scene,.12,4,.12,concreteMat,x,2,z);
+   box(scene,.8,.12,.35,new THREE.MeshStandardMaterial({
+    color:0xe1c987,emissive:0x443315
+   }),x,4,z);
+  }
+ }
+
+ // Rubble / crates
+ for(let i=0;i<24;i++){
+  const x=(Math.random()-.5)*16;
+  const z=-Math.random()*85;
+  if(Math.abs(x)<2&&z>-20)continue;
+  const size=.3+Math.random()*.8;
+  box(scene,size,size,size,concreteMat,x,size/2,z);
+ }
+
+ // distant perimeter
+ for(const side of [-1,1]){
+  box(scene,1,10,110,buildingMat,side*19,5,-28);
+ }
+}
+
+let weapon;
+
+function createWeapon(){
+ weapon=new THREE.Group();
+
+ const gunMat=new THREE.MeshStandardMaterial({
+  color:0x303944,metalness:.7,roughness:.28
+ });
+ const gripMat=new THREE.MeshStandardMaterial({color:0x161c23});
+
+ box(weapon,.17,.18,.65,gunMat,0,0,0);
+ box(weapon,.13,.32,.17,gripMat,0,-.2,.13);
+ box(weapon,.08,.08,.45,gunMat,0,.13,-.1);
+
+ weapon.position.set(.34,-.31,-.65);
+ camera.add(weapon);
+ scene.add(camera);
+}
+
+function createZombie(){
+ const root=new THREE.Group();
+ const body=new THREE.Mesh(geo.body,zombieMaterial);
+ body.position.y=1.05;
+ root.add(body);
+
+ const head=new THREE.Mesh(geo.head,zombieSkin);
+ head.position.set(0,1.8,0);
+ root.add(head);
+
+ const leftArm=new THREE.Mesh(geo.limb,zombieDark);
+ leftArm.position.set(-.5,1.05,-.05);
+ root.add(leftArm);
+
+ const rightArm=new THREE.Mesh(geo.limb,zombieDark);
+ rightArm.position.set(.5,1.05,-.05);
+ root.add(rightArm);
+
+ const leftLeg=new THREE.Mesh(geo.limb,zombieDark);
+ leftLeg.position.set(-.22,.38,0);
+ root.add(leftLeg);
+
+ const rightLeg=new THREE.Mesh(geo.limb,zombieDark);
+ rightLeg.position.set(.22,.38,0);
+ root.add(rightLeg);
+
+ const eyeMat=new THREE.MeshBasicMaterial({color:0xff2929});
+ for(const x of [-.105,.105]){
+  const eye=new THREE.Mesh(new THREE.SphereGeometry(.045,6,6),eyeMat);
+  eye.position.set(x,1.84,-.245);
+  root.add(eye);
+ }
+
+ root.userData={
+  hp:100,
+  speed:1.3+Math.random()*.45,
+  phase:Math.random()*6,
+  leftArm,rightArm,leftLeg,rightLeg,
+  head
+ };
+
+ scene.add(root);
+ zombies.push(root);
+ return root;
+}
+
+function spawnZombie(){
+ if(zombies.length>=24)return;
+
+ const z=createZombie();
+ const angle=Math.random()*Math.PI*2;
+ const radius=23+Math.random()*10;
+
+ z.position.set(
+  player.x+Math.sin(angle)*radius,
+  0,
+  player.z-Math.cos(angle)*radius
+ );
+
+ const hp=100+(wave-1)*18;
+ z.userData.hp=hp;
+ z.userData.speed=1.1+Math.random()*.35+wave*.07;
+}
+
+function showMessage(text,duration=1.5){
+ const el=$("message");
+ el.textContent=text;
+ el.style.display="block";
+ messageTimer=duration;
+}
+
+function sound(freq=450,duration=.08){
+ if(!soundEnabled)return;
+ try{
+  audioCtx=audioCtx||(new(window.AudioContext||window.webkitAudioContext)());
+  if(audioCtx.state==="suspended")audioCtx.resume();
+  const osc=audioCtx.createOscillator();
+  const gain=audioCtx.createGain();
+  osc.type="square";
+  osc.frequency.value=freq;
+  gain.gain.value=.035;
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+  osc.start();
+  gain.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+duration);
+  osc.stop(audioCtx.currentTime+duration);
+ }catch(e){}
+}
+
+function setCrosshairHit(){
+ const h=$("hitmark");
+ h.style.opacity=1;
+ setTimeout(()=>h.style.opacity=0,120);
+}
+
+function shoot(){
+ if(state!=="playing"||reloading||fireTimer>0)return;
+
+ if(magazine<=0){
+  showMessage("OUT OF AMMO — RELOAD!");
+  sound(150,.08);
+  return;
+ }
+
+ magazine--;
+ fireTimer=.22;
+ sound(100,.09);
+
+ weapon.position.z=-.48;
+ setTimeout(()=>{
+  if(weapon)weapon.position.z=-.65;
+ },65);
+
+ raycaster.setFromCamera(new THREE.Vector2(0,0),camera);
+
+ const all=[];
+ for(const z of zombies){
+  z.traverse(obj=>{
+   if(obj.isMesh){
+    obj.userData.zombieOwner=z;
+    all.push(obj);
+   }
+  });
+ }
+
+ const hits=raycaster.intersectObjects(all,false);
+
+ if(hits.length){
+  const hit=hits[0];
+  const zombie=hit.object.userData.zombieOwner;
+
+  if(zombie){
+   const isHead=hit.object===zombie.userData.head;
+   const damage=isHead?100:45;
+
+   zombie.userData.hp-=damage;
+   setCrosshairHit();
+   sound(isHead?900:600,.04);
+
+   if(zombie.userData.hp<=0){
+    scene.remove(zombie);
+    zombies=zombies.filter(z=>z!==zombie);
+    kills++;
+    score+=isHead?150:100;
+    sound(700,.12);
+    if(kills%5===0){
+     health=Math.min(100,health+5);
+     showMessage("ZOMBIE ELIMINATED · +5 HEALTH");
+    }
+   }
+  }
+ }
+
+ updateHUD();
+}
+
+function reload(){
+ if(state!=="playing"||reloading)return;
+ if(magazine>=MAG_SIZE||reserve<=0)return;
+
+ reloading=true;
+ reloadTimer=1.35;
+ showMessage("RELOADING...");
+ sound(260,.06);
+}
+
+function finishReload(){
+ const needed=MAG_SIZE-magazine;
+ const amount=Math.min(needed,reserve);
+ magazine+=amount;
+ reserve-=amount;
+ reloading=false;
+ showMessage("RELOADED");
+ sound(500,.07);
+ updateHUD();
+}
+
+function updateHUD(){
+ $("health").textContent=Math.max(0,Math.ceil(health))+"%";
+ $("wave").textContent=wave;
+ $("kills").textContent=kills;
+ $("ammo").textContent=magazine+" / "+reserve;
+ $("score").textContent=score;
+}
+
+function removeZombie(z){
+ scene.remove(z);
+ zombies=zombies.filter(item=>item!==z);
+}
+
+function updateZombies(dt){
+ for(const z of [...zombies]){
+  const dx=player.x-z.position.x;
+  const dz=player.z-z.position.z;
+  const distance=Math.hypot(dx,dz);
+
+  if(distance>.95){
+   const step=z.userData.speed*dt;
+   z.position.x+=(dx/distance)*step;
+   z.position.z+=(dz/distance)*step;
+  }
+
+  z.rotation.y=Math.atan2(dx,dz);
+  z.userData.phase+=dt*7;
+
+  const swing=Math.sin(z.userData.phase)*.55;
+  z.userData.leftArm.rotation.x=swing;
+  z.userData.rightArm.rotation.x=-swing;
+  z.userData.leftLeg.rotation.x=-swing;
+  z.userData.rightLeg.rotation.x=swing;
+
+  if(distance<1.6&&damageTimer<=0){
+   health-=12;
+   damageTimer=1;
+   showMessage("YOU ARE UNDER ATTACK!");
+   sound(90,.15);
+
+   if(health<=0){
+    health=0;
+    updateHUD();
+    gameOver();
+    return;
+   }
+  }
+ }
+}
+
+function updatePlayer(dt){
+ let forward=0,side=0;
+
+ if(keys.KeyW||keys.ArrowUp||moveButtons.forward)forward+=1;
+ if(keys.KeyS||keys.ArrowDown||moveButtons.back)forward-=1;
+ if(keys.KeyA||keys.ArrowLeft||moveButtons.left)side-=1;
+ if(keys.KeyD||keys.ArrowRight||moveButtons.right)side+=1;
+
+ const length=Math.hypot(forward,side);
+ if(length>0){
+  forward/=length;
+  side/=length;
+
+  const sprint=keys.ShiftLeft||keys.ShiftRight?1.65:1;
+  const speed=6.2*sprint;
+
+  player.x+=(Math.cos(yaw)*side+Math.sin(yaw)*forward)*speed*dt;
+  player.z+=(-Math.sin(yaw)*side-Math.cos(yaw)*forward)*speed*dt;
+ }
+
+ player.x=THREE.MathUtils.clamp(player.x,-7.5,7.5);
+ player.z=THREE.MathUtils.clamp(player.z,-90,14);
+
+ camera.position.set(player.x,1.75,player.z);
+ camera.rotation.order="YXZ";
+ camera.rotation.y=yaw;
+ camera.rotation.x=pitch;
+}
+
+function update(dt){
+ if(state!=="playing")return;
+
+ elapsed+=dt;
+ damageTimer=Math.max(0,damageTimer-dt);
+ fireTimer=Math.max(0,fireTimer-dt);
+
+ if(messageTimer>0){
+  messageTimer-=dt;
+  if(messageTimer<=0)$("message").style.display="none";
+ }
+
+ updatePlayer(dt);
+ updateZombies(dt);
+
+ if(reloading){
+  reloadTimer-=dt;
+  if(reloadTimer<=0)finishReload();
+ }
+
+ spawnTimer-=dt;
+
+ if(spawnTimer<=0){
+  spawnZombie();
+  spawnTimer=Math.max(.45,1.65-wave*.07);
+ }
+
+ if(kills>=wave*6){
+  wave++;
+  score+=250;
+  showMessage("WAVE "+wave+" — THE HORDE IS GROWING!");
+  for(let i=0;i<Math.min(3,wave);i++)spawnZombie();
+ }
+
+ if(mouseDown&&fireTimer<=0)shoot();
+
+ lastHud+=dt;
+ if(lastHud>.15){
+  updateHUD();
+  lastHud=0;
+ }
+}
+
+function gameOver(){
+ if(state!=="playing")return;
+ state="over";
+ mouseDown=false;
+
+ $("modalTitle").textContent="YOU WERE OVERRUN";
+ $("modalText").innerHTML=
+  "Survival ended.<br>"+
+  "Wave reached: <b>"+wave+"</b><br>"+
+  "Zombies eliminated: <b>"+kills+"</b><br>"+
+  "Final score: <b>"+score+"</b><br><br>"+
+  "Can you survive longer next time?";
+
+ $("startBtn").textContent="TRY AGAIN";
+ $("overlay").style.display="flex";
+}
+
+function reset(){
+ for(const z of zombies)scene.remove(z);
+ zombies=[];
+
+ for(const b of bullets)scene.remove(b);
+ bullets=[];
+
+ player.set(0,0,8);
+ yaw=0;
+ pitch=0;
+ wave=1;
+ kills=0;
+ score=0;
+ health=100;
+ magazine=MAG_SIZE;
+ reserve=60;
+ reloading=false;
+ reloadTimer=0;
+ damageTimer=0;
+ spawnTimer=1;
+ fireTimer=0;
+ elapsed=0;
+
+ updateHUD();
+}
+
+function start(){
+ reset();
+ state="playing";
+ $("overlay").style.display="none";
+ showMessage("SURVIVE THE FIRST WAVE!");
+ renderer.domElement.requestPointerLock?.();
+}
+
+function pause(){
+ if(state==="playing"){
+  state="paused";
+  mouseDown=false;
+  document.exitPointerLock?.();
+  $("modalTitle").textContent="PAUSED";
+  $("modalText").textContent="Your survival mission is paused.";
+  $("startBtn").textContent="RESUME";
+  $("overlay").style.display="flex";
+ }else if(state==="paused"){
+  state="playing";
+  $("overlay").style.display="none";
+ }
+}
+
+function bindMovement(id,key){
+ const el=$(id);
+ const press=e=>{
+  e.preventDefault();
+  moveButtons[key]=true;
+ };
+ const release=e=>{
+  e.preventDefault();
+  moveButtons[key]=false;
+ };
+ el.addEventListener("pointerdown",press);
+ el.addEventListener("pointerup",release);
+ el.addEventListener("pointerleave",release);
+ el.addEventListener("pointercancel",release);
+}
+
+function controls(){
+ window.addEventListener("keydown",e=>{
+  keys[e.code]=true;
+  if(e.code==="KeyR")reload();
+  if(e.code==="KeyP"||e.code==="Escape")pause();
+ });
+ window.addEventListener("keyup",e=>keys[e.code]=false);
+
+ renderer.domElement.addEventListener("click",()=>{
+  if(state==="playing"&&document.pointerLockElement!==renderer.domElement){
+   renderer.domElement.requestPointerLock?.();
+  }
+ });
+
+ document.addEventListener("mousemove",e=>{
+  if(state!=="playing"||document.pointerLockElement!==renderer.domElement)return;
+  yaw-=e.movementX*.0022;
+  pitch-=e.movementY*.0022;
+  pitch=THREE.MathUtils.clamp(pitch,-1.05,1.05);
+ });
+
+ renderer.domElement.addEventListener("mousedown",e=>{
+  if(e.button===0&&state==="playing")mouseDown=true;
+ });
+ window.addEventListener("mouseup",()=>mouseDown=false);
+
+ // Touch aiming: drag across the screen
+ renderer.domElement.addEventListener("touchstart",e=>{
+  if(state!=="playing")return;
+  if(e.touches.length){
+   lastTouchX=e.touches[0].clientX;
+   lastTouchY=e.touches[0].clientY;
+   mobileAim=true;
+  }
+ },{passive:true});
+
+ renderer.domElement.addEventListener("touchmove",e=>{
+  if(!mobileAim||state!=="playing"||!e.touches.length)return;
+  const t=e.touches[0];
+  const dx=t.clientX-lastTouchX;
+  const dy=t.clientY-lastTouchY;
+  yaw-=dx*.006;
+  pitch=THREE.MathUtils.clamp(pitch-dy*.005,-1.05,1.05);
+  lastTouchX=t.clientX;
+  lastTouchY=t.clientY;
+ },{passive:true});
+
+ renderer.domElement.addEventListener("touchend",()=>{
+  mobileAim=false;
+ },{passive:true});
+
+ bindMovement("forward","forward");
+ bindMovement("back","back");
+ bindMovement("left","left");
+ bindMovement("right","right");
+
+ $("fire").addEventListener("pointerdown",e=>{
+  e.preventDefault();
+  mouseDown=true;
+  shoot();
+ });
+ window.addEventListener("pointerup",()=>mouseDown=false);
+ $("reload").addEventListener("pointerdown",e=>{
+  e.preventDefault();
+  reload();
+ });
+
+ $("startBtn").onclick=()=>{
+  if(state==="paused"){
+   state="playing";
+   $("overlay").style.display="none";
+  }else start();
+ };
+
+ $("pauseBtn").onclick=pause;
+ $("restartBtn").onclick=start;
+
+ $("soundBtn").onclick=()=>{
+  soundEnabled=!soundEnabled;
+  $("soundBtn").textContent=soundEnabled?"🔊 Sound ON":"🔇 Sound OFF";
+ };
+
+ $("fullBtn").onclick=async()=>{
+  try{
+   if(!document.fullscreenElement){
+    await document.querySelector(".game").requestFullscreen();
+   }else{
+    await document.exitFullscreen();
+   }
+   resize();
+  }catch(e){console.warn(e)}
+ };
+
+ document.addEventListener("visibilitychange",()=>{
+  if(document.hidden&&state==="playing")pause();
+ });
+}
+
+function loop(){
+ requestAnimationFrame(loop);
+ const dt=Math.min(clockDelta.getDelta(),.04);
+ update(dt);
+ renderer.render(scene,camera);
+}
+
+async function initialize(){
+ try{
+  progress("Creating 3D survival environment...",20);
+  init();
+
+  progress("Building abandoned city...",55);
+  progress("Preparing zombie enemies...",80);
+
+  controls();
+  updateHUD();
+
+  $("loading").style.display="none";
+  $("overlay").style.display="flex";
+
+  state="menu";
+  loop();
+ }catch(err){
+  console.error(err);
+  $("loadText").textContent="Game could not start: "+err.message;
+ }
+}
+
+initialize();
+</script>
+</body>
+</html>
