@@ -1,0 +1,742 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Match the Same Letter Game for Kids | PlayZone</title>
+<meta name="description" content="Play Match the Same Letter, a free alphabet memory game for kids. Match uppercase and lowercase letters, improve memory and learn the English alphabet.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://playzone-6rp.pages.dev/kids-learning-games/match-same-letter.html">
+<meta name="theme-color" content="#10152b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"VideoGame",
+  "name":"Match the Same Letter",
+  "description":"A free alphabet memory matching game that helps children learn uppercase and lowercase letters.",
+  "genre":["Educational","Kids","Memory"],
+  "gamePlatform":["Web Browser","Mobile Browser"],
+  "url":"https://playzone-6rp.pages.dev/kids-learning-games/match-same-letter.html",
+  "isAccessibleForFree":true,
+  "publisher":{"@type":"Organization","name":"PlayZone"}
+}
+</script>
+
+<style>
+:root{
+--bg:#0d1226;--panel:#151d38;--panel2:#202b4d;
+--text:#f5f7ff;--muted:#aab4d0;--line:rgba(255,255,255,.11);
+--blue:#5278ff;--purple:#9b70ff;--cyan:#48d7e8;
+--green:#62dfa5;--red:#ff8293;--yellow:#ffd166;
+}
+*{box-sizing:border-box}
+body{
+margin:0;min-height:100vh;color:var(--text);
+background:radial-gradient(circle at 8% 0%,rgba(82,120,255,.17),transparent 30rem),
+radial-gradient(circle at 95% 15%,rgba(255,117,183,.1),transparent 25rem),var(--bg);
+font-family:"DM Sans",sans-serif;line-height:1.55
+}
+button,select{font:inherit}
+button{touch-action:manipulation}
+a{color:inherit;text-decoration:none}
+.container{width:min(1000px,calc(100% - 30px));margin:auto}
+.topbar{background:rgba(13,18,38,.9);border-bottom:1px solid var(--line);backdrop-filter:blur(15px)}
+.nav{min-height:66px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font:700 22px "Space Grotesk",sans-serif}
+.brand-icon{width:37px;height:37px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(135deg,var(--blue),var(--purple))}
+.back-link{color:#b9c7ff;font-size:13px;font-weight:700}
+.heading{text-align:center;padding:38px 0 22px}
+.eyebrow{display:inline-block;padding:6px 13px;color:#8cecf5;background:rgba(72,215,232,.08);border:1px solid rgba(72,215,232,.23);border-radius:30px;font-size:11px;font-weight:800;letter-spacing:1px}
+h1,h2,h3{font-family:"Space Grotesk",sans-serif;line-height:1.15}
+h1{margin:15px 0 9px;font-size:clamp(31px,5vw,47px);letter-spacing:-1.8px}
+.gradient{background:linear-gradient(100deg,#72dff0,#9b8cff,#ff8cc6);color:transparent;background-clip:text;-webkit-background-clip:text}
+.heading p{max-width:650px;margin:auto;color:var(--muted);font-size:14px}
+.game-shell{overflow:hidden;margin:12px auto 30px;border:1px solid var(--line);border-radius:24px;background:rgba(21,29,56,.94);box-shadow:0 25px 80px rgba(0,0,0,.22)}
+.game-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.025)}
+.game-name{font-size:14px;font-weight:800}
+.round-name{font-size:12px;color:var(--muted)}
+.stats{display:flex;gap:8px;flex-wrap:wrap}
+.stat{padding:7px 11px;border:1px solid var(--line);border-radius:11px;background:rgba(255,255,255,.04);color:var(--muted);font-size:12px}
+.stat strong{color:white;margin-left:4px}
+.settings-area{padding:17px 18px 0}
+.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.setting-box{padding:13px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.025)}
+.setting-box label{display:block;margin-bottom:7px;color:var(--muted);font-size:11px;font-weight:800}
+.setting-box select{width:100%;min-height:40px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;color:white;background:var(--panel2)}
+.progress-wrap{padding:16px 20px 0}
+.progress-info{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-bottom:7px}
+.progress-track{height:8px;overflow:hidden;border-radius:20px;background:rgba(255,255,255,.08)}
+.progress-fill{height:100%;width:0;border-radius:20px;background:linear-gradient(90deg,var(--cyan),var(--purple));transition:width .3s}
+.game-content{padding:24px clamp(14px,4vw,36px) 30px;text-align:center}
+.instruction-box{max-width:700px;margin:0 auto 20px;padding:19px 15px;border:1px solid rgba(155,112,255,.25);border-radius:18px;background:linear-gradient(120deg,rgba(82,120,255,.12),rgba(155,112,255,.1))}
+.instruction-label{color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:1.3px}
+.instruction-title{margin:8px 0;font:700 clamp(19px,4vw,25px) "Space Grotesk",sans-serif}
+.instruction-text{margin:0;color:var(--muted);font-size:13px}
+.mode-description{display:inline-block;margin-top:10px;padding:6px 11px;border:1px solid var(--line);border-radius:20px;background:rgba(255,255,255,.04);font-size:11px;color:#d3dcf9}
+.memory-board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:650px;margin:24px auto}
+.memory-card{
+position:relative;min-height:110px;border:0;border-radius:16px;
+background:transparent;perspective:700px;cursor:pointer;
+}
+.card-inner{
+position:absolute;inset:0;transition:transform .4s;
+transform-style:preserve-3d;
+}
+.memory-card.flipped .card-inner,.memory-card.matched .card-inner{transform:rotateY(180deg)}
+.card-face{
+position:absolute;inset:0;display:grid;place-items:center;
+border:1px solid var(--line);border-radius:16px;
+backface-visibility:hidden;-webkit-backface-visibility:hidden;
+}
+.card-back{background:linear-gradient(135deg,#354c9c,#6243a0);font:700 35px "Space Grotesk",sans-serif;color:white}
+.card-front{transform:rotateY(180deg);background:linear-gradient(135deg,#273a6d,#34477b);font:700 clamp(34px,7vw,52px) "Space Grotesk",sans-serif;color:white;border:2px solid rgba(72,215,232,.3)}
+.memory-card.matched .card-front{border-color:var(--green);background:linear-gradient(135deg,#164c4b,#24685b);color:#b7ffe0}
+.memory-card:disabled{cursor:default}
+.memory-card:focus-visible{outline:3px solid var(--yellow);outline-offset:4px}
+.memory-card.wrong .card-front{border-color:var(--red)}
+.feedback{min-height:52px;max-width:680px;display:flex;align-items:center;justify-content:center;margin:15px auto 0;padding:10px 14px;border-radius:13px;color:var(--muted);font-size:14px;font-weight:700}
+.feedback.good{color:#9dffd0;background:rgba(98,223,165,.09)}
+.feedback.try{color:#ffc0c8;background:rgba(255,130,147,.08)}
+.feedback.neutral{color:#c4d0f4;background:rgba(255,255,255,.04)}
+.action-row{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:17px}
+.control-btn{padding:10px 15px;border:1px solid var(--line);border-radius:12px;color:white;background:rgba(255,255,255,.07);font-weight:800;cursor:pointer;transition:transform .15s,background .15s}
+.control-btn:hover{transform:translateY(-2px);background:rgba(255,255,255,.13)}
+.control-btn.primary{border:0;background:linear-gradient(120deg,var(--blue),var(--purple))}
+.control-btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.control-btn:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+.hint-box{max-width:650px;margin:15px auto 0;padding:12px 15px;border:1px solid rgba(255,209,102,.2);border-radius:12px;background:rgba(255,209,102,.06);color:#f6d98e;font-size:13px;text-align:left}
+.voice-panel{margin-top:24px;padding:17px;border:1px solid var(--line);border-radius:17px;background:rgba(255,255,255,.025);text-align:left}
+.voice-panel h3{margin:0 0 5px;font-size:16px}
+.voice-panel p{margin:0 0 13px;color:var(--muted);font-size:12px}
+.voice-controls{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end}
+.field label{display:block;margin-bottom:5px;color:var(--muted);font-size:11px;font-weight:700}
+.field select{width:100%;min-height:41px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;color:white;background:var(--panel2)}
+.voice-status{margin-top:10px;color:var(--muted);font-size:11px}
+.how-panel{margin:0 auto 45px;padding:24px;border:1px solid var(--line);border-radius:20px;background:rgba(255,255,255,.025)}
+.how-panel h2{margin:0 0 12px;font-size:23px}
+.how-panel p,.how-panel li{color:var(--muted);font-size:14px}
+.how-panel ul{padding-left:20px;margin-bottom:0}
+footer{padding:22px 0;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+.footer-inner{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+footer a{color:#c4ceeb}
+.modal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(5,8,20,.8);backdrop-filter:blur(8px)}
+.modal.show{display:flex}
+.modal-card{width:min(430px,100%);padding:30px;border:1px solid var(--line);border-radius:24px;background:#192342;text-align:center;box-shadow:0 20px 70px rgba(0,0,0,.4)}
+.modal-star{font-size:55px}
+.modal-card h2{margin:9px 0;font-size:28px}
+.modal-card p{color:var(--muted)}
+.modal-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:9px}
+@media(max-width:650px){
+.container{width:calc(100% - 22px)}
+.nav{min-height:59px}.brand{font-size:19px}
+.heading{padding-top:27px}
+.game-top{padding:13px}.stats{width:100%}
+.stat{flex:1;text-align:center}
+.settings-grid{grid-template-columns:1fr}
+.game-content{padding:17px 11px 22px}
+.memory-board{gap:8px;margin:18px auto}
+.memory-card{min-height:82px}
+.card-face{border-radius:12px}
+.card-back{font-size:28px}
+.card-front{font-size:35px}
+.voice-controls{grid-template-columns:1fr}
+.how-panel{padding:19px}
+}
+@media(max-width:380px){
+.memory-card{min-height:70px}
+.memory-board{gap:6px}
+.card-front{font-size:30px}
+}
+@media(prefers-reduced-motion:reduce){
+*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+
+<body>
+<header class="topbar">
+<div class="container nav">
+<a class="brand" href="/"><span class="brand-icon">P</span> PlayZone</a>
+<a class="back-link" href="/kids-learning-games/">← All Kids Games</a>
+</div>
+</header>
+
+<main class="container">
+<section class="heading">
+<span class="eyebrow">🧠 KIDS LEARNING GAME</span>
+<h1>Match the <span class="gradient">Same Letter</span></h1>
+<p>Flip the cards, remember the letters and find matching pairs. Learn capital and small letters while having fun!</p>
+</section>
+
+<section class="game-shell">
+<div class="game-top">
+<div>
+<div class="game-name">🔤 Alphabet Memory Challenge</div>
+<div class="round-name" id="levelLabel">Easy Level · Find the pairs</div>
+</div>
+<div class="stats">
+<div class="stat">⭐ Stars <strong id="stars">0</strong></div>
+<div class="stat">✓ Matches <strong id="matches">0</strong></div>
+<div class="stat">🔄 Moves <strong id="moves">0</strong></div>
+</div>
+</div>
+
+<div class="settings-area">
+<div class="settings-grid">
+<div class="setting-box">
+<label for="levelSelect">DIFFICULTY LEVEL</label>
+<select id="levelSelect">
+<option value="easy">Easy · 4 pairs</option>
+<option value="medium">Medium · 6 pairs</option>
+<option value="hard">Hard · 8 pairs</option>
+</select>
+</div>
+<div class="setting-box">
+<label for="matchMode">MATCHING STYLE</label>
+<select id="matchMode">
+<option value="case">Capital ↔ Small letters</option>
+<option value="same">Same letter ↔ Same letter</option>
+</select>
+</div>
+</div>
+</div>
+
+<div class="progress-wrap">
+<div class="progress-info">
+<span>Matching progress</span>
+<span id="progressText">0 / 4 pairs</span>
+</div>
+<div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+</div>
+
+<div class="game-content">
+<div class="instruction-box">
+<div class="instruction-label">MEMORY CHALLENGE</div>
+<div class="instruction-title" id="questionTitle">Find all matching letter pairs!</div>
+<p class="instruction-text" id="questionHelp">Tap two cards to reveal their letters. Remember where each letter is hiding.</p>
+<div class="mode-description" id="modeDescription">A matches with a · B matches with b</div>
+</div>
+
+<div class="memory-board" id="memoryBoard" aria-label="Memory matching cards"></div>
+
+<div class="feedback neutral" id="feedback" role="status" aria-live="polite">
+Let's find the matching letters!
+</div>
+
+<div class="hint-box" id="hintBox" hidden></div>
+
+<div class="action-row">
+<button class="control-btn" id="hintButton" type="button">💡 Hint</button>
+<button class="control-btn primary" id="listenButton" type="button">🔊 Hear alphabet</button>
+<button class="control-btn" id="restartButton" type="button">↻ Restart game</button>
+</div>
+
+<div class="voice-panel">
+<h3>🔊 Voice & Accent Settings</h3>
+<p>Choose an English accent and available voice to hear letter names.</p>
+<div class="voice-controls">
+<div class="field">
+<label for="accentSelect">Accent preference</label>
+<select id="accentSelect">
+<option value="en-US">American English</option>
+<option value="en-GB">British English</option>
+</select>
+</div>
+<div class="field">
+<label for="voiceSelect">Available voice</label>
+<select id="voiceSelect"><option value="auto">Automatic best match</option></select>
+</div>
+<button class="control-btn primary" id="testVoiceButton" type="button">Test Voice</button>
+</div>
+<div class="voice-status" id="voiceStatus" aria-live="polite">Loading available voices...</div>
+</div>
+</div>
+</section>
+
+<section class="how-panel">
+<h2>How to play Match the Same Letter</h2>
+<ul>
+<li>Choose a difficulty level and matching style.</li>
+<li>Tap one card to reveal a hidden letter.</li>
+<li>Tap another card to find its matching letter.</li>
+<li>In Capital ↔ Small mode, match A with a, B with b, and so on.</li>
+<li>In Same Letter mode, match A with A or b with b.</li>
+<li>Find all pairs with as few moves as possible to earn more stars.</li>
+</ul>
+<p>Easy has 4 pairs, Medium has 6 pairs, and Hard has 8 pairs. Each new game shuffles the letters.</p>
+</section>
+</main>
+
+<div class="modal" id="finishModal" role="dialog" aria-modal="true" aria-labelledby="finishTitle">
+<div class="modal-card">
+<div class="modal-star">🏆</div>
+<h2 id="finishTitle">Memory Superstar!</h2>
+<p id="finishMessage"></p>
+<div class="modal-actions">
+<button class="control-btn primary" id="playAgainButton" type="button">Play Again</button>
+<button class="control-btn" id="changeLevelButton" type="button">Change Level</button>
+</div>
+</div>
+</div>
+
+<footer>
+<div class="container footer-inner">
+<span>© <span id="year"></span> PlayZone</span>
+<span><a href="/kids-learning-games/">Kids Learning Games</a> · <a href="/">PlayZone Home</a></span>
+</div>
+</footer>
+
+<script>
+(() => {
+"use strict";
+
+const alphabet="ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+
+const levelSettings={
+easy:{pairs:4,name:"Easy"},
+medium:{pairs:6,name:"Medium"},
+hard:{pairs:8,name:"Hard"}
+};
+
+const $=id=>document.getElementById(id);
+
+const ui={
+board:$("memoryBoard"),
+level:$("levelSelect"),
+mode:$("matchMode"),
+matches:$("matches"),
+moves:$("moves"),
+stars:$("stars"),
+progress:$("progressText"),
+fill:$("progressFill"),
+levelLabel:$("levelLabel"),
+description:$("modeDescription"),
+feedback:$("feedback"),
+hintBox:$("hintBox"),
+hint:$("hintButton"),
+modal:$("finishModal"),
+accent:$("accentSelect"),
+voice:$("voiceSelect"),
+voiceStatus:$("voiceStatus")
+};
+
+const hasSpeech="speechSynthesis" in window &&
+"SpeechSynthesisUtterance" in window;
+
+let voices=[];
+let cards=[];
+let firstCard=null;
+let secondCard=null;
+let lockBoard=false;
+let moves=0;
+let matches=0;
+let stars=0;
+let level="easy";
+let mode="case";
+let gameComplete=false;
+let mismatchTimer=null;
+
+function shuffle(items){
+const copy=[...items];
+for(let i=copy.length-1;i>0;i--){
+const j=Math.floor(Math.random()*(i+1));
+[copy[i],copy[j]]=[copy[j],copy[i]];
+}
+return copy;
+}
+
+function langCode(value){
+return (value||"").replaceAll("_","-").toLowerCase();
+}
+
+function quality(voice){
+const name=voice.name.toLowerCase();
+let points=0;
+if(/natural|neural|enhanced|premium/.test(name))points+=100;
+if(/google/.test(name))points+=35;
+if(/microsoft/.test(name))points+=30;
+if(/samantha|ava|alex|daniel/.test(name))points+=20;
+if(voice.localService===false)points+=5;
+return points;
+}
+
+function preferredVoices(){
+return voices.filter(v=>langCode(v.lang).startsWith(ui.accent.value.toLowerCase()));
+}
+
+function bestVoice(){
+const preferred=preferredVoices();
+const available=preferred.length?preferred:voices.filter(v=>langCode(v.lang).startsWith("en"));
+return [...available].sort((a,b)=>quality(b)-quality(a))[0]||null;
+}
+
+function refreshVoices(){
+if(!hasSpeech){
+ui.voiceStatus.textContent="Speech is not supported by this browser. You can still play the matching game.";
+ui.voice.disabled=true;
+$("testVoiceButton").disabled=true;
+return;
+}
+
+voices=window.speechSynthesis.getVoices();
+const previous=ui.voice.value;
+ui.voice.innerHTML="";
+
+const auto=document.createElement("option");
+auto.value="auto";
+auto.textContent="Automatic best match";
+ui.voice.appendChild(auto);
+
+const english=voices.filter(v=>langCode(v.lang).startsWith("en"));
+const sorted=[...english].sort((a,b)=>{
+const aMatch=langCode(a.lang).startsWith(ui.accent.value.toLowerCase());
+const bMatch=langCode(b.lang).startsWith(ui.accent.value.toLowerCase());
+if(aMatch!==bMatch)return aMatch?-1:1;
+return quality(b)-quality(a);
+});
+
+sorted.forEach(v=>{
+const option=document.createElement("option");
+option.value=String(voices.indexOf(v));
+option.textContent=`${v.name} (${v.lang})`;
+ui.voice.appendChild(option);
+});
+
+if([...ui.voice.options].some(o=>o.value===previous)){
+ui.voice.value=previous;
+}else{
+ui.voice.value="auto";
+}
+
+const recommended=bestVoice();
+ui.voiceStatus.textContent=english.length
+?`${english.length} English voice(s) available. Recommended: ${recommended?recommended.name:"Automatic voice"}.`
+:"No English voice found. Check your device's speech settings.";
+}
+
+function selectedVoice(){
+if(!hasSpeech)return null;
+if(ui.voice.value!=="auto")return voices[Number(ui.voice.value)]||null;
+return bestVoice();
+}
+
+function speak(text,rate=.82){
+if(!hasSpeech)return;
+try{
+window.speechSynthesis.cancel();
+const utterance=new SpeechSynthesisUtterance(text);
+const voice=selectedVoice();
+utterance.voice=voice;
+utterance.lang=voice?voice.lang:ui.accent.value;
+utterance.rate=rate;
+utterance.pitch=1.05;
+utterance.volume=1;
+utterance.onerror=()=>{
+ui.voiceStatus.textContent="Voice playback failed. Try another available voice.";
+};
+window.speechSynthesis.speak(utterance);
+}catch(error){
+ui.voiceStatus.textContent="Voice is unavailable. You can continue playing.";
+}
+}
+
+function updateStats(){
+const total=levelSettings[level].pairs;
+ui.matches.textContent=matches;
+ui.moves.textContent=moves;
+ui.stars.textContent=stars;
+ui.progress.textContent=`${matches} / ${total} pairs`;
+ui.fill.style.width=`${matches/total*100}%`;
+ui.levelLabel.textContent=`${levelSettings[level].name} Level · Find the pairs`;
+}
+
+function feedback(message,type="neutral"){
+ui.feedback.textContent=message;
+ui.feedback.className=`feedback ${type}`;
+}
+
+function makeCard(letter,pairKey,index){
+return{
+id:`card-${index}-${letter}`,
+letter,
+pairKey,
+matched:false,
+flipped:false
+};
+}
+
+function buildCards(){
+const total=levelSettings[level].pairs;
+const selected=shuffle(alphabet).slice(0,total);
+const deck=[];
+
+selected.forEach(letter=>{
+if(mode==="case"){
+deck.push(makeCard(letter.toUpperCase(),letter,deck.length));
+deck.push(makeCard(letter.toLowerCase(),letter,deck.length));
+}else{
+deck.push(makeCard(letter,letter,deck.length));
+deck.push(makeCard(letter,letter,deck.length));
+}
+});
+
+return shuffle(deck);
+}
+
+function renderBoard(){
+ui.board.innerHTML="";
+cards.forEach(card=>{
+const button=document.createElement("button");
+button.type="button";
+button.className="memory-card";
+button.dataset.id=card.id;
+button.setAttribute("aria-label","Hidden letter card");
+button.setAttribute("aria-pressed","false");
+
+const inner=document.createElement("span");
+inner.className="card-inner";
+
+const back=document.createElement("span");
+back.className="card-face card-back";
+back.textContent="?";
+back.setAttribute("aria-hidden","true");
+
+const front=document.createElement("span");
+front.className="card-face card-front";
+front.textContent=card.letter;
+front.setAttribute("aria-hidden","true");
+
+inner.append(back,front);
+button.appendChild(inner);
+button.addEventListener("click",()=>flipCard(card,button));
+ui.board.appendChild(button);
+});
+}
+
+function getButton(card){
+return ui.board.querySelector(`[data-id="${card.id}"]`);
+}
+
+function revealCard(card,button){
+card.flipped=true;
+button.classList.add("flipped");
+button.setAttribute("aria-pressed","true");
+button.setAttribute("aria-label",`Letter ${card.letter}`);
+speak(card.letter,.82);
+}
+
+function hideCard(card){
+card.flipped=false;
+const button=getButton(card);
+if(!button)return;
+button.classList.remove("flipped");
+button.setAttribute("aria-pressed","false");
+button.setAttribute("aria-label","Hidden letter card");
+}
+
+function flipCard(card,button){
+if(lockBoard||gameComplete||card.matched||card.flipped)return;
+
+if(!firstCard){
+revealCard(card,button);
+firstCard=card;
+feedback("Great! Now find the matching letter.");
+return;
+}
+
+if(card.id===firstCard.id)return;
+
+revealCard(card,button);
+secondCard=card;
+moves++;
+updateStats();
+lockBoard=true;
+
+if(firstCard.pairKey===secondCard.pairKey){
+handleMatch();
+}else{
+handleMismatch();
+}
+}
+
+function handleMatch(){
+firstCard.matched=true;
+secondCard.matched=true;
+matches++;
+stars++;
+const firstButton=getButton(firstCard);
+const secondButton=getButton(secondCard);
+
+[firstButton,secondButton].forEach(button=>{
+button.classList.add("matched");
+button.disabled=true;
+button.setAttribute("aria-label",`Matched letter ${button.querySelector(".card-front").textContent}`);
+});
+
+const message=mode==="case"
+?`Excellent! ${firstCard.letter} matches ${secondCard.letter}!`
+:`Perfect match! You found ${firstCard.letter} twice!`;
+
+feedback(message,"good");
+updateStats();
+
+speak(message,.82);
+
+firstCard=null;
+secondCard=null;
+lockBoard=false;
+
+if(matches===levelSettings[level].pairs){
+finishGame();
+}
+}
+
+function handleMismatch(){
+const a=firstCard.letter;
+const b=secondCard.letter;
+feedback(`${a} and ${b} are not a match. Try remembering their positions!`,"try");
+
+mismatchTimer=setTimeout(()=>{
+hideCard(firstCard);
+hideCard(secondCard);
+firstCard=null;
+secondCard=null;
+lockBoard=false;
+feedback("Keep going! Find another matching pair.");
+},1000);
+}
+
+function showHint(){
+if(gameComplete||lockBoard)return;
+
+const unmatched=cards.filter(card=>!card.matched);
+if(unmatched.length<2)return;
+
+let pair;
+for(let i=0;i<unmatched.length;i++){
+pair=unmatched.find((card,index)=>index>i&&card.pairKey===unmatched[i].pairKey);
+if(pair){
+pair=[unmatched[i],pair];
+break;
+}
+}
+
+if(!pair)return;
+
+lockBoard=true;
+const [a,b]=pair;
+const buttonA=getButton(a);
+const buttonB=getButton(b);
+
+a.flipped=true;
+b.flipped=true;
+buttonA.classList.add("flipped");
+buttonB.classList.add("flipped");
+buttonA.setAttribute("aria-label",`Hint letter ${a.letter}`);
+buttonB.setAttribute("aria-label",`Hint letter ${b.letter}`);
+
+feedback("Here is a matching pair. Remember their positions!");
+speak(`Here is a matching pair. ${a.letter} and ${b.letter}.`,.8);
+
+setTimeout(()=>{
+if(!a.matched)hideCard(a);
+if(!b.matched)hideCard(b);
+lockBoard=false;
+feedback("Now find the pair yourself!");
+},1300);
+}
+
+function finishGame(){
+gameComplete=true;
+const total=levelSettings[level].pairs;
+let rating="Great effort!";
+if(moves<=total+2)rating="Amazing memory! Perfect performance!";
+else if(moves<=total*2)rating="Fantastic work!";
+
+$("finishMessage").textContent=
+`You matched all ${total} pairs in ${moves} moves and earned ${stars} stars. ${rating}`;
+
+ui.modal.classList.add("show");
+speak(`Hooray! You matched all ${total} letter pairs. You are a memory superstar!`,.82);
+}
+
+function startGame(){
+if(mismatchTimer)clearTimeout(mismatchTimer);
+if(hasSpeech)window.speechSynthesis.cancel();
+
+level=ui.level.value;
+mode=ui.mode.value;
+cards=buildCards();
+firstCard=null;
+secondCard=null;
+lockBoard=false;
+moves=0;
+matches=0;
+stars=0;
+gameComplete=false;
+
+ui.modal.classList.remove("show");
+ui.hintBox.hidden=true;
+
+if(mode==="case"){
+ui.description.textContent="A matches with a · B matches with b";
+$("questionTitle").textContent="Match capital letters with small letters!";
+$("questionHelp").textContent="Find the uppercase and lowercase versions of the same letter.";
+}else{
+ui.description.textContent="A matches with A · b matches with b";
+$("questionTitle").textContent="Find two identical letters!";
+$("questionHelp").textContent="Find two cards showing exactly the same letter.";
+}
+
+feedback("Let's find the matching letters!");
+renderBoard();
+updateStats();
+}
+
+function hearAlphabet(){
+const letters=cards.map(card=>card.letter).join(", ");
+speak(`Let's learn these letters. ${letters}. Find their matching pairs!`,.78);
+}
+
+$("hintButton").addEventListener("click",showHint);
+$("listenButton").addEventListener("click",hearAlphabet);
+$("restartButton").addEventListener("click",startGame);
+$("playAgainButton").addEventListener("click",startGame);
+
+$("changeLevelButton").addEventListener("click",()=>{
+ui.modal.classList.remove("show");
+ui.level.focus();
+});
+
+ui.level.addEventListener("change",startGame);
+ui.mode.addEventListener("change",startGame);
+
+$("testVoiceButton").addEventListener("click",()=>{
+speak("Hello little learner! Let's match the letters. Capital A, small a. Capital B, small b. Great job!",.82);
+});
+
+ui.accent.addEventListener("change",refreshVoices);
+ui.voice.addEventListener("change",()=>{
+const voice=selectedVoice();
+if(voice)ui.voiceStatus.textContent=`Selected voice: ${voice.name} (${voice.lang}). Press Test Voice to listen.`;
+});
+
+$("year").textContent=new Date().getFullYear();
+
+if(hasSpeech){
+refreshVoices();
+window.speechSynthesis.addEventListener("voiceschanged",refreshVoices);
+}else{
+refreshVoices();
+}
+
+startGame();
+})();
+</script>
+</body>
+</html>
