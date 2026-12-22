@@ -3,650 +3,793 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#070d20">
-<meta name="description" content="Play Pinball Master, a free space-themed arcade pinball game on PlayZone.">
-<title>Pinball Master - Free Online Arcade Game | PlayZone</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pinball Master 3D - PlayZone</title>
+<meta name="description" content="Play Pinball Master, an exciting neon space pinball game. Hit bumpers, activate flippers, and beat your high score.">
 <style>
-:root{--bg:#070d20;--panel:#111c3c;--blue:#38d8ff;--purple:#a16aff}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at 50% 0,#1b2c65,#070d20 65%);color:#f5f8ff;font-family:Arial,sans-serif}
-header{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:15px max(4%,calc((100% - 1150px)/2));background:#080e22ed;border-bottom:1px solid #263967;backdrop-filter:blur(12px)}
-.brand{font-size:23px;font-weight:900;color:white;text-decoration:none}.brand span{color:var(--blue)}
-nav{display:flex;gap:18px}nav a{color:#c6d4f4;text-decoration:none;font-size:14px}
-.page{width:min(1000px,95%);margin:28px auto 55px}
-.intro{text-align:center;margin-bottom:22px}
-.eyebrow{font-size:12px;color:var(--blue);font-weight:bold;letter-spacing:2px}
-h1{font-size:clamp(30px,5vw,44px);margin:9px 0}
-.intro p{color:#aebcdb;line-height:1.6}
-.shell{max-width:800px;margin:auto;padding:14px;border-radius:20px;background:linear-gradient(145deg,#172653,#0a122b);border:1px solid #405b9b;box-shadow:0 20px 65px #0008,0 0 35px #258cff22}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
-.game-name{font-size:18px;font-weight:900}.game-name span{color:var(--blue)}
-.hud{display:flex;gap:7px;flex-wrap:wrap}
-.hud div{min-width:75px;text-align:center;padding:7px 9px;background:#070d20;border:1px solid #293e72;border-radius:9px}
-.hud small{display:block;color:#9db0d8;font-size:10px;text-transform:uppercase}
-.hud strong{display:block;font-size:17px;margin-top:3px}
-.stage{position:relative;width:min(100%,500px);margin:auto;border-radius:14px;overflow:hidden;background:#030817}
-canvas{width:100%;height:auto;display:block;touch-action:none}
-.overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#030817c9;backdrop-filter:blur(5px);padding:20px;text-align:center}
-.overlay.hidden{display:none}
-.overlay-card{max-width:330px;padding:25px 20px;background:linear-gradient(145deg,#1b2d60,#0c1532);border:1px solid #4e80ca;border-radius:18px;box-shadow:0 0 35px #168cff33}
-.overlay-card h2{margin:0 0 10px;font-size:28px}
-.overlay-card p{color:#c1cdea;font-size:14px;line-height:1.6}
-button{font:inherit;cursor:pointer;color:white;font-weight:bold;border:0;border-radius:10px}
-.primary{padding:12px 25px;background:linear-gradient(100deg,#078fe0,#7950ef)}
-.toolbar{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:13px 0}
-.action{padding:10px 14px;background:#1c2d5a;border:1px solid #40598e;font-size:13px}
-.mobile{display:grid;grid-template-columns:1fr 1fr 1.1fr;gap:9px;max-width:500px;margin:12px auto}
-.mobile button{min-height:54px;background:linear-gradient(145deg,#2b4384,#172650);border:1px solid #5276bd;touch-action:none;user-select:none}
-.mobile .launch{background:linear-gradient(145deg,#087fbd,#594ed6)}
-.mobile button.active{filter:brightness(1.5);transform:scale(.97)}
-.help{text-align:center;color:#aebcdb;font-size:12px;line-height:1.7}
-.content{max-width:800px;margin:30px auto;padding:23px;background:#111c3caa;border:1px solid #293d70;border-radius:16px}
-.content h2{margin-top:0}.content h3{color:#dce8ff;margin-top:22px}
-.content p,.content li{color:#b8c7e6;font-size:14px;line-height:1.8}
-footer{text-align:center;padding:25px;color:#8292b6;border-top:1px solid #24345c;font-size:13px}
-body.fullscreen-mode header,body.fullscreen-mode .intro,body.fullscreen-mode .content,body.fullscreen-mode footer{display:none}
-body.fullscreen-mode .page{width:100%;margin:0}
-body.fullscreen-mode .shell{max-width:none;min-height:100vh;border:0;border-radius:0;display:flex;flex-direction:column;justify-content:center}
-body.fullscreen-mode .stage{height:min(78vh,1000px);width:auto}
-body.fullscreen-mode canvas{height:100%;width:auto;max-width:95vw}
-@media(max-width:600px){header{padding:13px 4%}.brand{font-size:20px}nav{gap:10px}nav a{font-size:12px}.page{margin-top:18px}.shell{padding:8px}.hud div{min-width:61px;padding:6px}.hud strong{font-size:15px}.content{padding:17px}}
+body{
+ margin:0;background:#070b1b;color:#fff;font-family:Arial,sans-serif;
+ min-height:100vh;display:flex;justify-content:center;align-items:center;
+ padding:15px;
+}
+.game-wrap{width:min(100%,760px);text-align:center}
+h1{margin:0 0 8px;font-size:clamp(25px,5vw,38px);letter-spacing:1px}
+.subtitle{color:#9eacd0;margin:0 0 14px;font-size:14px}
+.hud{
+ display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;
+ background:#111a35;border:1px solid #344777;border-radius:12px;
+ padding:11px 14px;margin-bottom:10px;font-weight:bold;
+}
+.hud span{color:#8fa9ff}
+.game-shell{
+ position:relative;width:min(100%,520px);margin:auto;
+ border:3px solid #5278ff;border-radius:18px;padding:5px;
+ background:linear-gradient(145deg,#263e83,#101a3e 40%,#6945b7);
+ box-shadow:0 0 25px #315eea66,0 0 60px #7659e833;
+}
+canvas{
+ display:block;width:100%;height:auto;border-radius:12px;
+ background:#07132e;touch-action:none;
+}
+.overlay{
+ position:absolute;inset:5px;border-radius:12px;
+ background:#030817dd;display:flex;flex-direction:column;
+ justify-content:center;align-items:center;padding:22px;z-index:5;
+}
+.overlay h2{font-size:30px;margin:0 0 10px;color:#9eb5ff}
+.overlay p{color:#d2dcff;line-height:1.6;max-width:330px}
+button{
+ border:0;border-radius:10px;padding:12px 18px;font-weight:bold;
+ color:white;background:linear-gradient(120deg,#315eea,#7659e8);
+ cursor:pointer;font-size:14px;
+}
+button:active{transform:scale(.97)}
+.controls{
+ display:flex;justify-content:center;align-items:center;gap:10px;
+ flex-wrap:wrap;margin:12px auto;
+}
+.controls button{min-width:105px}
+.touch-controls{
+ width:min(100%,520px);display:flex;justify-content:space-between;
+ gap:15px;margin:12px auto 0;
+}
+.touch-controls button{
+ flex:1;height:60px;font-size:16px;touch-action:none;
+ background:linear-gradient(140deg,#193c8c,#5836a7);
+ border:1px solid #7293ff;
+}
+.small-note{font-size:12px;color:#9ba9cc;line-height:1.6;margin-top:12px}
+@media(max-width:480px){
+ body{padding:8px}
+ .hud{font-size:13px;padding:9px}
+ .controls button{min-width:90px;padding:10px}
+}
 </style>
 </head>
 <body>
-<header>
-<a class="brand" href="/">Play<span>Zone</span></a>
-<nav><a href="/">Home</a><a href="/#games">Games</a><a href="/#categories">Categories</a></nav>
-</header>
+<div class="game-wrap">
+ <h1>🎮 PINBALL MASTER</h1>
+ <p class="subtitle">Neon Space Arcade • PlayZone</p>
 
-<main class="page">
-<section class="intro">
-<div class="eyebrow">SPACE ARCADE • PINBALL</div>
-<h1>Pinball Master</h1>
-<p>Launch the ball, hit powerful bumpers and use your flippers to keep the ball in play!</p>
-</section>
+ <div class="hud">
+  <div>SCORE: <span id="score">0</span></div>
+  <div>BEST: <span id="best">0</span></div>
+  <div>BALLS: <span id="lives">3</span></div>
+  <div>MULTIPLIER: <span id="multi">x1</span></div>
+ </div>
 
-<section class="shell">
-<div class="top">
-<div class="game-name">🚀 <span>PINBALL</span> MASTER</div>
-<div class="hud">
-<div><small>Score</small><strong id="score">0</strong></div>
-<div><small>Balls</small><strong id="balls">3</strong></div>
-<div><small>Best</small><strong id="best">0</strong></div>
-<div><small>Multiplier</small><strong id="mult">x1</strong></div>
-</div>
-</div>
+ <div class="game-shell">
+  <canvas id="game" width="700" height="1000"></canvas>
+  <div class="overlay" id="overlay">
+   <h2>PINBALL MASTER</h2>
+   <p>Launch the ball, hit the glowing bumpers and keep it alive with your flippers!</p>
+   <button id="startBtn">START GAME</button>
+   <p class="small-note">Keyboard: A / ← Left flipper · D / → Right flipper<br>Space: Launch ball · P: Pause</p>
+  </div>
+ </div>
 
-<div class="stage" id="stage">
-<canvas id="game" width="700" height="1040"></canvas>
-<div class="overlay" id="overlay">
-<div class="overlay-card">
-<h2 id="overlayTitle">🚀 Pinball Master</h2>
-<p id="overlayText">Use your flippers to hit the ball upward. Hit bumpers to earn points and keep playing!</p>
-<button class="primary" id="start">START GAME</button>
-</div>
-</div>
-</div>
+ <div class="controls">
+  <button id="launchBtn">🚀 LAUNCH</button>
+  <button id="pauseBtn">⏸ PAUSE</button>
+  <button id="restartBtn">↻ RESTART</button>
+  <button id="fullBtn">⛶ FULLSCREEN</button>
+ </div>
 
-<div class="toolbar">
-<button class="action" id="pause">⏸ Pause</button>
-<button class="action" id="restart">↻ Restart</button>
-<button class="action" id="sound">🔊 Sound On</button>
-<button class="action" id="full">⛶ Fullscreen</button>
-</div>
+ <div class="touch-controls">
+  <button id="leftBtn">◀ LEFT FLIPPER</button>
+  <button id="rightBtn">RIGHT FLIPPER ▶</button>
+ </div>
 
-<div class="mobile">
-<button id="left">◀ LEFT FLIPPER</button>
-<button id="right">RIGHT FLIPPER ▶</button>
-<button class="launch" id="launch">⬆ LAUNCH</button>
+ <p class="small-note">
+  Desktop: A / Left Arrow and D / Right Arrow to control flippers.<br>
+  Mobile: Hold the left and right buttons. Tap Launch to shoot the ball.
+ </p>
 </div>
-<p class="help">Keyboard: Z / ← Left Flipper · / / → Right Flipper · Space Launch · P Pause · R Restart<br>Mobile: Hold the flipper buttons to activate them.</p>
-</section>
-
-<section class="content">
-<h2>How to Play Pinball Master</h2>
-<p>Pinball Master is a space-themed arcade game. Launch the ball into the playfield, hit glowing bumpers and targets, and use the flippers to send the ball back upward. Keep the ball moving to build a high score.</p>
-<h3>Controls</h3>
-<ul>
-<li>Space or Launch button: launch the ball.</li>
-<li>Z or Left Arrow: activate the left flipper.</li>
-<li>/ or Right Arrow: activate the right flipper.</li>
-<li>P: pause or resume.</li>
-<li>R: restart the game.</li>
-</ul>
-<h3>Scoring</h3>
-<p>Hit bumpers for points, activate targets to increase your multiplier, and use well-timed flipper shots to keep the ball in play. Your best score is saved in your browser.</p>
-<h3>Play Free Online</h3>
-<p>Play directly in your browser on desktop, tablet or mobile. No account or download is required.</p>
-</section>
-</main>
-<footer>© <span id="year"></span> PlayZone. Play free games online.</footer>
 
 <script>
 (() => {
 "use strict";
 
-const canvas=document.getElementById("game");
-const ctx=canvas.getContext("2d");
-const W=700,H=1040;
-const $=id=>document.getElementById(id);
+const canvas = document.getElementById("game");
+const ctx = canvas.getContext("2d");
+const W = 700, H = 1000;
 
-$("year").textContent=new Date().getFullYear();
+const $ = id => document.getElementById(id);
+const scoreEl = $("score");
+const bestEl = $("best");
+const livesEl = $("lives");
+const multiEl = $("multi");
+const overlay = $("overlay");
 
-let score=0,balls=3,multiplier=1,best=0;
-let running=false,paused=false,gameOver=false,soundOn=true;
-let audio=null,last=0,time=0,charge=0,charging=false;
-let leftDown=false,rightDown=false;
-let particles=[],popups=[],targetCount=0;
+let score = 0;
+let best = Number(localStorage.getItem("pzPinballBest") || 0);
+let lives = 3;
+let multiplier = 1;
+let running = false;
+let paused = false;
+let gameOver = false;
+let leftDown = false;
+let rightDown = false;
+let lastTime = 0;
+let audioCtx = null;
+let shake = 0;
+let comboTimer = 0;
 
-try{best=Number(localStorage.getItem("pz_pinball_best")||0)}catch(e){}
+bestEl.textContent = best;
 
-const ball={x:605,y:850,vx:0,vy:0,r:13,active:false,lock:0,trail:[]};
-
-const bumpers=[
-{x:235,y:260,r:54,value:500,color:"#32e4ff",glow:"#159bff",pulse:0},
-{x:465,y:260,r:54,value:500,color:"#c28aff",glow:"#8244ff",pulse:0},
-{x:350,y:420,r:61,value:750,color:"#ffc15c",glow:"#ff792a",pulse:0},
-{x:205,y:555,r:40,value:350,color:"#65ffc0",glow:"#16c98c",pulse:0},
-{x:495,y:555,r:40,value:350,color:"#ff77c8",glow:"#ef329b",pulse:0}
-];
-
-const targets=[
-{x:130,y:380,w:38,h:18,hit:false},
-{x:570,y:380,w:38,h:18,hit:false},
-{x:130,y:470,w:38,h:18,hit:false},
-{x:570,y:470,w:38,h:18,hit:false},
-{x:350,y:610,w:65,h:19,hit:false}
-];
-
-const flippers={
-left:{x:270,y:850,len:155,angle:-.13,rest:-.13,active:-.85,pressed:false},
-right:{x:430,y:850,len:155,angle:Math.PI+.13,rest:Math.PI+.13,active:Math.PI+.85,pressed:false}
+const ball = {
+ x:350,y:820,vx:100,vy:-350,r:13,
+ trail:[],active:false
 };
 
-function hud(){
-$("score").textContent=score.toLocaleString();
-$("balls").textContent=balls;
-$("best").textContent=best.toLocaleString();
-$("mult").textContent="x"+multiplier;
+const flippers = {
+ left:{x:250,y:875,len:190,angle:-0.12,target:-0.12,side:1},
+ right:{x:450,y:875,len:190,angle:Math.PI+0.12,target:Math.PI+0.12,side:-1}
+};
+
+const bumpers = [
+ {x:220,y:280,r:48,value:100,color:"#25dfff"},
+ {x:480,y:280,r:48,value:100,color:"#ff4fd8"},
+ {x:350,y:420,r:57,value:150,color:"#a77aff"},
+ {x:210,y:560,r:38,value:75,color:"#48ffb1"},
+ {x:490,y:560,r:38,value:75,color:"#ffbd55"}
+];
+
+const targets = [
+ {x:145,y:175,w:95,h:20,hit:false},
+ {x:280,y:175,w:95,h:20,hit:false},
+ {x:415,y:175,w:95,h:20,hit:false}
+];
+
+const walls = [
+ // Outer side walls
+ {x1:78,y1:55,x2:78,y2:900},
+ {x1:622,y1:55,x2:622,y2:900},
+
+ // Upper angled guides
+ {x1:78,y1:690,x2:150,y2:790},
+ {x1:622,y1:690,x2:550,y2:790},
+
+ // Lower funnel rails: guide ball toward the flippers
+ {x1:150,y1:790,x2:230,y2:940},
+ {x1:550,y1:790,x2:470,y2:940},
+
+ // Small lower side barriers
+ {x1:78,y1:900,x2:115,y2:950},
+ {x1:622,y1:900,x2:585,y2:950},
+
+ // Top-side angled walls
+ {x1:78,y1:180,x2:145,y2:110},
+ {x1:622,y1:180,x2:555,y2:110}
+];
+
+function sound(freq=440,duration=.07,type="sine",volume=.045){
+ try{
+  audioCtx ||= new (window.AudioContext || window.webkitAudioContext)();
+  if(audioCtx.state==="suspended") audioCtx.resume();
+  const osc=audioCtx.createOscillator();
+  const gain=audioCtx.createGain();
+  osc.type=type;
+  osc.frequency.setValueAtTime(freq,audioCtx.currentTime);
+  gain.gain.setValueAtTime(volume,audioCtx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+duration);
+  osc.connect(gain);gain.connect(audioCtx.destination);
+  osc.start();osc.stop(audioCtx.currentTime+duration);
+ }catch(e){}
 }
-function saveBest(){
-if(score>best){best=score;try{localStorage.setItem("pz_pinball_best",best)}catch(e){}}
-hud();
+
+function updateHUD(){
+ scoreEl.textContent=score.toLocaleString();
+ bestEl.textContent=best.toLocaleString();
+ livesEl.textContent=lives;
+ multiEl.textContent="x"+multiplier;
 }
-function beep(freq=440,duration=.08,type="sine"){
-if(!soundOn)return;
-try{
-audio=audio||new(window.AudioContext||window.webkitAudioContext)();
-if(audio.state==="suspended")audio.resume();
-const o=audio.createOscillator(),g=audio.createGain();
-o.type=type;o.frequency.value=freq;
-g.gain.setValueAtTime(.045,audio.currentTime);
-g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+duration);
-o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+duration);
-}catch(e){}
+
+function addScore(value){
+ score+=value*multiplier;
+ comboTimer=3.5;
+ if(score>best){
+  best=score;
+  localStorage.setItem("pzPinballBest",best);
+ }
+ updateHUD();
 }
-function points(n,x=ball.x,y=ball.y){
-const amount=Math.round(n*multiplier);
-score+=amount;
-popups.push({x,y,text:"+"+amount,life:1});
-saveBest();
-}
-function burst(x,y,color,n=12){
-for(let i=0;i<n;i++){
-const a=Math.random()*Math.PI*2,s=100+Math.random()*350;
-particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:.5+Math.random()*.4,max:.9,size:2+Math.random()*4,color});
-}
-}
-function endpoint(f){
-return{x:f.x+Math.cos(f.angle)*f.len,y:f.y+Math.sin(f.angle)*f.len};
-}
+
 function resetBall(){
-ball.x=605;ball.y=850;ball.vx=0;ball.vy=0;ball.active=false;ball.lock=0;ball.trail=[];
-charge=0;charging=false;
+ ball.x=350;
+ ball.y=820;
+ ball.vx=(Math.random()-.5)*100;
+ ball.vy=-350;
+ ball.trail=[];
+ ball.active=true;
 }
-function reset(){
-score=0;balls=3;multiplier=1;targetCount=0;
-targets.forEach(t=>t.hit=false);
-bumpers.forEach(b=>b.pulse=0);
-particles=[];popups=[];resetBall();hud();
-}
+
 function startGame(){
-reset();running=true;paused=false;gameOver=false;
-$("overlay").classList.add("hidden");
-beep(600,.12);
+ score=0;lives=3;multiplier=1;
+ comboTimer=0;
+ targets.forEach(t=>t.hit=false);
+ leftDown=false;rightDown=false;
+ flippers.left.target=-0.12;
+ flippers.right.target=Math.PI+0.12;
+ resetBall();
+ running=true;paused=false;gameOver=false;
+ overlay.style.display="none";
+ updateHUD();
+ lastTime=performance.now();
+ sound(520,.15,"triangle");
 }
-function show(title,message,button){
-$("overlayTitle").textContent=title;
-$("overlayText").textContent=message;
-$("start").textContent=button;
-$("overlay").classList.remove("hidden");
-}
-function togglePause(){
-if(!running||gameOver)return;
-paused=!paused;
-if(paused)show("Game Paused","Your score: "+score.toLocaleString(),"RESUME");
-else $("overlay").classList.add("hidden");
-}
+
 function launchBall(){
-if(!running||paused||gameOver||ball.active)return;
-const p=Math.min(1,charge);
-ball.active=true;
-ball.x=605;ball.y=850;
-ball.vx=-30;
-ball.vy=-(1050+p*450);
-ball.lock=0;
-ball.trail=[];
-charging=false;charge=0;
-beep(280+p*350,.18,"sawtooth");
-burst(ball.x,ball.y,"#5beaff",12);
-}
-function beginCharge(){
-if(running&&!paused&&!gameOver&&!ball.active)charging=true;
-}
-function releaseCharge(){
-if(charging)launchBall();
+ if(!running || paused || gameOver) return;
+ if(!ball.active){
+  resetBall();
+  sound(620,.15,"triangle");
+  return;
+ }
+ // Launch assist: pressing launch gives the ball an extra upward push.
+ if(ball.y>650){
+  ball.vy=Math.min(ball.vy,-1050);
+  ball.vx+=(350-ball.x)*.65;
+  sound(680,.12,"sawtooth");
+ }
 }
 
-function updateFlippers(dt){
-flippers.left.pressed=leftDown;
-flippers.right.pressed=rightDown;
-for(const f of Object.values(flippers)){
-let d=f.pressed?f.active:f.rest;
-while(d-f.angle>Math.PI)d-=Math.PI*2;
-while(d-f.angle<-Math.PI)d+=Math.PI*2;
-f.angle+=(d-f.angle)*Math.min(1,dt*24);
-}
-}
-
-/* Reliable flipper collision: the active paddle always gives a strong upward shot. */
-function hitFlipper(f,side){
-if(!ball.active)return;
-const e=endpoint(f);
-const dx=e.x-f.x,dy=e.y-f.y;
-const len2=dx*dx+dy*dy;
-let t=((ball.x-f.x)*dx+(ball.y-f.y)*dy)/len2;
-t=Math.max(0,Math.min(1,t));
-const px=f.x+dx*t,py=f.y+dy*t;
-let nx=ball.x-px,ny=ball.y-py;
-let dist=Math.hypot(nx,ny);
-const radius=ball.r+13;
-if(dist>=radius)return;
-if(dist<.001){nx=0;ny=-1;dist=1}
-nx/=dist;ny/=dist;
-const overlap=radius-dist;
-ball.x+=nx*(overlap+2);
-ball.y+=ny*(overlap+2);
-
-if(f.pressed&&ball.lock<=0){
-/* Strong, consistent upward launch. */
-ball.vy=-Math.max(1250,Math.abs(ball.vy)*1.12+350);
-/* Aim toward the centre of the table. */
-ball.vx+=side*(300+(1-t)*100);
-ball.vx+=(t-.5)*350;
-ball.vx=Math.max(-650,Math.min(650,ball.vx));
-ball.lock=.22;
-beep(420,.09,"triangle");
-burst(ball.x,ball.y,"#64eaff",10);
-}else if(ball.vy>0){
-ball.vy=-Math.max(500,ball.vy*.6);
-ball.vx+=side*65;
-}
+function pauseGame(){
+ if(!running || gameOver)return;
+ paused=!paused;
+ $("pauseBtn").textContent=paused?"▶ RESUME":"⏸ PAUSE";
+ if(paused){
+  overlay.style.display="flex";
+  overlay.innerHTML='<h2>PAUSED</h2><p>Your game is paused.</p><button id="resumeBtn">RESUME GAME</button>';
+  $("resumeBtn").onclick=pauseGame;
+ }else{
+  overlay.style.display="none";
+  lastTime=performance.now();
+ }
 }
 
-function hitBumper(b){
-let dx=ball.x-b.x,dy=ball.y-b.y;
-let dist=Math.hypot(dx,dy),min=ball.r+b.r;
-if(dist>=min)return;
-if(dist<.001){dx=0;dy=1;dist=1}
-const nx=dx/dist,ny=dy/dist;
-ball.x=b.x+nx*(min+2);
-ball.y=b.y+ny*(min+2);
-const dot=ball.vx*nx+ball.vy*ny;
-if(dot<0){ball.vx-=2*dot*nx;ball.vy-=2*dot*ny}
-/* Powerful bumper kick. */
-ball.vx+=nx*420;
-ball.vy+=ny*420;
-if(Math.hypot(ball.vx,ball.vy)<850){
-const s=Math.hypot(ball.vx,ball.vy)||1;
-ball.vx=ball.vx/s*850;ball.vy=ball.vy/s*850;
-}
-b.pulse=1;
-points(b.value,b.x,b.y);
-burst(b.x,b.y,b.color,20);
-beep(520+Math.random()*300,.12);
-}
-
-function hitTarget(t){
-if(t.hit)return;
-if(ball.x+ball.r<t.x-t.w/2||ball.x-ball.r>t.x+t.w/2||
-ball.y+ball.r<t.y-t.h/2||ball.y-ball.r>t.y+t.h/2)return;
-t.hit=true;targetCount++;
-points(250,t.x,t.y);
-ball.vy=-Math.max(650,Math.abs(ball.vy)*.8);
-ball.vx+=(ball.x<W/2?180:-180);
-if(targetCount%3===0){
-multiplier=Math.min(5,multiplier+1);
-points(500,t.x,t.y-30);
-beep(850,.18,"triangle");
-}
-burst(t.x,t.y,"#fff16b",14);
-hud();
+function endGame(){
+ running=false;gameOver=true;
+ overlay.style.display="flex";
+ overlay.innerHTML=
+  '<h2>GAME OVER</h2>'+
+  '<p>Your score: <strong>'+score.toLocaleString()+'</strong><br>Best score: <strong>'+best.toLocaleString()+'</strong></p>'+
+  '<button id="againBtn">PLAY AGAIN</button>';
+ $("againBtn").onclick=startGame;
+ sound(150,.5,"sawtooth");
 }
 
 function loseBall(){
-if(!ball.active)return;
-ball.active=false;balls--;
-burst(ball.x,ball.y,"#ff568c",25);
-beep(120,.3,"sawtooth");hud();
-if(balls<=0){
-running=false;gameOver=true;saveBest();
-show("Game Over!","Final score: "+score.toLocaleString(),"PLAY AGAIN");
-}else{
-resetBall();paused=true;
-show("Ball Lost!","You have "+balls+" balls remaining. Try again!","CONTINUE");
+ lives--;
+ updateHUD();
+ shake=12;
+ sound(120,.25,"sawtooth");
+ if(lives<=0){endGame();return;}
+ resetBall();
 }
+
+// Closest point on a line segment.
+function closestPoint(px,py,x1,y1,x2,y2){
+ const dx=x2-x1,dy=y2-y1;
+ const len2=dx*dx+dy*dy;
+ let t=len2 ? ((px-x1)*dx+(py-y1)*dy)/len2 : 0;
+ t=Math.max(0,Math.min(1,t));
+ return {x:x1+t*dx,y:y1+t*dy,t};
+}
+
+// Collision with solid line segments.
+function collideSegment(x1,y1,x2,y2,restitution=.78){
+ const p=closestPoint(ball.x,ball.y,x1,y1,x2,y2);
+ let dx=ball.x-p.x,dy=ball.y-p.y;
+ let dist=Math.hypot(dx,dy);
+ if(dist>=ball.r || dist===0)return false;
+
+ const nx=dx/dist,ny=dy/dist;
+ const overlap=ball.r-dist;
+ ball.x+=nx*overlap;
+ ball.y+=ny*overlap;
+
+ const vn=ball.vx*nx+ball.vy*ny;
+ if(vn<0){
+  ball.vx-=(1+restitution)*vn*nx;
+  ball.vy-=(1+restitution)*vn*ny;
+ }
+ return true;
+}
+
+function collideCircle(obj){
+ const dx=ball.x-obj.x,dy=ball.y-obj.y;
+ const dist=Math.hypot(dx,dy);
+ const min=ball.r+obj.r;
+ if(dist>=min || dist===0)return false;
+
+ const nx=dx/dist,ny=dy/dist;
+ ball.x=obj.x+nx*(min+1);
+ ball.y=obj.y+ny*(min+1);
+
+ const speed=Math.hypot(ball.vx,ball.vy);
+ ball.vx=nx*Math.max(560,speed*.9)+(-ny)*100;
+ ball.vy=ny*Math.max(560,speed*.9)+(ny<0?-180:180);
+
+ addScore(obj.value);
+ multiplier=Math.min(5,multiplier+1);
+ shake=7;
+ sound(380+Math.random()*300,.12,"triangle");
+ return true;
+}
+
+function flipperPoints(f){
+ return {
+  x2:f.x+Math.cos(f.angle)*f.len,
+  y2:f.y+Math.sin(f.angle)*f.len
+ };
+}
+
+function collideFlipper(f){
+ const p=flipperPoints(f);
+ const cp=closestPoint(ball.x,ball.y,f.x,f.y,p.x2,p.y2);
+ let dx=ball.x-cp.x,dy=ball.y-cp.y;
+ let dist=Math.hypot(dx,dy);
+ const radius=ball.r+13;
+ if(dist>=radius)return false;
+
+ if(dist===0){dx=0;dy=-1;dist=1}
+ const nx=dx/dist,ny=dy/dist;
+ const overlap=radius-dist;
+ ball.x+=nx*overlap;
+ ball.y+=ny*overlap;
+
+ // A strong upward impulse when the flipper catches the ball.
+ const centerBias=(ball.x-350)/350;
+ ball.vy=-Math.max(1250,Math.abs(ball.vy)*1.18+500);
+ ball.vx+=f.side*(220+Math.abs(centerBias)*180);
+ ball.vx+=centerBias*180;
+ ball.vx=Math.max(-850,Math.min(850,ball.vx));
+
+ addScore(25);
+ shake=4;
+ sound(240,.08,"square");
+ return true;
+}
+
+// Reliable flipper catch assist: prevents the ball slipping past
+// the flipper when it enters the lower flipper zone.
+function flipperCatchAssist(f){
+ if(!ball.active)return;
+ const inZone=ball.y>760 && ball.y<970;
+ if(!inZone)return;
+
+ const onSide=f.side===1 ? ball.x<390 : ball.x>310;
+ if(!onSide)return;
+
+ const p=flipperPoints(f);
+ const cp=closestPoint(ball.x,ball.y,f.x,f.y,p.x2,p.y2);
+ const d=Math.hypot(ball.x-cp.x,ball.y-cp.y);
+
+ if(d<ball.r+27 && ball.vy>0){
+  ball.vy=-Math.max(1250,Math.abs(ball.vy)+500);
+  ball.vx+=(f.side*260)+(350-ball.x)*.35;
+  ball.y-=12;
+  addScore(20);
+  sound(300,.08,"square");
+  shake=4;
+ }
 }
 
 function update(dt){
-if(!running||paused||gameOver)return;
-dt=Math.min(dt,.025);
-time+=dt;
-ball.lock=Math.max(0,ball.lock-dt);
-if(charging&&!ball.active)charge=Math.min(1,charge+dt*.7);
-updateFlippers(dt);
-bumpers.forEach(b=>b.pulse=Math.max(0,b.pulse-dt*3));
-if(!ball.active)return;
+ if(!running || paused || !ball.active)return;
 
-/* Frame-independent physics. */
-const substeps=3,step=dt/substeps;
-for(let i=0;i<substeps;i++){
-ball.vy+=760*step;
-ball.x+=ball.vx*step;
-ball.y+=ball.vy*step;
+ comboTimer-=dt;
+ if(comboTimer<=0)multiplier=1;
 
-/* Outer wall collision. */
-if(ball.x-ball.r<78){ball.x=78+ball.r;ball.vx=Math.abs(ball.vx)*.82;beep(170,.025)}
-if(ball.x+ball.r>622){ball.x=622-ball.r;ball.vx=-Math.abs(ball.vx)*.82;beep(170,.025)}
-if(ball.y-ball.r<75){ball.y=75+ball.r;ball.vy=Math.abs(ball.vy)*.82}
+ // Flipper movement
+ const flipSpeed=13;
+ flippers.left.angle+=(flippers.left.target-flippers.left.angle)*Math.min(1,flipSpeed*dt);
+ flippers.right.angle+=(flippers.right.target-flippers.right.angle)*Math.min(1,flipSpeed*dt);
 
-/* Shooter lane guides. */
-if(ball.x>580&&ball.y>650&&ball.y<950){
-if(ball.x>622-ball.r){ball.x=622-ball.r;ball.vx=-Math.abs(ball.vx)*.8}
+ // Gravity and movement
+ ball.vy+=1450*dt;
+ ball.x+=ball.vx*dt;
+ ball.y+=ball.vy*dt;
+
+ // Limit extreme speeds
+ const speed=Math.hypot(ball.vx,ball.vy);
+ if(speed>1900){
+  ball.vx=ball.vx/speed*1900;
+  ball.vy=ball.vy/speed*1900;
+ }
+
+ // Ball trail
+ ball.trail.push({x:ball.x,y:ball.y});
+ if(ball.trail.length>10)ball.trail.shift();
+
+ // Outer walls and funnel rails
+ walls.forEach(w=>collideSegment(w.x1,w.y1,w.x2,w.y2,.76));
+
+ // Upper and lower board boundaries
+ if(ball.y<55+ball.r){
+  ball.y=55+ball.r;
+  ball.vy=Math.abs(ball.vy)*.78;
+ }
+ if(ball.x<78+ball.r){
+  ball.x=78+ball.r;ball.vx=Math.abs(ball.vx)*.8;
+ }
+ if(ball.x>622-ball.r){
+  ball.x=622-ball.r;ball.vx=-Math.abs(ball.vx)*.8;
+ }
+
+ // Target bars
+ targets.forEach(t=>{
+  if(!t.hit &&
+    ball.x+ball.r>t.x && ball.x-ball.r<t.x+t.w &&
+    ball.y+ball.r>t.y && ball.y-ball.r<t.y+t.h){
+    t.hit=true;
+    ball.vy=Math.min(ball.vy,-700);
+    addScore(200);
+    sound(760,.12,"triangle");
+    if(targets.every(a=>a.hit)){
+     targets.forEach(a=>a.hit=false);
+     addScore(1000);
+     multiplier=Math.min(5,multiplier+1);
+    }
+  }
+ });
+
+ // Bumpers
+ bumpers.forEach(collideCircle);
+
+ // Flippers
+ collideFlipper(flippers.left);
+ collideFlipper(flippers.right);
+ flipperCatchAssist(flippers.left);
+ flipperCatchAssist(flippers.right);
+
+ // Small safety bounce around the lower drain sides.
+ // Only the narrow center opening can drain the ball.
+ if(ball.y>935 && ball.x<310){
+  ball.vx=Math.min(ball.vx,0);
+  ball.vy=-Math.max(500,Math.abs(ball.vy)*.65);
+  ball.x=Math.max(ball.x,245);
+ }
+ if(ball.y>935 && ball.x>390){
+  ball.vx=Math.max(ball.vx,0);
+  ball.vy=-Math.max(500,Math.abs(ball.vy)*.65);
+  ball.x=Math.min(ball.x,455);
+ }
+
+ // Narrow central drain. The ball must pass through this opening
+ // below the flippers before a life is lost.
+ if(ball.y>1015 && ball.x>310 && ball.x<390){
+  loseBall();
+ }
+
+ // Bottom outside the drain: bounce back into the table.
+ if(ball.y>1015 && (ball.x<=310 || ball.x>=390)){
+  ball.y=1015;
+  ball.vy=-Math.abs(ball.vy)*.75;
+ }
+
+ if(shake>0)shake*=.86;
 }
 
-/* Bumper and target contacts. */
-bumpers.forEach(hitBumper);
-targets.forEach(hitTarget);
+// Drawing helpers
+function glow(color,blur){
+ ctx.shadowColor=color;
+ ctx.shadowBlur=blur;
+}
+function noGlow(){ctx.shadowBlur=0}
 
-/* Flippers. */
-hitFlipper(flippers.left,1);
-hitFlipper(flippers.right,-1);
+function drawBackground(){
+ const g=ctx.createLinearGradient(0,0,700,1000);
+ g.addColorStop(0,"#071b3d");
+ g.addColorStop(.5,"#101039");
+ g.addColorStop(1,"#07172c");
+ ctx.fillStyle=g;
+ ctx.fillRect(0,0,W,H);
 
-/* Side guides. */
-if(ball.y>690&&ball.x<120&&ball.vy>0)ball.vx+=100*step;
-if(ball.y>690&&ball.x>580&&ball.vy>0)ball.vx-=100*step;
+ // Stars
+ for(let i=0;i<75;i++){
+  const x=(i*127+43)%700;
+  const y=(i*197+71)%1000;
+  ctx.fillStyle=i%3===0?"#65cfff":"#8b9dff";
+  ctx.globalAlpha=.25+(i%5)*.1;
+  ctx.beginPath();ctx.arc(x,y,i%3===0?2:1.2,0,Math.PI*2);ctx.fill();
+ }
+ ctx.globalAlpha=1;
 
-/* Drain opening between flippers. */
-if(ball.y-ball.r>H+10){loseBall();break}
-
-/* Maximum speed safety. */
-const speed=Math.hypot(ball.vx,ball.vy);
-if(speed>1550){ball.vx*=1550/speed;ball.vy*=1550/speed}
+ // Inner playing field
+ ctx.strokeStyle="#294e9c";
+ ctx.lineWidth=3;
+ ctx.strokeRect(78,55,544,890);
 }
 
-ball.trail.push({x:ball.x,y:ball.y});
-if(ball.trail.length>12)ball.trail.shift();
+function drawOuterBorder(){
+ // Heavy metallic outer frame
+ const g=ctx.createLinearGradient(45,0,655,0);
+ g.addColorStop(0,"#16285c");
+ g.addColorStop(.25,"#7fbcff");
+ g.addColorStop(.5,"#283f91");
+ g.addColorStop(.75,"#b07cff");
+ g.addColorStop(1,"#16285c");
 
-particles.forEach(p=>{
-p.x+=p.vx*dt;p.y+=p.vy*dt;
-p.vx*=.985;p.vy*=.985;p.life-=dt;
-});
-particles=particles.filter(p=>p.life>0);
-popups.forEach(p=>{p.y-=45*dt;p.life-=dt});
-popups=popups.filter(p=>p.life>0);
+ ctx.save();
+ ctx.lineWidth=19;
+ ctx.strokeStyle=g;
+ ctx.shadowColor="#477aff";
+ ctx.shadowBlur=20;
+ ctx.strokeRect(52,32,596,936);
+ ctx.shadowBlur=0;
+
+ ctx.lineWidth=5;
+ ctx.strokeStyle="#d0e3ff";
+ ctx.strokeRect(65,45,570,910);
+
+ ctx.lineWidth=3;
+ ctx.strokeStyle="#315eea";
+ ctx.strokeRect(78,55,544,890);
+ ctx.restore();
 }
 
-function roundRect(x,y,w,h,r){
-ctx.beginPath();ctx.roundRect(x,y,w,h,r);
+function drawWalls(){
+ ctx.save();
+ ctx.lineCap="round";
+ walls.forEach(w=>{
+  ctx.beginPath();
+  ctx.moveTo(w.x1,w.y1);
+  ctx.lineTo(w.x2,w.y2);
+  ctx.strokeStyle="#3f75c9";
+  ctx.lineWidth=15;
+  ctx.shadowColor="#278aff";
+  ctx.shadowBlur=13;
+  ctx.stroke();
+  ctx.strokeStyle="#b8e8ff";
+  ctx.lineWidth=3;
+  ctx.shadowBlur=0;
+  ctx.stroke();
+ });
+ ctx.restore();
 }
 
-/* Strong, continuous outside frame and inner metallic rail. */
-function drawBoard(){
-const bg=ctx.createLinearGradient(0,0,0,H);
-bg.addColorStop(0,"#071b40");bg.addColorStop(.55,"#08132f");bg.addColorStop(1,"#04091b");
-ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+function drawBumpers(){
+ bumpers.forEach(b=>{
+  const grad=ctx.createRadialGradient(b.x-12,b.y-15,3,b.x,b.y,b.r);
+  grad.addColorStop(0,"#ffffff");
+  grad.addColorStop(.2,b.color);
+  grad.addColorStop(.65,"#17264f");
+  grad.addColorStop(1,"#080f29");
 
-/* Background stars. */
-for(let i=0;i<100;i++){
-const x=(i*97+31)%W,y=(i*173+53)%H;
-ctx.fillStyle=`rgba(155,211,255,${.25+.3*Math.sin(time*2+i)})`;
-ctx.fillRect(x,y,2,2);
-}
-
-/* Heavy outer border. */
-ctx.save();
-ctx.shadowColor="#19bfff";ctx.shadowBlur=30;
-ctx.strokeStyle="#07132c";ctx.lineWidth=32;
-roundRect(53,38,594,964,34);ctx.stroke();
-const metal=ctx.createLinearGradient(40,0,660,0);
-metal.addColorStop(0,"#4a75bc");
-metal.addColorStop(.2,"#d7f4ff");
-metal.addColorStop(.5,"#3875c2");
-metal.addColorStop(.8,"#e0f6ff");
-metal.addColorStop(1,"#4266b0");
-ctx.strokeStyle=metal;ctx.lineWidth=19;
-roundRect(53,38,594,964,34);ctx.stroke();
-ctx.shadowColor="#37cfff";ctx.shadowBlur=20;
-ctx.strokeStyle="#5deaff";ctx.lineWidth=5;
-roundRect(53,38,594,964,34);ctx.stroke();
-ctx.restore();
-
-/* Inner glowing border. */
-ctx.save();
-ctx.shadowColor="#438dff";ctx.shadowBlur=16;
-ctx.strokeStyle="#244f94";ctx.lineWidth=5;
-roundRect(76,61,548,918,23);ctx.stroke();
-ctx.strokeStyle="rgba(133,221,255,.75)";ctx.lineWidth=2;
-roundRect(83,68,534,904,18);ctx.stroke();
-ctx.restore();
-
-/* Table surface. */
-ctx.fillStyle="rgba(5,14,39,.6)";
-roundRect(88,73,524,894,16);ctx.fill();
-
-/* Shooter lane rail. */
-ctx.fillStyle="rgba(29,79,145,.35)";
-roundRect(579,650,38,300,12);ctx.fill();
-ctx.strokeStyle="#64cfff";ctx.lineWidth=4;
-roundRect(579,650,38,300,12);ctx.stroke();
-
-/* Main title. */
-ctx.save();ctx.textAlign="center";
-ctx.shadowColor="#39cfff";ctx.shadowBlur=20;
-ctx.fillStyle="#e6faff";ctx.font="900 30px Arial";
-ctx.fillText("SPACE PINBALL",350,120);
-ctx.restore();
-ctx.fillStyle="#80a8dc";ctx.font="bold 12px Arial";ctx.textAlign="center";
-ctx.fillText("GALACTIC ARCADE CHALLENGE",350,143);
-
-/* Inner side rails. */
-ctx.strokeStyle="#3685ce";ctx.lineWidth=5;
-ctx.shadowColor="#249fff";ctx.shadowBlur=10;
-ctx.beginPath();
-ctx.moveTo(105,160);ctx.lineTo(105,680);ctx.quadraticCurveTo(110,770,195,820);
-ctx.moveTo(565,160);ctx.lineTo(565,680);ctx.quadraticCurveTo(560,770,475,820);
-ctx.stroke();ctx.shadowBlur=0;
-
-/* Decorative table lights. */
-for(let i=0;i<8;i++){
-ctx.fillStyle=`rgba(83,220,255,${.4+.5*Math.sin(time*3+i)})`;
-ctx.beginPath();ctx.arc(140+i*60,735,4,0,Math.PI*2);ctx.fill();
-}
-}
-
-function drawBumper(b){
-const r=b.r+b.pulse*7;
-ctx.save();ctx.shadowColor=b.glow;ctx.shadowBlur=22+b.pulse*25;
-const g=ctx.createRadialGradient(b.x-r*.25,b.y-r*.3,2,b.x,b.y,r);
-g.addColorStop(0,"#fff");g.addColorStop(.2,b.color);
-g.addColorStop(.65,b.glow);g.addColorStop(1,"#111d43");
-ctx.fillStyle=g;ctx.beginPath();ctx.arc(b.x,b.y,r,0,Math.PI*2);ctx.fill();
-ctx.strokeStyle=b.color;ctx.lineWidth=5;ctx.stroke();
-ctx.strokeStyle="#ffffffaa";ctx.lineWidth=3;
-ctx.beginPath();ctx.arc(b.x,b.y,r*.48,0,Math.PI*2);ctx.stroke();
-ctx.fillStyle="white";ctx.font="bold 22px Arial";ctx.textAlign="center";ctx.textBaseline="middle";
-ctx.fillText("✦",b.x,b.y);ctx.restore();
+  ctx.save();
+  glow(b.color,22);
+  ctx.fillStyle=grad;
+  ctx.beginPath();ctx.arc(b.x,b.y,b.r,0,Math.PI*2);ctx.fill();
+  noGlow();
+  ctx.strokeStyle=b.color;ctx.lineWidth=5;
+  ctx.stroke();
+  ctx.beginPath();ctx.arc(b.x,b.y,b.r*.62,0,Math.PI*2);
+  ctx.strokeStyle="#ffffff99";ctx.lineWidth=3;ctx.stroke();
+  ctx.fillStyle="#fff";ctx.font="bold 19px Arial";
+  ctx.textAlign="center";ctx.textBaseline="middle";
+  ctx.fillText("+"+b.value,b.x,b.y);
+  ctx.restore();
+ });
 }
 
 function drawTargets(){
-targets.forEach(t=>{
-ctx.save();ctx.shadowColor=t.hit?"#4dffb1":"#ffe36b";ctx.shadowBlur=14;
-const g=ctx.createLinearGradient(0,t.y-t.h,0,t.y+t.h);
-g.addColorStop(0,t.hit?"#63ffc1":"#fff6a4");
-g.addColorStop(1,t.hit?"#08734c":"#cb7b19");
-ctx.fillStyle=g;roundRect(t.x-t.w/2,t.y-t.h/2,t.w,t.h,5);ctx.fill();
-ctx.strokeStyle=t.hit?"#8dffca":"#fff2a3";ctx.lineWidth=2;ctx.stroke();
-ctx.restore();
-});
+ targets.forEach(t=>{
+  ctx.save();
+  ctx.fillStyle=t.hit?"#35516b":"#a8eaff";
+  ctx.shadowColor=t.hit?"transparent":"#31cfff";
+  ctx.shadowBlur=t.hit?0:16;
+  ctx.fillRect(t.x,t.y,t.w,t.h);
+  ctx.fillStyle=t.hit?"#8ca2bd":"#fff";
+  ctx.fillRect(t.x+5,t.y+5,t.w-10,4);
+  ctx.restore();
+ });
 }
 
-function drawFlipper(f,color){
-const e=endpoint(f);
-ctx.save();ctx.lineCap="round";ctx.shadowColor=color;ctx.shadowBlur=20;
-ctx.strokeStyle="#080f2a";ctx.lineWidth=34;
-ctx.beginPath();ctx.moveTo(f.x,f.y);ctx.lineTo(e.x,e.y);ctx.stroke();
-const g=ctx.createLinearGradient(f.x,f.y-10,e.x,e.y+10);
-g.addColorStop(0,"#fff");g.addColorStop(.22,color);g.addColorStop(1,"#25488f");
-ctx.strokeStyle=g;ctx.lineWidth=22;
-ctx.beginPath();ctx.moveTo(f.x,f.y);ctx.lineTo(e.x,e.y);ctx.stroke();
-ctx.fillStyle="#e6faff";ctx.beginPath();ctx.arc(f.x,f.y,16,0,Math.PI*2);ctx.fill();
-ctx.restore();
+function drawFlipper(f){
+ const p=flipperPoints(f);
+ ctx.save();
+ ctx.lineCap="round";
+ ctx.beginPath();
+ ctx.moveTo(f.x,f.y);
+ ctx.lineTo(p.x2,p.y2);
+ ctx.lineWidth=29;
+ ctx.strokeStyle="#111a3e";
+ ctx.shadowColor="#35dfff";
+ ctx.shadowBlur=15;
+ ctx.stroke();
+
+ ctx.beginPath();
+ ctx.moveTo(f.x,f.y);
+ ctx.lineTo(p.x2,p.y2);
+ ctx.lineWidth=17;
+ const grad=ctx.createLinearGradient(f.x,f.y,p.x2,p.y2);
+ grad.addColorStop(0,"#d6e9ff");
+ grad.addColorStop(.45,"#4d91ff");
+ grad.addColorStop(1,"#a67aff");
+ ctx.strokeStyle=grad;
+ ctx.stroke();
+
+ ctx.shadowBlur=0;
+ ctx.beginPath();ctx.arc(f.x,f.y,19,0,Math.PI*2);
+ ctx.fillStyle="#d6e9ff";ctx.fill();
+ ctx.strokeStyle="#527bff";ctx.lineWidth=5;ctx.stroke();
+ ctx.restore();
 }
 
 function drawBall(){
-if(!ball.active){
-ctx.save();ctx.shadowColor="#8beeff";ctx.shadowBlur=20;
-const g=ctx.createRadialGradient(600,844,1,605,850,14);
-g.addColorStop(0,"#fff");g.addColorStop(.4,"#c5f8ff");g.addColorStop(1,"#2387dc");
-ctx.fillStyle=g;ctx.beginPath();ctx.arc(605,850,13,0,Math.PI*2);ctx.fill();
-ctx.restore();
-ctx.fillStyle="#a9dfff";ctx.font="bold 13px Arial";ctx.textAlign="center";
-ctx.fillText("HOLD SPACE",605,895);return;
-}
-ball.trail.forEach((p,i)=>{
-ctx.fillStyle=`rgba(79,220,255,${(i+1)/ball.trail.length*.22})`;
-ctx.beginPath();ctx.arc(p.x,p.y,ball.r*(i+1)/ball.trail.length,0,Math.PI*2);ctx.fill();
-});
-ctx.save();ctx.shadowColor="#a6f3ff";ctx.shadowBlur=25;
-const g=ctx.createRadialGradient(ball.x-5,ball.y-6,1,ball.x,ball.y,ball.r+2);
-g.addColorStop(0,"#fff");g.addColorStop(.35,"#d8faff");g.addColorStop(.7,"#75dfff");g.addColorStop(1,"#2379d5");
-ctx.fillStyle=g;ctx.beginPath();ctx.arc(ball.x,ball.y,ball.r,0,Math.PI*2);ctx.fill();
-ctx.strokeStyle="#fff";ctx.lineWidth=2;ctx.stroke();ctx.restore();
+ // Trail
+ ball.trail.forEach((p,i)=>{
+  ctx.beginPath();
+  ctx.arc(p.x,p.y,ball.r*(i/ball.trail.length)*.75,0,Math.PI*2);
+  ctx.fillStyle="rgba(80,210,255,"+(i/ball.trail.length*.3)+")";
+  ctx.fill();
+ });
+
+ const grad=ctx.createRadialGradient(
+  ball.x-5,ball.y-6,1,ball.x,ball.y,ball.r
+ );
+ grad.addColorStop(0,"#ffffff");
+ grad.addColorStop(.35,"#dffaff");
+ grad.addColorStop(.7,"#75caff");
+ grad.addColorStop(1,"#2364cb");
+
+ ctx.save();
+ glow("#55cfff",20);
+ ctx.fillStyle=grad;
+ ctx.beginPath();ctx.arc(ball.x,ball.y,ball.r,0,Math.PI*2);ctx.fill();
+ noGlow();
+ ctx.strokeStyle="#fff";ctx.lineWidth=2;ctx.stroke();
+ ctx.restore();
 }
 
-function drawEffects(){
-particles.forEach(p=>{
-ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.fillStyle=p.color;
-ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill();
-});ctx.globalAlpha=1;
-popups.forEach(p=>{
-ctx.save();ctx.globalAlpha=Math.max(0,p.life);
-ctx.fillStyle="#fff";ctx.font="bold 22px Arial";ctx.textAlign="center";
-ctx.shadowColor="#36d9ff";ctx.shadowBlur=12;ctx.fillText(p.text,p.x,p.y);ctx.restore();
-});
-}
+function drawDecorations(){
+ ctx.save();
+ ctx.textAlign="center";
+ ctx.font="bold 22px Arial";
+ ctx.fillStyle="#91b7ff";
+ ctx.shadowColor="#397aff";
+ ctx.shadowBlur=12;
+ ctx.fillText("SPACE PINBALL",350,90);
+ ctx.shadowBlur=0;
 
-function drawCharge(){
-if(!charging||ball.active)return;
-ctx.fillStyle="#030817";roundRect(582,720,32,105,8);ctx.fill();
-const h=97*charge;
-const g=ctx.createLinearGradient(0,820,0,720);
-g.addColorStop(0,"#29e1ff");g.addColorStop(1,"#b35aff");
-ctx.fillStyle=g;roundRect(586,820-h,24,h,5);ctx.fill();
-ctx.fillStyle="white";ctx.font="bold 11px Arial";ctx.textAlign="center";
-ctx.fillText("POWER",598,705);
+ ctx.font="bold 13px Arial";
+ ctx.fillStyle="#718cbd";
+ ctx.fillText("NEON ARCADE",350,115);
+
+ // Lower drain markings
+ ctx.strokeStyle="#8a9fff";
+ ctx.lineWidth=4;
+ ctx.beginPath();
+ ctx.moveTo(310,970);ctx.lineTo(310,1000);
+ ctx.moveTo(390,970);ctx.lineTo(390,1000);
+ ctx.stroke();
+
+ ctx.fillStyle="#ff789b";
+ ctx.font="bold 13px Arial";
+ ctx.fillText("DRAIN",350,988);
+ ctx.restore();
 }
 
 function draw(){
-ctx.clearRect(0,0,W,H);
-drawBoard();
-bumpers.forEach(drawBumper);
-drawTargets();
-drawFlipper(flippers.left,"#43eaff");
-drawFlipper(flippers.right,"#b58aff");
-drawBall();drawCharge();drawEffects();
+ ctx.save();
+ if(shake>1){
+  ctx.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);
+ }
+ drawBackground();
+ drawDecorations();
+ drawWalls();
+ drawTargets();
+ drawBumpers();
+ drawFlipper(flippers.left);
+ drawFlipper(flippers.right);
+ if(ball.active)drawBall();
+ drawOuterBorder();
+ ctx.restore();
 }
 
-function frame(ts){
-const dt=last?(ts-last)/1000:0;last=ts;
-update(dt);draw();requestAnimationFrame(frame);
+function loop(time){
+ const dt=Math.min((time-lastTime)/1000,.025);
+ lastTime=time;
+ if(running && !paused)update(dt);
+ draw();
+ requestAnimationFrame(loop);
 }
 
-/* Keyboard. */
-const keys={};
+// Keyboard controls
 window.addEventListener("keydown",e=>{
-const k=e.key.toLowerCase();
-if([" ","arrowleft","arrowright","arrowdown"].includes(k))e.preventDefault();
-if(keys[k])return;keys[k]=true;
-if(k==="z"||k==="arrowleft")leftDown=true;
-if(k==="/"||k==="arrowright")rightDown=true;
-if(k===" "||k==="arrowdown")beginCharge();
-if(k==="p")togglePause();
-if(k==="r")startGame();
+ const key=e.key.toLowerCase();
+ if(["arrowleft","arrowright"," "].includes(key))e.preventDefault();
+
+ if(key==="a" || key==="arrowleft"){
+  leftDown=true;flippers.left.target=-.82;
+ }
+ if(key==="d" || key==="arrowright"){
+  rightDown=true;flippers.right.target=Math.PI+.82;
+ }
+ if(key===" "){launchBall()}
+ if(key==="p"){pauseGame()}
+ if(key==="enter" && (!running || gameOver))startGame();
 });
+
 window.addEventListener("keyup",e=>{
-const k=e.key.toLowerCase();keys[k]=false;
-if(k==="z"||k==="arrowleft")leftDown=false;
-if(k==="/"||k==="arrowright")rightDown=false;
-if(k===" "||k==="arrowdown")releaseCharge();
-});
-window.addEventListener("blur",()=>{
-leftDown=false;rightDown=false;charging=false;
-Object.keys(keys).forEach(k=>keys[k]=false);
+ const key=e.key.toLowerCase();
+ if(key==="a" || key==="arrowleft"){
+  leftDown=false;flippers.left.target=-.12;
+ }
+ if(key==="d" || key==="arrowright"){
+  rightDown=false;flippers.right.target=Math.PI+.12;
+ }
 });
 
-/* Mobile controls. */
-function holdButton(id,down,up){
-const b=$(id);
-b.addEventListener("pointerdown",e=>{
-e.preventDefault();b.classList.add("active");
-try{b.setPointerCapture(e.pointerId)}catch(_){}
-down();
-});
-const release=e=>{e.preventDefault();b.classList.remove("active");up()};
-b.addEventListener("pointerup",release);
-b.addEventListener("pointercancel",release);
-b.addEventListener("lostpointercapture",()=>{b.classList.remove("active");up()});
+// Touch and mouse controls
+function holdButton(id,side){
+ const el=$(id);
+ const down=e=>{
+  e.preventDefault();
+  if(side==="left"){
+   leftDown=true;flippers.left.target=-.82;
+  }else{
+   rightDown=true;flippers.right.target=Math.PI+.82;
+  }
+ };
+ const up=e=>{
+  e.preventDefault();
+  if(side==="left"){
+   leftDown=false;flippers.left.target=-.12;
+  }else{
+   rightDown=false;flippers.right.target=Math.PI+.12;
+  }
+ };
+ el.addEventListener("pointerdown",down);
+ el.addEventListener("pointerup",up);
+ el.addEventListener("pointerleave",up);
+ el.addEventListener("pointercancel",up);
 }
-holdButton("left",()=>leftDown=true,()=>leftDown=false);
-holdButton("right",()=>rightDown=true,()=>rightDown=false);
-holdButton("launch",beginCharge,releaseCharge);
+holdButton("leftBtn","left");
+holdButton("rightBtn","right");
 
-$("start").addEventListener("click",()=>{
-if(running&&paused&&!gameOver){
-paused=false;$("overlay").classList.add("hidden");
-}else startGame();
-});
-$("pause").addEventListener("click",togglePause);
-$("restart").addEventListener("click",startGame);
-$("sound").addEventListener("click",()=>{
-soundOn=!soundOn;$("sound").textContent=soundOn?"🔊 Sound On":"🔇 Sound Off";
-if(soundOn)beep(600);
-});
-$("full").addEventListener("click",async()=>{
-try{
-if(!document.fullscreenElement)await $("stage").requestFullscreen();
-else await document.exitFullscreen();
-}catch(e){document.body.classList.toggle("fullscreen-mode")}
-});
-document.addEventListener("fullscreenchange",()=>{
-document.body.classList.toggle("fullscreen-mode",!!document.fullscreenElement);
-$("full").textContent=document.fullscreenElement?"⛶ Exit Fullscreen":"⛶ Fullscreen";
-});
+$("startBtn").onclick=startGame;
+$("launchBtn").onclick=launchBall;
+$("pauseBtn").onclick=pauseGame;
+$("restartBtn").onclick=startGame;
 
-resetBall();hud();draw();requestAnimationFrame(frame);
+$("fullBtn").onclick=()=>{
+ const shell=document.querySelector(".game-shell");
+ if(!document.fullscreenElement){
+  shell.requestFullscreen?.();
+ }else{
+  document.exitFullscreen?.();
+ }
+};
+
+updateHUD();
+requestAnimationFrame(time=>{
+ lastTime=time;
+ requestAnimationFrame(loop);
+});
 })();
 </script>
 </body>
