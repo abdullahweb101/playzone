@@ -1,0 +1,804 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080e1d">
+
+<title>Fruit Ninja Online - Free Fruit Slicing Arcade Game | PlayZone</title>
+<meta name="description" content="Play Fruit Ninja online for free at PlayZone. Slice flying fruits, create combos, avoid bombs, beat your high score and enjoy a fun arcade challenge on mobile or desktop.">
+<meta name="robots" content="index,follow">
+<meta name="author" content="PlayZone">
+<link rel="canonical" href="https://playzone-6rp.pages.dev/games/fruit-ninja.html">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Fruit Ninja Online - Free Fruit Slicing Game">
+<meta property="og:description" content="Slice flying fruits, build combos and avoid bombs in this free browser arcade game.">
+<meta property="og:url" content="https://playzone-6rp.pages.dev/games/fruit-ninja.html">
+<meta property="og:site_name" content="PlayZone">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Fruit Ninja Online | PlayZone">
+<meta name="twitter:description" content="Play a free fruit slicing arcade game directly in your browser.">
+
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NCJ589F8"></script>
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());
+</script>
+
+<script type="application/ld+json">
+{
+ "@context":"https://schema.org",
+ "@type":"VideoGame",
+ "name":"Fruit Ninja",
+ "url":"https://playzone-6rp.pages.dev/games/fruit-ninja.html",
+ "description":"A free browser-based fruit slicing arcade game. Slice flying fruits, create combos and avoid bombs.",
+ "genre":["Arcade","Action","Casual"],
+ "gamePlatform":["Web Browser","Mobile Browser","Desktop"],
+ "applicationCategory":"Game",
+ "operatingSystem":"Any",
+ "isAccessibleForFree":true,
+ "publisher":{"@type":"Organization","name":"PlayZone","url":"https://playzone-6rp.pages.dev/"}
+}
+</script>
+
+<style>
+:root{
+ --bg:#080e1d;
+ --panel:#101b31;
+ --panel2:#14233e;
+ --line:#263957;
+ --text:#f3f6ff;
+ --muted:#a8b6cf;
+ --blue:#277bff;
+ --cyan:#26d8f2;
+ --purple:#8d63ff;
+ --green:#36d399;
+ --red:#ff5575;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{
+ margin:0;
+ background:radial-gradient(ellipse at top,#14264a 0,#080e1d 48%);
+ color:var(--text);
+ font-family:Arial,Helvetica,sans-serif;
+ line-height:1.7;
+}
+a{color:#68d8ff;text-decoration:none}
+a:hover{color:#fff}
+.wrap{width:min(1120px,calc(100% - 32px));margin:auto}
+header{
+ position:sticky;top:0;z-index:20;
+ background:#080e1def;
+ border-bottom:1px solid #243653;
+ backdrop-filter:blur(14px);
+}
+.nav{
+ min-height:70px;display:flex;align-items:center;
+ justify-content:space-between;gap:20px;
+}
+.logo{font-size:27px;font-weight:900;color:white;letter-spacing:-1px}
+.logo span{color:#27d5f5}
+.navlinks{display:flex;gap:22px;flex-wrap:wrap}
+.navlinks a{font-size:14px;color:#dce7ff;font-weight:700}
+.hero{padding:42px 0 22px}
+.eyebrow,.tag{
+ color:#54d9ff;text-transform:uppercase;
+ letter-spacing:1.5px;font-size:12px;font-weight:800;
+}
+h1{font-size:clamp(34px,5vw,54px);line-height:1.12;margin:12px 0}
+.grad{
+ background:linear-gradient(90deg,#fff,#45d7ff,#9b78ff);
+ -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.lead{font-size:17px;color:var(--muted);max-width:850px}
+.crumb{font-size:13px;color:#8ea2c3;margin-top:20px}
+.game-shell{
+ background:linear-gradient(145deg,#12213a,#0d172a);
+ border:1px solid #31517d;border-radius:20px;
+ padding:18px;margin:22px 0 35px;
+ box-shadow:0 20px 60px #0005;
+}
+.game-top{
+ display:flex;justify-content:space-between;align-items:center;
+ flex-wrap:wrap;gap:12px;margin-bottom:15px;
+}
+.game-top h2{margin:0;font-size:21px}
+.stats{
+ display:grid;grid-template-columns:repeat(4,1fr);
+ gap:10px;margin-bottom:13px;
+}
+.stat{
+ background:#0b1629;border:1px solid #2a4265;
+ border-radius:12px;padding:10px;text-align:center;
+}
+.stat small{display:block;color:#9eb1ce;font-size:11px;text-transform:uppercase}
+.stat strong{font-size:23px;color:white}
+.stage{
+ position:relative;width:100%;height:500px;
+ overflow:hidden;border-radius:15px;
+ border:1px solid #36557c;
+ background:
+ radial-gradient(circle at 50% 15%,#263e68 0,transparent 45%),
+ linear-gradient(180deg,#101d37,#080f20);
+ touch-action:none;
+}
+canvas{display:block;width:100%;height:100%;touch-action:none}
+.overlay{
+ position:absolute;inset:0;display:flex;align-items:center;
+ justify-content:center;text-align:center;padding:20px;
+ background:#07101dcc;backdrop-filter:blur(5px);
+}
+.overlay.hidden{display:none}
+.overlay-card{
+ max-width:430px;padding:25px;border:1px solid #3c5b86;
+ border-radius:18px;background:#101d35;
+ box-shadow:0 15px 50px #0008;
+}
+.overlay-card h2{font-size:30px;margin:0 0 8px}
+.overlay-card p{color:#b8c8df}
+.controls{
+ display:flex;flex-wrap:wrap;gap:10px;margin-top:15px;
+}
+button{
+ border:0;border-radius:10px;padding:11px 17px;
+ color:white;font-weight:800;font-size:14px;
+ cursor:pointer;background:linear-gradient(100deg,#147cff,#765bff);
+}
+button:hover{filter:brightness(1.13)}
+button.secondary{background:#243956;border:1px solid #426087}
+button.danger{background:#a92f50}
+button:disabled{opacity:.4;cursor:not-allowed}
+.hint{font-size:13px;color:#9fb0ca;margin-top:12px}
+.content{
+ margin:38px 0;padding:30px;
+ background:linear-gradient(145deg,#12213a,#0d172a);
+ border:1px solid var(--line);border-radius:18px;
+}
+.content h2{font-size:27px;line-height:1.3;margin:8px 0 15px}
+.content h3{font-size:20px;margin:25px 0 8px;color:#eaf2ff}
+.content p,.content li{color:#bdcbe0;font-size:15px}
+.content strong{color:#fff}
+.content ul,.content ol{padding-left:22px}
+.info-grid{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;
+ margin:18px 0;
+}
+.info-card{
+ background:#0b192e;border:1px solid #2a4265;
+ border-radius:13px;padding:17px;
+}
+.info-card h3{margin:0 0 7px}
+.info-card p{margin:0}
+.related{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:14px;margin-top:18px;
+}
+.related a{
+ display:block;padding:17px;border-radius:12px;
+ background:#0b192e;border:1px solid #2b456a;
+ font-weight:800;
+}
+.faq{
+ border:1px solid #2a4265;border-radius:12px;
+ padding:16px;margin:12px 0;background:#101f37;
+}
+.faq h3{margin:0 0 6px;font-size:17px}
+.faq p{margin:0}
+footer{
+ border-top:1px solid var(--line);padding:25px 0;
+ color:#91a5c6;font-size:13px;
+}
+.footer-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+@media(max-width:700px){
+ .nav{align-items:flex-start;flex-direction:column;padding:13px 0}
+ .navlinks{gap:13px}
+ .stage{height:440px}
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .info-grid,.related{grid-template-columns:1fr}
+ .content{padding:21px 17px}
+}
+@media(max-width:420px){
+ .stage{height:390px}
+ .game-shell{padding:11px}
+ .overlay-card h2{font-size:25px}
+}
+</style>
+</head>
+
+<body>
+<header>
+ <div class="wrap nav">
+  <a class="logo" href="/">Play<span>Zone</span></a>
+  <nav class="navlinks" aria-label="Main navigation">
+   <a href="/">Home</a>
+   <a href="/#games">Games</a>
+   <a href="/blog/">Blog</a>
+   <a href="/about.html">About</a>
+   <a href="/contact.html">Contact</a>
+  </nav>
+ </div>
+</header>
+
+<main class="wrap">
+ <div class="crumb"><a href="/">Home</a> / <a href="/#games">Games</a> / Fruit Ninja</div>
+
+ <section class="hero">
+  <div class="eyebrow">FREE ONLINE ARCADE GAME</div>
+  <h1>Fruit Ninja <span class="grad">Online</span></h1>
+  <p class="lead">
+   Slice flying fruits, build exciting combos and avoid dangerous bombs in
+   this free fruit slicing arcade game. Play directly in your browser on
+   desktop, tablet or mobile without installing anything.
+  </p>
+ </section>
+
+ <section class="game-shell" aria-label="Fruit Ninja game">
+  <div class="game-top">
+   <h2>Fruit Slicing Challenge</h2>
+   <span class="tag">Arcade • Reflex • Score Attack</span>
+  </div>
+
+  <div class="stats">
+   <div class="stat"><small>Score</small><strong id="score">0</strong></div>
+   <div class="stat"><small>Best</small><strong id="best">0</strong></div>
+   <div class="stat"><small>Lives</small><strong id="lives">3</strong></div>
+   <div class="stat"><small>Level</small><strong id="level">1</strong></div>
+  </div>
+
+  <div class="stage" id="stage">
+   <canvas id="gameCanvas" aria-label="Fruit Ninja game area"></canvas>
+   <div class="overlay" id="overlay">
+    <div class="overlay-card">
+     <div class="eyebrow">READY TO SLICE?</div>
+     <h2 id="overlayTitle">Fruit Ninja</h2>
+     <p id="overlayText">Slice fruits with your finger or mouse. Avoid bombs and try to beat your best score.</p>
+     <button id="startBtn">Start Game</button>
+    </div>
+   </div>
+  </div>
+
+  <div class="controls">
+   <button id="pauseBtn" class="secondary" disabled>Pause</button>
+   <button id="restartBtn" class="secondary">Restart</button>
+   <button id="soundBtn" class="secondary">Sound: On</button>
+  </div>
+  <p class="hint">
+   Controls: Move your mouse or drag your finger across fruits to slice them.
+   Avoid bombs. Missing fruits costs a life.
+  </p>
+ </section>
+
+ <section class="content">
+  <span class="tag">HOW TO PLAY</span>
+  <h2>How to Play Fruit Ninja Online</h2>
+  <p>
+   Fruit Ninja is a fast-paced arcade game built around timing, accuracy
+   and quick reactions. Fruits appear from the bottom of the play area and
+   travel through the air. Your goal is to slice as many fruits as possible
+   before you run out of lives.
+  </p>
+  <div class="info-grid">
+   <div class="info-card">
+    <h3>Mouse Controls</h3>
+    <p>Click and hold the mouse button, then move across the flying fruits to slice them.</p>
+   </div>
+   <div class="info-card">
+    <h3>Touch Controls</h3>
+    <p>Touch the screen and drag your finger through fruits. Lift your finger when you want to stop slicing.</p>
+   </div>
+   <div class="info-card">
+    <h3>Score Points</h3>
+    <p>Each sliced fruit adds points. Slice multiple fruits in one swipe to earn combo bonuses.</p>
+   </div>
+   <div class="info-card">
+    <h3>Avoid Bombs</h3>
+    <p>Bombs are dangerous objects. Slicing one immediately ends your current round.</p>
+   </div>
+  </div>
+
+  <h3>Game Rules</h3>
+  <ul>
+   <li>Slice fruits to increase your score.</li>
+   <li>Try to slice several fruits in one swipe for a combo.</li>
+   <li>Do not touch bombs.</li>
+   <li>Missing a fruit costs one life.</li>
+   <li>The game becomes faster as your score and level increase.</li>
+   <li>Your best score is saved in your browser on the same device.</li>
+  </ul>
+
+  <h3>Tips for Getting a Higher Fruit Ninja Score</h3>
+  <ol>
+   <li><strong>Watch the full screen:</strong> Fruits can appear from different horizontal positions. Keep your eyes on the entire play area.</li>
+   <li><strong>Use controlled swipes:</strong> Short, accurate movements can be more effective than random long swipes.</li>
+   <li><strong>Look for groups:</strong> When multiple fruits are close together, one swipe may create a combo.</li>
+   <li><strong>Keep away from bombs:</strong> Do not swipe through an object until you have identified whether it is a fruit or a bomb.</li>
+   <li><strong>Stay calm at higher levels:</strong> Objects move faster as the challenge increases, so focus on timing.</li>
+  </ol>
+
+  <h3>What Makes Fruit Slicing Games Enjoyable?</h3>
+  <p>
+   Fruit slicing games combine simple controls with a skill-based challenge.
+   Players can understand the basic idea quickly, but improving accuracy,
+   avoiding hazards and building larger combos takes practice. Short rounds
+   also make arcade games convenient for quick breaks.
+  </p>
+
+  <h3>Play Responsibly</h3>
+  <p>
+   Enjoy the game as casual entertainment and take breaks during longer
+   sessions. Younger players should follow family screen-time routines
+   and balance online play with sleep, learning, exercise and offline activities.
+  </p>
+ </section>
+
+ <section class="content">
+  <span class="tag">MORE FREE GAMES</span>
+  <h2>Discover More Games on PlayZone</h2>
+  <p>
+   Enjoy more free browser games from PlayZone. Try a puzzle challenge,
+   explore an arcade experience or test your concentration with a different game.
+  </p>
+  <div class="related">
+   <a href="/games/jewels-quest.html">Jewels Quest →</a>
+   <a href="/games/candy-blast-mania.html">Candy Blast Mania →</a>
+   <a href="/games/metro-rush-3d.html">Metro Rush 3D →</a>
+   <a href="/games/jungle-escape-3d.html">Jungle Escape 3D →</a>
+   <a href="/games/2048.html">2048 Puzzle →</a>
+   <a href="/games/memory-match.html">Memory Match →</a>
+   <a href="/games/sudoku.html">Sudoku →</a>
+   <a href="/games/word-search.html">Word Search →</a>
+   <a href="/blog/">Gaming Tips & Guides →</a>
+  </div>
+ </section>
+
+ <section class="content">
+  <span class="tag">COMMON QUESTIONS</span>
+  <h2>Fruit Ninja - Frequently Asked Questions</h2>
+
+  <div class="faq">
+   <h3>Can I play Fruit Ninja online for free?</h3>
+   <p>Yes. You can play this browser-based fruit slicing game for free on PlayZone without downloading an application.</p>
+  </div>
+  <div class="faq">
+   <h3>How do I slice fruits on a computer?</h3>
+   <p>Click and hold your mouse button, then move the pointer across fruits in the game area.</p>
+  </div>
+  <div class="faq">
+   <h3>Can I play Fruit Ninja on a mobile phone?</h3>
+   <p>Yes. The game supports touch input. Drag your finger across fruits to slice them.</p>
+  </div>
+  <div class="faq">
+   <h3>What happens if I slice a bomb?</h3>
+   <p>Slicing a bomb ends the current round, so identify objects carefully before swiping.</p>
+  </div>
+  <div class="faq">
+   <h3>How do I earn combo points?</h3>
+   <p>Slice multiple fruits in one continuous swipe to earn bonus points for a combo.</p>
+  </div>
+  <div class="faq">
+   <h3>Does the game save my high score?</h3>
+   <p>Your best score is stored locally in your browser on the device you use to play.</p>
+  </div>
+  <div class="faq">
+   <h3>Do I need to install anything?</h3>
+   <p>No installation is required. Open the game page in a modern browser and press Start Game.</p>
+  </div>
+ </section>
+
+ <section class="content">
+  <span class="tag">EXPLORE PLAYZONE</span>
+  <h2>Play More Free Online Games</h2>
+  <p>
+   PlayZone offers browser games across arcade, puzzle, racing, action and
+   casual categories. Visit the main game collection to discover more
+   activities and find a new challenge.
+  </p>
+  <p><a href="/#games"><strong>Explore all free PlayZone games →</strong></a></p>
+  <p><a href="/blog/"><strong>Read gaming guides and helpful articles →</strong></a></p>
+ </section>
+</main>
+
+<footer>
+ <div class="wrap footer-inner">
+  <span>© <span id="year"></span> PlayZone. All rights reserved.</span>
+  <span>
+   <a href="/">Home</a> ·
+   <a href="/blog/">Blog</a> ·
+   <a href="/about.html">About</a> ·
+   <a href="/privacy-policy.html">Privacy</a> ·
+   <a href="/contact.html">Contact</a>
+  </span>
+ </div>
+</footer>
+
+<script>
+"use strict";
+
+const canvas=document.getElementById("gameCanvas");
+const ctx=canvas.getContext("2d");
+const stage=document.getElementById("stage");
+
+const scoreEl=document.getElementById("score");
+const bestEl=document.getElementById("best");
+const livesEl=document.getElementById("lives");
+const levelEl=document.getElementById("level");
+const overlay=document.getElementById("overlay");
+const overlayTitle=document.getElementById("overlayTitle");
+const overlayText=document.getElementById("overlayText");
+const startBtn=document.getElementById("startBtn");
+const pauseBtn=document.getElementById("pauseBtn");
+const restartBtn=document.getElementById("restartBtn");
+const soundBtn=document.getElementById("soundBtn");
+
+let width=0,height=0,dpr=1;
+let objects=[];
+let particles=[];
+let score=0,lives=3,level=1;
+let running=false,paused=false,gameOver=false;
+let lastTime=0,spawnTimer=0;
+let pointerDown=false;
+let pointer={x:0,y:0,active:false};
+let trail=[];
+let soundOn=true;
+let audioContext=null;
+let best=Number(localStorage.getItem("pzFruitBest")||0);
+
+bestEl.textContent=best;
+document.getElementById("year").textContent=new Date().getFullYear();
+
+function resize(){
+ const rect=stage.getBoundingClientRect();
+ width=rect.width;
+ height=rect.height;
+ dpr=Math.min(window.devicePixelRatio||1,2);
+ canvas.width=Math.round(width*dpr);
+ canvas.height=Math.round(height*dpr);
+ ctx.setTransform(dpr,0,0,dpr,0,0);
+}
+window.addEventListener("resize",resize);
+resize();
+
+const fruitTypes=[
+ {name:"Watermelon",emoji:"🍉",color:"#ef476f",points:10},
+ {name:"Orange",emoji:"🍊",color:"#ff9f1c",points:10},
+ {name:"Apple",emoji:"🍎",color:"#e63946",points:10},
+ {name:"Lemon",emoji:"🍋",color:"#f9c74f",points:10},
+ {name:"Kiwi",emoji:"🥝",color:"#80b918",points:15},
+ {name:"Peach",emoji:"🍑",color:"#ff8fab",points:15},
+ {name:"Pineapple",emoji:"🍍",color:"#f4a261",points:20}
+];
+
+function random(min,max){return Math.random()*(max-min)+min}
+
+function sound(frequency=440,duration=.07,type="sine"){
+ if(!soundOn)return;
+ try{
+  audioContext=audioContext||new(window.AudioContext||window.webkitAudioContext)();
+  if(audioContext.state==="suspended")audioContext.resume();
+  const osc=audioContext.createOscillator();
+  const gain=audioContext.createGain();
+  osc.type=type;
+  osc.frequency.value=frequency;
+  gain.gain.setValueAtTime(.08,audioContext.currentTime);
+  gain.gain.exponentialRampToValueAtTime(.001,audioContext.currentTime+duration);
+  osc.connect(gain);
+  gain.connect(audioContext.destination);
+  osc.start();
+  osc.stop(audioContext.currentTime+duration);
+ }catch(e){}
+}
+
+function updateStats(){
+ scoreEl.textContent=score;
+ livesEl.textContent=lives;
+ levelEl.textContent=level;
+ bestEl.textContent=best;
+}
+
+function createObject(){
+ const bombChance=Math.min(.12+(level*.012),.25);
+ const isBomb=Math.random()<bombChance;
+ const fruit=fruitTypes[Math.floor(Math.random()*fruitTypes.length)];
+ const radius=random(23,31);
+ objects.push({
+  x:random(radius+5,width-radius-5),
+  y:height+radius+5,
+  vx:random(-2.8,2.8),
+  vy:random(-12.5,-9.2)-(level*.35),
+  radius,
+  gravity:.23,
+  rotation:random(-.08,.08),
+  angle:random(0,Math.PI*2),
+  isBomb,
+  fruit,
+  sliced:false,
+  missed:false
+ });
+}
+
+function burst(x,y,color,count=12){
+ for(let i=0;i<count;i++){
+  const angle=random(0,Math.PI*2);
+  const speed=random(1.5,5);
+  particles.push({
+   x,y,
+   vx:Math.cos(angle)*speed,
+   vy:Math.sin(angle)*speed,
+   life:random(22,40),
+   maxLife:40,
+   size:random(2,5),
+   color
+  });
+ }
+}
+
+function lineDistance(px,py,x1,y1,x2,y2){
+ const dx=x2-x1,dy=y2-y1;
+ const length=dx*dx+dy*dy;
+ if(length===0)return Math.hypot(px-x1,py-y1);
+ let t=((px-x1)*dx+(py-y1)*dy)/length;
+ t=Math.max(0,Math.min(1,t));
+ return Math.hypot(px-(x1+t*dx),py-(y1+t*dy));
+}
+
+function sliceCheck(){
+ if(trail.length<2)return;
+ const a=trail[trail.length-2];
+ const b=trail[trail.length-1];
+ let slicedNow=[];
+ for(const obj of objects){
+  if(obj.sliced)continue;
+  if(lineDistance(obj.x,obj.y,a.x,a.y,b.x,b.y)<obj.radius+9){
+   if(obj.isBomb){
+    gameEnd("Bomb sliced!");
+    return;
+   }
+   obj.sliced=true;
+   slicedNow.push(obj);
+   score+=obj.fruit.points;
+   burst(obj.x,obj.y,obj.fruit.color,14);
+   sound(500+Math.random()*300,.06,"triangle");
+  }
+ }
+ if(slicedNow.length>=2){
+  const bonus=(slicedNow.length-1)*10;
+  score+=bonus;
+  burst(b.x,b.y,"#ffffff",10);
+  sound(850,.12,"sine");
+ }
+ const newLevel=Math.floor(score/150)+1;
+ if(newLevel>level){
+  level=newLevel;
+  sound(900,.18,"triangle");
+ }
+ if(score>best){
+  best=score;
+  localStorage.setItem("pzFruitBest",String(best));
+ }
+ updateStats();
+}
+
+function drawBackground(){
+ ctx.clearRect(0,0,width,height);
+ const grd=ctx.createLinearGradient(0,0,0,height);
+ grd.addColorStop(0,"#15294b");
+ grd.addColorStop(1,"#080f20");
+ ctx.fillStyle=grd;
+ ctx.fillRect(0,0,width,height);
+
+ ctx.strokeStyle="rgba(115,160,220,.07)";
+ ctx.lineWidth=1;
+ for(let x=0;x<width;x+=45){
+  ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,height);ctx.stroke();
+ }
+}
+
+function drawObjects(){
+ for(const obj of objects){
+  if(obj.sliced)continue;
+  ctx.save();
+  ctx.translate(obj.x,obj.y);
+  ctx.rotate(obj.angle);
+  if(obj.isBomb){
+   const g=ctx.createRadialGradient(-7,-8,3,0,0,obj.radius);
+   g.addColorStop(0,"#596579");
+   g.addColorStop(.55,"#202a3b");
+   g.addColorStop(1,"#05080e");
+   ctx.fillStyle=g;
+   ctx.beginPath();ctx.arc(0,0,obj.radius,0,Math.PI*2);ctx.fill();
+   ctx.strokeStyle="#7e8ca2";ctx.lineWidth=2;ctx.stroke();
+   ctx.strokeStyle="#f4a261";ctx.lineWidth=4;
+   ctx.beginPath();ctx.moveTo(5,-obj.radius+4);ctx.quadraticCurveTo(17,-obj.radius-12,22,-obj.radius-8);ctx.stroke();
+   ctx.fillStyle="#ffcc55";
+   ctx.beginPath();ctx.arc(23,-obj.radius-8,3,0,Math.PI*2);ctx.fill();
+   ctx.font="23px Arial";ctx.textAlign="center";ctx.textBaseline="middle";
+   ctx.fillText("✹",0,1);
+  }else{
+   ctx.font=(obj.radius*1.9)+"px Arial";
+   ctx.textAlign="center";ctx.textBaseline="middle";
+   ctx.shadowColor=obj.fruit.color;ctx.shadowBlur=13;
+   ctx.fillText(obj.fruit.emoji,0,1);
+  }
+  ctx.restore();
+ }
+}
+
+function drawTrail(){
+ if(trail.length<2)return;
+ ctx.save();
+ ctx.lineCap="round";
+ for(let i=1;i<trail.length;i++){
+  const p=trail[i],prev=trail[i-1];
+  const alpha=i/trail.length;
+  ctx.strokeStyle="rgba(120,225,255,"+(alpha*.9)+")";
+  ctx.lineWidth=2+alpha*8;
+  ctx.beginPath();
+  ctx.moveTo(prev.x,prev.y);
+  ctx.lineTo(p.x,p.y);
+  ctx.stroke();
+ }
+ ctx.restore();
+}
+
+function drawParticles(){
+ for(const p of particles){
+  ctx.globalAlpha=Math.max(0,p.life/p.maxLife);
+  ctx.fillStyle=p.color;
+  ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill();
+ }
+ ctx.globalAlpha=1;
+}
+
+function update(dt){
+ const factor=Math.min(dt/16.67,2);
+ spawnTimer+=dt;
+ const interval=Math.max(480,1050-(level*45));
+ if(spawnTimer>interval){
+  spawnTimer=0;
+  const count=Math.random()<.22?2:1;
+  for(let i=0;i<count;i++)createObject();
+ }
+
+ for(const obj of objects){
+  if(obj.sliced)continue;
+  obj.x+=obj.vx*factor;
+  obj.y+=obj.vy*factor;
+  obj.vy+=obj.gravity*factor;
+  obj.angle+=obj.rotation*factor;
+  if(!obj.isBomb&&obj.y>height+obj.radius+10&&!obj.missed){
+   obj.missed=true;
+   lives--;
+   updateStats();
+   if(lives<=0){gameEnd("Out of lives!");return}
+  }
+ }
+ objects=objects.filter(o=>o.y<height+100&&!o.sliced);
+ for(const p of particles){
+  p.x+=p.vx*factor;
+  p.y+=p.vy*factor;
+  p.vy+=.12*factor;
+  p.life-=factor;
+ }
+ particles=particles.filter(p=>p.life>0);
+ trail=trail.filter(p=>performance.now()-p.time<150);
+ if(pointerDown&&pointer.active){
+  trail.push({x:pointer.x,y:pointer.y,time:performance.now()});
+  if(trail.length>12)trail.shift();
+  sliceCheck();
+ }
+}
+
+function render(){
+ drawBackground();
+ drawObjects();
+ drawParticles();
+ drawTrail();
+}
+
+function loop(timestamp){
+ if(!running||paused)return;
+ const dt=Math.min(timestamp-lastTime||16,35);
+ lastTime=timestamp;
+ update(dt);
+ render();
+ if(running&&!paused)requestAnimationFrame(loop);
+}
+
+function startGame(){
+ score=0;lives=3;level=1;
+ objects=[];particles=[];trail=[];
+ spawnTimer=0;
+ gameOver=false;paused=false;running=true;
+ pointerDown=false;
+ updateStats();
+ overlay.classList.add("hidden");
+ pauseBtn.disabled=false;
+ pauseBtn.textContent="Pause";
+ lastTime=performance.now();
+ requestAnimationFrame(loop);
+ sound(650,.12,"triangle");
+}
+
+function gameEnd(reason){
+ if(gameOver)return;
+ running=false;paused=false;gameOver=true;
+ pointerDown=false;
+ pauseBtn.disabled=true;
+ overlay.classList.remove("hidden");
+ overlayTitle.textContent="Game Over";
+ overlayText.textContent=reason+" Your final score: "+score+". Best score: "+best+". Try again and beat your record!";
+ startBtn.textContent="Play Again";
+ sound(160,.3,"sawtooth");
+ render();
+}
+
+function pauseGame(){
+ if(!running||gameOver)return;
+ paused=!paused;
+ if(paused){
+  pauseBtn.textContent="Resume";
+  overlay.classList.remove("hidden");
+  overlayTitle.textContent="Game Paused";
+  overlayText.textContent="Take a break. Your current score is "+score+". Resume when you are ready.";
+  startBtn.textContent="Resume Game";
+ }else{
+  overlay.classList.add("hidden");
+  pauseBtn.textContent="Pause";
+  lastTime=performance.now();
+  requestAnimationFrame(loop);
+ }
+}
+
+function restartGame(){startGame()}
+
+function getPoint(event){
+ const rect=canvas.getBoundingClientRect();
+ return {x:event.clientX-rect.left,y:event.clientY-rect.top};
+}
+
+canvas.addEventListener("pointerdown",e=>{
+ if(!running||paused||gameOver)return;
+ pointerDown=true;
+ pointer=getPoint(e);
+ pointer.active=true;
+ trail=[{x:pointer.x,y:pointer.y,time:performance.now()}];
+ try{canvas.setPointerCapture(e.pointerId)}catch(err){}
+});
+canvas.addEventListener("pointermove",e=>{
+ if(!pointerDown||!running||paused)return;
+ pointer=getPoint(e);
+ pointer.active=true;
+ trail.push({x:pointer.x,y:pointer.y,time:performance.now()});
+ if(trail.length>12)trail.shift();
+ sliceCheck();
+});
+function releasePointer(){
+ pointerDown=false;
+ pointer.active=false;
+}
+canvas.addEventListener("pointerup",releasePointer);
+canvas.addEventListener("pointercancel",releasePointer);
+canvas.addEventListener("pointerleave",e=>{if(e.pointerType==="mouse")releasePointer()});
+
+startBtn.addEventListener("click",()=>{
+ if(paused){pauseGame();return}
+ startGame();
+});
+pauseBtn.addEventListener("click",pauseGame);
+restartBtn.addEventListener("click",restartGame);
+soundBtn.addEventListener("click",()=>{
+ soundOn=!soundOn;
+ soundBtn.textContent="Sound: "+(soundOn?"On":"Off");
+ if(soundOn)sound(650,.1);
+});
+
+updateStats();
+render();
+</script>
+</body>
+</html>
