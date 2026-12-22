@@ -27,7 +27,7 @@
 <script>
 (()=>{'use strict';
 const canvas=document.getElementById('game'),ctx=canvas.getContext('2d'),W=800,H=1300,wrap=document.getElementById('tableWrap');
-const $=id=>document.getElementById(id);let score=0,best=Number(localStorage.getItem('pzPinballBest')||0),balls=3,mult=1,gameState='ready',paused=false,sound=true,charge=0,charging=false,last=0,acc=0,particles=[],flash=0,combo=0,lastHit=0,extraAwarded=false;
+const $=id=>document.getElementById(id);let score=0,best=Number(localStorage.getItem('pzPinballBest')||0),balls=3,mult=1,gameState='ready',paused=false,sound=true,charge=0,charging=false,last=0,acc=0,particles=[],flash=0,combo=0,lastHit=0,extraAwarded=false,shooterExited=false;
 $('best').textContent=best;
 const ball={x:704,y:1110,vx:0,vy:0,r:13,active:false,trail:[]};
 const keys={left:false,right:false};
@@ -42,9 +42,9 @@ function ui(){ $('score').textContent=score.toLocaleString();$('best').textConte
 function addScore(n){score+=Math.round(n*mult);if(score>best){best=score;localStorage.setItem('pzPinballBest',best)}if(score>=25000&&!extraAwarded){balls++;extraAwarded=true;message('EXTRA BALL!','Milestone bonus awarded.');}ui();}
 function message(title,sub){$('overlayTitle').textContent=title;$('overlayText').textContent=sub;$('overlayBtn').textContent='CONTINUE';$('overlay').classList.remove('hidden');setTimeout(()=>{$('overlay').classList.add('hidden')},1400)}
 let audioCtx=null;function beep(freq=500,dur=.07,type='sine',vol=.035){if(!sound)return;try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=type;o.frequency.value=freq;g.gain.value=vol;o.connect(g);g.connect(audioCtx.destination);o.start();g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+dur);o.stop(audioCtx.currentTime+dur)}catch(e){}}
-function resetBall(){ball.x=704;ball.y=1110;ball.vx=0;ball.vy=0;ball.active=false;ball.trail=[];charge=0;charging=false;ui()}
+function resetBall(){ball.x=704;ball.y=1110;ball.vx=0;ball.vy=0;ball.active=false;ball.trail=[];shooterExited=false;charge=0;charging=false;ui()}
 function newGame(){score=0;balls=3;mult=1;combo=0;extraAwarded=false;targets.forEach(t=>t.hit=false);rollovers.forEach(t=>t.lit=false);bumpers.forEach(b=>b.pulse=0);resetBall();gameState='playing';paused=false;$('overlay').classList.add('hidden');$('pauseBtn').textContent='Ⅱ PAUSE';ui()}
-function launch(){if(gameState!=='playing'||ball.active||paused)return;let power=Math.max(0.55,charge/100);ball.active=true;ball.x=704;ball.y=1110;ball.vx=0;ball.vy=-(32+power*16);charge=0;charging=false;beep(170,.16,'sawtooth',.05);ui()}
+function launch(){if(gameState!=='playing'||ball.active||paused)return;let power=Math.max(.45,charge/100);ball.active=true;shooterExited=false;ball.x=704;ball.y=1110;ball.vx=-.35;ball.vy=-(27+power*10);charge=0;charging=false;beep(170,.16,'sawtooth',.05);ui()}
 function beginCharge(){if(gameState!=='playing'||ball.active||paused)return;charging=true;beep(260,.04,'triangle',.018)}function endCharge(){if(!charging)return;launch()}
 function startFlipper(side,on){let f=flippers[side==='left'?0:1];f.active=on;$(side==='left'?'leftBtn':'rightBtn').classList.toggle('active',on)}
 function circleHit(b){
@@ -63,26 +63,54 @@ function segmentCollision(ax,ay,bx,by,restitution=.82){let dx=bx-ax,dy=by-ay,l2=
 function flipperPoints(f){let a=f.angle,len=f.len;return [{x:f.x,y:f.y},{x:f.x+Math.cos(a)*len,y:f.y+Math.sin(a)*len}]}
 function collideFlipper(f){let p=flipperPoints(f),before=ball.vy;segmentCollision(p[0].x,p[0].y,p[1].x,p[1].y,.93);if(f.active&&Math.hypot(ball.x-p[0].x,ball.y-p[0].y)<f.len+ball.r+8&&ball.y<f.y+30){let dx=ball.x-f.x,dy=ball.y-f.y,d=Math.hypot(dx,dy)||1;ball.vx+=(f.side==='left'?1:-1)*2.6;ball.vy-=Math.max(7,Math.abs(before)*.65+9);addScore(35);beep(390,.055,'square',.025)}}
 function hitRect(t){if(ball.x>t.x-t.w/2-ball.r&&ball.x<t.x+t.w/2+ball.r&&ball.y>t.y-t.h/2-ball.r&&ball.y<t.y+t.h/2+ball.r){ball.vy=-Math.abs(ball.vy)*.88-3;ball.vx+=(ball.x-t.x)*.045;if(!t.hit){t.hit=true;addScore(1200);beep(900,.12,'triangle',.05);burst(t.x,t.y,'#ffe17a',18)}return true}return false}
-function physics(dt){if(!ball.active)return;if(charging){}ball.vy+=.34*dt;ball.vx*=Math.pow(.999,dt);ball.vy*=Math.pow(.9995,dt);ball.x+=ball.vx*dt;ball.y+=ball.vy*dt;
-// Table boundary and shooter channel. Shooter walls end at the upper entry so the ball can leave into the playfield.
-if(ball.x<88+ball.r){ball.x=88+ball.r;ball.vx=Math.abs(ball.vx)*.82}if(ball.x>720-ball.r){ball.x=720-ball.r;ball.vx=-Math.abs(ball.vx)*.82}
-// The shooter lane is isolated on its left side until the ball reaches the top exit.
-if(ball.x<665+ball.r&&ball.y>275&&ball.y<1160&&ball.x>630){ball.x=665+ball.r;ball.vx=Math.abs(ball.vx)*.55}
-if(ball.y<278&&ball.x>660){ball.vx=-10;ball.vy=Math.min(ball.vy,-10)}
-// outer rails
-for(let i=0;i<walls.length;i++){let w=walls[i];segmentCollision(w[0][0],w[0][1],w[1][0],w[1][1])}
-// bumpers, targets and rollover lanes
-bumpers.forEach(circleHit);targets.forEach(hitRect);
-rollovers.forEach(t=>{if(Math.abs(ball.x-t.x)<t.w/2&&Math.abs(ball.y-t.y)<t.h/2+ball.r){if(!t.lit){t.lit=true;addScore(800);beep(780,.1,'sine',.04);burst(t.x,t.y,'#6bffed',10)}ball.vy=Math.min(ball.vy,-7)}});
-// sling kickers
-if(ball.y>850&&ball.y<1015&&((ball.x<205&&ball.x>100)||(ball.x>595&&ball.x<690))){if(Math.random()<.025){ball.vy=-Math.abs(ball.vy)-8;ball.vx+=(ball.x<400?7:-7);addScore(250);beep(520,.06,'square',.03)}}
-// ramp guides: soft attraction + rail collision makes the ball ride the visible looping paths
-rampPaths.forEach((path,idx)=>{for(let i=0;i<path.length-1;i++){let a=path[i],b=path[i+1];segmentCollision(a[0],a[1],b[0],b[1],.78)}if(ball.x>Math.min(...path.map(p=>p[0]))-18&&ball.x<Math.max(...path.map(p=>p[0]))+18&&ball.y>440&&ball.y<790){ball.vx+=(path[path.length-1][0]-path[0][0])*.0007*dt}});
-flippers.forEach(collideFlipper);
-// Spinner bonus zone
-if(ball.x>350&&ball.x<450&&ball.y>735&&ball.y<810&&Math.abs(ball.vy)>5){addScore(5);if(Math.random()<.05){addScore(400);beep(1100,.04,'sine',.025)}}
-if(ball.y>1260){loseBall()}
-ball.trail.push({x:ball.x,y:ball.y});if(ball.trail.length>13)ball.trail.shift();if(ball.y<65){ball.y=65;ball.vy=Math.abs(ball.vy)*.75}
+function physics(dt){
+ if(!ball.active)return;
+ // Stable sub-stepped gravity and velocity integration. The ball is a free body,
+ // not attracted to decorative ramp lines, so it cannot get trapped orbiting them.
+ const steps=Math.max(1,Math.ceil(dt*2)),step=dt/steps;
+ for(let n=0;n<steps;n++){
+  ball.vy+=.34*step;
+  ball.vx*=Math.pow(.9992,step);
+  ball.vy*=Math.pow(.9997,step);
+  ball.x+=ball.vx*step;ball.y+=ball.vy*step;
+
+  // Shooter exit: once the ball reaches the top of the launch lane, guide it
+  // decisively into the open upper playfield. It can never be pushed back into the lane.
+  if(!shooterExited&&ball.y<=285){
+   shooterExited=true;ball.x=Math.min(ball.x,635);ball.vx=-Math.max(8,Math.abs(ball.vx)+7);ball.vy=Math.min(ball.vy,-5);
+   burst(ball.x,ball.y,'#8cecff',12);beep(720,.07,'sine',.035);
+  }
+
+  // Outer cabinet rails.
+  if(ball.x<88+ball.r){ball.x=88+ball.r;ball.vx=Math.abs(ball.vx)*.78}
+  if(ball.x>720-ball.r){ball.x=720-ball.r;ball.vx=-Math.abs(ball.vx)*.78}
+  // Shooter divider is solid below its upper exit. It keeps a falling ball in
+  // the main table instead of allowing it to re-enter the launch channel.
+  if(shooterExited&&ball.y>275&&ball.x+ball.r>665&&ball.x<690){ball.x=665-ball.r;ball.vx=-Math.abs(ball.vx)*.72}
+
+  // Main cabinet rails and physical slingshot edges.
+  for(let i=0;i<walls.length;i++){let w=walls[i];segmentCollision(w[0][0],w[0][1],w[1][0],w[1][1],.84)}
+  segmentCollision(90,900,150,820,.9);segmentCollision(150,820,225,850,.9);
+  segmentCollision(710,900,650,820,.9);segmentCollision(650,820,575,850,.9);
+
+  // Bumpers, targets and rollover switches.
+  bumpers.forEach(circleHit);targets.forEach(hitRect);
+  rollovers.forEach(t=>{if(Math.abs(ball.x-t.x)<t.w/2&&Math.abs(ball.y-t.y)<t.h/2+ball.r){if(!t.lit){t.lit=true;addScore(800);beep(780,.1,'sine',.04);burst(t.x,t.y,'#6bffed',10)}ball.vy=Math.min(ball.vy,-5)}});
+
+  // Slingshot kick: trigger on contact with the lower triangular cushions.
+  if(ball.y>820&&ball.y<930&&((ball.x<225&&ball.x>95)||(ball.x>575&&ball.x<705))){
+   const left=ball.x<400;ball.vy=Math.min(ball.vy,-Math.max(7,Math.abs(ball.vy)*.55));ball.vx+=(left?1:-1)*1.7;
+  }
+
+  // Decorative ramps are scoring lanes, not solid walls. Passing over them
+  // awards a modest bonus without trapping or redirecting the steel ball.
+  rampPaths.forEach(path=>{for(let i=0;i<path.length;i++){const q=path[i];if(Math.hypot(ball.x-q[0],ball.y-q[1])<17&&Math.random()<.025)addScore(20)}});
+  flippers.forEach(collideFlipper);
+
+  if(ball.y>1260){loseBall();return}
+  if(ball.y<65){ball.y=65;ball.vy=Math.abs(ball.vy)*.72}
+  ball.trail.push({x:ball.x,y:ball.y});if(ball.trail.length>16)ball.trail.shift();
+ }
 }
 function loseBall(){ball.active=false;balls--;combo=0;mult=1;resetBall();ui();if(balls<=0){gameState='over';$('overlayTitle').textContent='GAME OVER';$('overlayText').textContent='Final score: '+score.toLocaleString()+'. Best score: '+best.toLocaleString()+'. Ready for another run?';$('overlayBtn').textContent='PLAY AGAIN';$('overlay').classList.remove('hidden')}else message('BALL '+balls+' READY','Pull back the launcher and try to beat your score.');beep(130,.3,'sawtooth',.05)}
 function roundedRect(x,y,w,h,r,fill,stroke){ctx.beginPath();ctx.roundRect(x,y,w,h,r);if(fill){ctx.fillStyle=fill;ctx.fill()}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=3;ctx.stroke()}}
@@ -122,7 +150,7 @@ function setPaused(){if(gameState!=='playing')return;paused=!paused;$('pauseBtn'
 $('startBtn').onclick=()=>{if(gameState==='ready'||gameState==='over')newGame();else if(paused)setPaused()};$('restartBtn').onclick=()=>newGame();$('pauseBtn').onclick=setPaused;$('overlayBtn').onclick=()=>{if(gameState==='over'||gameState==='ready')newGame();else if(paused)setPaused();else $('overlay').classList.add('hidden')};$('soundBtn').onclick=()=>{sound=!sound;$('soundBtn').textContent='♫ SOUND: '+(sound?'ON':'OFF');if(sound)beep(600)};$('fullBtn').onclick=()=>{if(!document.fullscreenElement)wrap.requestFullscreen?.();else document.exitFullscreen?.()};
 $('launchBtn').addEventListener('pointerdown',e=>{e.preventDefault();$('launchBtn').setPointerCapture?.(e.pointerId);beginCharge()});$('launchBtn').addEventListener('pointerup',e=>{e.preventDefault();endCharge()});$('launchBtn').addEventListener('pointercancel',endCharge);$('leftBtn').addEventListener('pointerdown',e=>{e.preventDefault();startFlipper('left',true);keys.left=true});['pointerup','pointercancel','pointerleave'].forEach(ev=>$('leftBtn').addEventListener(ev,()=>{startFlipper('left',false);keys.left=false}));$('rightBtn').addEventListener('pointerdown',e=>{e.preventDefault();startFlipper('right',true);keys.right=true});['pointerup','pointercancel','pointerleave'].forEach(ev=>$('rightBtn').addEventListener(ev,()=>{startFlipper('right',false);keys.right=false}));
 window.addEventListener('keydown',e=>{if(['Space','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();if(e.code==='Space'&&!e.repeat)beginCharge();if(e.code==='ArrowLeft'||e.code==='KeyA')keys.left=true;if(e.code==='ArrowRight'||e.code==='KeyD')keys.right=true;if(e.code==='KeyP')setPaused();if(e.code==='KeyF')$('fullBtn').click()});window.addEventListener('keyup',e=>{if(e.code==='Space')endCharge();if(e.code==='ArrowLeft'||e.code==='KeyA')keys.left=false;if(e.code==='ArrowRight'||e.code==='KeyD')keys.right=false});window.addEventListener('blur',()=>{keys.left=keys.right=false;if(charging){charging=false;charge=0;ui()}});
-// Ball is staged in the shooter lane; the first launch always travels upward, exits the lane at the top and enters the main table.
+// Ball waits in the shooter lane; launch physics sends it into the main playfield.
 render();ui();requestAnimationFrame(loop);
 })();
 </script></body></html>
