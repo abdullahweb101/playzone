@@ -1,0 +1,650 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Typing Speed Test – Free Online WPM Challenge | PlayZone</title>
+<meta name="description" content="Test your typing speed online for free. Measure WPM, accuracy, correct words and typing mistakes with a live timer and multiple difficulty levels on PlayZone.">
+<meta name="keywords" content="typing speed test, typing test online, WPM test, typing practice, free typing challenge, keyboard speed test, typing accuracy test">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://playzone-6rp.pages.dev/games/typing-speed-challenge.html">
+<meta name="theme-color" content="#080d20">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Typing Speed Challenge – Free Online WPM Test">
+<meta property="og:description" content="Improve your typing skills with a free online typing speed test.">
+<meta property="og:url" content="https://playzone-6rp.pages.dev/games/typing-speed-challenge.html">
+<meta property="og:site_name" content="PlayZone">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Typing Speed Challenge | PlayZone">
+<meta name="twitter:description" content="Test your typing speed and accuracy online for free.">
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"VideoGame",
+  "name":"Typing Speed Challenge",
+  "url":"https://playzone-6rp.pages.dev/games/typing-speed-challenge.html",
+  "description":"A free online typing speed and accuracy challenge with multiple difficulty levels, live WPM statistics and a countdown timer.",
+  "genre":["Educational","Casual","Skill"],
+  "gamePlatform":["Web Browser","Mobile Web Browser"],
+  "applicationCategory":"Game",
+  "operatingSystem":"Any",
+  "isAccessibleForFree":true,
+  "publisher":{
+    "@type":"Organization",
+    "name":"PlayZone",
+    "url":"https://playzone-6rp.pages.dev/"
+  }
+}
+</script>
+
+<style>
+:root{
+  --bg:#080d20;
+  --panel:#111a35;
+  --border:rgba(150,174,255,.17);
+  --text:#f3f6ff;
+  --muted:#aab6d3;
+  --blue:#638cff;
+  --green:#43d9a3;
+  --red:#ff647c;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;color:var(--text);
+  background:radial-gradient(circle at 50% 0%,rgba(75,91,190,.2),transparent 38rem),var(--bg);
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  line-height:1.6;
+}
+a{color:#9db9ff;text-decoration:none}
+a:hover{color:#fff}
+.site-header{
+  position:sticky;top:0;z-index:20;
+  background:rgba(8,13,32,.94);
+  border-bottom:1px solid var(--border);
+  backdrop-filter:blur(14px);
+}
+.nav{
+  max-width:1180px;min-height:66px;padding:0 20px;margin:auto;
+  display:flex;align-items:center;justify-content:space-between;gap:18px;
+}
+.brand{color:#fff;font-size:1.35rem;font-weight:900}
+.brand span{color:#7d9aff}
+.nav-links{display:flex;flex-wrap:wrap;gap:19px;font-size:.9rem}
+.nav-links a{color:#c8d3ef}
+.page{max-width:1100px;padding:32px 18px 70px;margin:auto}
+.breadcrumbs{color:var(--muted);font-size:.86rem;margin-bottom:22px}
+.breadcrumbs span{margin:0 7px;color:#68789f}
+.hero{text-align:center;margin-bottom:25px}
+.eyebrow{
+  display:inline-block;color:#b9c8ff;background:rgba(84,113,255,.13);
+  border:1px solid rgba(112,142,255,.25);border-radius:99px;
+  padding:5px 13px;font-size:.78rem;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;
+}
+h1{margin:12px 0 8px;font-size:clamp(2rem,5vw,3.5rem);line-height:1.12;letter-spacing:-1.7px}
+.hero p{max-width:720px;margin:0 auto;color:var(--muted)}
+.game-shell{
+  max-width:950px;margin:28px auto 0;padding:20px;
+  border:1px solid var(--border);border-radius:24px;
+  background:linear-gradient(145deg,rgba(27,40,78,.95),rgba(12,19,43,.98));
+  box-shadow:0 24px 70px rgba(0,0,0,.32);
+}
+.top-controls{
+  display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px;
+  margin-bottom:18px;
+}
+select,button{
+  border:1px solid var(--border);border-radius:11px;padding:10px 15px;
+  color:#fff;background:#26365e;font:inherit;font-size:.88rem;font-weight:800;
+  cursor:pointer;
+}
+button.primary{background:linear-gradient(135deg,#4778ff,#7657e8)}
+button:hover{filter:brightness(1.12)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}
+.stat{
+  text-align:center;padding:12px 6px;border-radius:12px;
+  background:rgba(5,10,27,.55);border:1px solid var(--border);
+}
+.stat-label{display:block;color:var(--muted);font-size:.72rem;text-transform:uppercase;letter-spacing:.7px}
+.stat strong{font-size:1.5rem;font-variant-numeric:tabular-nums}
+.test-panel{
+  border:1px solid var(--border);background:#0b142d;
+  padding:23px;border-radius:17px;
+}
+.test-header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:17px}
+.test-header strong{font-size:.95rem}
+.test-header span{font-size:.82rem;color:var(--muted)}
+.text-display{
+  min-height:160px;padding:18px;border-radius:12px;
+  background:#101d3c;border:1px solid rgba(150,174,255,.14);
+  font-size:clamp(1rem,2.2vw,1.3rem);
+  line-height:2.05;letter-spacing:.2px;
+  overflow-wrap:anywhere;
+}
+.char{position:relative;color:#71809e}
+.char.correct{color:#43d9a3}
+.char.wrong{color:#ff647c;background:rgba(255,100,124,.16);border-radius:3px}
+.char.current{
+  border-left:2px solid #fff;
+  animation:caret .8s step-end infinite;
+}
+@keyframes caret{50%{border-color:transparent}}
+.input-label{display:block;color:#cbd6ef;font-size:.85rem;font-weight:750;margin:19px 0 8px}
+textarea{
+  width:100%;min-height:105px;resize:vertical;
+  border-radius:12px;padding:15px;
+  background:#080f25;border:1px solid rgba(150,174,255,.25);
+  color:#fff;font:inherit;font-size:1rem;line-height:1.7;
+  outline:none;
+}
+textarea:focus{border-color:#7599ff;box-shadow:0 0 0 3px rgba(99,140,255,.12)}
+textarea:disabled{opacity:.65}
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:15px}
+.progress-track{height:7px;background:#263451;border-radius:99px;overflow:hidden;margin-top:16px}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#4778ff,#43d9a3);transition:width .2s}
+.status{text-align:center;min-height:26px;margin-top:12px;color:#b9c8e9;font-size:.88rem}
+.results{
+  display:none;margin-top:20px;padding:20px;border-radius:16px;
+  background:rgba(65,217,163,.08);border:1px solid rgba(65,217,163,.25);
+}
+.results.show{display:block}
+.results h2{text-align:center;margin:0 0 15px}
+.result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.result-item{text-align:center;padding:13px 5px;background:#101b38;border-radius:10px}
+.result-item strong{display:block;font-size:1.6rem;color:#8ce8c6}
+.result-item span{font-size:.75rem;color:var(--muted)}
+.result-note{text-align:center;color:#c0cbe3;margin:15px 0 0}
+.game-info{
+  max-width:950px;margin:28px auto 0;padding:24px;
+  background:rgba(17,26,53,.75);border:1px solid var(--border);border-radius:20px;
+}
+.game-info h2{margin:0 0 10px;font-size:1.55rem}
+.game-info h3{margin:22px 0 7px;font-size:1.12rem}
+.game-info p,.game-info li{color:#c0cbe3}
+.game-info ul,.game-info ol{padding-left:22px}
+.related{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:15px}
+.related a{display:block;padding:13px;border:1px solid var(--border);background:#101a36;border-radius:12px;font-weight:750}
+.faq-item{padding:13px 0;border-bottom:1px solid var(--border)}
+.faq-item:last-child{border:0}
+.faq-item strong{display:block;color:#fff}
+.faq-item p{margin:5px 0 0}
+footer{padding:25px 18px;text-align:center;color:#91a0c2;border-top:1px solid var(--border);font-size:.85rem}
+@media(max-width:650px){
+  .nav{padding:0 13px}
+  .nav-links{gap:10px;font-size:.78rem}
+  .page{padding-left:10px;padding-right:10px}
+  .game-shell{padding:11px}
+  .stats{gap:6px}
+  .stat{padding:9px 3px}
+  .stat strong{font-size:1.15rem}
+  .stat-label{font-size:.63rem}
+  .test-panel{padding:12px}
+  .text-display{padding:12px;min-height:150px}
+  .result-grid{grid-template-columns:repeat(2,1fr)}
+  .game-info{padding:18px}
+}
+</style>
+</head>
+
+<body>
+<header class="site-header">
+  <nav class="nav" aria-label="Main navigation">
+    <a class="brand" href="/">Play<span>Zone</span></a>
+    <div class="nav-links">
+      <a href="/">Home</a>
+      <a href="/games/">Games</a>
+      <a href="/blog/">Blog</a>
+    </div>
+  </nav>
+</header>
+
+<main class="page">
+  <div class="breadcrumbs">
+    <a href="/">Home</a><span>›</span>
+    <a href="/games/">Games</a><span>›</span>
+    Typing Speed Challenge
+  </div>
+
+  <section class="hero">
+    <span class="eyebrow">Keyboard Skills Challenge</span>
+    <h1>Typing Speed Challenge</h1>
+    <p>How fast can you type? Test your words per minute, improve your accuracy and challenge yourself with different typing difficulties.</p>
+  </section>
+
+  <section class="game-shell" aria-label="Typing speed test">
+    <div class="top-controls">
+      <select id="difficulty" aria-label="Select typing difficulty">
+        <option value="easy">Easy</option>
+        <option value="medium" selected>Medium</option>
+        <option value="hard">Hard</option>
+      </select>
+      <select id="duration" aria-label="Select test duration">
+        <option value="30">30 Seconds</option>
+        <option value="60" selected>60 Seconds</option>
+        <option value="120">120 Seconds</option>
+      </select>
+      <button class="primary" id="newTestBtn">New Test</button>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><span class="stat-label">WPM</span><strong id="wpm">0</strong></div>
+      <div class="stat"><span class="stat-label">Accuracy</span><strong id="accuracy">100%</strong></div>
+      <div class="stat"><span class="stat-label">Time Left</span><strong id="timeLeft">60</strong></div>
+      <div class="stat"><span class="stat-label">Errors</span><strong id="errors">0</strong></div>
+    </div>
+
+    <div class="test-panel">
+      <div class="test-header">
+        <strong>Type the passage below</strong>
+        <span id="testStatus">Ready to start</span>
+      </div>
+
+      <div class="text-display" id="textDisplay" aria-label="Text to type"></div>
+
+      <label class="input-label" for="typingInput">Your typing area</label>
+      <textarea id="typingInput" placeholder="Click here and start typing the displayed text..." spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <div class="actions">
+        <button class="primary" id="startBtn">Start Typing</button>
+        <button id="resetBtn">Reset Test</button>
+      </div>
+
+      <div class="status" id="status" role="status" aria-live="polite">Your timer starts when you begin typing.</div>
+    </div>
+
+    <section class="results" id="results">
+      <h2>🏆 Test Results</h2>
+      <div class="result-grid">
+        <div class="result-item"><strong id="finalWpm">0</strong><span>Words Per Minute</span></div>
+        <div class="result-item"><strong id="finalAccuracy">0%</strong><span>Accuracy</span></div>
+        <div class="result-item"><strong id="finalErrors">0</strong><span>Typing Errors</span></div>
+        <div class="result-item"><strong id="finalCorrect">0</strong><span>Correct Characters</span></div>
+        <div class="result-item"><strong id="finalChars">0</strong><span>Characters Typed</span></div>
+        <div class="result-item"><strong id="finalTime">60s</strong><span>Test Duration</span></div>
+      </div>
+      <p class="result-note" id="resultNote"></p>
+      <div class="actions">
+        <button class="primary" id="againBtn">Try Again</button>
+      </div>
+    </section>
+  </section>
+
+  <article class="game-info">
+    <h2>About the Typing Speed Challenge</h2>
+    <p>The Typing Speed Challenge is an online typing practice game designed to measure how quickly and accurately you can type. The test displays a passage, and you must reproduce the text in the typing area before the countdown ends. Your live statistics help you understand your typing performance.</p>
+    <p>Typing speed is commonly measured in words per minute, or WPM. This test uses the standard five-character word convention for calculating WPM. It also measures accuracy by comparing the characters you type with the displayed passage.</p>
+
+    <h3>How to play</h3>
+    <ol>
+      <li>Select your preferred difficulty level.</li>
+      <li>Choose a test duration of 30, 60 or 120 seconds.</li>
+      <li>Read the displayed passage before you begin.</li>
+      <li>Click the typing area and start entering the text.</li>
+      <li>The timer starts automatically with your first character.</li>
+      <li>Watch your live WPM, accuracy and error statistics.</li>
+      <li>Try to type accurately without rushing unnecessarily.</li>
+      <li>When the timer ends, review your final results.</li>
+    </ol>
+
+    <h3>Understanding WPM</h3>
+    <p>WPM means words per minute. A common typing-test convention treats five typed characters, including spaces, as one standard word. The number of standard words typed is divided by the time spent in minutes to calculate your typing speed.</p>
+    <p>For example, if you type 250 standard characters in one minute, your approximate typing speed is 50 WPM. This standardized method allows typing results to be compared more consistently.</p>
+
+    <h3>Why typing accuracy matters</h3>
+    <p>Speed is only one part of good typing. Accuracy is equally important because frequent mistakes can slow you down and require corrections. A fast typing speed with many errors may be less useful than a slightly slower speed with consistent accuracy.</p>
+    <ul>
+      <li>Focus on entering the correct characters.</li>
+      <li>Practice using all your fingers.</li>
+      <li>Keep your eyes on the displayed text.</li>
+      <li>Maintain a comfortable and consistent rhythm.</li>
+      <li>Avoid unnecessary pauses between words.</li>
+    </ul>
+
+    <h3>Difficulty levels</h3>
+    <ul>
+      <li><b>Easy:</b> Short, familiar words and simple sentences for beginners.</li>
+      <li><b>Medium:</b> Everyday vocabulary and longer sentences for regular practice.</li>
+      <li><b>Hard:</b> More complex vocabulary, punctuation and challenging sentence structures.</li>
+    </ul>
+
+    <h3>Tips to improve your typing speed</h3>
+    <ul>
+      <li><b>Practice regularly:</b> Short daily sessions can help you build consistency.</li>
+      <li><b>Learn touch typing:</b> Practice typing without looking at your keyboard.</li>
+      <li><b>Use proper posture:</b> Sit comfortably and keep your wrists relaxed.</li>
+      <li><b>Prioritize accuracy:</b> Build correct typing habits before focusing on maximum speed.</li>
+      <li><b>Use all fingers:</b> Learn the correct finger positions for the keyboard.</li>
+      <li><b>Practice punctuation:</b> Include commas, full stops and capital letters in your exercises.</li>
+      <li><b>Track your progress:</b> Compare results across multiple sessions.</li>
+      <li><b>Stay relaxed:</b> Avoid excessive force when pressing keys.</li>
+    </ul>
+
+    <h3>What is a good typing speed?</h3>
+    <p>Typing speed varies depending on experience, language, keyboard layout and practice. The following figures are broad examples, not strict performance standards:</p>
+    <ul>
+      <li><b>Below 30 WPM:</b> A useful starting point for beginners.</li>
+      <li><b>30–40 WPM:</b> A developing everyday typing speed.</li>
+      <li><b>40–60 WPM:</b> A comfortable speed for many everyday tasks.</li>
+      <li><b>60–80 WPM:</b> A strong typing speed.</li>
+      <li><b>Above 80 WPM:</b> A fast typing speed.</li>
+    </ul>
+    <p>These ranges are only general guidance. Your results can vary between passages and test lengths.</p>
+
+    <h3>Frequently asked questions</h3>
+    <div class="faq-item">
+      <strong>Is the typing speed test free?</strong>
+      <p>Yes. You can use this typing challenge for free in your browser.</p>
+    </div>
+    <div class="faq-item">
+      <strong>What does WPM mean?</strong>
+      <p>WPM means words per minute. It is a standard measurement of typing speed.</p>
+    </div>
+    <div class="faq-item">
+      <strong>How is typing accuracy calculated?</strong>
+      <p>Accuracy is calculated by comparing the characters you typed with the corresponding characters in the displayed passage.</p>
+    </div>
+    <div class="faq-item">
+      <strong>When does the timer start?</strong>
+      <p>The countdown begins automatically when you enter your first character.</p>
+    </div>
+    <div class="faq-item">
+      <strong>Can I change the test duration?</strong>
+      <p>Yes. Choose between 30, 60 and 120 seconds before starting a test.</p>
+    </div>
+    <div class="faq-item">
+      <strong>Can I practice on a mobile phone?</strong>
+      <p>Yes. The game supports mobile browsers, although a physical keyboard may be more comfortable for longer typing sessions.</p>
+    </div>
+    <div class="faq-item">
+      <strong>Does the test save my personal typing history?</strong>
+      <p>The test displays your current results. It does not upload your typing text to a server.</p>
+    </div>
+    <div class="faq-item">
+      <strong>How can I improve my typing speed?</strong>
+      <p>Practice consistently, learn touch typing, focus on accuracy and gradually increase your speed.</p>
+    </div>
+
+    <h3>Explore more free PlayZone games</h3>
+    <div class="related">
+      <a href="/games/mahjong-solitaire.html">🀄 Mahjong Solitaire</a>
+      <a href="/games/word-search.html">🔤 Word Search</a>
+      <a href="/games/sudoku.html">🧩 Sudoku</a>
+      <a href="/games/memory-match.html">🧠 Memory Match</a>
+      <a href="/games/2048.html">🔢 2048</a>
+      <a href="/games/bubble-shooter.html">🫧 Bubble Shooter</a>
+      <a href="/games/chess-master.html">♟️ Chess Master</a>
+      <a href="/games/jewels-quest.html">💎 Jewels Quest</a>
+    </div>
+  </article>
+</main>
+
+<footer>© <span id="year"></span> PlayZone. Improve your skills and enjoy free online games.</footer>
+
+<script>
+(() => {
+"use strict";
+
+const passages={
+  easy:[
+    "Practice makes progress. Start slowly and focus on typing each word correctly. With regular practice, your confidence and speed can improve.",
+    "A good day begins with a clear plan. Take your time, stay focused and complete each small task with care and patience.",
+    "Learning new skills takes time. Keep practicing every day and remember that small improvements can lead to great results."
+  ],
+  medium:[
+    "Typing is an important skill in the modern world. Students, professionals and everyday computer users benefit from accurate and efficient keyboard skills. Regular practice helps build confidence and consistency.",
+    "Technology makes communication easier and faster. A reliable typing technique can save time when writing emails, preparing documents, completing assignments and communicating with people around the world.",
+    "Successful learning requires patience, attention and consistent effort. Instead of trying to become perfect immediately, focus on improving one skill at a time and measure your progress regularly."
+  ],
+  hard:[
+    "Effective communication requires more than simply choosing the right words; it also depends on clarity, structure, punctuation and the ability to express complicated ideas accurately. Consistent keyboard practice can strengthen these essential skills.",
+    "Digital productivity depends on a combination of knowledge, organization and practical ability. Developing efficient typing habits allows people to concentrate on their ideas instead of constantly searching for individual keys.",
+    "Although speed can be impressive, precision remains essential when preparing professional documents, technical instructions and detailed reports. A balanced approach to typing combines rhythm, accuracy, concentration and confidence."
+  ]
+};
+
+const display=document.getElementById("textDisplay");
+const input=document.getElementById("typingInput");
+const difficulty=document.getElementById("difficulty");
+const duration=document.getElementById("duration");
+const wpmEl=document.getElementById("wpm");
+const accuracyEl=document.getElementById("accuracy");
+const timeEl=document.getElementById("timeLeft");
+const errorsEl=document.getElementById("errors");
+const statusEl=document.getElementById("status");
+const testStatus=document.getElementById("testStatus");
+const progressFill=document.getElementById("progressFill");
+const results=document.getElementById("results");
+
+let passage="";
+let started=false;
+let finished=false;
+let startTime=0;
+let elapsed=0;
+let timeRemaining=60;
+let timer=null;
+let correctCharacters=0;
+let errorCharacters=0;
+let typedCharacters=0;
+
+function randomPassage(){
+  const list=passages[difficulty.value];
+  return list[Math.floor(Math.random()*list.length)];
+}
+
+function renderPassage(){
+  display.innerHTML="";
+  [...passage].forEach((character,index)=>{
+    const span=document.createElement("span");
+    span.className="char";
+    span.textContent=character;
+    span.dataset.index=index;
+    display.appendChild(span);
+  });
+  updateCursor();
+}
+
+function updateCursor(){
+  const spans=display.querySelectorAll(".char");
+  spans.forEach(span=>span.classList.remove("current"));
+  const index=input.value.length;
+  if(spans[index])spans[index].classList.add("current");
+}
+
+function calculateStats(){
+  const typed=input.value;
+  const totalTime=Math.max(elapsed/1000,.1);
+  const minutes=totalTime/60;
+
+  correctCharacters=0;
+  errorCharacters=0;
+
+  [...typed].forEach((character,index)=>{
+    if(character===passage[index])correctCharacters++;
+    else errorCharacters++;
+  });
+
+  typedCharacters=typed.length;
+
+  const accuracy=typed.length?
+    (correctCharacters/typed.length)*100:100;
+
+  const wpm=minutes>0?
+    (correctCharacters/5)/minutes:0;
+
+  return{
+    accuracy,
+    wpm,
+    correct:correctCharacters,
+    errors:errorCharacters,
+    typed:typedCharacters
+  };
+}
+
+function updateDisplay(){
+  const typed=input.value;
+  const spans=display.querySelectorAll(".char");
+
+  spans.forEach((span,index)=>{
+    span.classList.remove("correct","wrong","current");
+    if(index<typed.length){
+      if(typed[index]===passage[index]){
+        span.classList.add("correct");
+      }else{
+        span.classList.add("wrong");
+      }
+    }
+  });
+
+  updateCursor();
+
+  const stats=calculateStats();
+  wpmEl.textContent=Math.round(stats.wpm);
+  accuracyEl.textContent=Math.round(stats.accuracy)+"%";
+  errorsEl.textContent=stats.errors;
+
+  const progress=Math.min(100,(typed.length/passage.length)*100);
+  progressFill.style.width=progress+"%";
+}
+
+function beginTest(){
+  if(started||finished)return;
+
+  started=true;
+  startTime=Date.now();
+  testStatus.textContent="Test running";
+  statusEl.textContent="Keep typing. Your performance is updating live.";
+  timer=setInterval(tick,100);
+}
+
+function tick(){
+  if(!started||finished)return;
+
+  elapsed=Date.now()-startTime;
+  const secondsPassed=elapsed/1000;
+  timeRemaining=Math.max(0,Number(duration.value)-secondsPassed);
+
+  timeEl.textContent=Math.ceil(timeRemaining);
+
+  updateDisplay();
+
+  if(timeRemaining<=0){
+    finishTest();
+  }
+}
+
+function finishTest(){
+  if(finished)return;
+
+  finished=true;
+  started=false;
+  clearInterval(timer);
+  timer=null;
+
+  input.disabled=true;
+  testStatus.textContent="Test completed";
+  elapsed=Math.max(0,Math.min(elapsed,Number(duration.value)*1000));
+
+  const stats=calculateStats();
+
+  document.getElementById("finalWpm").textContent=Math.round(stats.wpm);
+  document.getElementById("finalAccuracy").textContent=Math.round(stats.accuracy)+"%";
+  document.getElementById("finalErrors").textContent=stats.errors;
+  document.getElementById("finalCorrect").textContent=stats.correct;
+  document.getElementById("finalChars").textContent=stats.typed;
+  document.getElementById("finalTime").textContent=Number(duration.value)+"s";
+
+  let note="Keep practicing to improve your next result.";
+  if(stats.wpm>=80&&stats.accuracy>=95)note="Excellent performance! You achieved impressive speed and accuracy.";
+  else if(stats.wpm>=50&&stats.accuracy>=90)note="Great work! Your typing skills are developing well.";
+  else if(stats.accuracy<80)note="Try slowing down slightly and focusing on accuracy.";
+  else if(stats.wpm<30)note="A good start. Regular practice can help you build speed.";
+
+  document.getElementById("resultNote").textContent=note;
+  results.classList.add("show");
+
+  statusEl.textContent="Your test is complete. Review your results below.";
+  wpmEl.textContent=Math.round(stats.wpm);
+  accuracyEl.textContent=Math.round(stats.accuracy)+"%";
+  timeEl.textContent="0";
+  progressFill.style.width=Math.min(100,(input.value.length/passage.length)*100)+"%";
+
+  results.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+
+function resetTest(){
+  clearInterval(timer);
+  timer=null;
+
+  started=false;
+  finished=false;
+  elapsed=0;
+  timeRemaining=Number(duration.value);
+
+  input.value="";
+  input.disabled=false;
+
+  passage=randomPassage();
+  renderPassage();
+
+  correctCharacters=0;
+  errorCharacters=0;
+  typedCharacters=0;
+
+  wpmEl.textContent="0";
+  accuracyEl.textContent="100%";
+  timeEl.textContent=timeRemaining;
+  errorsEl.textContent="0";
+  progressFill.style.width="0%";
+
+  results.classList.remove("show");
+  testStatus.textContent="Ready to start";
+  statusEl.textContent="Your timer starts when you begin typing.";
+  input.focus();
+}
+
+function handleTyping(){
+  if(finished)return;
+
+  if(!started&&input.value.length>0){
+    beginTest();
+  }
+
+  updateDisplay();
+
+  if(input.value.length>=passage.length){
+    finishTest();
+  }
+}
+
+input.addEventListener("input",handleTyping);
+
+document.getElementById("startBtn").addEventListener("click",()=>{
+  if(finished){
+    resetTest();
+    return;
+  }
+  input.focus();
+  if(input.value.length>0&&!started)beginTest();
+  else statusEl.textContent="Start typing in the text box to begin the timer.";
+});
+
+document.getElementById("resetBtn").addEventListener("click",resetTest);
+document.getElementById("newTestBtn").addEventListener("click",resetTest);
+document.getElementById("againBtn").addEventListener("click",resetTest);
+
+difficulty.addEventListener("change",resetTest);
+duration.addEventListener("change",resetTest);
+
+document.getElementById("year").textContent=new Date().getFullYear();
+
+resetTest();
+})();
+</script>
+</body>
+</html>
