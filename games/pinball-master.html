@@ -4,158 +4,318 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>3D Pinball Space Cadet | PlayZone</title>
-<meta name="description" content="Play Space Cadet, the classic Windows-style pinball experience, in your browser. Launch the ball, hit targets and complete missions.">
-<link rel="canonical" href="https://playzone-6rp.pages.dev/games/pinball-master.html">
+
+<title>3D Pinball Space Cadet - Play Free Online | PlayZone</title>
+<meta name="description" content="Play the classic 3D Pinball Space Cadet game online at PlayZone. Launch the ball, hit targets, complete missions and climb the ranks.">
+<meta name="robots" content="index,follow">
 <meta name="theme-color" content="#080e20">
 
+<link rel="canonical" href="https://playzone-6rp.pages.dev/games/pinball-master.html">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="3D Pinball Space Cadet | PlayZone">
+<meta property="og:description" content="Play the classic Space Cadet pinball game in your browser.">
+<meta property="og:url" content="https://playzone-6rp.pages.dev/games/pinball-master.html">
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"VideoGame",
+  "name":"3D Pinball Space Cadet",
+  "url":"https://playzone-6rp.pages.dev/games/pinball-master.html",
+  "genre":["Pinball","Arcade"],
+  "gamePlatform":["Web Browser","Desktop"],
+  "applicationCategory":"Game",
+  "operatingSystem":"Any",
+  "playMode":"SinglePlayer",
+  "description":"Play the classic Space Cadet pinball game online."
+}
+</script>
+
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;
- background:#080e20;
- color:#edf4ff;
- font-family:Arial,Helvetica,sans-serif
+* {
+  box-sizing: border-box;
 }
-header{
- min-height:66px;
- padding:0 max(18px,calc((100% - 1120px)/2));
- display:flex;
- align-items:center;
- justify-content:space-between;
- background:#080e20;
- border-bottom:1px solid #243b60
+
+html {
+  scroll-behavior: smooth;
 }
-.brand{
- font-size:23px;
- font-weight:900;
- letter-spacing:2px;
- color:#fff;
- text-decoration:none
+
+body {
+  margin: 0;
+  background: #080e20;
+  color: #edf4ff;
+  font-family: Arial, Helvetica, sans-serif;
 }
-.brand span{color:#58dcff}
-nav a{
- color:#c9d8f2;
- text-decoration:none;
- margin-left:20px;
- font-size:14px
+
+header {
+  min-height: 68px;
+  padding: 0 max(18px, calc((100% - 1120px) / 2));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  background: #080e20;
+  border-bottom: 1px solid #243b60;
 }
-main{
- max-width:1000px;
- margin:28px auto;
- padding:0 16px
+
+.brand {
+  color: #fff;
+  text-decoration: none;
+  font-size: 23px;
+  font-weight: 900;
+  letter-spacing: 2px;
 }
-.hero{
- text-align:center;
- margin-bottom:22px
+
+.brand span {
+  color: #58dcff;
 }
-.eyebrow{
- font-size:11px;
- font-weight:bold;
- letter-spacing:3px;
- color:#65dcff
+
+nav {
+  display: flex;
+  gap: 20px;
 }
-h1{
- font-size:clamp(28px,5vw,44px);
- margin:9px 0;
- background:linear-gradient(90deg,#fff,#64dcff);
- background-clip:text;
- color:transparent
+
+nav a {
+  color: #c9d8f2;
+  text-decoration: none;
+  font-size: 14px;
 }
-.hero p{
- color:#aebed8;
- line-height:1.6
+
+nav a:hover {
+  color: #65dcff;
 }
-.game-wrap{
- max-width:800px;
- margin:auto;
- padding:12px;
- border:1px solid #34547e;
- border-radius:16px;
- background:#101f3a;
- box-shadow:0 18px 55px #0008
+
+main {
+  width: min(100%, 1050px);
+  margin: 0 auto;
+  padding: 28px 16px 45px;
 }
-iframe{
- display:block;
- width:100%;
- height:760px;
- border:0;
- border-radius:9px;
- background:#050b18
+
+.hero {
+  text-align: center;
+  margin-bottom: 23px;
 }
-.credit{
- text-align:center;
- font-size:12px;
- color:#9eb0cb;
- margin:12px 0 2px
+
+.eyebrow {
+  color: #65dcff;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 3px;
 }
-.credit a,.content a{
- color:#66dfff;
- text-decoration:none
+
+h1 {
+  font-size: clamp(28px, 5vw, 44px);
+  margin: 10px 0;
+  background: linear-gradient(90deg, #fff, #64dcff);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
 }
-.controls{
- max-width:800px;
- margin:18px auto;
- padding:16px;
- background:#101f3a;
- border:1px solid #29476e;
- border-radius:12px
+
+.hero p {
+  max-width: 650px;
+  margin: 0 auto;
+  color: #aebed8;
+  line-height: 1.7;
 }
-.controls h2{
- font-size:18px;
- margin:0 0 12px
+
+.game-wrap {
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 12px;
+  border: 1px solid #34547e;
+  border-radius: 16px;
+  background: #101f3a;
+  box-shadow: 0 18px 55px #0008;
 }
-.keys{
- display:grid;
- grid-template-columns:repeat(4,1fr);
- gap:9px
+
+.game-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 3px 3px 12px;
+  flex-wrap: wrap;
 }
-.key{
- background:#09162c;
- border:1px solid #29476e;
- border-radius:9px;
- padding:10px;
- text-align:center;
- color:#dceaff;
- font-size:13px
+
+.game-label {
+  color: #70e5ff;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1px;
 }
-.key b{
- display:block;
- color:#70e5ff;
- font-size:16px;
- margin-bottom:4px
+
+.game-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
 }
-.content{
- max-width:800px;
- margin:28px auto;
- color:#bdcbe0;
- line-height:1.75
+
+.action-btn {
+  display: inline-block;
+  padding: 9px 13px;
+  border: 1px solid #34547e;
+  border-radius: 8px;
+  background: #172d50;
+  color: #eaf6ff;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: pointer;
 }
-.content h2,.content h3{color:#f2f7ff}
-.content li{margin:5px 0}
-footer{
- text-align:center;
- border-top:1px solid #203655;
- color:#8299b9;
- padding:24px;
- margin-top:34px;
- font-size:13px
+
+.action-btn:hover {
+  background: #234777;
+  border-color: #65dcff;
 }
-@media(max-width:650px){
- header{
-  padding:12px 14px;
-  gap:10px;
-  flex-wrap:wrap
- }
- .brand{font-size:19px}
- nav a{
-  margin-left:10px;
-  font-size:12px
- }
- main{padding:0 9px}
- .game-wrap{padding:6px}
- iframe{height:650px}
- .keys{grid-template-columns:repeat(2,1fr)}
+
+.game-frame {
+  position: relative;
+  width: 100%;
+  height: 790px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #050b18;
+}
+
+.game-frame iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #050b18;
+}
+
+.game-note {
+  padding: 12px 5px 2px;
+  text-align: center;
+  color: #9eb0cb;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.controls,
+.content {
+  max-width: 850px;
+  margin: 22px auto;
+  padding: 20px;
+  border: 1px solid #29476e;
+  border-radius: 13px;
+  background: #101f3a;
+}
+
+.controls h2,
+.content h2 {
+  color: #f2f7ff;
+  margin-top: 0;
+}
+
+.keys {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.key {
+  padding: 13px 8px;
+  text-align: center;
+  border: 1px solid #29476e;
+  border-radius: 9px;
+  background: #09162c;
+  color: #dceaff;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.key b {
+  display: block;
+  margin-bottom: 5px;
+  color: #70e5ff;
+  font-size: 17px;
+}
+
+.content {
+  color: #bdcbe0;
+  line-height: 1.8;
+}
+
+.content h2,
+.content h3 {
+  color: #f2f7ff;
+}
+
+.content a {
+  color: #66dfff;
+  text-decoration: none;
+}
+
+.content a:hover {
+  text-decoration: underline;
+}
+
+.content li {
+  margin: 7px 0;
+}
+
+footer {
+  padding: 25px 15px;
+  margin-top: 30px;
+  border-top: 1px solid #203655;
+  color: #8299b9;
+  text-align: center;
+  font-size: 13px;
+}
+
+@media (max-width: 650px) {
+  header {
+    padding: 13px 14px;
+    flex-wrap: wrap;
+  }
+
+  .brand {
+    font-size: 19px;
+  }
+
+  nav {
+    gap: 12px;
+  }
+
+  nav a {
+    font-size: 12px;
+  }
+
+  main {
+    padding: 22px 9px 35px;
+  }
+
+  .game-wrap {
+    padding: 6px;
+  }
+
+  .game-frame {
+    height: 690px;
+  }
+
+  .keys {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .controls,
+  .content {
+    padding: 15px;
+  }
+}
+
+@media (max-width: 380px) {
+  nav {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .game-frame {
+    height: 620px;
+  }
 }
 </style>
 </head>
@@ -163,133 +323,234 @@ footer{
 <body>
 
 <header>
-<a class="brand" href="/">PLAY<span>ZONE</span></a>
-<nav>
-<a href="/">Home</a>
-<a href="/#games">All Games</a>
-<a href="/#categories">Categories</a>
-</nav>
+  <a class="brand" href="/">PLAY<span>ZONE</span></a>
+
+  <nav aria-label="Main navigation">
+    <a href="/">Home</a>
+    <a href="/#games">All Games</a>
+    <a href="/#categories">Categories</a>
+  </nav>
 </header>
 
 <main>
 
 <section class="hero">
-<div class="eyebrow">CLASSIC ARCADE • SPACE PINBALL</div>
-<h1>3D PINBALL SPACE CADET</h1>
-<p>
-Launch the ball, hit the mission targets,
-master the flippers and work your way up through the ranks.
-</p>
+  <div class="eyebrow">CLASSIC ARCADE • SPACE PINBALL</div>
+
+  <h1>3D PINBALL SPACE CADET</h1>
+
+  <p>
+    Experience the classic Space Cadet pinball game.
+    Launch the ball, activate the flippers, hit targets
+    and complete exciting space missions.
+  </p>
 </section>
 
 <section class="game-wrap" aria-label="Space Cadet pinball game">
 
-<iframe
- src="https://exebrowser.com/embed/space-cadet-open/"
- title="3D Pinball Space Cadet game"
- loading="lazy"
- allow="fullscreen"
- referrerpolicy="strict-origin-when-cross-origin">
-</iframe>
+  <div class="game-top">
+    <span class="game-label">SPACE CADET PINBALL</span>
 
-<p class="credit">
-Game engine and replacement game data by
-<a href="https://exebrowser.com/run/space-cadet-open/"
- target="_blank" rel="noopener">ExeBrowser</a>.
-Embedded under its published free-embedding terms.
-</p>
+    <div class="game-actions">
+      <a
+        class="action-btn"
+        href="https://pinball.alula.me/"
+        target="_blank"
+        rel="noopener noreferrer">
+        Open Game Separately ↗
+      </a>
+
+      <button
+        class="action-btn"
+        type="button"
+        id="fullscreenBtn">
+        Fullscreen ⛶
+      </button>
+    </div>
+  </div>
+
+  <div class="game-frame" id="gameFrame">
+    <iframe
+      src="https://pinball.alula.me/"
+      title="3D Pinball for Windows - Space Cadet"
+      allow="fullscreen; autoplay"
+      allowfullscreen
+      loading="eager"
+      referrerpolicy="strict-origin-when-cross-origin">
+    </iframe>
+  </div>
+
+  <div class="game-note">
+    Click inside the game before using your keyboard.
+    If the embedded version does not load, use the
+    Open Game Separately link above.
+  </div>
 
 </section>
 
 <section class="controls">
-<h2>Game Controls</h2>
+  <h2>Game Controls</h2>
 
-<div class="keys">
-<div class="key">
-<b>SPACE</b>
-Hold and release to launch
-</div>
+  <div class="keys">
 
-<div class="key">
-<b>Z</b>
-Left flipper
-</div>
+    <div class="key">
+      <b>SPACE</b>
+      Hold and release to launch the ball
+    </div>
 
-<div class="key">
-<b>/</b>
-Right flipper
-</div>
+    <div class="key">
+      <b>Z</b>
+      Left flipper
+    </div>
 
-<div class="key">
-<b>F2 / F3</b>
-New game / Pause
-</div>
-</div>
+    <div class="key">
+      <b>/</b>
+      Right flipper
+    </div>
 
-<p style="color:#aebed8;font-size:13px;margin:12px 0 0">
-Click inside the game first so it receives keyboard input.
-Press Esc to release mouse capture.
-</p>
+    <div class="key">
+      <b>F2</b>
+      Start a new game
+    </div>
+
+    <div class="key">
+      <b>F3</b>
+      Pause game
+    </div>
+
+    <div class="key">
+      <b>X / .</b>
+      Side tilt
+    </div>
+
+    <div class="key">
+      <b>↑</b>
+      Table tilt
+    </div>
+
+    <div class="key">
+      <b>ESC</b>
+      Release mouse capture
+    </div>
+
+  </div>
+
+  <p style="color:#aebed8;font-size:13px;margin-bottom:0">
+    Note: The original game controls use Z and / for the flippers.
+    Arrow keys are not the standard left and right flipper controls.
+  </p>
 </section>
 
 <section class="content">
 
-<h2>About Space Cadet Pinball</h2>
+  <h2>About 3D Pinball Space Cadet</h2>
 
-<p>
-Space Cadet is the famous space-themed pinball experience
-remembered by generations of Windows users.
-This browser version uses the open-source SpaceCadetPinball
-engine with independently created public-domain replacement
-artwork and sound data. Its physics, collision behaviour,
-mission logic and rank progression follow the classic gameplay.
-</p>
+  <p>
+    Space Cadet is a well-known space-themed pinball game
+    remembered by many Windows users. The game combines
+    fast ball movement, flipper timing, illuminated targets,
+    mission objectives and score progression.
+  </p>
 
-<h3>How to Play</h3>
+  <p>
+    This PlayZone page provides access to the browser
+    implementation maintained by the
+    <a href="https://github.com/alula/SpaceCadetPinball"
+       target="_blank" rel="noopener noreferrer">
+      SpaceCadetPinball open-source project
+    </a>.
+  </p>
 
-<ul>
-<li>Hold Space and release it to fire the ball.</li>
-<li>Press Z to operate the left flipper.</li>
-<li>Press / to operate the right flipper.</li>
-<li>Use F2 to start a new game and F3 to pause.</li>
-<li>Hit mission lights and targets to complete objectives.</li>
-</ul>
+  <h3>How to Play</h3>
 
-<h3>More Arcade Games on PlayZone</h3>
+  <ul>
+    <li>Hold Space and release it to launch the ball.</li>
+    <li>Press Z to operate the left flipper.</li>
+    <li>Press / to operate the right flipper.</li>
+    <li>Use F2 to start a new game.</li>
+    <li>Use F3 to pause the game.</li>
+    <li>Hit targets and activate lights to progress through missions.</li>
+  </ul>
 
-<p>
-<a href="/games/brick-breaker.html">Brick Breaker</a> ·
-<a href="/games/bubble-shooter.html">Bubble Shooter</a> ·
-<a href="/games/fruit-ninja.html">Fruit Ninja</a> ·
-<a href="/games/mahjong-solitaire.html">Mahjong Solitaire</a>
-</p>
+  <h3>Tips for Better Scores</h3>
 
-<h3>Frequently Asked Questions</h3>
+  <ul>
+    <li>Time your flipper presses carefully.</li>
+    <li>Watch the ball instead of holding both flippers continuously.</li>
+    <li>Try to hit illuminated targets and mission objectives.</li>
+    <li>Keep the ball in play for longer to build your score.</li>
+  </ul>
 
-<p>
-<strong>Is this the original Microsoft game file?</strong><br>
-No. It is a faithful open-source reimplementation using
-replacement artwork and sound data, not Microsoft's proprietary
-game binary or original artwork.
-</p>
+  <h3>More Games on PlayZone</h3>
 
-<p>
-<strong>Can I play it in a browser?</strong><br>
-Yes. The game runs through WebAssembly in a modern browser.
-An internet connection is required to load the embedded game.
-</p>
+  <p>
+    <a href="/games/brick-breaker.html">Brick Breaker</a> ·
+    <a href="/games/bubble-shooter.html">Bubble Shooter</a> ·
+    <a href="/games/fruit-ninja.html">Fruit Ninja</a> ·
+    <a href="/games/mahjong-solitaire.html">Mahjong Solitaire</a>
+  </p>
 
-<p>
-<strong>Does it work best on desktop?</strong><br>
-Yes. Keyboard controls provide the intended experience.
-</p>
+  <h3>Frequently Asked Questions</h3>
+
+  <p>
+    <strong>Can I play Space Cadet in my browser?</strong><br>
+    Yes. The linked browser version runs using WebAssembly.
+  </p>
+
+  <p>
+    <strong>Which keys operate the flippers?</strong><br>
+    Z operates the left flipper and / operates the right flipper.
+  </p>
+
+  <p>
+    <strong>Can I play on a mobile phone?</strong><br>
+    Browser and device support may vary. A desktop keyboard
+    provides the intended control experience.
+  </p>
+
+  <p>
+    <strong>Why is the game not loading inside the page?</strong><br>
+    External websites can restrict iframe embedding.
+    If that happens, open the game separately using the
+    link above.
+  </p>
 
 </section>
+
 </main>
 
 <footer>
-© 2026 PlayZone · SpaceCadetPinball engine: MIT · Replacement game data: CC0
+  © 2026 PlayZone · SpaceCadetPinball project
 </footer>
+
+<script>
+const fullscreenBtn = document.getElementById("fullscreenBtn");
+const gameFrame = document.getElementById("gameFrame");
+
+fullscreenBtn.addEventListener("click", async () => {
+  try {
+    if (!document.fullscreenElement) {
+      await gameFrame.requestFullscreen();
+      fullscreenBtn.textContent = "Exit Fullscreen ✕";
+    } else {
+      await document.exitFullscreen();
+      fullscreenBtn.textContent = "Fullscreen ⛶";
+    }
+  } catch (error) {
+    window.open(
+      "https://pinball.alula.me/",
+      "_blank",
+      "noopener,noreferrer"
+    );
+  }
+});
+
+document.addEventListener("fullscreenchange", () => {
+  if (!document.fullscreenElement) {
+    fullscreenBtn.textContent = "Fullscreen ⛶";
+  }
+});
+</script>
 
 </body>
 </html>
