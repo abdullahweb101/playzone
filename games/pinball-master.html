@@ -69,11 +69,11 @@ function resize(){const d=Math.min(devicePixelRatio||1,2),r=canvas.getBoundingCl
 new ResizeObserver(resize).observe(canvas);resize();
 function beep(freq=400,d=.07,type='sine',vol=.035){if(!sound)return;try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume();let o=audio.createOscillator(),g=audio.createGain();o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(vol,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+d);o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+d)}catch(e){}}
 function hud(){$('score').textContent=score.toLocaleString();$('best').textContent=Math.max(best,score).toLocaleString();$('balls').textContent=balls;$('mult').textContent='x'+mult}
-function newBall(){ball={x:493,y:748,vx:0,vy:0,r:11,launched:false,trail:[]};power=0;charging=false;powerUI()}
+function newBall(){ball={x:493,y:715,vx:0,vy:0,r:11,launched:false,inShooter:true,trail:[]};power=0;charging=false;powerUI()}
 function powerUI(){$('powerFill').style.width=Math.round(power*100)+'%';$('powerText').textContent=Math.round(power*100)+'%'}
 function start(){score=0;balls=3;mult=1;combo=0;particles=[];floats=[];newBall();playing=true;paused=false;$('overlay').classList.add('hidden');$('pause').textContent='Ⅱ Pause';hud();beep(650,.1)}
 function chargeStart(){if(!playing||paused||ball.launched)return;charging=true;beep(120,.04,'triangle',.012)}
-function chargeStop(){if(!charging)return;charging=false;if(!playing||paused||ball.launched)return;const force=720+power*760;ball.launched=true;ball.vx=-80-power*95;ball.vy=-force;ball.x=493;ball.y=748;beep(160+power*100,.18,'sawtooth',.05);burst(493,748,'#ffbd5b',15);power=0;powerUI()}
+function chargeStop(){if(!charging)return;charging=false;if(!playing||paused||ball.launched)return;const force=720+power*760;ball.launched=true;ball.inShooter=true;ball.vx=0;ball.vy=-force;ball.x=493;ball.y=715;beep(160+power*100,.18,'sawtooth',.05);burst(493,715,'#ffbd5b',15);power=0;powerUI()}
 function launchInstant(){if(!ball.launched){power=1;chargeStop()}}
 function loseBall(){balls--;beep(85,.35,'sawtooth',.05);if(balls<=0){playing=false;best=Math.max(best,score);localStorage.setItem('pz_pinball_best',best);$('overlayTitle').textContent='TABLE OVER';$('overlayText').textContent='Final score: '+score.toLocaleString()+'. Your best score is '+best.toLocaleString()+'. Pull the spring and try again!';$('start').textContent='PLAY AGAIN';$('overlay').classList.remove('hidden')}else{newBall();mult=1;combo=0;hud()}}
 function addScore(n,x,y){const value=Math.round(n*mult);score+=value;combo++;if(combo%6===0)mult=Math.min(5,mult+1);floats.push({x,y,text:'+'+value,life:1});beep(450+Math.min(n,250),.07,'triangle');hud()}
@@ -82,7 +82,10 @@ function collideLine(a,b,restitution=.82){const q=closest(ball,a,b),dx=ball.x-q.
 function collideFlipper(f,dt){const tip={x:f.x+Math.cos(f.a)*f.len,y:f.y+Math.sin(f.a)*f.len},q=closest(ball,{x:f.x,y:f.y},tip),dx=ball.x-q.x,dy=ball.y-q.y,d=Math.hypot(dx,dy)||.001;if(d<ball.r+13){const nx=dx/d,ny=dy/d,active=f.s==='L'?left:right,k=active?820:240;ball.x=q.x+nx*(ball.r+13);ball.y=q.y+ny*(ball.r+13);const velocity=active?1.0:.55;ball.vx+=nx*k*.52+(f.s==='L'?1:-1)*k*.30*velocity;ball.vy-=k*.78;beep(active?310:190,.05,'triangle',.025)}}
 function burst(x,y,color='#67eaff',count=12){for(let i=0;i<count;i++){let a=Math.random()*Math.PI*2,s=80+Math.random()*280;particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:.45+Math.random()*.45,color,size:2+Math.random()*3})}}
 function update(dt){if(!playing||paused)return;if(charging&&!ball.launched){power=Math.min(1,power+dt*chargeRate);powerUI()}
-const steps=Math.max(1,Math.ceil(dt*120)),h=dt/steps;for(let z=0;z<steps;z++){if(!ball.launched)continue;ball.vy+=1020*h;ball.vx*=.9992;ball.x+=ball.vx*h;ball.y+=ball.vy*h;ball.trail.push({x:ball.x,y:ball.y});if(ball.trail.length>10)ball.trail.shift();
+const steps=Math.max(1,Math.ceil(dt*120)),h=dt/steps;for(let z=0;z<steps;z++){if(!ball.launched)continue;ball.vy+=1020*h;ball.vx*=.9992;ball.x+=ball.vx*h;ball.y+=ball.vy*h;
+// Send the ball straight up the shooter lane, then guide it left onto the playfield.
+if(ball.inShooter&&ball.y<190){ball.inShooter=false;ball.vx=-500;ball.vy=-300;}
+ball.trail.push({x:ball.x,y:ball.y});if(ball.trail.length>10)ball.trail.shift();
 for(const w of walls)collideLine({x:w[0][0],y:w[0][1]},{x:w[1][0],y:w[1][1]});
 for(const b of bumpers){let dx=ball.x-b.x,dy=ball.y-b.y,d=Math.hypot(dx,dy)||.001;if(d<ball.r+b.r){let nx=dx/d,ny=dy/d;ball.x=b.x+nx*(ball.r+b.r);ball.y=b.y+ny*(ball.r+b.r);let speed=Math.hypot(ball.vx,ball.vy),kick=Math.max(570,speed*1.24);ball.vx=nx*kick;ball.vy=ny*kick;addScore(b.points,b.x,b.y-48);burst(b.x,b.y,b.kind==='gold'?'#ffce65':'#66eaff',18);shake=5}}
 for(const f of flippers){let target=(f.s==='L'?left:right)?f.up:(f.s==='L'?0:Math.PI),delta=target-f.a;while(delta>Math.PI)delta-=Math.PI*2;while(delta< -Math.PI)delta+=Math.PI*2;f.a+=delta*Math.min(1,35*h);collideFlipper(f,h)}
@@ -106,7 +109,7 @@ ctx.strokeStyle='#4b9caa';ctx.lineWidth=4;for(const w of walls){ctx.beginPath();
 let lane=ctx.createLinearGradient(440,0,555,0);lane.addColorStop(0,'#17314b');lane.addColorStop(.5,'#0a2037');lane.addColorStop(1,'#24445c');ctx.fillStyle=lane;ctx.fillRect(444,100,103,650);ctx.strokeStyle='#85c7d5';ctx.lineWidth=2;ctx.strokeRect(444,100,103,650);ctx.fillStyle='#b6e5ed';ctx.font='bold 11px Arial';ctx.textAlign='center';ctx.fillText('SPRING LAUNCH',495,120);
 // Guide arrows
 ctx.fillStyle='#8beaff';ctx.font='bold 15px Arial';ctx.fillText('▲',495,190);ctx.fillText('▲',495,220);ctx.fillText('▲',495,250);
-ctx.strokeStyle='#d3a66b';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(495,780);ctx.lineTo(495,750-power*36);ctx.stroke();ctx.fillStyle='#f3c36c';ctx.beginPath();ctx.arc(495,780,13,0,Math.PI*2);ctx.fill();
+ctx.strokeStyle='#d3a66b';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(495,780);ctx.lineTo(495,727-power*36);ctx.stroke();ctx.fillStyle='#f3c36c';ctx.beginPath();ctx.arc(495,780,13,0,Math.PI*2);ctx.fill();
 // Targets and inserts
 for(let i=0;i<5;i++){let x=125+i*83;ctx.save();ctx.shadowColor=i%2?'#ffc95e':'#5deaff';ctx.shadowBlur=13;ctx.fillStyle=i%2?'#ffc85d':'#66eaff';ctx.beginPath();ctx.ellipse(x,160,18,7,0,0,Math.PI*2);ctx.fill();ctx.restore();ctx.fillStyle='#d7f3f6';ctx.font='bold 10px Arial';ctx.fillText(String(i+1),x,143)}
 // Decorative rails and slingshots
