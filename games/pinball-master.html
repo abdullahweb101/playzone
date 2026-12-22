@@ -1,156 +1,614 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Pinball Master — Free Space Cadet Style Pinball Game | PlayZone</title>
-<meta name="description" content="Play Pinball Master, a free space-themed arcade pinball game. Launch the steel ball, hit glowing bumpers, ride ramps, activate targets and master the flippers on desktop or mobile.">
-<meta name="keywords" content="pinball game, free online pinball, space pinball, arcade pinball, browser pinball game, PlayZone">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Space Pinball Master | PlayZone</title>
+<meta name="description" content="Play Space Pinball Master, a free space-themed browser pinball game with spring launcher, bumpers, targets and arcade flippers.">
 <link rel="canonical" href="https://playzone-6rp.pages.dev/games/pinball-master.html">
-<meta property="og:title" content="Pinball Master — Free Online Pinball Game"><meta property="og:description" content="Launch, flip, bounce and score in this free space-themed pinball arcade game."><meta property="og:type" content="game">
-<meta name="theme-color" content="#080d20">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Pinball Master","url":"https://playzone-6rp.pages.dev/games/pinball-master.html","genre":["Arcade","Pinball"],"gamePlatform":"Web browser","applicationCategory":"Game","operatingSystem":"Any","description":"A free space-themed browser pinball game with spring launcher, bumpers, ramps, targets and flippers."}</script>
+<meta property="og:title" content="Space Pinball Master | PlayZone">
+<meta property="og:description" content="Launch the ball, hit glowing bumpers and keep playing in this free arcade pinball game.">
 <style>
-:root{--bg:#080d20;--panel:#111a35;--line:#293a68;--blue:#52c8ff;--cyan:#55f4ff;--gold:#ffcb62;--pink:#ff63c8;--text:#edf4ff;--muted:#9eafd1}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#1b2a57 0,#0a1026 48%,#060a17 100%);color:var(--text);font-family:Inter,system-ui,Segoe UI,Arial,sans-serif}a{color:inherit;text-decoration:none}.site-header{height:66px;border-bottom:1px solid #25345b;background:#080e20eF;display:flex;align-items:center;justify-content:space-between;padding:0 max(18px,calc((100% - 1180px)/2));position:sticky;top:0;z-index:20;backdrop-filter:blur(12px)}.brand{font-weight:950;letter-spacing:2px;font-size:20px}.brand span{color:#64d9ff}.nav{display:flex;gap:25px;color:#c3d1ef;font-size:14px}.nav a:hover{color:var(--cyan)}main{max-width:1180px;margin:auto;padding:25px 16px 60px}.hero{text-align:center;margin:8px auto 22px}.eyebrow{font-size:11px;letter-spacing:3px;color:#7de7ff;font-weight:900}.hero h1{font-size:clamp(30px,5vw,48px);margin:8px 0;background:linear-gradient(90deg,#fff,#7be7ff,#c5a5ff);background-clip:text;color:transparent}.hero p{margin:0;color:#b6c6e7;font-size:15px}.scorebar{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 auto 14px;max-width:900px}.stat{background:linear-gradient(145deg,#162447,#0e1730);border:1px solid #314878;border-radius:12px;padding:10px;text-align:center;box-shadow:inset 0 1px #ffffff0c}.stat small{display:block;color:#9eb5dd;font-size:10px;letter-spacing:1.5px;font-weight:800}.stat strong{display:block;font-size:22px;color:#fff;margin-top:2px;font-variant-numeric:tabular-nums}.game-shell{max-width:900px;margin:auto;background:linear-gradient(145deg,#17264a,#0b132b);padding:12px;border:1px solid #354d7b;border-radius:19px;box-shadow:0 22px 65px #0009,0 0 35px #3978ff18}.game-toolbar{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:0 2px 10px}.toolbar-left,.toolbar-right{display:flex;gap:7px;flex-wrap:wrap}.ui-btn{border:1px solid #405a8b;background:#17264a;color:#eaf4ff;border-radius:9px;padding:9px 13px;font-weight:800;font-size:12px;cursor:pointer;transition:.15s}.ui-btn:hover{background:#233b70;border-color:#68dfff}.ui-btn.primary{background:linear-gradient(135deg,#1479c9,#5b4bd4);border:0}.ui-btn:active{transform:translateY(1px)}.table-wrap{position:relative;width:min(100%,520px);margin:auto;background:#050b19;border:5px solid #a9bfd8;border-radius:17px;overflow:hidden;box-shadow:0 0 0 3px #304a70,0 12px 35px #000b;touch-action:none}.table-wrap:before{content:"";position:absolute;inset:5px;pointer-events:none;border:1px solid #e0f7ff35;border-radius:10px;z-index:2}canvas{display:block;width:100%;height:auto;aspect-ratio:800/1300;touch-action:none}.overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#050b19b9;backdrop-filter:blur(5px);z-index:5;padding:20px;text-align:center}.overlay.hidden{display:none}.modal{max-width:330px;padding:25px 22px;border:1px solid #5b83c2;border-radius:18px;background:linear-gradient(145deg,#172b56,#10162e);box-shadow:0 20px 60px #000b}.modal .planet{font-size:42px}.modal h2{margin:8px 0;color:#fff;font-size:26px}.modal p{color:#c0d0ed;font-size:13px;line-height:1.6}.modal button{margin-top:8px;width:100%;padding:13px;border:0;border-radius:10px;background:linear-gradient(90deg,#16a4db,#6255e8);color:white;font-weight:950;letter-spacing:1px;cursor:pointer}.touch-controls{max-width:520px;margin:12px auto 0;display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:9px;align-items:stretch}.control-btn{min-height:54px;border:1px solid #47618f;border-radius:12px;background:linear-gradient(145deg,#1b2e55,#101a35);color:white;font-weight:900;font-size:12px;letter-spacing:.5px;touch-action:none;user-select:none}.control-btn:active,.control-btn.active{background:linear-gradient(145deg,#2763a1,#5549a7);border-color:#78eaff}.launch-btn{background:linear-gradient(145deg,#a74b12,#e98c27);border-color:#ffc66d}.power-wrap{max-width:520px;margin:8px auto 0;background:#0b142b;border:1px solid #2d4169;border-radius:20px;height:12px;overflow:hidden}.power-fill{height:100%;width:0;background:linear-gradient(90deg,#42dcff,#ffcf61,#ff5e70);transition:width .04s}.power-label{text-align:center;color:#9fb4d8;font-size:10px;font-weight:800;letter-spacing:1.3px;margin-top:5px}.control-note{text-align:center;color:#9eafd1;font-size:11px;margin:9px 0 0}.content{max-width:900px;margin:36px auto 0;display:grid;gap:18px}.content section{padding:22px;background:linear-gradient(145deg,#111b37,#0c142a);border:1px solid #27395f;border-radius:15px}.content h2{margin:0 0 10px;font-size:21px;color:#eaf5ff}.content p,.content li{color:#b6c6e3;line-height:1.75;font-size:14px}.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.feature{padding:14px;background:#172447;border:1px solid #2e4778;border-radius:12px}.feature b{display:block;color:#8beaff;margin-bottom:5px}.feature span{font-size:12px;color:#b8c8e6;line-height:1.5}.more-games{display:flex;flex-wrap:wrap;gap:10px}.more-games a{padding:10px 13px;background:#182748;border:1px solid #314a78;border-radius:9px;color:#dceaff;font-size:13px}.more-games a:hover{border-color:#64dfff}.faq details{border-top:1px solid #2b3d64;padding:12px 0}.faq summary{cursor:pointer;font-weight:800;color:#e9f3ff}.faq details p{margin-bottom:0}.footer{border-top:1px solid #25345b;text-align:center;padding:22px;color:#8296bc;font-size:12px;margin-top:35px}.footer nav{margin-top:8px;display:flex;justify-content:center;gap:18px;flex-wrap:wrap}.footer a:hover{color:#71ddff}@media(max-width:620px){.site-header{height:58px}.nav{gap:12px;font-size:12px}.scorebar{gap:6px}.stat{padding:8px 4px}.stat strong{font-size:18px}.stat small{font-size:8px;letter-spacing:1px}.game-shell{padding:8px;border-radius:13px}.game-toolbar{justify-content:center}.toolbar-left,.toolbar-right{justify-content:center}.ui-btn{padding:8px 10px}.feature-grid{grid-template-columns:1fr}.content section{padding:17px}.hero p{font-size:13px}}
-</style></head>
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,#1b315a,#070d20 65%);color:#eef7ff;font-family:Arial,sans-serif}
+header{height:64px;background:#080e20;border-bottom:1px solid #29466e;display:flex;align-items:center;justify-content:space-between;padding:0 max(18px,calc((100% - 1100px)/2));position:sticky;top:0;z-index:5}
+header b{font-size:22px;letter-spacing:2px}
+header b span{color:#5ceaff}
+a{color:#c9dcff;text-decoration:none;margin-left:18px}
+main{max-width:1000px;margin:25px auto;padding:0 14px}
+.intro{text-align:center}
+.intro small{letter-spacing:3px;color:#64eaff;font-weight:bold}
+.intro h1{font-size:clamp(27px,5vw,44px);margin:8px;background:linear-gradient(90deg,#fff,#64eaff,#c39cff);color:transparent;background-clip:text}
+.intro p{color:#a9bfdf}
+.shell{max-width:800px;margin:20px auto;background:#122443;border:1px solid #42638c;border-radius:18px;padding:13px;box-shadow:0 20px 70px #0009}
+.hud{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}
+.stat{background:#07162e;border:1px solid #29486e;border-radius:10px;text-align:center;padding:8px}
+.stat small{display:block;color:#91b2d7;font-size:10px;letter-spacing:1px}
+.stat strong{font-size:22px}
+.stage{width:min(100%,620px);aspect-ratio:.59;margin:auto;border:5px solid #91b9d8;border-radius:22px;overflow:hidden;position:relative;background:#06152d}
+canvas{width:100%;height:100%;display:block;touch-action:none}
+.overlay{position:absolute;inset:0;background:#020817b8;display:grid;place-items:center;text-align:center;padding:20px}
+.overlay.hide{display:none}
+.dialog{max-width:320px;padding:23px;background:#0d1d39;border:1px solid #4b779e;border-radius:16px}
+.dialog h2{color:#74eaff}
+.dialog p{color:#c2d4e9;line-height:1.5;font-size:14px}
+.btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.btn{padding:11px 14px;border-radius:9px;border:1px solid #45658d;background:#183253;color:white;font-weight:bold;cursor:pointer}
+.primary{background:linear-gradient(100deg,#167fce,#6553d9);border:0}
+.launch{background:linear-gradient(120deg,#c66b17,#ffbd48);color:#241302;border:0}
+.touch{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:8px;max-width:620px;margin:12px auto}
+.touch .btn{min-height:52px;font-size:12px;touch-action:none}
+.hint{text-align:center;color:#9ab2d2;font-size:12px}
+.content{max-width:800px;margin:35px auto;color:#c3d3e8;line-height:1.7}
+.content h2,.content h3{color:#f1f7ff}
+.content a{margin:0 10px 0 0;color:#6eeaff}
+footer{text-align:center;padding:25px;color:#8299b9;border-top:1px solid #203655;margin-top:35px}
+@media(max-width:600px){
+ header{padding:0 12px}
+ header b{font-size:18px}
+ a{margin-left:9px;font-size:12px}
+ .shell{padding:8px}
+ .stat{padding:6px 2px}
+ .stat strong{font-size:18px}
+ .stat small{font-size:8px}
+ .stage{border-width:3px}
+}
+</style>
+</head>
 <body>
-<header class="site-header"><a class="brand" href="/">PLAY<span>ZONE</span></a><nav class="nav"><a href="/">Home</a><a href="/#games">All Games</a><a href="/#categories">Categories</a></nav></header>
-<main><section class="hero"><div class="eyebrow">ARCADE • SPACE CADET INSPIRED • SKILL</div><h1>PINBALL MASTER</h1><p>Fire the plunger, ride the ramps, light up the targets and keep the steel ball alive.</p></section>
-<div class="scorebar"><div class="stat"><small>SCORE</small><strong id="score">0</strong></div><div class="stat"><small>BEST</small><strong id="best">0</strong></div><div class="stat"><small>BALL</small><strong id="balls">3</strong></div><div class="stat"><small>MULTIPLIER</small><strong id="mult">x1</strong></div></div>
-<div class="game-shell"><div class="game-toolbar"><div class="toolbar-left"><button class="ui-btn primary" id="startBtn">▶ START GAME</button><button class="ui-btn" id="pauseBtn">Ⅱ PAUSE</button><button class="ui-btn" id="restartBtn">↻ RESTART</button></div><div class="toolbar-right"><button class="ui-btn" id="soundBtn">♫ SOUND: ON</button><button class="ui-btn" id="fullBtn">⛶ FULLSCREEN</button></div></div>
-<div class="table-wrap" id="tableWrap"><canvas id="game" width="800" height="1300" aria-label="Space themed pinball table"></canvas><div class="overlay" id="overlay"><div class="modal"><div class="planet">🪐</div><h2 id="overlayTitle">PINBALL MASTER</h2><p id="overlayText">Hold the launch button to pull back the spring. Release to fire the ball up the shooter lane. Use both flippers to hit targets, bumpers and ramps.</p><button id="overlayBtn">START PLAYING</button></div></div></div>
-<div class="touch-controls"><button class="control-btn" id="leftBtn">◀ LEFT FLIPPER</button><button class="control-btn launch-btn" id="launchBtn">HOLD TO LAUNCH</button><button class="control-btn" id="rightBtn">RIGHT FLIPPER ▶</button></div><div class="power-wrap"><div class="power-fill" id="powerFill"></div></div><div class="power-label" id="powerLabel">SPRING POWER 0%</div><p class="control-note">Keyboard: hold SPACE to charge / release to launch · ← / A and → / D for flippers · P pause · F fullscreen</p></div>
-<div class="content"><section><h2>How to Play Pinball Master</h2><p>Pinball Master is a free browser arcade game inspired by classic space pinball tables. Pull back the spring plunger and launch the steel ball into the upper playfield. Gravity brings it back through lanes, ramps and targets. Time your flippers to send it back into the table, build combos and chase a new high score.</p><div class="feature-grid"><div class="feature"><b>🚀 Spring launcher</b><span>Hold to charge the plunger, then release for a powerful upward launch.</span></div><div class="feature"><b>✨ Arcade playfield</b><span>Hit bumpers, rollover lanes, drop targets, slingshots and a spinning target.</span></div><div class="feature"><b>🎮 Responsive controls</b><span>Play with keyboard or touch controls on phones, tablets and desktop.</span></div></div></section>
-<section><h2>Controls and Scoring Tips</h2><ul><li>Hold Space or the orange launch button to charge the spring. Release to launch.</li><li>Press and hold Left Arrow / A or the left touch button to activate the left flipper.</li><li>Press and hold Right Arrow / D or the right touch button to activate the right flipper.</li><li>Hit the three central energy bumpers to build your score multiplier.</li><li>Pass through lit side lanes and hit the star targets to earn bonus points.</li><li>Keep the ball above the flippers. You have three balls per game; extra-ball rewards are earned by reaching score milestones.</li></ul></section>
-<section><h2>Play More Free Arcade Games</h2><p>Continue your arcade session with more free games on PlayZone.</p><div class="more-games"><a href="/games/brick-breaker.html">Brick Breaker</a><a href="/games/bubble-shooter.html">Bubble Shooter</a><a href="/games/fruit-ninja.html">Fruit Ninja</a><a href="/games/brick-breaker2.html">Brick Breaker 2</a><a href="/games/mahjong-solitaire.html">Mahjong Solitaire</a><a href="/games/chess-master.html">Chess Master</a></div></section>
-<section class="faq"><h2>Frequently Asked Questions</h2><details><summary>Is Pinball Master free?</summary><p>Yes. It runs directly in your browser without an account, download or paid service.</p></details><details><summary>How do I launch the ball?</summary><p>Hold the orange launch button or Space bar to charge the spring, then release to shoot the ball up the right shooter lane.</p></details><details><summary>Can I play on mobile?</summary><p>Yes. Use the on-screen left and right flipper buttons and hold the centre launch button. The table scales to fit your screen.</p></details><details><summary>Does the game save my best score?</summary><p>Your best score is saved locally in your browser on the device you use.</p></details></section></div></main>
-<footer class="footer">© 2026 PlayZone. Free online games for fun and skill.<nav><a href="/">Home</a><a href="/#games">All Games</a><a href="/#categories">Game Categories</a></nav></footer>
-<script>
-(()=>{'use strict';
-const canvas=document.getElementById('game'),ctx=canvas.getContext('2d'),W=800,H=1300,wrap=document.getElementById('tableWrap');
-const $=id=>document.getElementById(id);let score=0,best=Number(localStorage.getItem('pzPinballBest')||0),balls=3,mult=1,gameState='ready',paused=false,sound=true,charge=0,charging=false,last=0,acc=0,particles=[],flash=0,combo=0,lastHit=0,extraAwarded=false,shooterExited=false;
+
+<header>
+<a href="/" style="margin:0"><b>PLAY<span>ZONE</span></b></a>
+<nav>
+<a href="/">Home</a>
+<a href="/#games">All Games</a>
+<a href="/#categories">Categories</a>
+</nav>
+</header>
+
+<main>
+<section class="intro">
+<small>ARCADE • SPACE • SKILL</small>
+<h1>3D SPACE PINBALL MASTER</h1>
+<p>Pull the spring, launch the steel ball and keep the table alive.</p>
+</section>
+
+<section class="shell">
+<div class="hud">
+<div class="stat"><small>SCORE</small><strong id="score">0</strong></div>
+<div class="stat"><small>BEST</small><strong id="best">0</strong></div>
+<div class="stat"><small>BALLS</small><strong id="balls">3</strong></div>
+<div class="stat"><small>MULTIPLIER</small><strong id="mult">1X</strong></div>
+</div>
+
+<div class="stage">
+<canvas id="game"></canvas>
+<div class="overlay" id="overlay">
+<div class="dialog">
+<h2 id="ot">SPACE PINBALL</h2>
+<p id="op">Hold LAUNCH to charge the spring, then release. Use the left and right flippers to keep the ball in play.</p>
+<button class="btn primary" id="start">START GAME</button>
+</div>
+</div>
+</div>
+
+<div class="btns">
+<button class="btn" id="pause">Ⅱ PAUSE</button>
+<button class="btn" id="restart">↻ RESTART</button>
+<button class="btn" id="sound">♫ SOUND ON</button>
+<button class="btn" id="full">⛶ FULLSCREEN</button>
+</div>
+
+<div class="touch">
+<button class="btn" id="left">◀ LEFT FLIPPER</button>
+<button class="btn launch" id="launch">HOLD TO LAUNCH</button>
+<button class="btn" id="right">RIGHT FLIPPER ▶</button>
+</div>
+<p class="hint">Space: charge/release • A / ← left flipper • D / → right flipper • P pause</p>
+</section>
+
+<section class="content">
+<h2>How to Play Space Pinball</h2>
+<p>Launch the steel ball into the space table, hit glowing bumpers, travel along the guide lanes and use both flippers to keep the ball above the drain. Consecutive hits increase your score multiplier.</p>
+
+<h3>Controls and Tips</h3>
+<ul>
+<li>Hold Space or the orange button to charge the spring; release to fire.</li>
+<li>Use A / Left Arrow and D / Right Arrow, or the touch flipper buttons.</li>
+<li>Hit bumpers and targets to score.</li>
+<li>Keep the ball moving and prevent it from falling through the drain.</li>
+</ul>
+
+<h3>More Free Arcade Games</h3>
+<p>
+<a href="/games/brick-breaker.html">Brick Breaker</a>
+<a href="/games/bubble-shooter.html">Bubble Shooter</a>
+<a href="/games/fruit-ninja.html">Fruit Ninja</a>
+<a href="/games/mahjong-solitaire.html">Mahjong Solitaire</a>
+</p>
+
+<h3>Frequently Asked Questions</h3>
+<p><b>Is Space Pinball free?</b> Yes, the game is free to play in a modern browser.</p>
+<p><b>Can I play on mobile?</b> Yes, touch controls are included.</p>
+</section>
+</main>
+
+<footer>© 2026 PlayZone. Free online games for fun and skill.</footer>
+
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+
+const $ = id => document.getElementById(id);
+const stage = document.querySelector('.stage');
+const canvas = $('game');
+
+const renderer = new THREE.WebGLRenderer({canvas,antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.setSize(stage.clientWidth,stage.clientHeight,false);
+renderer.shadowMap.enabled = true;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x06152d);
+
+const camera = new THREE.PerspectiveCamera(36,stage.clientWidth/stage.clientHeight,.1,100);
+camera.position.set(0,8.8,24);
+camera.lookAt(0,7,0);
+
+scene.add(new THREE.HemisphereLight(0x9bdfff,0x10152b,2));
+
+const light = new THREE.DirectionalLight(0xffffff,2.5);
+light.position.set(-5,14,12);
+light.castShadow = true;
+scene.add(light);
+
+function mat(c,e=0,m=.3){
+ return new THREE.MeshStandardMaterial({
+  color:c,emissive:e,emissiveIntensity:e?1.5:0,
+  metalness:m,roughness:.25
+ });
+}
+
+const cyan=mat(0x39dfff,0x087baf,.6);
+const pink=mat(0xff58c9,0xa20b75,.5);
+const gold=mat(0xffd36a,0x9c5a05,.6);
+const steel=mat(0xaed9ef,0x123b59,.85);
+const floor=mat(0x092341);
+
+function box(x,y,z,w,h,d,ma){
+ const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),ma);
+ o.position.set(x,y,z);
+ o.castShadow=true;
+ scene.add(o);
+ return o;
+}
+
+function ballMesh(x,y,z,r,ma){
+ const o=new THREE.Mesh(new THREE.SphereGeometry(r,24,20),ma);
+ o.position.set(x,y,z);
+ o.castShadow=true;
+ scene.add(o);
+ return o;
+}
+
+function tube(points,ma,r=.06){
+ const c=new THREE.CatmullRomCurve3(
+  points.map(p=>new THREE.Vector3(p[0],p[1],p[2]||.3))
+ );
+ const o=new THREE.Mesh(new THREE.TubeGeometry(c,80,r,8,false),ma);
+ scene.add(o);
+ return o;
+}
+
+/* TABLE */
+box(0,7,-.7,10.8,15.3,.8,mat(0x13294a,.04,.7));
+box(0,7,-.2,9.9,14.4,.15,floor);
+
+for(const x of [-5.05,5.05]) box(x,7,.15,.25,15,.5,steel);
+box(0,14.45,.15,10.2,.25,.5,steel);
+box(0,-.45,.15,10.2,.25,.5,steel);
+
+tube([[-4.55,.5,.4],[-4.55,13.9,.4],[4.55,13.9,.4],[4.55,.5,.4]],cyan,.035);
+
+for(let i=0;i<45;i++){
+ ballMesh((Math.random()-.5)*8.5,.5+Math.random()*13,.05,.018,
+  mat(i%3?0x5caedc:0xffd36b));
+}
+
+/* BUMPERS */
+const bumpers=[];
+
+function bumper(x,y,r,ma){
+ ballMesh(x,y,.38,r,mat(0x142d50,0,.8));
+ const ring=new THREE.Mesh(new THREE.TorusGeometry(r*.83,.075,10,48),ma);
+ ring.position.set(x,y,.62);
+ scene.add(ring);
+ const core=ballMesh(x,y,.64,r*.42,ma);
+ bumpers.push({x,y,r:r+.17,ring,core,flash:0});
+}
+
+bumper(-2.25,10.5,.72,cyan);
+bumper(1.8,9.1,.68,pink);
+bumper(0,6.7,.76,gold);
+bumper(-3.55,11.7,.38,steel);
+bumper(3.55,10.8,.38,pink);
+
+/* TARGETS */
+const targets=[[-2.8,12.5],[0,12.9],[2.8,12.5]].map(([x,y])=>({
+ x,y,mesh:box(x,y,.45,.8,.22,.18,gold),cool:0
+}));
+
+/* GUIDE RAILS */
+const paths=[
+ [[-4.1,3.8],[-4.1,7.5],[-2.8,8.8],[-1.5,8.8],[-.7,7.8]],
+ [[4.05,3.8],[4.05,7],[2.8,8.5],[1.7,8.5]],
+ [[-2.7,4.1],[-2.7,5.5],[-1.6,6.4],[.2,6.4],[1.7,5.4],[3,5.4],[3,4]]
+];
+
+const segments=[];
+
+paths.forEach((p,i)=>{
+ tube(p.map(q=>[q[0],q[1],.45]),i===0?cyan:i===1?pink:gold,.075);
+ for(let j=0;j<p.length-1;j++) segments.push([p[j],p[j+1]]);
+});
+
+tube([[-4,3.7,.5],[-2.55,2.65,.5],[-3.75,1.75,.5]],pink,.12);
+tube([[4,3.7,.5],[2.55,2.65,.5],[3.75,1.75,.5]],cyan,.12);
+
+/* FLIPPERS */
+const flmat=mat(0xb7f7ff,0x1688b9,.7);
+
+function flipper(x,dir){
+ ballMesh(x,1.65,.7,.19,gold);
+ const bar=box(x+dir*.6,1.65,.72,1.5,.22,.25,flmat);
+ return {x,dir,bar,angle:0,old:0,down:false};
+}
+
+const fl=[flipper(-1.1,1),flipper(1.1,-1)];
+
+/* LAUNCHER LANE */
+box(4.25,7,.2,.72,13.5,.12,mat(0x102d50));
+tube([[3.88,.5,.45],[3.88,13.4,.45]],steel,.05);
+tube([[4.62,.5,.45],[4.62,13.4,.45]],steel,.05);
+const plunger=box(4.25,.9,.65,.38,.65,.25,gold);
+
+/* BALL */
+const ball=ballMesh(4.25,1.35,.96,.19,steel);
+
+const trail=Array.from({length:7},(_,i)=>
+ ballMesh(4.25,1.35,.86,.055-i*.004,
+ new THREE.MeshBasicMaterial({color:0x8beaff,transparent:true,opacity:.28-i*.03}))
+);
+
+/* GAME STATE */
+let x=4.25,y=1.35,vx=0,vy=0;
+let active=false,score=0;
+let best=+(localStorage.pzSpaceBest||0);
+let lives=3,mult=1,combo=0;
+let charge=0,charging=false;
+let started=false,paused=false;
+let sound=true,gameover=false;
+let ac;
+
 $('best').textContent=best;
-const ball={x:704,y:1110,vx:0,vy:0,r:13,active:false,trail:[]};
-const keys={left:false,right:false};
-const bumpers=[{x:280,y:330,r:54,pts:500,color:'#49eaff',pulse:0},{x:505,y:390,r:49,pts:500,color:'#ff68d4',pulse:0},{x:390,y:540,r:53,pts:750,color:'#ffd36a',pulse:0}];
-const targets=[{x:190,y:205,w:74,h:19,hit:false},{x:365,y:175,w:74,h:19,hit:false},{x:540,y:205,w:74,h:19,hit:false}];
-const rollovers=[{x:140,y:420,w:80,h:24,lit:false},{x:580,y:500,w:80,h:24,lit:false},{x:180,y:650,w:80,h:24,lit:false},{x:540,y:680,w:80,h:24,lit:false}];
-const walls=[[[75,90],[75,1160]],[[75,90],[655,90]],[[655,90],[655,275]],[[75,1160],[260,1240]],[[540,1240],[690,1160]],[[90,900],[150,820]],[[150,820],[225,850]],[[710,900],[650,820]],[[650,820],[575,850]]];
-// Shooter lane is separated from playfield below the top entrance; ball launches upward through this open channel.
-const rampPaths=[[[125,760],[125,550],[205,455],[295,455],[350,510]],[[675,760],[675,570],[610,490],[545,490],[500,535]],[[210,760],[210,690],[280,625],[390,625],[475,690],[590,690],[590,780]]];
-const flippers=[{x:300,y:1085,len:155,base:0.22,angle:0.22,active:false,side:'left'},{x:500,y:1085,len:155,base:Math.PI-0.22,angle:Math.PI-0.22,active:false,side:'right'}];
-function ui(){ $('score').textContent=score.toLocaleString();$('best').textContent=best.toLocaleString();$('balls').textContent=balls;$('mult').textContent='x'+mult;$('powerFill').style.width=charge+'%';$('powerLabel').textContent='SPRING POWER '+Math.round(charge)+'%';}
-function addScore(n){score+=Math.round(n*mult);if(score>best){best=score;localStorage.setItem('pzPinballBest',best)}if(score>=25000&&!extraAwarded){balls++;extraAwarded=true;message('EXTRA BALL!','Milestone bonus awarded.');}ui();}
-function message(title,sub){$('overlayTitle').textContent=title;$('overlayText').textContent=sub;$('overlayBtn').textContent='CONTINUE';$('overlay').classList.remove('hidden');setTimeout(()=>{$('overlay').classList.add('hidden')},1400)}
-let audioCtx=null;function beep(freq=500,dur=.07,type='sine',vol=.035){if(!sound)return;try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=type;o.frequency.value=freq;g.gain.value=vol;o.connect(g);g.connect(audioCtx.destination);o.start();g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+dur);o.stop(audioCtx.currentTime+dur)}catch(e){}}
-function resetBall(){ball.x=704;ball.y=1110;ball.vx=0;ball.vy=0;ball.active=false;ball.trail=[];shooterExited=false;charge=0;charging=false;ui()}
-function newGame(){score=0;balls=3;mult=1;combo=0;extraAwarded=false;targets.forEach(t=>t.hit=false);rollovers.forEach(t=>t.lit=false);bumpers.forEach(b=>b.pulse=0);resetBall();gameState='playing';paused=false;$('overlay').classList.add('hidden');$('pauseBtn').textContent='Ⅱ PAUSE';ui()}
-function launch(){if(gameState!=='playing'||ball.active||paused)return;let power=Math.max(.45,charge/100);ball.active=true;shooterExited=false;ball.x=704;ball.y=1110;ball.vx=-.35;ball.vy=-(27+power*10);charge=0;charging=false;beep(170,.16,'sawtooth',.05);ui()}
-function beginCharge(){if(gameState!=='playing'||ball.active||paused)return;charging=true;beep(260,.04,'triangle',.018)}function endCharge(){if(!charging)return;launch()}
-function startFlipper(side,on){let f=flippers[side==='left'?0:1];f.active=on;$(side==='left'?'leftBtn':'rightBtn').classList.toggle('active',on)}
-function circleHit(b){
- if(!ball.active)return;
- const dx=ball.x-b.x,dy=ball.y-b.y,d=Math.hypot(dx,dy),min=ball.r+b.r;
- if(d<min&&d>0){
-  const nx=dx/d,ny=dy/d;ball.x=b.x+nx*(min+1);ball.y=b.y+ny*(min+1);
-  const dot=ball.vx*nx+ball.vy*ny;if(dot<0){ball.vx-=1.9*dot*nx;ball.vy-=1.9*dot*ny;}
-  ball.vx+=nx*3;ball.vy+=ny*3;b.pulse=1;addScore(b.pts);combo++;
-  if(combo>=3){mult=Math.min(5,mult+1);combo=0;message('MULTIPLIER UP!','Your score multiplier is now x'+mult);}
-  beep(650+Math.random()*400,.08,'sine',.045);burst(b.x,b.y,b.color,14);
- }
-}
-function burst(x,y,color,n){for(let i=0;i<n;i++){let a=Math.random()*Math.PI*2,s=2+Math.random()*7;particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:35+Math.random()*25,color})}}
-function segmentCollision(ax,ay,bx,by,restitution=.82){let dx=bx-ax,dy=by-ay,l2=dx*dx+dy*dy;if(!l2)return;let t=Math.max(0,Math.min(1,((ball.x-ax)*dx+(ball.y-ay)*dy)/l2)),px=ax+t*dx,py=ay+t*dy,nx=ball.x-px,ny=ball.y-py,d=Math.hypot(nx,ny);if(d<ball.r&&d>0){nx/=d;ny/=d;ball.x=px+nx*(ball.r+1);ball.y=py+ny*(ball.r+1);let v=ball.vx*nx+ball.vy*ny;if(v<0){ball.vx-=(1+restitution)*v*nx;ball.vy-=(1+restitution)*v*ny}}}
-function flipperPoints(f){let a=f.angle,len=f.len;return [{x:f.x,y:f.y},{x:f.x+Math.cos(a)*len,y:f.y+Math.sin(a)*len}]}
-function collideFlipper(f){let p=flipperPoints(f),before=ball.vy;segmentCollision(p[0].x,p[0].y,p[1].x,p[1].y,.93);if(f.active&&Math.hypot(ball.x-p[0].x,ball.y-p[0].y)<f.len+ball.r+8&&ball.y<f.y+30){let dx=ball.x-f.x,dy=ball.y-f.y,d=Math.hypot(dx,dy)||1;ball.vx+=(f.side==='left'?1:-1)*2.6;ball.vy-=Math.max(7,Math.abs(before)*.65+9);addScore(35);beep(390,.055,'square',.025)}}
-function hitRect(t){if(ball.x>t.x-t.w/2-ball.r&&ball.x<t.x+t.w/2+ball.r&&ball.y>t.y-t.h/2-ball.r&&ball.y<t.y+t.h/2+ball.r){ball.vy=-Math.abs(ball.vy)*.88-3;ball.vx+=(ball.x-t.x)*.045;if(!t.hit){t.hit=true;addScore(1200);beep(900,.12,'triangle',.05);burst(t.x,t.y,'#ffe17a',18)}return true}return false}
-function physics(dt){
- if(!ball.active)return;
- // Stable sub-stepped gravity and velocity integration. The ball is a free body,
- // not attracted to decorative ramp lines, so it cannot get trapped orbiting them.
- const steps=Math.max(1,Math.ceil(dt*2)),step=dt/steps;
- for(let n=0;n<steps;n++){
-  ball.vy+=.34*step;
-  ball.vx*=Math.pow(.9992,step);
-  ball.vy*=Math.pow(.9997,step);
-  ball.x+=ball.vx*step;ball.y+=ball.vy*step;
 
-  // Shooter exit: once the ball reaches the top of the launch lane, guide it
-  // decisively into the open upper playfield. It can never be pushed back into the lane.
-  if(!shooterExited&&ball.y<=285){
-   shooterExited=true;ball.x=Math.min(ball.x,635);ball.vx=-Math.max(8,Math.abs(ball.vx)+7);ball.vy=Math.min(ball.vy,-5);
-   burst(ball.x,ball.y,'#8cecff',12);beep(720,.07,'sine',.035);
+function beep(f=440){
+ if(!sound)return;
+ try{
+  ac ||= new AudioContext();
+  const o=ac.createOscillator();
+  const g=ac.createGain();
+  o.frequency.value=f;
+  g.gain.value=.035;
+  o.connect(g);
+  g.connect(ac.destination);
+  o.start();
+  g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.09);
+  o.stop(ac.currentTime+.09);
+ }catch(e){}
+}
+
+function hud(){
+ $('score').textContent=score.toLocaleString();
+ $('best').textContent=best.toLocaleString();
+ $('balls').textContent=lives;
+ $('mult').textContent=mult+'X';
+}
+
+function points(n){
+ score+=Math.round(n*mult);
+ best=Math.max(best,score);
+ localStorage.pzSpaceBest=best;
+ hud();
+}
+
+function reset(){
+ x=4.25;y=1.35;vx=0;vy=0;
+ active=false;charge=0;charging=false;
+ hud();
+}
+
+function newGame(){
+ score=0;lives=3;mult=1;combo=0;
+ gameover=false;started=true;paused=false;
+ reset();
+ $('overlay').classList.add('hide');
+}
+
+function launch(){
+ if(!started||active||paused)return;
+ active=true;
+ vx=-.1;
+ vy=14+charge*.14;
+ charge=0;
+ charging=false;
+ beep(170);
+}
+
+function lose(){
+ lives--;
+ mult=1;
+ combo=0;
+
+ if(lives<=0){
+  started=false;
+  gameover=true;
+  $('ot').textContent='GAME OVER';
+  $('op').textContent='Final score: '+score.toLocaleString()+'. Beat your best score!';
+  $('start').textContent='PLAY AGAIN';
+  $('overlay').classList.remove('hide');
+ }else{
+  reset();
+ }
+
+ hud();
+}
+
+/* COLLISION HELPERS */
+function seg(a,b,r=.15){
+ const dx=b[0]-a[0],dy=b[1]-a[1];
+ const t=Math.max(0,Math.min(1,
+ ((x-a[0])*dx+(y-a[1])*dy)/(dx*dx+dy*dy)));
+ const px=a[0]+dx*t,py=a[1]+dy*t;
+ const ox=x-px,oy=y-py,d=Math.hypot(ox,oy);
+ const min=.19+r;
+
+ if(d<min){
+  const nx=ox/(d||1),ny=oy/(d||1);
+  const dot=vx*nx+vy*ny;
+  if(dot<0){vx-=1.9*dot*nx;vy-=1.9*dot*ny;}
+  x+=nx*(min-d+.01);
+  y+=ny*(min-d+.01);
+  return true;
+ }
+ return false;
+}
+
+function circle(o){
+ const dx=x-o.x,dy=y-o.y;
+ const d=Math.hypot(dx,dy);
+ const m=.19+o.r;
+
+ if(d<m){
+  const nx=dx/(d||1),ny=dy/(d||1);
+  const dot=vx*nx+vy*ny;
+  if(dot<0){vx-=1.9*dot*nx;vy-=1.9*dot*ny;}
+  x+=nx*(m-d+.01);
+  y+=ny*(m-d+.01);
+  return true;
+ }
+ return false;
+}
+
+/* PHYSICS */
+function step(dt){
+ if(!active||paused)return;
+
+ vy-=18.5*dt;
+ x+=vx*dt;
+ y+=vy*dt;
+
+ if(x< -4.55){x=-4.55;vx=Math.abs(vx)*.8;}
+ if(x>4.55&&y<13.25){x=4.55;vx=-Math.abs(vx)*.8;}
+ if(y>13.8){y=13.8;vy=-Math.abs(vy)*.7;}
+
+ /* RETURN FROM LAUNCHER */
+ if(x>3.78&&y>12.25){
+  x=3.72;
+  vx=-Math.max(4.5,Math.abs(vx)+3.5);
+  vy=-1.4;
+  points(100);
+  beep(620);
+ }
+
+ if(x>3.72&&y<12.25&&y>1){
+  x=3.72;
+  vx=-Math.abs(vx)*.25;
+ }
+
+ segments.forEach(s=>seg(s[0],s[1],.15));
+
+ bumpers.forEach(b=>{
+  if(circle(b)){
+   points(500);
+   combo++;
+   if(combo%4===0){
+    mult=Math.min(5,mult+1);
+    beep(850);
+   }
+   b.flash=8;
+   beep(600+mult*90);
+  }
+ });
+
+ targets.forEach(t=>{
+  if(t.cool===0&&Math.hypot(x-t.x,y-t.y)<.58){
+   t.cool=80;
+   points(250);
+   combo++;
+   beep(780);
+  }
+  if(t.cool>0)t.cool--;
+ });
+
+ /* SIDE GUIDE LANES */
+ if(y>1.75&&y<3.8&&
+ ((x< -2.65&&x> -4.5)||(x>2.65&&x<4.5))){
+  const side=x<0?-1:1;
+  vy=Math.max(vy,10.5);
+  vx+=side*2.5;
+  y+=.06;
+  points(100);
+ }
+
+ /* FLIPPER COLLISIONS */
+ fl.forEach(f=>{
+  f.old=f.angle;
+  const target=f.down?(f.dir>0?.72:Math.PI-.72):(f.dir>0?-.25:Math.PI+.25);
+  f.angle+=(target-f.angle)*Math.min(1,dt*22);
+
+  const ax=f.x+Math.cos(f.angle)*(-f.dir*.68);
+  const ay=1.65+Math.sin(f.angle)*(-f.dir*.68);
+  const bx=f.x+Math.cos(f.angle)*(f.dir*.68);
+  const by=1.65+Math.sin(f.angle)*(f.dir*.68);
+
+  if(seg([ax,ay],[bx,by],.16)&&f.down){
+   vy=Math.max(vy,8.5)+Math.abs(f.angle-f.old)*26;
+   vx+=(x-f.x)*3.2+f.dir;
+   points(35);
+   beep(360);
   }
 
-  // Outer cabinet rails.
-  if(ball.x<88+ball.r){ball.x=88+ball.r;ball.vx=Math.abs(ball.vx)*.78}
-  if(ball.x>720-ball.r){ball.x=720-ball.r;ball.vx=-Math.abs(ball.vx)*.78}
-  // Shooter divider is solid below its upper exit. It keeps a falling ball in
-  // the main table instead of allowing it to re-enter the launch channel.
-  if(shooterExited&&ball.y>275&&ball.x+ball.r>665&&ball.x<690){ball.x=665-ball.r;ball.vx=-Math.abs(ball.vx)*.72}
+  f.bar.position.set(
+   f.x+Math.cos(f.angle)*(-f.dir*.6),
+   1.65+Math.sin(f.angle)*(-f.dir*.6),
+   .72
+  );
+  f.bar.rotation.z=f.angle;
+ });
 
-  // Main cabinet rails and physical slingshot edges.
-  for(let i=0;i<walls.length;i++){let w=walls[i];segmentCollision(w[0][0],w[0][1],w[1][0],w[1][1],.84)}
-  segmentCollision(90,900,150,820,.9);segmentCollision(150,820,225,850,.9);
-  segmentCollision(710,900,650,820,.9);segmentCollision(650,820,575,850,.9);
+ if(y<1.15&&x< -2.25){x=-2.25;vx=Math.abs(vx)*.7;}
+ if(y<1.15&&x>2.25){x=2.25;vx=-Math.abs(vx)*.7;}
 
-  // Bumpers, targets and rollover switches.
-  bumpers.forEach(circleHit);targets.forEach(hitRect);
-  rollovers.forEach(t=>{if(Math.abs(ball.x-t.x)<t.w/2&&Math.abs(ball.y-t.y)<t.h/2+ball.r){if(!t.lit){t.lit=true;addScore(800);beep(780,.1,'sine',.04);burst(t.x,t.y,'#6bffed',10)}ball.vy=Math.min(ball.vy,-5)}});
+ if(y<.25){lose();return;}
 
-  // Slingshot kick: trigger on contact with the lower triangular cushions.
-  if(ball.y>820&&ball.y<930&&((ball.x<225&&ball.x>95)||(ball.x>575&&ball.x<705))){
-   const left=ball.x<400;ball.vy=Math.min(ball.vy,-Math.max(7,Math.abs(ball.vy)*.55));ball.vx+=(left?1:-1)*1.7;
+ vx*=Math.pow(.997,dt*60);
+ vy*=Math.pow(.999,dt*60);
+
+ vx=Math.max(-14,Math.min(14,vx));
+ vy=Math.max(-22,Math.min(22,vy));
+}
+
+/* ANIMATION */
+let last=performance.now();
+
+function animate(now){
+ requestAnimationFrame(animate);
+
+ const dt=Math.min((now-last)/1000,.033);
+ last=now;
+
+ if(charging&&!active&&!paused){
+  charge=Math.min(100,charge+dt*58);
+ }
+
+ if(started&&!paused)step(dt);
+
+ ball.position.set(x,y,.96);
+ plunger.position.y=.9-charge*.003;
+
+ trail.forEach((m,i)=>{
+  m.visible=active&&i<Math.min(7,Math.ceil(Math.hypot(vx,vy)/4));
+  m.position.set(x-vx*.018*(i+1),y-vy*.018*(i+1),.85);
+ });
+
+ bumpers.forEach(b=>{
+  b.flash=Math.max(0,b.flash-dt*12);
+  b.core.scale.setScalar(1+b.flash*.025);
+ });
+
+ renderer.render(scene,camera);
+}
+
+requestAnimationFrame(animate);
+
+/* CONTROLS */
+function hold(el,down,up){
+ el.addEventListener('pointerdown',e=>{
+  e.preventDefault();
+  down();
+ });
+ ['pointerup','pointercancel','pointerleave'].forEach(ev=>
+  el.addEventListener(ev,e=>{
+   e.preventDefault();
+   up();
+  })
+ );
+}
+
+hold($('launch'),()=>{
+ if(started&&!active&&!paused){
+  charging=true;
+  charge=0;
+ }
+},()=>{
+ if(charging)launch();
+});
+
+hold($('left'),()=>fl[0].down=true,()=>fl[0].down=false);
+hold($('right'),()=>fl[1].down=true,()=>fl[1].down=false);
+
+let kL=false,kR=false;
+
+window.addEventListener('keydown',e=>{
+ if(e.code==='Space'){
+  e.preventDefault();
+  if(started&&!active&&!charging&&!paused){
+   charging=true;
+   charge=0;
   }
+ }
+ if(e.code==='ArrowLeft'||e.code==='KeyA')kL=true;
+ if(e.code==='ArrowRight'||e.code==='KeyD')kR=true;
+ if(e.code==='KeyP')togglePause();
+});
 
-  // Decorative ramps are scoring lanes, not solid walls. Passing over them
-  // awards a modest bonus without trapping or redirecting the steel ball.
-  rampPaths.forEach(path=>{for(let i=0;i<path.length;i++){const q=path[i];if(Math.hypot(ball.x-q[0],ball.y-q[1])<17&&Math.random()<.025)addScore(20)}});
-  flippers.forEach(collideFlipper);
+window.addEventListener('keyup',e=>{
+ if(e.code==='Space'&&charging)launch();
+ if(e.code==='ArrowLeft'||e.code==='KeyA')kL=false;
+ if(e.code==='ArrowRight'||e.code==='KeyD')kR=false;
+});
 
-  if(ball.y>1260){loseBall();return}
-  if(ball.y<65){ball.y=65;ball.vy=Math.abs(ball.vy)*.72}
-  ball.trail.push({x:ball.x,y:ball.y});if(ball.trail.length>16)ball.trail.shift();
+setInterval(()=>{
+ fl[0].down=kL;
+ fl[1].down=kR;
+},20);
+
+function togglePause(){
+ if(started){
+  paused=!paused;
+  $('pause').textContent=paused?'▶ RESUME':'Ⅱ PAUSE';
  }
 }
-function loseBall(){ball.active=false;balls--;combo=0;mult=1;resetBall();ui();if(balls<=0){gameState='over';$('overlayTitle').textContent='GAME OVER';$('overlayText').textContent='Final score: '+score.toLocaleString()+'. Best score: '+best.toLocaleString()+'. Ready for another run?';$('overlayBtn').textContent='PLAY AGAIN';$('overlay').classList.remove('hidden')}else message('BALL '+balls+' READY','Pull back the launcher and try to beat your score.');beep(130,.3,'sawtooth',.05)}
-function roundedRect(x,y,w,h,r,fill,stroke){ctx.beginPath();ctx.roundRect(x,y,w,h,r);if(fill){ctx.fillStyle=fill;ctx.fill()}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=3;ctx.stroke()}}
-function drawTable(){let g=ctx.createLinearGradient(0,0,800,1300);g.addColorStop(0,'#102b4b');g.addColorStop(.5,'#102044');g.addColorStop(1,'#171536');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
-// stars
-for(let i=0;i<75;i++){let x=(i*137)%800,y=(i*223)%1300;ctx.fillStyle=i%4?'#9ceaff55':'#fff9';ctx.beginPath();ctx.arc(x,y,(i%3)+1,0,Math.PI*2);ctx.fill()}
-// playfield inset
-roundedRect(88,100,568,1080,25,'#0b2442','#4c8ab2');ctx.save();ctx.shadowColor='#3ce6ff';ctx.shadowBlur=18;ctx.strokeStyle='#46d9ff';ctx.lineWidth=4;ctx.strokeRect(99,111,546,1058);ctx.restore();
-// shooter lane
-roundedRect(665,100,48,1070,17,'#08172d','#73a9cf');ctx.strokeStyle='#d3f7ff';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(667,275);ctx.lineTo(667,1140);ctx.stroke();ctx.fillStyle='#7bdcff';ctx.font='bold 13px Arial';ctx.save();ctx.translate(697,690);ctx.rotate(-Math.PI/2);ctx.fillText('LAUNCH LANE',0,0);ctx.restore();
-// title and mission lights
-ctx.textAlign='center';ctx.font='900 27px Arial';ctx.fillStyle='#d7f7ff';ctx.shadowColor='#45dfff';ctx.shadowBlur=12;ctx.fillText('SPACE PATROL',370,150);ctx.shadowBlur=0;ctx.font='bold 12px Arial';ctx.fillStyle='#8cb7e2';ctx.fillText('GALACTIC DEFENCE • BONUS ZONE',370,171);
-// top target bank
-ctx.font='bold 12px Arial';targets.forEach((t,i)=>{let grad=ctx.createLinearGradient(t.x-t.w/2,t.y,t.x+t.w/2,t.y);grad.addColorStop(0,t.hit?'#4c626f':'#ffb33f');grad.addColorStop(1,t.hit?'#26394d':'#fff0a0');roundedRect(t.x-t.w/2,t.y-t.h/2,t.w,t.h,6,grad,'#ffe8a0');ctx.fillStyle='#351d35';ctx.fillText(t.hit?'✓':'TARGET '+(i+1),t.x,t.y+4)});
-// decorative planets
-planet(155,320,38,'#3c8ac5');planet(630,350,31,'#a04d9c');planet(395,755,28,'#c38a3b');
-// orbit arcs / ramps
-rampPaths.forEach((p,i)=>{ctx.beginPath();p.forEach((v,j)=>j?ctx.lineTo(v[0],v[1]):ctx.moveTo(v[0],v[1]));ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='#040b19';ctx.lineWidth=23;ctx.stroke();ctx.strokeStyle=['#4bdcff','#ff6bd6','#ffc65d'][i];ctx.lineWidth=9;ctx.shadowColor=ctx.strokeStyle;ctx.shadowBlur=13;ctx.stroke();ctx.shadowBlur=0;ctx.strokeStyle='#e8ffff';ctx.lineWidth=2;ctx.stroke()});
-// bumpers
-bumpers.forEach(b=>{ctx.save();ctx.shadowColor=b.color;ctx.shadowBlur=24;let rg=ctx.createRadialGradient(b.x-12,b.y-15,4,b.x,b.y,b.r);rg.addColorStop(0,'#fff');rg.addColorStop(.18,b.color);rg.addColorStop(.7,'#1c4776');rg.addColorStop(1,'#07152c');ctx.fillStyle=rg;ctx.beginPath();ctx.arc(b.x,b.y,b.r+b.pulse*5,0,Math.PI*2);ctx.fill();ctx.lineWidth=7;ctx.strokeStyle=b.color;ctx.stroke();ctx.restore();ctx.fillStyle='#fff';ctx.font='900 23px Arial';ctx.textAlign='center';ctx.fillText('★',b.x,b.y+8);ctx.fillStyle='#bfefff';ctx.font='bold 11px Arial';ctx.fillText('+'+b.pts,b.x,b.y+72);b.pulse*=.9});
-// rollover lanes
-rollovers.forEach((t,i)=>{roundedRect(t.x-t.w/2,t.y-t.h/2,t.w,t.h,8,t.lit?'#176d68':'#142a4c',t.lit?'#6dfff0':'#4d80b5');ctx.fillStyle=t.lit?'#bafff5':'#b6d9ff';ctx.font='bold 11px Arial';ctx.fillText(t.lit?'LIT!':'LANE',t.x,t.y+4)});
-// side slingshot triangles
-[[105,850,220,930,120,1000,'#ff5bbf'],[695,850,580,930,680,1000,'#53e9ff']].forEach(a=>{ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(a[2],a[3]);ctx.lineTo(a[4],a[5]);ctx.closePath();ctx.fillStyle='#172c51';ctx.fill();ctx.lineWidth=8;ctx.strokeStyle=a[6];ctx.stroke();ctx.fillStyle=a[6];ctx.font='bold 13px Arial';ctx.fillText('SLING', (a[0]+a[2]+a[4])/3,(a[1]+a[3]+a[5])/3+5)});
-// drain and flippers
-ctx.fillStyle='#040a17';ctx.fillRect(250,1160,300,70);ctx.strokeStyle='#6e8bb7';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(250,1160);ctx.lineTo(350,1220);ctx.moveTo(550,1160);ctx.lineTo(450,1220);ctx.stroke();flippers.forEach(f=>{let p=flipperPoints(f);ctx.save();ctx.lineCap='round';ctx.shadowColor=f.active?'#fff18b':'#43dfff';ctx.shadowBlur=f.active?24:10;ctx.lineWidth=28;ctx.strokeStyle=f.active?'#fff0a2':'#3b9fca';ctx.beginPath();ctx.moveTo(p[0].x,p[0].y);ctx.lineTo(p[1].x,p[1].y);ctx.stroke();ctx.lineWidth=15;ctx.strokeStyle=f.active?'#fff':'#b7eaff';ctx.stroke();ctx.restore();ctx.fillStyle='#e5faff';ctx.beginPath();ctx.arc(f.x,f.y,18,0,Math.PI*2);ctx.fill()});
-// spring mechanism
-roundedRect(681,1060,35,105,8,'#293d5c','#8fb9d9');ctx.fillStyle='#ffb64b';ctx.fillRect(690,1080+charge*.35,17,55-charge*.35);ctx.strokeStyle='#ffe0a4';ctx.lineWidth=3;ctx.beginPath();for(let y=1090+charge*.35;y<1140;y+=9){ctx.lineTo(y%2?697:704,y)}ctx.stroke();
-// score rings and lower instructions
-ctx.fillStyle='#d4edff';ctx.font='bold 12px Arial';ctx.fillText('FLIPPER ZONE',400,1270);ctx.textAlign='left';}
-function planet(x,y,r,c){ctx.save();ctx.shadowColor=c;ctx.shadowBlur=18;let g=ctx.createRadialGradient(x-r*.3,y-r*.35,2,x,y,r);g.addColorStop(0,'#fff');g.addColorStop(.2,c);g.addColorStop(1,'#08152b');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();ctx.restore();ctx.strokeStyle=c+'99';ctx.lineWidth=5;ctx.beginPath();ctx.ellipse(x,y,r*1.5,r*.35,-.3,0,Math.PI*2);ctx.stroke()}
-function drawBall(){if(!ball.active){ctx.save();ctx.shadowColor='#fff';ctx.shadowBlur=18;let g=ctx.createRadialGradient(699,1104,1,704,1110,14);g.addColorStop(0,'#fff');g.addColorStop(.4,'#bfeaff');g.addColorStop(1,'#4a678b');ctx.fillStyle=g;ctx.beginPath();ctx.arc(704,1110,13,0,Math.PI*2);ctx.fill();ctx.restore();return}ball.trail.forEach((p,i)=>{ctx.globalAlpha=(i/ball.trail.length)*.25;ctx.fillStyle='#7deaff';ctx.beginPath();ctx.arc(p.x,p.y,3+i*.4,0,Math.PI*2);ctx.fill()});ctx.globalAlpha=1;ctx.save();ctx.shadowColor='#d7faff';ctx.shadowBlur=22;let g=ctx.createRadialGradient(ball.x-5,ball.y-7,1,ball.x,ball.y,ball.r);g.addColorStop(0,'#fff');g.addColorStop(.28,'#d7f4ff');g.addColorStop(.65,'#8faecb');g.addColorStop(1,'#263b5b');ctx.fillStyle=g;ctx.beginPath();ctx.arc(ball.x,ball.y,ball.r,0,Math.PI*2);ctx.fill();ctx.restore()}
-function drawParticles(){particles.forEach(p=>{ctx.globalAlpha=Math.max(0,p.life/60);ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,3,0,Math.PI*2);ctx.fill()});ctx.globalAlpha=1;particles=particles.filter(p=>p.life>0);particles.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.12;p.life--})}
-function render(){ctx.clearRect(0,0,W,H);drawTable();drawParticles();drawBall();if(charging&&!ball.active){ctx.fillStyle='#fff';ctx.font='bold 18px Arial';ctx.textAlign='center';ctx.fillText('POWER '+Math.round(charge)+'%',700,1040)}}
-function loop(ts){let dt=Math.min(2,(ts-last)/16.666||1);last=ts;if(!paused&&gameState==='playing'){if(charging&&!ball.active){charge=Math.min(100,charge+1.15*dt);ui()}flippers[0].angle+=((keys.left?-.62:.22)-flippers[0].angle)*Math.min(1,.38*dt);flippers[1].angle+=((keys.right?Math.PI+.62:Math.PI-.22)-flippers[1].angle)*Math.min(1,.38*dt);if(ball.active){for(let i=0;i<Math.ceil(dt);i++)physics(dt/Math.ceil(dt))}}render();requestAnimationFrame(loop)}
-function setPaused(){if(gameState!=='playing')return;paused=!paused;$('pauseBtn').textContent=paused?'▶ RESUME':'Ⅱ PAUSE';if(paused){$('overlayTitle').textContent='PAUSED';$('overlayText').textContent='Take a breather. Resume when you are ready.';$('overlayBtn').textContent='RESUME';$('overlay').classList.remove('hidden')}else $('overlay').classList.add('hidden')}
-$('startBtn').onclick=()=>{if(gameState==='ready'||gameState==='over')newGame();else if(paused)setPaused()};$('restartBtn').onclick=()=>newGame();$('pauseBtn').onclick=setPaused;$('overlayBtn').onclick=()=>{if(gameState==='over'||gameState==='ready')newGame();else if(paused)setPaused();else $('overlay').classList.add('hidden')};$('soundBtn').onclick=()=>{sound=!sound;$('soundBtn').textContent='♫ SOUND: '+(sound?'ON':'OFF');if(sound)beep(600)};$('fullBtn').onclick=()=>{if(!document.fullscreenElement)wrap.requestFullscreen?.();else document.exitFullscreen?.()};
-$('launchBtn').addEventListener('pointerdown',e=>{e.preventDefault();$('launchBtn').setPointerCapture?.(e.pointerId);beginCharge()});$('launchBtn').addEventListener('pointerup',e=>{e.preventDefault();endCharge()});$('launchBtn').addEventListener('pointercancel',endCharge);$('leftBtn').addEventListener('pointerdown',e=>{e.preventDefault();startFlipper('left',true);keys.left=true});['pointerup','pointercancel','pointerleave'].forEach(ev=>$('leftBtn').addEventListener(ev,()=>{startFlipper('left',false);keys.left=false}));$('rightBtn').addEventListener('pointerdown',e=>{e.preventDefault();startFlipper('right',true);keys.right=true});['pointerup','pointercancel','pointerleave'].forEach(ev=>$('rightBtn').addEventListener(ev,()=>{startFlipper('right',false);keys.right=false}));
-window.addEventListener('keydown',e=>{if(['Space','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();if(e.code==='Space'&&!e.repeat)beginCharge();if(e.code==='ArrowLeft'||e.code==='KeyA')keys.left=true;if(e.code==='ArrowRight'||e.code==='KeyD')keys.right=true;if(e.code==='KeyP')setPaused();if(e.code==='KeyF')$('fullBtn').click()});window.addEventListener('keyup',e=>{if(e.code==='Space')endCharge();if(e.code==='ArrowLeft'||e.code==='KeyA')keys.left=false;if(e.code==='ArrowRight'||e.code==='KeyD')keys.right=false});window.addEventListener('blur',()=>{keys.left=keys.right=false;if(charging){charging=false;charge=0;ui()}});
-// Ball waits in the shooter lane; launch physics sends it into the main playfield.
-render();ui();requestAnimationFrame(loop);
-})();
-</script></body></html>
+
+$('start').onclick=newGame;
+$('restart').onclick=newGame;
+$('pause').onclick=togglePause;
+
+$('sound').onclick=()=>{
+ sound=!sound;
+ $('sound').textContent=sound?'♫ SOUND ON':'♫ SOUND OFF';
+};
+
+$('full').onclick=()=>stage.requestFullscreen?.();
+
+function resize(){
+ renderer.setSize(stage.clientWidth,stage.clientHeight,false);
+ camera.aspect=stage.clientWidth/stage.clientHeight;
+ camera.updateProjectionMatrix();
+}
+
+window.addEventListener('resize',resize);
+</script>
+</body>
+</html>
