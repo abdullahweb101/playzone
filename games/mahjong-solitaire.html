@@ -1,0 +1,910 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mahjong Solitaire – Free Online Tile Matching Game | PlayZone</title>
+<meta name="description" content="Play Mahjong Solitaire online for free. Match identical open tiles, clear the board, use hints and shuffle, and challenge yourself with relaxing tile puzzles on PlayZone.">
+<meta name="keywords" content="Mahjong Solitaire, free Mahjong game, online Mahjong, tile matching game, Mahjong puzzle, free online puzzle games">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://playzone-6rp.pages.dev/games/mahjong-solitaire.html">
+<meta name="theme-color" content="#080d20">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mahjong Solitaire – Free Online Game | PlayZone">
+<meta property="og:description" content="Match identical Mahjong tiles and clear the board in this free online puzzle game.">
+<meta property="og:url" content="https://playzone-6rp.pages.dev/games/mahjong-solitaire.html">
+<meta property="og:site_name" content="PlayZone">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Mahjong Solitaire – Play Free Online">
+<meta name="twitter:description" content="Find matching free tiles and clear the Mahjong board.">
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"VideoGame",
+  "name":"Mahjong Solitaire",
+  "url":"https://playzone-6rp.pages.dev/games/mahjong-solitaire.html",
+  "description":"A free browser-based Mahjong Solitaire puzzle game. Match identical free tiles to clear the board.",
+  "genre":["Puzzle","Board Game","Tile Matching"],
+  "gamePlatform":["Web Browser","Mobile Web Browser"],
+  "applicationCategory":"Game",
+  "operatingSystem":"Any",
+  "isAccessibleForFree":true,
+  "publisher":{
+    "@type":"Organization",
+    "name":"PlayZone",
+    "url":"https://playzone-6rp.pages.dev/"
+  }
+}
+</script>
+
+<style>
+:root{
+  --bg:#080d20;
+  --panel:#111a35;
+  --border:rgba(150,174,255,.17);
+  --text:#f3f6ff;
+  --muted:#aab6d3;
+  --gold:#f3c969;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  color:var(--text);
+  background:radial-gradient(circle at 50% 0%,rgba(75,91,190,.2),transparent 38rem),var(--bg);
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  line-height:1.6;
+}
+a{color:#9db9ff;text-decoration:none}
+a:hover{color:#fff}
+.site-header{
+  position:sticky;top:0;z-index:20;
+  background:rgba(8,13,32,.94);
+  border-bottom:1px solid var(--border);
+  backdrop-filter:blur(14px);
+}
+.nav{
+  max-width:1180px;min-height:66px;padding:0 20px;margin:auto;
+  display:flex;align-items:center;justify-content:space-between;gap:18px;
+}
+.brand{color:#fff;font-size:1.35rem;font-weight:900}
+.brand span{color:#7d9aff}
+.nav-links{display:flex;flex-wrap:wrap;gap:19px;font-size:.9rem}
+.nav-links a{color:#c8d3ef}
+.page{max-width:1180px;padding:32px 18px 70px;margin:auto}
+.breadcrumbs{color:var(--muted);font-size:.86rem;margin-bottom:22px}
+.breadcrumbs span{margin:0 7px;color:#68789f}
+.hero{text-align:center;margin-bottom:25px}
+.eyebrow{
+  display:inline-block;color:#b9c8ff;background:rgba(84,113,255,.13);
+  border:1px solid rgba(112,142,255,.25);border-radius:99px;
+  padding:5px 13px;font-size:.78rem;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;
+}
+h1{margin:12px 0 8px;font-size:clamp(2rem,5vw,3.5rem);line-height:1.12;letter-spacing:-1.7px}
+.hero p{max-width:700px;margin:0 auto;color:var(--muted)}
+.game-shell{
+  max-width:1050px;margin:28px auto 0;padding:18px;
+  border:1px solid var(--border);border-radius:24px;
+  background:linear-gradient(145deg,rgba(27,40,78,.95),rgba(12,19,43,.98));
+  box-shadow:0 24px 70px rgba(0,0,0,.32);
+}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.stat{
+  text-align:center;padding:10px 6px;border-radius:12px;
+  background:rgba(5,10,27,.55);border:1px solid var(--border);
+}
+.stat-label{display:block;color:var(--muted);font-size:.72rem;text-transform:uppercase;letter-spacing:.7px}
+.stat strong{font-size:1.3rem;font-variant-numeric:tabular-nums}
+.controls{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin-bottom:14px}
+button,select{
+  border:0;border-radius:11px;padding:10px 15px;color:#fff;
+  background:linear-gradient(135deg,#4778ff,#7657e8);
+  font:inherit;font-size:.88rem;font-weight:800;cursor:pointer;
+}
+button:hover{filter:brightness(1.12)}
+button.secondary,select{
+  background:#26365e;border:1px solid var(--border);
+}
+button:disabled{opacity:.45;cursor:not-allowed}
+.game-board{
+  position:relative;overflow:hidden;
+  border:1px solid rgba(133,159,255,.3);
+  border-radius:16px;
+  background:radial-gradient(ellipse at center,#194b49,#0b292d 75%);
+  min-height:390px;
+  display:flex;align-items:center;justify-content:center;
+  padding:24px 10px;
+}
+.board-inner{
+  position:relative;
+  width:min(100%,850px);
+  aspect-ratio:850/510;
+  min-height:330px;
+  max-height:540px;
+}
+.tile{
+  position:absolute;
+  width:5.4%;
+  height:10.8%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  gap:0;
+  border-radius:7px;
+  background:linear-gradient(145deg,#fffef0,#e5dfc8);
+  color:#26334c;
+  border:1px solid #c9c4ad;
+  box-shadow:2px 3px 0 #aaa58f,3px 5px 5px rgba(0,0,0,.28);
+  cursor:pointer;
+  user-select:none;
+  padding:1px;
+  transition:filter .12s,transform .12s,box-shadow .12s;
+  z-index:1;
+}
+.tile:hover{filter:brightness(1.12);transform:translateY(-2px)}
+.tile.free{box-shadow:2px 3px 0 #aaa58f,3px 5px 5px rgba(0,0,0,.28),0 0 8px rgba(255,255,255,.14)}
+.tile.blocked{filter:brightness(.72);cursor:not-allowed}
+.tile.selected{
+  outline:3px solid #65d9ff;
+  outline-offset:1px;
+  transform:translateY(-5px);
+  box-shadow:0 0 17px rgba(101,217,255,.6);
+  z-index:10!important;
+}
+.tile.hint{
+  outline:3px solid #f6d16d;
+  outline-offset:2px;
+  box-shadow:0 0 18px rgba(246,209,109,.75);
+  z-index:11!important;
+}
+.tile .symbol{font-family:"Segoe UI Symbol",serif;font-size:clamp(11px,2.3vw,24px);line-height:1.1;font-weight:800}
+.tile .sub{font-size:clamp(5px,.8vw,9px);font-weight:800;letter-spacing:.2px;line-height:1.2}
+.tile.red .symbol{color:#d43c49}
+.tile.green .symbol{color:#21865b}
+.tile.blue .symbol{color:#2858a8}
+.tile.gold .symbol{color:#b77b22}
+.tile.special .symbol{color:#9c42ae}
+.tile.free::after{
+  content:"";
+  position:absolute;inset:2px;border:1px solid rgba(63,119,102,.25);
+  border-radius:5px;pointer-events:none;
+}
+.tile.blocked::after{background:rgba(0,0,0,.07)}
+.board-message{
+  position:absolute;left:50%;bottom:10px;transform:translateX(-50%);
+  width:90%;text-align:center;color:#e0e8dc;font-size:.8rem;
+  pointer-events:none;
+}
+.message{min-height:27px;text-align:center;color:#b9c8e9;font-size:.86rem;margin-top:12px}
+.legend{display:flex;justify-content:center;flex-wrap:wrap;gap:16px;margin-top:10px;color:#aab6d3;font-size:.8rem}
+.legend span{display:flex;align-items:center;gap:5px}
+.legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.game-info{
+  max-width:1050px;margin:28px auto 0;padding:24px;
+  background:rgba(17,26,53,.75);border:1px solid var(--border);border-radius:20px;
+}
+.game-info h2{margin:0 0 10px;font-size:1.55rem}
+.game-info h3{margin:22px 0 7px;font-size:1.12rem}
+.game-info p,.game-info li{color:#c0cbe3}
+.game-info ul,.game-info ol{padding-left:22px}
+.related{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:15px}
+.related a{display:block;padding:13px;border:1px solid var(--border);background:#101a36;border-radius:12px;font-weight:750}
+.faq-item{padding:13px 0;border-bottom:1px solid var(--border)}
+.faq-item:last-child{border:0}
+.faq-item strong{display:block;color:#fff}
+.faq-item p{margin:5px 0 0}
+footer{padding:25px 18px;text-align:center;color:#91a0c2;border-top:1px solid var(--border);font-size:.85rem}
+@media(max-width:650px){
+  .nav{padding:0 13px}
+  .nav-links{gap:10px;font-size:.78rem}
+  .page{padding-left:10px;padding-right:10px}
+  .game-shell{padding:10px}
+  .stats{gap:6px}
+  .stat{padding:8px 3px}
+  .stat strong{font-size:1.1rem}
+  .stat-label{font-size:.64rem}
+  .controls button{flex:1 1 28%}
+  .game-board{padding:10px 2px;min-height:290px}
+  .board-inner{min-height:280px;aspect-ratio:850/510}
+  .tile{border-radius:4px;box-shadow:1px 2px 0 #aaa58f,2px 3px 3px rgba(0,0,0,.25)}
+  .tile.selected{outline-width:2px}
+  .game-info{padding:18px}
+}
+</style>
+</head>
+
+<body>
+<header class="site-header">
+  <nav class="nav" aria-label="Main navigation">
+    <a class="brand" href="/">Play<span>Zone</span></a>
+    <div class="nav-links">
+      <a href="/">Home</a>
+      <a href="/games/">Games</a>
+      <a href="/blog/">Blog</a>
+    </div>
+  </nav>
+</header>
+
+<main class="page">
+  <div class="breadcrumbs">
+    <a href="/">Home</a><span>›</span>
+    <a href="/games/">Games</a><span>›</span>
+    Mahjong Solitaire
+  </div>
+
+  <section class="hero">
+    <span class="eyebrow">Classic Tile Matching Puzzle</span>
+    <h1>Mahjong Solitaire</h1>
+    <p>Find identical free tiles, clear the board and test your observation skills in this relaxing Mahjong Solitaire challenge.</p>
+  </section>
+
+  <section class="game-shell" aria-label="Mahjong Solitaire game">
+    <div class="stats">
+      <div class="stat"><span class="stat-label">Score</span><strong id="score">0</strong></div>
+      <div class="stat"><span class="stat-label">Best</span><strong id="best">0</strong></div>
+      <div class="stat"><span class="stat-label">Time</span><strong id="timer">00:00</strong></div>
+      <div class="stat"><span class="stat-label">Pairs Left</span><strong id="pairs">44</strong></div>
+    </div>
+
+    <div class="controls">
+      <button id="newGameBtn">New Game</button>
+      <button id="hintBtn" class="secondary">Hint</button>
+      <button id="undoBtn" class="secondary">Undo</button>
+      <button id="shuffleBtn" class="secondary">Shuffle</button>
+      <select id="layoutSelect" aria-label="Choose board layout">
+        <option value="classic">Classic</option>
+        <option value="pyramid">Pyramid</option>
+        <option value="butterfly">Butterfly</option>
+      </select>
+    </div>
+
+    <div class="game-board">
+      <div class="board-inner" id="board" aria-label="Mahjong tile board"></div>
+      <div class="board-message" id="boardMessage"></div>
+    </div>
+
+    <div class="message" id="message" role="status" aria-live="polite">Select two identical free tiles to make a pair.</div>
+    <div class="legend">
+      <span><i style="background:#65d9ff"></i> Selected tile</span>
+      <span><i style="background:#f6d16d"></i> Hint</span>
+      <span><i style="background:#aaa58f"></i> Blocked tile</span>
+    </div>
+  </section>
+
+  <article class="game-info">
+    <h2>About Mahjong Solitaire</h2>
+    <p>Mahjong Solitaire is a single-player tile matching puzzle inspired by traditional Mahjong tile designs. The objective is to remove matching pairs from a board until no tiles remain. Unlike multiplayer Mahjong, this version focuses on observation, planning and finding available matching pairs.</p>
+    <p>Not every tile can be selected. A tile must be free on at least one horizontal side and must not have another tile covering it. This creates a puzzle in which the order of your moves matters. Removing one pair can open up new tiles and reveal opportunities that were previously blocked.</p>
+
+    <h3>How to play Mahjong Solitaire</h3>
+    <ol>
+      <li>Look at the tiles on the board and identify matching designs.</li>
+      <li>Choose a tile that is free on at least one horizontal side.</li>
+      <li>Make sure the tile is not covered by another tile.</li>
+      <li>Select a second free tile with the same design.</li>
+      <li>Both matching tiles will disappear and your score will increase.</li>
+      <li>Continue removing matching pairs until the entire board is cleared.</li>
+      <li>Use Hint if you need help finding a possible match.</li>
+      <li>Use Undo to restore your previous move or Shuffle to rearrange the remaining tiles.</li>
+    </ol>
+
+    <h3>Understanding free tiles</h3>
+    <p>A free tile is available for selection. In this game, a tile is considered free when it has no tile directly covering it and at least one of its horizontal sides is open. If another tile blocks both sides, it cannot be selected yet.</p>
+    <p>Removing a matching pair can make previously blocked tiles available. This is why you should examine the board before making a move rather than simply selecting the first matching pair you notice.</p>
+
+    <h3>Mahjong tile families</h3>
+    <ul>
+      <li><b>Circles:</b> Round symbols with different numbers and arrangements.</li>
+      <li><b>Bamboo:</b> Decorative bamboo-style marks used to identify tile values.</li>
+      <li><b>Characters:</b> Tiles featuring traditional character-inspired designs.</li>
+      <li><b>Special tiles:</b> Distinctive symbols that add variety to the board.</li>
+    </ul>
+
+    <h3>Tips and strategies</h3>
+    <ul>
+      <li><b>Check both sides:</b> Look for tiles that are blocked on both horizontal sides and identify what needs to be removed first.</li>
+      <li><b>Look for matching pairs:</b> Try to identify several possible pairs before selecting one.</li>
+      <li><b>Open important areas:</b> Removing a tile that blocks several others can create more future choices.</li>
+      <li><b>Avoid random moves:</b> A matching pair is not always the best pair to remove first.</li>
+      <li><b>Use hints wisely:</b> Hints can help when you cannot see a suitable move.</li>
+      <li><b>Undo when necessary:</b> If a move creates an awkward board, use Undo to reconsider your decision.</li>
+      <li><b>Shuffle carefully:</b> Shuffling can help when the remaining tiles have no available matches.</li>
+      <li><b>Take your time:</b> There is no need to rush. Observation is an important part of Mahjong Solitaire.</li>
+    </ul>
+
+    <h3>Why play Mahjong Solitaire?</h3>
+    <p>Mahjong Solitaire is a relaxing way to enjoy a puzzle challenge. It encourages visual recognition, concentration and planning. Each board requires you to identify matching designs while considering how removing one pair changes the availability of other tiles.</p>
+
+    <h3>Frequently asked questions</h3>
+    <div class="faq-item">
+      <strong>Is Mahjong Solitaire free to play?</strong>
+      <p>Yes. This browser version is free to play on PlayZone.</p>
+    </div>
+    <div class="faq-item">
+      <strong>How do I remove tiles?</strong>
+      <p>Select two identical tiles that are both free. A matching pair will be removed from the board.</p>
+    </div>
+    <div class="faq-item">
+      <strong>What makes a Mahjong tile free?</strong>
+      <p>A tile must not be covered from above and must have at least one open horizontal side.</p>
+    </div>
+    <div class="faq-item">
+      <strong>Can I select a blocked tile?</strong>
+      <p>No. You must first remove the tiles preventing it from becoming free.</p>
+    </div>
+    <div class="faq-item">
+      <strong>What does the Hint button do?</strong>
+      <p>It highlights a pair of matching tiles that can currently be selected.</p>
+    </div>
+    <div class="faq-item">
+      <strong>Can I undo a move?</strong>
+      <p>Yes. The Undo button restores the most recent pair you removed.</p>
+    </div>
+    <div class="faq-item">
+      <strong>What does Shuffle do?</strong>
+      <p>Shuffle rearranges the remaining tile designs to help you continue when you need a fresh arrangement.</p>
+    </div>
+    <div class="faq-item">
+      <strong>Can I play on a mobile phone?</strong>
+      <p>Yes. The game supports touch selection and responsive layouts for mobile browsers.</p>
+    </div>
+
+    <h3>Explore more free PlayZone games</h3>
+    <p>Try another puzzle, arcade or matching game:</p>
+    <div class="related">
+      <a href="/games/bubble-shooter.html">🫧 Bubble Shooter</a>
+      <a href="/games/2048.html">🔢 2048</a>
+      <a href="/games/sudoku.html">🧩 Sudoku</a>
+      <a href="/games/word-search.html">🔤 Word Search</a>
+      <a href="/games/memory-match.html">🧠 Memory Match</a>
+      <a href="/games/jewels-quest.html">💎 Jewels Quest</a>
+      <a href="/games/chess-master.html">♟️ Chess Master</a>
+      <a href="/games/candy-blast-mania.html">🍬 Candy Blast Mania</a>
+    </div>
+  </article>
+</main>
+
+<footer>© <span id="year"></span> PlayZone. Enjoy free online puzzle and arcade games.</footer>
+
+<script>
+(() => {
+"use strict";
+
+const board=document.getElementById("board");
+const scoreEl=document.getElementById("score");
+const bestEl=document.getElementById("best");
+const timerEl=document.getElementById("timer");
+const pairsEl=document.getElementById("pairs");
+const messageEl=document.getElementById("message");
+const boardMessage=document.getElementById("boardMessage");
+
+const TILE_W=5.4;
+const TILE_H=10.8;
+
+let tiles=[];
+let selected=null;
+let score=0;
+let best=Number(localStorage.getItem("pzMahjongBest")||0);
+let seconds=0;
+let timerInterval=null;
+let history=[];
+let gameOver=false;
+let hintPair=[];
+let hintTimeout=null;
+let layout="classic";
+let moveCount=0;
+
+const tileTypes=[
+  {id:"b1",symbol:"一",sub:"BAMBOO 1",family:"green"},
+  {id:"b2",symbol:"二",sub:"BAMBOO 2",family:"green"},
+  {id:"b3",symbol:"三",sub:"BAMBOO 3",family:"green"},
+  {id:"b4",symbol:"四",sub:"BAMBOO 4",family:"green"},
+  {id:"b5",symbol:"五",sub:"BAMBOO 5",family:"green"},
+  {id:"b6",symbol:"六",sub:"BAMBOO 6",family:"green"},
+  {id:"b7",symbol:"七",sub:"BAMBOO 7",family:"green"},
+  {id:"b8",symbol:"八",sub:"BAMBOO 8",family:"green"},
+  {id:"b9",symbol:"九",sub:"BAMBOO 9",family:"green"},
+
+  {id:"c1",symbol:"●",sub:"CIRCLE 1",family:"blue"},
+  {id:"c2",symbol:"●●",sub:"CIRCLE 2",family:"blue"},
+  {id:"c3",symbol:"●●●",sub:"CIRCLE 3",family:"blue"},
+  {id:"c4",symbol:"✿",sub:"CIRCLE 4",family:"blue"},
+  {id:"c5",symbol:"✦",sub:"CIRCLE 5",family:"blue"},
+  {id:"c6",symbol:"✺",sub:"CIRCLE 6",family:"blue"},
+  {id:"c7",symbol:"❋",sub:"CIRCLE 7",family:"blue"},
+  {id:"c8",symbol:"✹",sub:"CIRCLE 8",family:"blue"},
+  {id:"c9",symbol:"✧",sub:"CIRCLE 9",family:"blue"},
+
+  {id:"n1",symbol:"萬",sub:"CHARACTER 1",family:"red"},
+  {id:"n2",symbol:"二",sub:"CHARACTER 2",family:"red"},
+  {id:"n3",symbol:"三",sub:"CHARACTER 3",family:"red"},
+  {id:"n4",symbol:"四",sub:"CHARACTER 4",family:"red"},
+  {id:"n5",symbol:"五",sub:"CHARACTER 5",family:"red"},
+  {id:"n6",symbol:"六",sub:"CHARACTER 6",family:"red"},
+  {id:"n7",symbol:"七",sub:"CHARACTER 7",family:"red"},
+  {id:"n8",symbol:"八",sub:"CHARACTER 8",family:"red"},
+  {id:"n9",symbol:"九",sub:"CHARACTER 9",family:"red"},
+
+  {id:"special1",symbol:"🌸",sub:"FLOWER",family:"special"},
+  {id:"special2",symbol:"🌼",sub:"FLOWER",family:"special"},
+  {id:"special3",symbol:"🀄",sub:"DRAGON",family:"gold"},
+  {id:"special4",symbol:"🀅",sub:"DRAGON",family:"gold"},
+  {id:"special5",symbol:"🀆",sub:"DRAGON",family:"gold"},
+  {id:"special6",symbol:"🀀",sub:"WIND",family:"gold"},
+  {id:"special7",symbol:"🀁",sub:"WIND",family:"gold"},
+  {id:"special8",symbol:"🀂",sub:"WIND",family:"gold"},
+  {id:"special9",symbol:"🀃",sub:"WIND",family:"gold"}
+];
+
+function shuffleArray(array){
+  for(let i=array.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [array[i],array[j]]=[array[j],array[i]];
+  }
+  return array;
+}
+
+function createPositions(type){
+  const positions=[];
+  const add=(x,y,z=0)=>positions.push({x,y,z});
+
+  if(type==="classic"){
+    // Wide central formation with two small upper layers.
+    for(let y=1;y<=6;y++){
+      for(let x=1;x<=12;x++){
+        if((y===1||y===6)&&(x===1||x===12))continue;
+        add(x,y,0);
+      }
+    }
+    for(let y=2;y<=5;y++){
+      add(0,y,0);
+      add(13,y,0);
+    }
+    for(let y=2;y<=5;y++){
+      for(let x=5;x<=8;x++)add(x,y,1);
+    }
+    add(6,3,2);
+    add(7,3,2);
+    add(6,4,2);
+    add(7,4,2);
+  }else if(type==="pyramid"){
+    const rows=[
+      {y:1,start:5,end:8},
+      {y:2,start:3,end:10},
+      {y:3,start:2,end:11},
+      {y:4,start:1,end:12},
+      {y:5,start:0,end:13},
+      {y:6,start:1,end:12},
+      {y:7,start:2,end:11}
+    ];
+    for(const row of rows){
+      for(let x=row.start;x<=row.end;x++)add(x,row.y,0);
+    }
+    for(let y=2;y<=5;y++){
+      for(let x=5;x<=8;x++)add(x,y,1);
+    }
+    add(6,3,2);add(7,3,2);
+  }else{
+    // Butterfly-style wings with a narrow middle.
+    for(let y=1;y<=7;y++){
+      for(let x=0;x<=13;x++){
+        const left=x<=4;
+        const right=x>=9;
+        const middle=x>=5&&x<=8;
+        if(middle&&y===1)continue;
+        if((left||right)&&((y===1||y===7)&&(x===0||x===13)))continue;
+        if(middle&&y===7)continue;
+        add(x,y,0);
+      }
+    }
+    for(let y=3;y<=5;y++){
+      for(let x=5;x<=8;x++)add(x,y,1);
+    }
+    add(6,4,2);add(7,4,2);
+  }
+
+  // Keep an even number of tiles so every tile has a pair.
+  if(positions.length%2)positions.pop();
+  return positions;
+}
+
+function makeDeck(count){
+  const deck=[];
+  const pairs=Math.floor(count/2);
+  const types=[];
+
+  for(let i=0;i<pairs;i++){
+    types.push(tileTypes[i%tileTypes.length]);
+  }
+
+  shuffleArray(types);
+
+  for(const type of types){
+    deck.push({...type});
+    deck.push({...type});
+  }
+
+  return shuffleArray(deck);
+}
+
+function startTimer(){
+  clearInterval(timerInterval);
+  timerInterval=setInterval(()=>{
+    if(gameOver)return;
+    seconds++;
+    timerEl.textContent=formatTime(seconds);
+  },1000);
+}
+
+function stopTimer(){
+  clearInterval(timerInterval);
+  timerInterval=null;
+}
+
+function formatTime(total){
+  const m=Math.floor(total/60).toString().padStart(2,"0");
+  const s=(total%60).toString().padStart(2,"0");
+  return m+":"+s;
+}
+
+function updateStats(){
+  scoreEl.textContent=score.toLocaleString();
+  bestEl.textContent=best.toLocaleString();
+  timerEl.textContent=formatTime(seconds);
+  pairsEl.textContent=Math.floor(tiles.filter(t=>!t.removed).length/2);
+}
+
+function saveBest(){
+  if(score>best){
+    best=score;
+    localStorage.setItem("pzMahjongBest",String(best));
+  }
+  updateStats();
+}
+
+function setMessage(text){
+  messageEl.textContent=text;
+}
+
+function getTile(id){
+  return tiles.find(t=>t.id===id);
+}
+
+function isRemoved(tile){
+  return !tile||tile.removed;
+}
+
+function overlaps(a,b){
+  return a.x<b.x+1 && a.x+1>b.x &&
+         a.y<b.y+1 && a.y+1>b.y;
+}
+
+function isCovered(tile){
+  return tiles.some(other=>
+    !other.removed&&other.z>tile.z&&overlaps(tile,other)
+  );
+}
+
+function hasSideBlock(tile,side){
+  return tiles.some(other=>
+    !other.removed&&
+    other.z===tile.z&&
+    other.y===tile.y&&
+    (side==="left"?other.x===tile.x-1:other.x===tile.x+1)
+  );
+}
+
+function isFree(tile){
+  if(!tile||tile.removed)return false;
+  if(isCovered(tile))return false;
+
+  const left=hasSideBlock(tile,"left");
+  const right=hasSideBlock(tile,"right");
+
+  return !left||!right;
+}
+
+function getAvailableMoves(){
+  const free=tiles.filter(isFree);
+  const moves=[];
+  const used=new Set();
+
+  for(let i=0;i<free.length;i++){
+    for(let j=i+1;j<free.length;j++){
+      if(free[i].type===free[j].type){
+        moves.push([free[i],free[j]]);
+      }
+    }
+  }
+  return moves;
+}
+
+function getTilePosition(tile){
+  const left=tile.x*6.05+5;
+  const top=tile.y*12.2+3-tile.z*2.2;
+  return {left,top};
+}
+
+function renderBoard(){
+  board.innerHTML="";
+
+  const visible=tiles.filter(t=>!t.removed)
+    .sort((a,b)=>a.z-b.z);
+
+  for(const tile of visible){
+    const el=document.createElement("button");
+    const pos=getTilePosition(tile);
+    const free=isFree(tile);
+
+    el.type="button";
+    el.className="tile "+tile.family+
+      (free?" free":" blocked")+
+      (selected===tile.id?" selected":"");
+
+    el.style.left=pos.left+"%";
+    el.style.top=pos.top+"%";
+    el.style.zIndex=String(2+tile.z*30);
+    el.setAttribute("aria-label",
+      tile.sub+(free?", free":" , blocked")
+    );
+
+    const symbol=document.createElement("span");
+    symbol.className="symbol";
+    symbol.textContent=tile.symbol;
+
+    const sub=document.createElement("span");
+    sub.className="sub";
+    sub.textContent=tile.sub;
+
+    el.appendChild(symbol);
+    el.appendChild(sub);
+
+    el.addEventListener("click",()=>selectTile(tile.id));
+    board.appendChild(el);
+  }
+
+  if(hintPair.length){
+    for(const id of hintPair){
+      const tile=getTile(id);
+      if(!tile||tile.removed)continue;
+      const el=[...board.children].find(node=>
+        node.getAttribute("aria-label")===
+        tile.sub+(isFree(tile)?", free":" , blocked")
+      );
+      if(el)el.classList.add("hint");
+    }
+  }
+
+  boardMessage.textContent=
+    tiles.every(t=>t.removed)?"Board cleared!":"";
+}
+
+function clearHint(){
+  hintPair=[];
+  if(hintTimeout)clearTimeout(hintTimeout);
+  hintTimeout=null;
+}
+
+function selectTile(id){
+  if(gameOver)return;
+
+  const tile=getTile(id);
+  if(!tile||tile.removed)return;
+
+  if(!isFree(tile)){
+    setMessage("This tile is blocked. Open at least one side and remove any tile above it.");
+    return;
+  }
+
+  clearHint();
+
+  if(selected===id){
+    selected=null;
+    renderBoard();
+    setMessage("Tile deselected. Choose another free tile.");
+    return;
+  }
+
+  if(!selected){
+    selected=id;
+    renderBoard();
+    setMessage("Now select an identical free tile.");
+    return;
+  }
+
+  const first=getTile(selected);
+
+  if(first.type===tile.type){
+    removePair(first,tile);
+  }else{
+    selected=id;
+    renderBoard();
+    setMessage("These tiles do not match. Choose a matching tile.");
+  }
+}
+
+function removePair(a,b){
+  history.push({
+    a:{...a},
+    b:{...b},
+    score,
+    moveCount
+  });
+
+  a.removed=true;
+  b.removed=true;
+  selected=null;
+  moveCount++;
+
+  score+=20;
+  saveBest();
+  updateStats();
+  renderBoard();
+
+  setMessage("Perfect match! +20 points.");
+
+  if(tiles.every(t=>t.removed)){
+    winGame();
+    return;
+  }
+
+  const moves=getAvailableMoves();
+  if(!moves.length){
+    setMessage("No matching moves available. Use Shuffle to continue.");
+  }
+}
+
+function restoreTile(snapshot){
+  const tile=getTile(snapshot.id);
+  if(!tile)return;
+  tile.removed=snapshot.removed;
+}
+
+function undoMove(){
+  if(!history.length||gameOver){
+    setMessage("There are no previous moves to undo.");
+    return;
+  }
+
+  clearHint();
+  const previous=history.pop();
+
+  restoreTile(previous.a);
+  restoreTile(previous.b);
+
+  score=previous.score;
+  moveCount=previous.moveCount;
+  selected=null;
+
+  updateStats();
+  renderBoard();
+  setMessage("Previous move restored.");
+}
+
+function showHint(){
+  if(gameOver)return;
+
+  clearHint();
+  selected=null;
+
+  const moves=getAvailableMoves();
+
+  if(!moves.length){
+    setMessage("No matching free pair found. Try Shuffle.");
+    return;
+  }
+
+  const pair=moves[Math.floor(Math.random()*moves.length)];
+  hintPair=[pair[0].id,pair[1].id];
+
+  renderBoard();
+  setMessage("Hint: these two highlighted tiles can be matched.");
+
+  hintTimeout=setTimeout(()=>{
+    clearHint();
+    renderBoard();
+  },2200);
+}
+
+function shuffleRemaining(){
+  if(gameOver)return;
+
+  clearHint();
+  selected=null;
+
+  const remaining=tiles.filter(t=>!t.removed);
+  if(remaining.length<2){
+    setMessage("There are not enough tiles to shuffle.");
+    return;
+  }
+
+  const deck=shuffleArray(remaining.map(t=>t.type));
+
+  remaining.forEach((tile,index)=>{
+    tile.type=deck[index].id;
+    tile.symbol=deck[index].symbol;
+    tile.sub=deck[index].sub;
+    tile.family=deck[index].family;
+  });
+
+  history=[];
+  renderBoard();
+  updateStats();
+
+  const moves=getAvailableMoves();
+  setMessage(moves.length?
+    "Tiles shuffled. Find your next matching pair.":
+    "No matching pair is available. Shuffle again."
+  );
+}
+
+function winGame(){
+  gameOver=true;
+  stopTimer();
+
+  score+=250;
+  saveBest();
+  updateStats();
+
+  boardMessage.textContent="🏆 BOARD CLEARED!";
+  setMessage("Congratulations! You cleared the entire Mahjong board. Bonus: +250 points.");
+}
+
+function newGame(){
+  clearHint();
+  stopTimer();
+
+  layout=document.getElementById("layoutSelect").value;
+  selected=null;
+  score=0;
+  seconds=0;
+  history=[];
+  moveCount=0;
+  gameOver=false;
+
+  const positions=createPositions(layout);
+  const deck=makeDeck(positions.length);
+
+  tiles=positions.map((pos,index)=>({
+    id:index,
+    x:pos.x,
+    y:pos.y,
+    z:pos.z,
+    type:deck[index].id,
+    symbol:deck[index].symbol,
+    sub:deck[index].sub,
+    family:deck[index].family,
+    removed:false
+  }));
+
+  // Ensure that the starting board has at least one legal pair.
+  if(!getAvailableMoves().length){
+    shuffleRemaining();
+  }
+
+  updateStats();
+  renderBoard();
+  startTimer();
+  setMessage("New board ready. Select two identical free tiles.");
+}
+
+function loadLayout(){
+  newGame();
+}
+
+document.getElementById("newGameBtn").addEventListener("click",newGame);
+document.getElementById("hintBtn").addEventListener("click",showHint);
+document.getElementById("undoBtn").addEventListener("click",undoMove);
+document.getElementById("shuffleBtn").addEventListener("click",shuffleRemaining);
+document.getElementById("layoutSelect").addEventListener("change",loadLayout);
+
+document.getElementById("year").textContent=new Date().getFullYear();
+bestEl.textContent=best.toLocaleString();
+
+newGame();
+})();
+</script>
+</body>
+</html>
